@@ -1,3 +1,4 @@
+using CodeBase.StaticData.Arena;
 using Pathfinding;
 using UnityEngine;
 
@@ -14,12 +15,22 @@ namespace CodeBase.Logic.Arena
         [SerializeField] private Vector2 size = new Vector2(324f, 180f);
         [SerializeField] private Transform heroSpawn;
         [SerializeField] private ArenaGround ground;
+        [Tooltip("Seeded obstacle placement; empty = no generated obstacles.")]
+        [SerializeField] private ArenaDressingStaticData dressing;
+        [SerializeField] private Transform obstaclesRoot;
 
         public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
 
         public Vector3 HeroPosition => heroSpawn != null ? heroSpawn.position : transform.position;
 
-        /// <summary>Builds the ground and fits + rescans the scene's grid graph to the arena bounds.</summary>
+        public ArenaDressingStaticData Dressing => dressing;
+
+        public Transform ObstaclesRoot => obstaclesRoot != null ? obstaclesRoot : transform;
+
+        /// <summary>
+        /// Builds the ground and fits + rescans the scene's grid graph to the arena bounds.
+        /// Call after the obstacles are placed, so the graph sees them.
+        /// </summary>
         public void Build()
         {
             if (ground != null)

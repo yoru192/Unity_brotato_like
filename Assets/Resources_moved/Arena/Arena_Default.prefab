@@ -78,6 +78,7 @@ Transform:
   - {fileID: 1306652756655026388}
   - {fileID: 2116127482694387304}
   - {fileID: 5765823944662122863}
+  - {fileID: 3583021820474266062}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1129971206351538961
@@ -95,6 +96,8 @@ MonoBehaviour:
   size: {x: 324, y: 180}
   heroSpawn: {fileID: 5765823944662122863}
   ground: {fileID: 2497054044561157082}
+  dressing: {fileID: 11400000, guid: 5d95b7d49fa7099479706581c2717e7f, type: 2}
+  obstaclesRoot: {fileID: 3583021820474266062}
 --- !u!1 &4233073638546486450
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,6 +121,37 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4233073638546486450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3993740750672921632}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5656839280243706393
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3583021820474266062}
+  m_Layer: 0
+  m_Name: Obstacles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3583021820474266062
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5656839280243706393}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using CodeBase.CameraLogic;
+using CodeBase.Data;
 using CodeBase.Infrastructure.AssetManagement;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services;
@@ -81,7 +82,7 @@ namespace CodeBase.Infrastructure.States
                 return;
             }
 
-            ArenaLayout arena = await _gameFactory.CreateArena(AssetsAddress.DefaultArenaPath);
+            ArenaLayout arena = await _gameFactory.CreateArena(AssetsAddress.DefaultArenaPath, ArenaSeed());
             arena.Build();
             cameraFollow.SetBounds(arena.Bounds);
 
@@ -90,6 +91,17 @@ namespace CodeBase.Infrastructure.States
             spawner.GetComponent<EnemySpawner>().SpawnOffscreen(arena.Bounds, Camera.main);
             await _gameFactory.CreateHud();
             cameraFollow.Follow(player);
+        }
+
+        /// <summary>Same map + same node => same arena; a random one when launched outside the map flow.</summary>
+        private int ArenaSeed()
+        {
+            MapProgress map = _persistentProgressService.Progress.mapProgress;
+            if (map == null || !map.hasMap || map.currentNodeId < 0)
+                return System.Environment.TickCount;
+
+            // Different primes than MapLevelLibrary.WaveConfigFor, so layout and wave choice don't correlate.
+            return unchecked(map.seed * 83492791 ^ map.currentNodeId * 50331653);
         }
 
         private async Task<GameObject> InitPlayer(Vector3 at, HeroTypeId heroType)

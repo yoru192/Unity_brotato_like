@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f6a828cadcb66459094aa599597e07, type: 3}
+  m_Name: ArenaDressing_Default
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaDressingStaticData
+  obstacles:
+  - prefab:
+      m_AssetGUID: 1753540454c6ecd4b8fdebee3a1809e5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 3.5
+    count: 14
+  - prefab:
+      m_AssetGUID: 91586c903d3636449be2952e77e28bc8
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2
+    count: 45
+  - prefab:
+      m_AssetGUID: 0bdafb2c5ed30824e880646ec788f1a8
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1
+    count: 90
+  minPassage: 4
+  heroClearRadius: 12
+  edgeInset: 4
+  attemptsPerObstacle: 30

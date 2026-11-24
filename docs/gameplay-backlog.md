@@ -65,8 +65,8 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 **Step 1: hybrid arena system on existing art.**
 - **One `Arena` scene** that loads an arena layout prefab via the factory (Addressables); `Main` stays for comparison until the new one is better. No scene per map.
 - **Layout prefab:** bounds/border, ground (`ArenaGround` fills the tilemap at load), big obstacles (with colliders), allowed zones for random obstacles/props.
-- **Procedural dressing by `mapSeed + node.Id`** (like `MapLevelLibrary.WaveConfigFor`): choose layout from the pool, mirror/rotate, scatter small obstacles and decor in allowed zones, slight ground tint variation. Same node → same arena.
-- **Validation:** after placing obstacles, keep passages ≥ 3–4 units and no unreachable areas; then `AstarPath.Scan`.
+- **Procedural dressing by `mapSeed + node.Id`** — done (placeholder art): `ArenaDressingGenerator` scatters the obstacles from `ArenaDressingStaticData` (`Resources/StaticData/Arena/ArenaDressing_Default.asset`: prefab, footprint radius, count), the factory loads them via Addressables (`GameFactory.CreateArena(address, seed)`). Seed = `mapProgress.seed` + `currentNodeId` (random outside the map flow). Placeholder rocks: `Resources_moved/Arena/Placeholder` (colliders on `Walls`, so A* blocks them). **Next:** clusters / rock formations instead of a uniform scatter (it reads as noise, not landmarks), a layout pool, ground tint variation.
+- **Validation:** done by construction — every two obstacles keep `minPassage` (4) edge to edge, plus `edgeInset` from the walls and `heroClearRadius` around the start; covered by `ArenaDressingGeneratorTests`. Non-round obstacle shapes would need a flood-fill check.
 - **Look on existing art:** darker, desaturated ground (`Tilemap.color`) to match "Duskward" and the purple UI; URP 2D lighting (darker cooler global light + warm light around the player); soft vignette.
 - **Camera / arena size:** done — 324×180 at ortho 20. Revisit only if characters feel too small.
 - **Spawn off-screen:** done — `EnemySpawner.SpawnOffscreen` picks a point on a ring just outside the camera view (`offscreenMargin`), clamped to the arena; centred on the camera, since it is clamped near the edges. The boss still spawns `bossSpawnDistance` (9) from the player, i.e. on screen (intended).
@@ -77,7 +77,7 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 
 **Step 3: new ground art (TODO, needed to close the style gap).**
 - **Art set:** a hand-painted top-down cartoon set close to FantasyMonsters, with 1–2 quiet ground tiles plus separate props (rocks, stumps, bushes, bones, mushrooms). The project has nothing suitable; `Assets/Assets/SomeTiles/0x72_DungeonTilesetII` is pixel art too. The user will look for / buy a set.
-- **Props:** some purely decorative (no collider), some obstacles (with colliders). Y-sorting already works (`TransparencySortMode.CustomAxis` on Y). Swap the art into the existing layout prefabs.
+- **Props:** some purely decorative (no collider), some obstacles (with colliders). **Sorting caveat:** characters use fixed `SortingGroup` orders (hero 150, most enemies 100, Ranger 200), so Y-sorting does not work between them or with props; the placeholder rocks sit under all characters (order 0). Tall props (trees, pillars) need a shared order + Y-sort. Swap the art into the existing layout prefabs.
 
 **Small touches:** ambient particles (leaves, spores, fireflies), fading death stains or remains, light fog at the arena edges.
 

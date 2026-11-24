@@ -22,6 +22,7 @@ using CodeBase.Player;
 using CodeBase.Player.Movement;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Ability;
+using CodeBase.StaticData.Arena;
 using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Weapon;
@@ -93,10 +94,38 @@ namespace CodeBase.Infrastructure.Factory
         }
 
 
-        public async Task<ArenaLayout> CreateArena(string address)
+        public async Task<ArenaLayout> CreateArena(string address, int seed)
         {
-            GameObject arena = await InstantiateRegistered(address, Vector3.zero);
-            return arena.GetComponent<ArenaLayout>();
+            GameObject arenaObject = await InstantiateRegistered(address, Vector3.zero);
+            ArenaLayout arena = arenaObject.GetComponent<ArenaLayout>();
+            await PlaceObstacles(arena, seed);
+            return arena;
+        }
+
+        private async Task PlaceObstacles(ArenaLayout arena, int seed)
+        {
+            ArenaDressingStaticData dressing = arena.Dressing;
+            if (dressing == null)
+                return;
+
+            List<ObstaclePlacement> placements =
+                ArenaDressingGenerator.Generate(dressing, arena.Bounds, arena.HeroPosition, seed);
+
+            var prefabs = new GameObject[dressing.obstacles.Count];
+            foreach (ObstaclePlacement placement in placements)
+            {
+                if (prefabs[placement.EntryIndex] == null)
+                    prefabs[placement.EntryIndex] =
+                        await _assets.Load<GameObject>(dressing.obstacles[placement.EntryIndex].prefab);
+
+                GameObject obstacle = Object.Instantiate(prefabs[placement.EntryIndex], placement.Position,
+                    Quaternion.identity, arena.ObstaclesRoot);
+                if (placement.FlipX)
+                {
+                    Vector3 scale = obstacle.transform.localScale;
+                    obstacle.transform.localScale = new Vector3(-scale.x, scale.y, scale.z);
+                }
+            }
         }
 
         public async Task<GameObject> CreatePlayer(Vector3 at, HeroTypeId heroType)
