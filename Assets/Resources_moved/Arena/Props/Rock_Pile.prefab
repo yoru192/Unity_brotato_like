@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6088746254907327310}
   - component: {fileID: 783152904067269043}
+  - component: {fileID: 8370096271713893312}
   m_Layer: 9
   m_Name: Rock_Pile
   m_TagString: Untagged
@@ -160,3 +161,16 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.0200001
+--- !u!210 &8370096271713893312
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6984857317415538882}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0

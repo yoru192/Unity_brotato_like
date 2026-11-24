@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2648762374132687753}
   - component: {fileID: 2089155884813042217}
+  - component: {fileID: 6600826624518512317}
   m_Layer: 9
   m_Name: Stump_Big
   m_TagString: Untagged
@@ -69,6 +70,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.53
+--- !u!210 &6600826624518512317
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737541824766396260}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &7826370686135724445
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,7 +41,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4867315556631442157, guid: ff3197dfbdd49e1478902b7756ef4b18, type: 3}
       propertyPath: m_SortingOrder
-      value: 200
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 5923401707093281111, guid: ff3197dfbdd49e1478902b7756ef4b18, type: 3}
       propertyPath: m_Name

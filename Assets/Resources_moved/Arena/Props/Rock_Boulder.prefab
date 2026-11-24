@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6475220602993977395}
   - component: {fileID: 5313981165454654939}
+  - component: {fileID: 4855029034524477403}
   m_Layer: 9
   m_Name: Rock_Boulder
   m_TagString: Untagged
@@ -69,6 +70,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.7
+--- !u!210 &4855029034524477403
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2356603943812369232}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &2539272575086822416
 GameObject:
   m_ObjectHideFlags: 0

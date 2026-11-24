@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9013135023381368471}
   - component: {fileID: 8709671876592814457}
+  - component: {fileID: 7748240304674598032}
   m_Layer: 9
   m_Name: Log_Long
   m_TagString: Untagged
@@ -70,6 +71,19 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 4.675, y: 1.4339285}
   m_Direction: 1
+--- !u!210 &7748240304674598032
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2303107744800594955}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &6913764107362386252
 GameObject:
   m_ObjectHideFlags: 0
