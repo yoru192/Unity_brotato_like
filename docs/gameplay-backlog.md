@@ -21,6 +21,7 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
   - In the test, the player dropped to 59/100 quickly, mostly from larvae and background enemies. Levers: `summonCount`, `maxAliveMinions`, Larva damage/HP, `Wave_Boss` budget.
 - **`Wave_Boss` background waves were weakened** for the boss fight: `waveValueMultiplier` 16 → 6, `maxAlive` 18 → 8.
 - **Egg spread was raised after the last visual check** (`eggScatterRadius` 3.5, `eggImpactRadius` 1.6) and has not been looked at in game since.
+- **Since 2026-11-24 the boss fights in the new big `Arena`** (324×180, obstacles, off-screen spawns, Y-sorting, lighting). Recheck the fight there: egg circles near rocks, larvae pathing around formations, telegraph readability under the dimmer light.
 
 ### Ideas not done yet
 
@@ -32,57 +33,66 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 
 ## Battlefield
 
-### Current state (2026-11-23)
+### Session handoff (2026-11-24)
 
-- **One map for every node:** a single ~200×200 map baked into `Assets/Scenes/Main.unity` (Grid → Ground / Path / Wall Shadows / Walls tilemaps, sorting −10…−7). It uses rule tiles from the Avesta Tilemap Generator **sample** (`Plugins/BerserkPixel/.../Samples/Tilemap/Tiles`), with 14 spawn points. Every map node uses this map.
-- **Camera:** orthographic size 20 (checked 2026-11-24; an earlier note said 5), so about 71×40 units are visible. Decided in PR #2 review (reference: Vampire Survivors): a big map, `Arena_Default` is 324×180 (~4.5 views per axis) with ortho 20 kept.
+- **Branch `feat/arena-layout`, not merged into `main`.** The first 5 commits were pushed for PR #2 (its description shows the 324×180 state); the last 6 commits (seeded dressing, clusters, Gemini art, Y-sort, border, lighting) are **local only**. The user asked not to use the PR workflow for routine work: commit locally, push or merge only when asked.
+- **Not verified by hand yet:** a full run through the map (Menu → Loadout → Map → node → arena → win/lose) was only tested by entering `LoadLevelState("Arena")` via MCP. Play a run before merging.
+- `ProjectSettings/Packages/com.unity.probuilder/Settings.json` has an unrelated local change from before the session: not ours, leave it.
 
-### Problems
+### Current state (2026-11-24)
 
-1. **Style clash:** pixel-art lime ground under HD cartoon characters (HeroEditor / FantasyMonsters) and the dark-purple + gold UI. The brown wall blobs don't read as walls or holes.
-2. **Readability:** the saturated lime ground competes with gameplay colours (green boss acid, green stamina bar, red warning circles). Ground should be the quietest layer on screen.
-3. **Spawning far away:** on the old map enemies spawned at fixed points far from the player (the boss first spawned 77 units off). Fixed for `Arena`: enemies spawn just off-screen around the view.
-4. **No variety:** 10 map rows, Elite and Boss all play on the same field.
-5. **Flat image:** no lighting, no vignette, no decor.
+Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`; set it to `"Main"` to compare with the old baked map, which still works through its `LevelStaticData`).
 
-### Decisions (2026-11-24)
+- **Arena:** `Arena_Default` prefab (Addressables) with `ArenaLayout`: 324×180 units, hero start in the centre, invisible `ArenaBounds` walls. Camera ortho 20 (~71×40 units visible), clamped to the bounds by `CameraFollow.SetBounds`.
+- **Ground:** `ArenaGround` stretches two tiled sprites at load: grass detail (`Art/Arena/Ground/ground_forest.png`, 8-unit tile) and semi-transparent dirt patches (`ground_patches.png`, 56-unit tile, different period so the repetition is hard to see).
+- **Dressing** (`ArenaDressingGenerator`, config `Resources/StaticData/Arena/ArenaDressing_Default.asset`; seed = map seed + current node, so the same node always gives the same arena; random outside the map flow):
+  - ~20 rock **formations / ridges** (overlapping rocks grown from a centre) with clearings between, plus loose scatter (stumps and logs are scatter only);
+  - a solid **border wall** of rocks along the edge (`borderDepth` 4);
+  - walk-through **decor** (bushes, grass, mushrooms, bones, flowers) that never overlaps obstacles.
+  - Spacing rule: two obstacles either overlap (same formation only) or keep `minPassage` (4) edge to edge; inner obstacles stay `edgeInset` (8 = borderDepth + minPassage) from the edge. Covered by `ArenaDressingGeneratorTests` (27 EditMode tests pass in total).
+  - ~930 props per arena, 60 FPS in the Editor.
+- **Spawning:** `EnemySpawner.SpawnOffscreen`: a point just outside the camera view (centred on the camera), clamped to the arena and snapped to the nearest walkable A* node. The boss still spawns `bossSpawnDistance` (9) from the hero, i.e. on screen (intended).
+- **Navigation:** `ArenaLayout.Build` fits the A* grid graph to the arena (324×180 nodes) and scans after the obstacles are placed; obstacle colliders are on `Walls`.
+- **Sorting:** hero, enemies and obstacle props share `SortingGroup` order 100 and are Y-sorted by the Renderer2D custom axis. Below them: ground −10/−9, decor −5, orbs/projectiles/telegraphs around 0.
+- **Look:** cool `Global Light 2D` (0.75) in the scene, warm point `HeroLight` on the player prefab (radius 11, intensity 0.55), vignette 0.38 in `Settings/ArenaVolumeProfile` via a Global Volume, camera post-processing on. Characters use unlit `Sprites-Default`, so the lights only shade the ground, props, orbs and projectiles; characters stay bright on purpose.
+- **Art:** generated in Gemini (see "Art pipeline"), prefabs in `Resources_moved/Arena/Props` (Addressables `Arena_*`).
 
-- **Hybrid arenas:** hand-made arena layouts (prefabs) + procedural dressing chosen by seed. Not full procedural generation (it gives little for a survivor arena and easily makes bad pockets/chokepoints), not only hand-made maps (they get repetitive over 10 map rows).
-- **Existing art first**, new ground art later — first set generated with Gemini on 2026-11-24 (see Step 3).
-- **Obstacles matter for gameplay** (cover, kiting around them, pulling enemies through gaps), not just decor like Brotato.
+### Decisions
+
+- **Hybrid arenas** (2026-11-24): layout prefabs + seeded procedural dressing; not full procedural generation, not only hand-made maps.
+- **Big map like Vampire Survivors** (user, PR #2 review): first "must extend past the camera", then "3× bigger". Enemies come from off-screen; obstacles are landmarks and maneuver points, not a maze.
+- **Obstacles matter for gameplay** (cover, kiting, pulling enemies through gaps), not just decor.
+- **Art from Gemini (free)** rather than Layer.ai (paid units). The purchased packs were not uploaded anywhere (licence grey zone); prompts are text-only.
 
 ### Level design rules for arenas
 
-- Big map like Vampire Survivors: 324×180 at ortho 20 (~4.5 views per axis), bounded by invisible walls; the player roams, enemies follow.
-- Obstacles are scattered landmarks and maneuver points across the map, not a maze.
-- No dead ends or narrow pockets: every passage at least 3–4 units wide.
-- Enemies spawn just outside the camera view (done: `EnemySpawner.SpawnOffscreen`).
-- Ground is the quietest layer; orientation comes from big obstacles/landmarks.
-- Boss arena: round/oval, more open, atmosphere on the edges.
+- Map much bigger than the camera (324×180 at ortho 20), bounded by a visible rock wall.
+- No dead ends or narrow pockets: every passage at least `minPassage` (4); formations are solid blobs, never rings.
+- Enemies spawn just outside the camera view.
+- Ground is the quietest layer, characters the brightest; orientation comes from formations and landmarks.
+- Boss arena (planned): round/oval, more open, atmosphere on the edges.
 
-### Plan
+### Next steps (suggested order)
 
-**Step 1: hybrid arena system on existing art.**
-- **One `Arena` scene** that loads an arena layout prefab via the factory (Addressables); `Main` stays for comparison until the new one is better. No scene per map.
-- **Layout prefab:** bounds, ground (`ArenaGround` stretches tiled ground layers at load), obstacles and decor from `ArenaDressingStaticData`. **Visible border** done (2026-11-24): `ArenaDressingGenerator.GenerateBorder` packs overlapping rocks (and a few stumps) along the edge within `borderDepth` (4); inner obstacles keep `edgeInset` = borderDepth + minPassage (8), so no narrow gap appears between the wall and them. The invisible `ArenaBounds` walls stay. ~930 props per arena, 60 FPS in the Editor.
-- **Procedural dressing by `mapSeed + node.Id`** — done (placeholder art): `ArenaDressingGenerator` scatters the obstacles from `ArenaDressingStaticData` (`Resources/StaticData/Arena/ArenaDressing_Default.asset`: prefab, footprint radius, count), the factory loads them via Addressables (`GameFactory.CreateArena(address, seed)`). Seed = `mapProgress.seed` + `currentNodeId` (random outside the map flow). Placeholder rocks: `Resources_moved/Arena/Placeholder` (colliders on `Walls`, so A* blocks them). Clusters done: ~20 formations (5–12 overlapping rocks grown from a centre, half of them ridges along one axis) at least `clusterMinSpacing` (32) apart with clearings between, plus loose scatter (60% near clusters). Off-screen spawns snap to the nearest walkable A* node, so enemies never spawn inside rocks. **Next:** a layout pool, ground tint variation.
-- **Validation:** done by construction — two obstacles either overlap (same formation only, so formations are solid) or keep `minPassage` (4) edge to edge, plus `edgeInset` from the walls and `heroClearRadius` around the start; covered by `ArenaDressingGeneratorTests`. Non-round obstacle shapes would need a flood-fill check.
-- **Look:** done (2026-11-24) — `Scenes/Arena`: cool `Global Light 2D` (0.75), warm point `HeroLight` on the player prefab (radius 11, intensity 0.55), vignette in `Settings/ArenaVolumeProfile` (0.38) via a Global Volume, camera post-processing on. Characters use unlit `Sprites-Default`, so lights only dim/warm the ground, props, orbs and projectiles — characters stay bright on purpose. In `Main` the hero light does nothing (its tiles are unlit).
-- **Camera / arena size:** done — 324×180 at ortho 20. Revisit only if characters feel too small.
-- **Spawn off-screen:** done — `EnemySpawner.SpawnOffscreen` picks a point on a ring just outside the camera view (`offscreenMargin`), clamped to the arena; centred on the camera, since it is clamped near the edges. The boss still spawns `bossSpawnDistance` (9) from the player, i.e. on screen (intended).
+1. **Play a full run by hand** and tune: obstacle density, decor counts, light intensity, vignette, `offscreenMargin`.
+2. **More prop variety** via Gemini: second variants of rocks and stumps; varied **border wall** pieces (bushes, roots, dead trees), since the wall is a uniform row of similar boulders now.
+3. **Biomes:** 2–3 dressing configs + ground sets (forest → swamp → hive) chosen by map row / node type; a layout pool instead of the single `AssetsAddress.DefaultArenaPath`.
+4. **Brood Queen arena:** organic hive floor, egg clutches on the edge, slime, spores; boss nodes always get it.
+5. **Small touches:** ambient particles (leaves, spores, fireflies), fading death stains, light fog at the edges.
+6. Later: remove `Main` and the Avesta sample tiles once nothing uses them.
 
-**Step 2: biomes and a boss arena.**
-- **Biomes:** 2–3 layout pools that change by map row (forest → swamp → hive) / node type. Boss nodes always get their own arena.
-- **Brood Queen arena:** organic hive floor, egg clutches around the edge, slime, green spores in the air, so the boss feels like an event.
+### Art pipeline (how the current art was made)
 
-**Step 3: new ground art — first set done (2026-11-24), generated with Gemini.**
-- **Art set:** generated in Gemini (free) as sheets on a white background, cut with `Tools > Art > Cut Sprite Sheet (white background)` (`CodeBase/Editor/Art/SpriteSheetCutter`). Sprites in `Assets/Art/Arena/` (Rocks, Wood, Decor, Ground), prefabs in `Resources_moved/Arena/Props` (Addressables `Arena_*`): 4 rocks (formations), 2 stumps + 2 logs (scatter only), 6 walk-through decor props (`ArenaDressingStaticData.decor`, no collider, order −5). Ground = two tiled layers: grass detail (8-unit tile) + semi-transparent dirt patches (56-unit tile) built procedurally from the Gemini texture (Gemini kept drawing patches in rows). Rocks are tinted grey-olive in the prefabs. Prompt rules that worked: "same style, thick dark outlines, flat cel shading, top-down 3/4 view, light from top-left, muted colours, plain pure white background, no shadow, no text". Gemini sometimes adds labels — the cutter drops them. **Next:** more variants per prop, a second biome set.
-- **Props:** some purely decorative (no collider), some obstacles (with colliders). **Y-sorting:** done (2026-11-24) — characters and obstacle props share `SortingGroup` order 100 and are sorted by the Renderer2D custom axis (Y); see CLAUDE.md. The player prefab had a dead missing-script `YSorting` component (old per-frame sorting, deleted in June) that blocked saving the prefab — removed.
-
-**Small touches:** ambient particles (leaves, spores, fireflies), fading death stains or remains, light fog at the arena edges.
+- **Gemini** (gemini.google.com in the user's Google account, driven through Claude in Chrome): one sheet per request, 4–6 objects in a grid on a **plain pure white background**. Prompt rules that worked: "hand-drawn cartoon game art, thick dark outlines, flat cel shading with 2-3 tones, top-down with a slight 3/4 tilt, light from the top-left, muted slightly desaturated colours, each object separate and fully visible, no cast shadow, no ground, no text, background plain solid pure white (#FFFFFF)". Follow-up sheets in the same chat ("same style, view, outline thickness and muted palette") stay consistent.
+- Gemini sometimes adds text labels (the cutter drops them) and kept drawing ground patches in rows, so the dirt layer was made procedurally from noise.
+- Downloads land in `C:\Users\Skypiece\Downloads` as `.jfif` (JPEG).
+- **Cut:** `Tools > Art > Cut Sprite Sheet (white background)` (`CodeBase/Editor/Art/SpriteSheetCutter`): flood-fills the white background from the borders, fades the fringe, drops labels and specks, saves every object as a transparent PNG. For plants use `Cut(..., removeLightInside: true)` to clear white gaps between leaves (never for bones or other white objects). Unity's `LoadImage` turns JPEGs into RGB24 with no alpha; the cutter copies into an RGBA buffer itself.
+- **Import:** Sprite, PPU = width in px / desired width in units, no mipmaps, uncompressed. Obstacle prefab = root on layer `Walls` with a Circle/Capsule collider (the footprint) + root `SortingGroup` (order 100) + child `Sprite` lifted so the footprint sits at its base; rocks are tinted grey-olive in the prefab. Decor = sprite only, order −5, no collider. Register the prefab in Addressables and in `ArenaDressing_Default`.
+- Reference renders of the packs (for style comparison only, not uploaded anywhere): `C:\Users\Skypiece\Desktop\LayerAI_References`.
 
 ### Technical notes
 
-- After changing walls or obstacles, rescan the A* graph (`AstarPath.Scan`), or enemies will path through the new obstacles.
-- The Avesta generator is not needed for arenas; layout prefabs + seeded dressing are simpler.
-- Legacy `Main` still uses fixed spawn points (`minDistanceFromPlayer` 5); `Arena` uses off-screen spawning. A big map needs a big A* grid (324×180 nodes), scanned at load.
+- After changing walls or obstacles, rescan the A* graph (`AstarPath.Scan`); `ArenaLayout.Build` does it on load.
+- Character `SortingGroup`s: enemies on the nested monster child (pivot at the feet), hero on `Animation/Body` (0.7 above the feet). Don't raise a character's order to keep it on top; that breaks Y-sorting.
+- The player prefab had a dead missing-script `YSorting` component (old per-frame sorting, deleted in June) that made the prefab impossible to save; removed. If a prefab refuses to save, look for missing scripts.
+- MCP play-testing: back up the `MetaProgress` / `Settings` PlayerPrefs, set `Application.runInBackground`, enter `LoadLevelState("Arena")` from `LoadoutSelect` through the bootstrapper's state machine, then restore the prefs and `PlayerSettings.runInBackground = false`. "PlayerLoop internal function has been called recursively" errors showed up during those MCP sessions; most likely caused by the editor-side calls, not the game (unverified).
