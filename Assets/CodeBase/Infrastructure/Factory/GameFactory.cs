@@ -111,17 +111,25 @@ namespace CodeBase.Infrastructure.Factory
 
             List<ObstaclePlacement> obstacles =
                 ArenaDressingGenerator.Generate(dressing, arena.Bounds, arena.HeroPosition, seed);
+            List<ObstaclePlacement> border = ArenaDressingGenerator.GenerateBorder(dressing, arena.Bounds, seed);
+            // Decor must stay off the border wall too.
+            var solid = new List<ObstaclePlacement>(obstacles);
+            solid.AddRange(border);
             List<ObstaclePlacement> decor =
-                ArenaDressingGenerator.GenerateDecor(dressing, arena.Bounds, arena.HeroPosition, seed, obstacles);
+                ArenaDressingGenerator.GenerateDecor(dressing, arena.Bounds, arena.HeroPosition, seed, solid);
 
             var obstacleRefs = new List<AssetReferenceGameObject>(dressing.obstacles.Count);
             foreach (ArenaDressingStaticData.ObstacleEntry entry in dressing.obstacles)
                 obstacleRefs.Add(entry.prefab);
+            var borderRefs = new List<AssetReferenceGameObject>(dressing.border.Count);
+            foreach (ArenaDressingStaticData.BorderEntry entry in dressing.border)
+                borderRefs.Add(entry.prefab);
             var decorRefs = new List<AssetReferenceGameObject>(dressing.decor.Count);
             foreach (ArenaDressingStaticData.DecorEntry entry in dressing.decor)
                 decorRefs.Add(entry.prefab);
 
             await SpawnDressing(obstacles, obstacleRefs, arena.ObstaclesRoot);
+            await SpawnDressing(border, borderRefs, arena.ObstaclesRoot);
             await SpawnDressing(decor, decorRefs, arena.ObstaclesRoot);
         }
 

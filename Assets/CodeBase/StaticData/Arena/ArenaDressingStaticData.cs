@@ -42,6 +42,12 @@ namespace CodeBase.StaticData.Arena
         [Tooltip("Chance that a formation grows along one axis (a ridge) instead of in all directions.")]
         [Range(0f, 1f)] public float ridgeChance = 0.5f;
 
+        [Header("Border wall")]
+        [Tooltip("Obstacles packed along the arena edge so the boundary is visible. Their footprints stay within borderDepth from the edge; keep edgeInset >= borderDepth + minPassage so no narrow gap appears between the wall and the inner obstacles.")]
+        public List<BorderEntry> border = new List<BorderEntry>();
+
+        [Min(0f)] public float borderDepth = 4f;
+
         [Header("Decor (no collision)")]
         [Tooltip("Walk-through props (bushes, grass, bones): placed after the obstacles, never on top of them.")]
         public List<DecorEntry> decor = new List<DecorEntry>();
@@ -70,6 +76,18 @@ namespace CodeBase.StaticData.Arena
             [Tooltip("Loose obstacles of this kind placed after the clusters.")]
             [FormerlySerializedAs("count")]
             [Min(0)] public int scatterCount = 10;
+        }
+
+        [Serializable]
+        public class BorderEntry
+        {
+            public AssetReferenceGameObject prefab;
+
+            [Tooltip("Footprint radius (match the prefab's collider).")]
+            [Min(0.1f)] public float radius = 2f;
+
+            [Tooltip("Relative chance to be picked for the next piece of the wall.")]
+            [Min(0f)] public float weight = 1f;
         }
 
         [Serializable]

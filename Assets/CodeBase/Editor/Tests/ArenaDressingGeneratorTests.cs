@@ -204,9 +204,63 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
+        public void Border_StaysWithinBorderDepth_AndHasNoGaps()
+        {
+            AddBorder();
+            List<ObstaclePlacement> wall = ArenaDressingGenerator.GenerateBorder(_config, Bounds, 4);
+
+            Assert.Greater(wall.Count, 20);
+            foreach (ObstaclePlacement piece in wall)
+            {
+                // Inner edge of the footprint, measured from the nearest side.
+                float fromSide = Mathf.Min(
+                    Mathf.Min(piece.Position.x - Bounds.xMin, Bounds.xMax - piece.Position.x),
+                    Mathf.Min(piece.Position.y - Bounds.yMin, Bounds.yMax - piece.Position.y));
+                Assert.LessOrEqual(fromSide + piece.Radius, _config.borderDepth + 0.001f);
+            }
+
+            // Consecutive pieces along a side overlap, so the wall is solid.
+            for (int i = 1; i < wall.Count; i++)
+            {
+                float distance = Vector2.Distance(wall[i - 1].Position, wall[i].Position);
+                bool newSide = distance > 3f * (wall[i - 1].Radius + wall[i].Radius);
+                if (!newSide)
+                    Assert.Less(distance, wall[i - 1].Radius + wall[i].Radius, $"gap between wall pieces {i - 1} and {i}");
+            }
+        }
+
+        [Test]
+        public void InnerObstacles_KeepMinPassageFromBorder_WhenEdgeInsetCoversIt()
+        {
+            AddBorder();
+            _config.edgeInset = _config.borderDepth + _config.minPassage;
+            for (int seed = 0; seed < 10; seed++)
+            {
+                List<ObstaclePlacement> wall = ArenaDressingGenerator.GenerateBorder(_config, Bounds, seed);
+                foreach (ObstaclePlacement obstacle in Generate(seed))
+                foreach (ObstaclePlacement piece in wall)
+                {
+                    float gap = Vector2.Distance(obstacle.Position, piece.Position) - obstacle.Radius - piece.Radius;
+                    Assert.GreaterOrEqual(gap, _config.minPassage - 0.001f, $"seed {seed}");
+                }
+            }
+        }
+
+        [Test]
         public void NoConfig_GivesNoObstacles()
         {
             Assert.IsEmpty(ArenaDressingGenerator.Generate(null, Bounds, HeroStart, 1));
+        }
+
+        private void AddBorder()
+        {
+            _config.borderDepth = 4f;
+            _config.border = new List<ArenaDressingStaticData.BorderEntry>
+            {
+                new ArenaDressingStaticData.BorderEntry { radius = 3.5f, weight = 1f },
+                new ArenaDressingStaticData.BorderEntry { radius = 2f, weight = 2f },
+                new ArenaDressingStaticData.BorderEntry { radius = 1.2f, weight = 1f },
+            };
         }
 
         private void AddDecor()

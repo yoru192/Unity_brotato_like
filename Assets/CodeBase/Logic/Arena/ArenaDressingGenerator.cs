@@ -43,6 +43,81 @@ namespace CodeBase.Logic.Arena
         }
 
         /// <summary>
+        /// A solid wall of overlapping obstacles along the arena edge (indices into <c>config.border</c>),
+        /// so the boundary is visible. Every footprint stays within <c>borderDepth</c> from the edge
+        /// (centres may sit outside the bounds); pieces overlap their neighbours, so there are no gaps.
+        /// </summary>
+        public static List<ObstaclePlacement> GenerateBorder(ArenaDressingStaticData config, Rect bounds, int seed)
+        {
+            var wall = new List<ObstaclePlacement>();
+            if (config == null || config.border == null || config.border.Count == 0 || TotalBorderWeight(config) <= 0f)
+                return wall;
+
+            var generator = new ArenaDressingGenerator(config, bounds, bounds.center, unchecked(seed * 7 + 3));
+            // start, direction along the side, inward normal, length
+            generator.BuildWallSide(wall, new Vector2(bounds.xMin, bounds.yMin), Vector2.right, Vector2.up, bounds.width);
+            generator.BuildWallSide(wall, new Vector2(bounds.xMin, bounds.yMax), Vector2.right, Vector2.down, bounds.width);
+            generator.BuildWallSide(wall, new Vector2(bounds.xMin, bounds.yMin), Vector2.up, Vector2.right, bounds.height);
+            generator.BuildWallSide(wall, new Vector2(bounds.xMax, bounds.yMin), Vector2.up, Vector2.left, bounds.height);
+            return wall;
+        }
+
+        private void BuildWallSide(List<ObstaclePlacement> wall, Vector2 start, Vector2 along, Vector2 inward, float length)
+        {
+            int entry = RandomBorderEntry();
+            float offset = WallOffset(entry);
+            float t = 0f;
+            while (t <= length)
+            {
+                float radius = _config.border[entry].radius;
+                wall.Add(new ObstaclePlacement(entry, start + along * t + inward * offset, radius,
+                    _random.Next(2) == 0, ObstaclePlacement.NoCluster));
+
+                // Next piece overlaps this one: centre distance = (r1 + r2) * 0.6..0.8, taking the
+                // sideways difference of the two centres into account.
+                int next = RandomBorderEntry();
+                float nextOffset = WallOffset(next);
+                float sum = radius + _config.border[next].radius;
+                float target = sum * RandomRange(0.6f, 0.8f);
+                float side = nextOffset - offset;
+                t += Mathf.Sqrt(Mathf.Max(target * target - side * side, 0.09f * sum * sum));
+                entry = next;
+                offset = nextOffset;
+            }
+        }
+
+        // Inner edge of the footprint lands 0..1 unit short of borderDepth; the centre may be outside the bounds.
+        private float WallOffset(int entry) =>
+            _config.borderDepth - _config.border[entry].radius - RandomRange(0f, 1f);
+
+        private int RandomBorderEntry()
+        {
+            float pick = (float)_random.NextDouble() * TotalBorderWeight(_config);
+            for (int i = 0; i < _config.border.Count; i++)
+            {
+                ArenaDressingStaticData.BorderEntry entry = _config.border[i];
+                if (entry == null || entry.weight <= 0f)
+                    continue;
+                pick -= entry.weight;
+                if (pick <= 0f)
+                    return i;
+            }
+            for (int i = _config.border.Count - 1; i >= 0; i--)
+                if (_config.border[i] != null && _config.border[i].weight > 0f)
+                    return i;
+            return 0;
+        }
+
+        private static float TotalBorderWeight(ArenaDressingStaticData config)
+        {
+            float total = 0f;
+            foreach (ArenaDressingStaticData.BorderEntry entry in config.border)
+                if (entry != null && entry.weight > 0f)
+                    total += entry.weight;
+            return total;
+        }
+
+        /// <summary>
         /// Walk-through decor (indices into <c>config.decor</c>): never on top of an obstacle or another
         /// prop, partly near the cluster centres. Not bound by minPassage, since it has no collision.
         /// </summary>

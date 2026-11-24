@@ -87,13 +87,47 @@ MonoBehaviour:
     scatterCount: 10
   minPassage: 4
   heroClearRadius: 12
-  edgeInset: 4
+  edgeInset: 8
   attemptsPerObstacle: 30
   clusterCount: 20
   clusterMinSpacing: 32
   clusterMinMembers: 5
   clusterMaxMembers: 12
   ridgeChance: 0.5
+  border:
+  - prefab:
+      m_AssetGUID: b8860762d89e3f74dbbdfbcc4ce270a7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 3.5
+    weight: 1.2
+  - prefab:
+      m_AssetGUID: 7b974d260062c294d8986f894cc1d31d
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2
+    weight: 2
+  - prefab:
+      m_AssetGUID: 29dc680e7d70d23468f679d2f274a656
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    weight: 0.8
+  - prefab:
+      m_AssetGUID: d60260bf88108f242b8d22d83f9c3929
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.8
+    weight: 0.4
+  borderDepth: 4
   decor:
   - prefab:
       m_AssetGUID: da463de51a6a09b4fb47291b7cf56954
