@@ -20,7 +20,8 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 3.5
-    count: 14
+    clusterWeight: 1
+    scatterCount: 2
   - prefab:
       m_AssetGUID: 91586c903d3636449be2952e77e28bc8
       m_SubObjectName: 
@@ -28,7 +29,8 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 2
-    count: 45
+    clusterWeight: 2
+    scatterCount: 8
   - prefab:
       m_AssetGUID: 0bdafb2c5ed30824e880646ec788f1a8
       m_SubObjectName: 
@@ -36,8 +38,16 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 1
-    count: 90
+    clusterWeight: 1.5
+    scatterCount: 50
   minPassage: 4
   heroClearRadius: 12
   edgeInset: 4
   attemptsPerObstacle: 30
+  clusterCount: 20
+  clusterMinSpacing: 32
+  clusterMinMembers: 5
+  clusterMaxMembers: 12
+  ridgeChance: 0.5
+  scatterNearClusterChance: 0.6
+  scatterNearClusterRadius: 14

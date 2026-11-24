@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using CodeBase.Enemy;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.StaticData.Enemy;
+using Pathfinding;
 using UnityEngine;
 
 namespace CodeBase.Logic
@@ -159,14 +160,21 @@ namespace CodeBase.Logic
             return new Vector2(half.x, -half.y + t);
         }
 
+        /// <summary>Clamps to the arena and moves the point off obstacles onto the nearest walkable node.</summary>
         private Vector2 ClampToArena(Vector2 position)
         {
             if (!_spawnOffscreen)
                 return position;
 
-            return new Vector2(
+            var clamped = new Vector2(
                 Mathf.Clamp(position.x, _arenaBounds.xMin + boundsInset, _arenaBounds.xMax - boundsInset),
                 Mathf.Clamp(position.y, _arenaBounds.yMin + boundsInset, _arenaBounds.yMax - boundsInset));
+
+            if (AstarPath.active == null)
+                return clamped;
+
+            NNInfo nearest = AstarPath.active.GetNearest(clamped, NNConstraint.Walkable);
+            return nearest.node != null ? (Vector2)nearest.position : clamped;
         }
 
         private Vector2 GetValidSpawnPosition()

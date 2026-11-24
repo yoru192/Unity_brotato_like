@@ -6,81 +6,243 @@ namespace CodeBase.Logic.Arena
 {
     /// <summary>
     /// Deterministic obstacle placement for an arena (pure logic, no scene access).
-    /// Rules: inside the bounds minus the edge inset, outside the hero clear radius, and every two
-    /// obstacles at least <see cref="ArenaDressingStaticData.minPassage"/> apart edge to edge, so with
-    /// round footprints no passage is narrower than that and no area gets closed off.
+    ///
+    /// 1. Clusters: centres at least <c>clusterMinSpacing</c> apart; each grows a solid formation by
+    ///    attaching overlapping members to earlier ones (along one axis for a ridge).
+    /// 2. Scatter: loose obstacles, partly near cluster centres, partly anywhere.
+    ///
+    /// Spacing rule for any two obstacles: they overlap (same formation only) or keep
+    /// <c>minPassage</c> edge to edge. So passages are never narrower than that; formations are
+    /// solid blobs of overlapping rocks and do not enclose walkable pockets.
+    /// Everything stays inside the bounds minus <c>edgeInset</c> and outside <c>heroClearRadius</c>.
     /// </summary>
-    public static class ArenaDressingGenerator
+    public class ArenaDressingGenerator
     {
+        // Attach distance as a fraction of the two radii: < 1 means the members overlap.
+        private const float MinAttach = 0.65f;
+        private const float MaxAttach = 0.92f;
+        private const float RidgeAngleJitter = 25f * Mathf.Deg2Rad;
+
+        private readonly ArenaDressingStaticData _config;
+        private readonly Rect _bounds;
+        private readonly Vector2 _heroStart;
+        private readonly System.Random _random;
+        private readonly List<ObstaclePlacement> _placements = new List<ObstaclePlacement>();
+        private readonly List<Vector2> _clusterCentres = new List<Vector2>();
+
         public static List<ObstaclePlacement> Generate(ArenaDressingStaticData config, Rect bounds,
             Vector2 heroStart, int seed)
         {
-            var placements = new List<ObstaclePlacement>();
-            if (config == null || config.obstacles == null)
-                return placements;
+            if (config == null || config.obstacles == null || config.obstacles.Count == 0)
+                return new List<ObstaclePlacement>();
 
-            var random = new System.Random(seed);
+            var generator = new ArenaDressingGenerator(config, bounds, heroStart, seed);
+            generator.PlaceClusters();
+            generator.PlaceScatter();
+            return generator._placements;
+        }
 
-            foreach (int entryIndex in EntriesBiggestFirst(config))
+        private ArenaDressingGenerator(ArenaDressingStaticData config, Rect bounds, Vector2 heroStart, int seed)
+        {
+            _config = config;
+            _bounds = bounds;
+            _heroStart = heroStart;
+            _random = new System.Random(seed);
+        }
+
+        private void PlaceClusters()
+        {
+            int core = BiggestClusterEntry();
+            if (core < 0)
+                return;
+
+            for (int clusterId = 0; clusterId < _config.clusterCount; clusterId++)
             {
-                ArenaDressingStaticData.ObstacleEntry entry = config.obstacles[entryIndex];
-                float inset = config.edgeInset + entry.radius;
-                if (bounds.width <= inset * 2f || bounds.height <= inset * 2f)
+                if (!TryFindClusterCentre(core, out Vector2 centre))
                     continue;
 
-                for (int i = 0; i < entry.count; i++)
-                {
-                    for (int attempt = 0; attempt < config.attemptsPerObstacle; attempt++)
-                    {
-                        var position = new Vector2(
-                            Lerp(bounds.xMin + inset, bounds.xMax - inset, random.NextDouble()),
-                            Lerp(bounds.yMin + inset, bounds.yMax - inset, random.NextDouble()));
-                        bool flipX = random.Next(2) == 0;
+                _clusterCentres.Add(centre);
+                Add(core, centre, clusterId);
+                GrowFormation(clusterId, centre);
+            }
+        }
 
-                        if (!IsFree(position, entry.radius, heroStart, config, placements))
+        private bool TryFindClusterCentre(int coreEntry, out Vector2 centre)
+        {
+            float radius = _config.obstacles[coreEntry].radius;
+            for (int attempt = 0; attempt < _config.attemptsPerObstacle; attempt++)
+            {
+                centre = RandomPointInside(radius);
+                if (!FarFromClusterCentres(centre) || !IsFree(centre, radius, ObstaclePlacement.NoCluster))
+                    continue;
+                return true;
+            }
+
+            centre = default;
+            return false;
+        }
+
+        private void GrowFormation(int clusterId, Vector2 centre)
+        {
+            int members = _random.Next(_config.clusterMinMembers, Mathf.Max(_config.clusterMinMembers, _config.clusterMaxMembers) + 1);
+            bool ridge = _random.NextDouble() < _config.ridgeChance;
+            float axis = (float)(_random.NextDouble() * Mathf.PI);
+            int firstMember = _placements.Count - 1;
+
+            for (int member = 1; member < members; member++)
+            {
+                int entry = RandomClusterEntry();
+                float radius = _config.obstacles[entry].radius;
+
+                for (int attempt = 0; attempt < _config.attemptsPerObstacle; attempt++)
+                {
+                    ObstaclePlacement anchor = _placements[firstMember + _random.Next(_placements.Count - firstMember)];
+                    float angle = ridge
+                        ? axis + (_random.Next(2) == 0 ? 0f : Mathf.PI) + RandomRange(-RidgeAngleJitter, RidgeAngleJitter)
+                        : (float)(_random.NextDouble() * Mathf.PI * 2f);
+                    float distance = (anchor.Radius + radius) * RandomRange(MinAttach, MaxAttach);
+                    Vector2 position = anchor.Position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+
+                    if (!InsideArea(position, radius) || !IsFree(position, radius, clusterId))
+                        continue;
+
+                    Add(entry, position, clusterId);
+                    break;
+                }
+            }
+        }
+
+        private void PlaceScatter()
+        {
+            foreach (int entry in EntriesBiggestFirst())
+            {
+                float radius = _config.obstacles[entry].radius;
+                for (int i = 0; i < _config.obstacles[entry].scatterCount; i++)
+                {
+                    for (int attempt = 0; attempt < _config.attemptsPerObstacle; attempt++)
+                    {
+                        Vector2 position = ScatterCandidate(radius);
+                        if (!InsideArea(position, radius) || !IsFree(position, radius, ObstaclePlacement.NoCluster))
                             continue;
 
-                        placements.Add(new ObstaclePlacement(entryIndex, position, entry.radius, flipX));
+                        Add(entry, position, ObstaclePlacement.NoCluster);
                         break;
                     }
                 }
             }
-
-            return placements;
         }
 
-        private static bool IsFree(Vector2 position, float radius, Vector2 heroStart,
-            ArenaDressingStaticData config, List<ObstaclePlacement> placed)
+        private Vector2 ScatterCandidate(float radius)
         {
-            if (Vector2.Distance(position, heroStart) < config.heroClearRadius + radius)
+            if (_clusterCentres.Count > 0 && _random.NextDouble() < _config.scatterNearClusterChance)
+            {
+                Vector2 centre = _clusterCentres[_random.Next(_clusterCentres.Count)];
+                float angle = (float)(_random.NextDouble() * Mathf.PI * 2f);
+                float distance = Mathf.Sqrt((float)_random.NextDouble()) * _config.scatterNearClusterRadius;
+                return centre + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+            }
+
+            return RandomPointInside(radius);
+        }
+
+        /// <summary>
+        /// Two obstacles either overlap (only inside one formation) or keep minPassage edge to edge.
+        /// </summary>
+        private bool IsFree(Vector2 position, float radius, int clusterId)
+        {
+            if (Vector2.Distance(position, _heroStart) < _config.heroClearRadius + radius)
                 return false;
 
-            foreach (ObstaclePlacement other in placed)
+            foreach (ObstaclePlacement other in _placements)
             {
-                float minDistance = radius + other.Radius + config.minPassage;
-                if ((position - other.Position).sqrMagnitude < minDistance * minDistance)
+                float gap = Vector2.Distance(position, other.Position) - radius - other.Radius;
+                bool sameFormation = clusterId != ObstaclePlacement.NoCluster && other.ClusterId == clusterId;
+                if (sameFormation && gap < 0f)
+                    continue;
+                if (gap < _config.minPassage)
                     return false;
             }
 
             return true;
         }
 
-        private static List<int> EntriesBiggestFirst(ArenaDressingStaticData config)
+        private bool FarFromClusterCentres(Vector2 centre)
         {
-            var order = new List<int>(config.obstacles.Count);
-            for (int i = 0; i < config.obstacles.Count; i++)
-                if (config.obstacles[i] != null)
+            float minSqr = _config.clusterMinSpacing * _config.clusterMinSpacing;
+            foreach (Vector2 other in _clusterCentres)
+                if ((centre - other).sqrMagnitude < minSqr)
+                    return false;
+            return true;
+        }
+
+        private bool InsideArea(Vector2 position, float radius)
+        {
+            float inset = _config.edgeInset + radius;
+            return position.x >= _bounds.xMin + inset && position.x <= _bounds.xMax - inset
+                && position.y >= _bounds.yMin + inset && position.y <= _bounds.yMax - inset;
+        }
+
+        private Vector2 RandomPointInside(float radius)
+        {
+            float inset = _config.edgeInset + radius;
+            return new Vector2(
+                RandomRange(_bounds.xMin + inset, _bounds.xMax - inset),
+                RandomRange(_bounds.yMin + inset, _bounds.yMax - inset));
+        }
+
+        private void Add(int entry, Vector2 position, int clusterId) =>
+            _placements.Add(new ObstaclePlacement(entry, position, _config.obstacles[entry].radius,
+                _random.Next(2) == 0, clusterId));
+
+        private int BiggestClusterEntry()
+        {
+            int best = -1;
+            for (int i = 0; i < _config.obstacles.Count; i++)
+            {
+                ArenaDressingStaticData.ObstacleEntry entry = _config.obstacles[i];
+                if (entry != null && entry.clusterWeight > 0f &&
+                    (best < 0 || entry.radius > _config.obstacles[best].radius))
+                    best = i;
+            }
+            return best;
+        }
+
+        private int RandomClusterEntry()
+        {
+            float total = 0f;
+            foreach (ArenaDressingStaticData.ObstacleEntry entry in _config.obstacles)
+                if (entry != null)
+                    total += entry.clusterWeight;
+
+            float pick = (float)_random.NextDouble() * total;
+            for (int i = 0; i < _config.obstacles.Count; i++)
+            {
+                ArenaDressingStaticData.ObstacleEntry entry = _config.obstacles[i];
+                if (entry == null || entry.clusterWeight <= 0f)
+                    continue;
+                pick -= entry.clusterWeight;
+                if (pick <= 0f)
+                    return i;
+            }
+            return BiggestClusterEntry();
+        }
+
+        private List<int> EntriesBiggestFirst()
+        {
+            var order = new List<int>(_config.obstacles.Count);
+            for (int i = 0; i < _config.obstacles.Count; i++)
+                if (_config.obstacles[i] != null)
                     order.Add(i);
 
             // Stable: equal radii keep their asset order, so the result only depends on the seed.
             order.Sort((a, b) =>
             {
-                int byRadius = config.obstacles[b].radius.CompareTo(config.obstacles[a].radius);
+                int byRadius = _config.obstacles[b].radius.CompareTo(_config.obstacles[a].radius);
                 return byRadius != 0 ? byRadius : a.CompareTo(b);
             });
             return order;
         }
 
-        private static float Lerp(float from, float to, double t) => from + (to - from) * (float)t;
+        private float RandomRange(float from, float to) => from + (to - from) * (float)_random.NextDouble();
     }
 }

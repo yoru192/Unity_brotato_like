@@ -21,11 +21,18 @@ namespace CodeBase.Editor.Tests
             _config.heroClearRadius = 12f;
             _config.edgeInset = 4f;
             _config.attemptsPerObstacle = 30;
+            _config.clusterCount = 20;
+            _config.clusterMinSpacing = 30f;
+            _config.clusterMinMembers = 3;
+            _config.clusterMaxMembers = 7;
+            _config.ridgeChance = 0.5f;
+            _config.scatterNearClusterChance = 0.6f;
+            _config.scatterNearClusterRadius = 14f;
             _config.obstacles = new List<ArenaDressingStaticData.ObstacleEntry>
             {
-                new ArenaDressingStaticData.ObstacleEntry { radius = 1f, count = 80 },
-                new ArenaDressingStaticData.ObstacleEntry { radius = 3.5f, count = 12 },
-                new ArenaDressingStaticData.ObstacleEntry { radius = 2f, count = 40 },
+                new ArenaDressingStaticData.ObstacleEntry { radius = 1f, clusterWeight = 1f, scatterCount = 60 },
+                new ArenaDressingStaticData.ObstacleEntry { radius = 3.5f, clusterWeight = 1f, scatterCount = 2 },
+                new ArenaDressingStaticData.ObstacleEntry { radius = 2f, clusterWeight = 2f, scatterCount = 20 },
             };
         }
 
@@ -35,8 +42,8 @@ namespace CodeBase.Editor.Tests
         [Test]
         public void SameSeed_GivesSameLayout()
         {
-            List<ObstaclePlacement> first = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, 42);
-            List<ObstaclePlacement> second = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, 42);
+            List<ObstaclePlacement> first = Generate(42);
+            List<ObstaclePlacement> second = Generate(42);
 
             Assert.AreEqual(first.Count, second.Count);
             for (int i = 0; i < first.Count; i++)
@@ -44,38 +51,33 @@ namespace CodeBase.Editor.Tests
                 Assert.AreEqual(first[i].EntryIndex, second[i].EntryIndex);
                 Assert.AreEqual(first[i].Position, second[i].Position);
                 Assert.AreEqual(first[i].FlipX, second[i].FlipX);
+                Assert.AreEqual(first[i].ClusterId, second[i].ClusterId);
             }
         }
 
         [Test]
         public void DifferentSeeds_GiveDifferentLayouts()
         {
-            List<ObstaclePlacement> first = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, 1);
-            List<ObstaclePlacement> second = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, 2);
-
-            Assert.AreNotEqual(first[0].Position, second[0].Position);
+            Assert.AreNotEqual(Generate(1)[0].Position, Generate(2)[0].Position);
         }
 
         [Test]
-        public void PlacesAllObstacles_WhenThereIsRoom()
-        {
-            List<ObstaclePlacement> placements = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, 7);
-
-            Assert.AreEqual(80 + 12 + 40, placements.Count);
-        }
-
-        [Test]
-        public void Obstacles_KeepMinPassageBetweenEachOther()
+        public void Obstacles_OverlapOnlyInsideOneFormation_OtherwiseKeepMinPassage()
         {
             for (int seed = 0; seed < 20; seed++)
             {
-                List<ObstaclePlacement> placements = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, seed);
+                List<ObstaclePlacement> placements = Generate(seed);
 
                 for (int i = 0; i < placements.Count; i++)
                 for (int j = i + 1; j < placements.Count; j++)
                 {
-                    float gap = Vector2.Distance(placements[i].Position, placements[j].Position)
-                                - placements[i].Radius - placements[j].Radius;
+                    ObstaclePlacement a = placements[i];
+                    ObstaclePlacement b = placements[j];
+                    float gap = Vector2.Distance(a.Position, b.Position) - a.Radius - b.Radius;
+                    bool sameFormation = a.ClusterId != ObstaclePlacement.NoCluster && a.ClusterId == b.ClusterId;
+
+                    if (sameFormation && gap < 0f)
+                        continue;
                     Assert.GreaterOrEqual(gap, _config.minPassage - 0.001f, $"seed {seed}: obstacles {i} and {j}");
                 }
             }
@@ -86,7 +88,7 @@ namespace CodeBase.Editor.Tests
         {
             for (int seed = 0; seed < 20; seed++)
             {
-                foreach (ObstaclePlacement placement in ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, seed))
+                foreach (ObstaclePlacement placement in Generate(seed))
                 {
                     float inset = _config.edgeInset + placement.Radius;
                     Assert.GreaterOrEqual(placement.Position.x, Bounds.xMin + inset - 0.001f);
@@ -100,11 +102,66 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
-        public void BiggestObstaclesArePlacedFirst()
+        public void Formations_AreSolid_EveryMemberOverlapsAnother()
         {
-            List<ObstaclePlacement> placements = ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, 3);
+            List<ObstaclePlacement> placements = Generate(5);
+            var byCluster = new Dictionary<int, List<ObstaclePlacement>>();
+            foreach (ObstaclePlacement placement in placements)
+            {
+                if (placement.ClusterId == ObstaclePlacement.NoCluster)
+                    continue;
+                if (!byCluster.TryGetValue(placement.ClusterId, out List<ObstaclePlacement> members))
+                    byCluster[placement.ClusterId] = members = new List<ObstaclePlacement>();
+                members.Add(placement);
+            }
 
-            Assert.AreEqual(1, placements[0].EntryIndex);
+            Assert.Greater(byCluster.Count, 10, "most clusters should fit on a 324x180 arena");
+            int grown = 0;
+            foreach (KeyValuePair<int, List<ObstaclePlacement>> cluster in byCluster)
+            {
+                // A centre with no room to grow is a valid (single-rock) cluster.
+                if (cluster.Value.Count < 2)
+                    continue;
+                grown++;
+                foreach (ObstaclePlacement member in cluster.Value)
+                {
+                    bool overlapsAnother = false;
+                    foreach (ObstaclePlacement other in cluster.Value)
+                        if (!other.Equals(member) &&
+                            Vector2.Distance(member.Position, other.Position) < member.Radius + other.Radius)
+                            overlapsAnother = true;
+                    Assert.IsTrue(overlapsAnother, $"cluster {cluster.Key} has a detached member");
+                }
+            }
+            Assert.Greater(grown, byCluster.Count / 2, "most clusters should grow into formations");
+        }
+
+        [Test]
+        public void ClusterCentres_KeepMinSpacing()
+        {
+            List<ObstaclePlacement> placements = Generate(9);
+            var centres = new List<Vector2>();
+            int lastCluster = ObstaclePlacement.NoCluster;
+            foreach (ObstaclePlacement placement in placements)
+            {
+                // The first member of each cluster is its centre.
+                if (placement.ClusterId != ObstaclePlacement.NoCluster && placement.ClusterId != lastCluster)
+                    centres.Add(placement.Position);
+                lastCluster = placement.ClusterId;
+            }
+
+            for (int i = 0; i < centres.Count; i++)
+            for (int j = i + 1; j < centres.Count; j++)
+                Assert.GreaterOrEqual(Vector2.Distance(centres[i], centres[j]), _config.clusterMinSpacing - 0.001f);
+        }
+
+        [Test]
+        public void NoClusters_GivesOnlyScatter()
+        {
+            _config.clusterCount = 0;
+
+            foreach (ObstaclePlacement placement in Generate(3))
+                Assert.AreEqual(ObstaclePlacement.NoCluster, placement.ClusterId);
         }
 
         [Test]
@@ -112,5 +169,8 @@ namespace CodeBase.Editor.Tests
         {
             Assert.IsEmpty(ArenaDressingGenerator.Generate(null, Bounds, HeroStart, 1));
         }
+
+        private List<ObstaclePlacement> Generate(int seed) =>
+            ArenaDressingGenerator.Generate(_config, Bounds, HeroStart, seed);
     }
 }
