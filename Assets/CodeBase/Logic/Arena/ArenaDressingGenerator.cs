@@ -42,6 +42,87 @@ namespace CodeBase.Logic.Arena
             return generator._placements;
         }
 
+        /// <summary>
+        /// Walk-through decor (indices into <c>config.decor</c>): never on top of an obstacle or another
+        /// prop, partly near the cluster centres. Not bound by minPassage, since it has no collision.
+        /// </summary>
+        public static List<ObstaclePlacement> GenerateDecor(ArenaDressingStaticData config, Rect bounds,
+            Vector2 heroStart, int seed, List<ObstaclePlacement> obstacles)
+        {
+            var decor = new List<ObstaclePlacement>();
+            if (config == null || config.decor == null || config.decor.Count == 0)
+                return decor;
+
+            // Own random stream, so adding decor never changes the obstacle layout of a seed.
+            var generator = new ArenaDressingGenerator(config, bounds, heroStart, unchecked(seed * 31 + 17));
+            // Clusters are generated one after another and start with their centre.
+            int lastCluster = ObstaclePlacement.NoCluster;
+            foreach (ObstaclePlacement obstacle in obstacles)
+            {
+                if (obstacle.ClusterId != ObstaclePlacement.NoCluster && obstacle.ClusterId != lastCluster)
+                    generator._clusterCentres.Add(obstacle.Position);
+                lastCluster = obstacle.ClusterId;
+            }
+
+            for (int entry = 0; entry < config.decor.Count; entry++)
+            {
+                ArenaDressingStaticData.DecorEntry decorEntry = config.decor[entry];
+                if (decorEntry == null)
+                    continue;
+
+                for (int i = 0; i < decorEntry.count; i++)
+                {
+                    for (int attempt = 0; attempt < config.attemptsPerObstacle; attempt++)
+                    {
+                        Vector2 position = generator.DecorCandidate(decorEntry.radius);
+                        if (!generator.DecorFits(position, decorEntry.radius, obstacles, decor))
+                            continue;
+
+                        decor.Add(new ObstaclePlacement(entry, position, decorEntry.radius,
+                            generator._random.Next(2) == 0, ObstaclePlacement.NoCluster));
+                        break;
+                    }
+                }
+            }
+
+            return decor;
+        }
+
+        private Vector2 DecorCandidate(float radius)
+        {
+            if (_clusterCentres.Count > 0 && _random.NextDouble() < _config.decorNearClusterChance)
+            {
+                Vector2 centre = _clusterCentres[_random.Next(_clusterCentres.Count)];
+                float angle = (float)(_random.NextDouble() * Mathf.PI * 2f);
+                float distance = Mathf.Sqrt((float)_random.NextDouble()) * _config.scatterNearClusterRadius;
+                return centre + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+            }
+
+            return new Vector2(
+                RandomRange(_bounds.xMin + radius, _bounds.xMax - radius),
+                RandomRange(_bounds.yMin + radius, _bounds.yMax - radius));
+        }
+
+        private bool DecorFits(Vector2 position, float radius, List<ObstaclePlacement> obstacles,
+            List<ObstaclePlacement> decor)
+        {
+            if (position.x < _bounds.xMin + radius || position.x > _bounds.xMax - radius ||
+                position.y < _bounds.yMin + radius || position.y > _bounds.yMax - radius)
+                return false;
+
+            // Keep the start area readable.
+            if (Vector2.Distance(position, _heroStart) < _config.heroClearRadius * 0.5f + radius)
+                return false;
+
+            foreach (ObstaclePlacement other in obstacles)
+                if (Vector2.Distance(position, other.Position) < radius + other.Radius)
+                    return false;
+            foreach (ObstaclePlacement other in decor)
+                if (Vector2.Distance(position, other.Position) < radius + other.Radius)
+                    return false;
+            return true;
+        }
+
         private ArenaDressingGenerator(ArenaDressingStaticData config, Rect bounds, Vector2 heroStart, int seed)
         {
             _config = config;

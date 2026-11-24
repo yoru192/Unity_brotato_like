@@ -165,9 +165,58 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
+        public void Decor_NeverOverlapsObstaclesOrOtherDecor()
+        {
+            AddDecor();
+            for (int seed = 0; seed < 10; seed++)
+            {
+                List<ObstaclePlacement> obstacles = Generate(seed);
+                List<ObstaclePlacement> decor =
+                    ArenaDressingGenerator.GenerateDecor(_config, Bounds, HeroStart, seed, obstacles);
+
+                Assert.Greater(decor.Count, 0);
+                for (int i = 0; i < decor.Count; i++)
+                {
+                    foreach (ObstaclePlacement obstacle in obstacles)
+                        Assert.GreaterOrEqual(Vector2.Distance(decor[i].Position, obstacle.Position),
+                            decor[i].Radius + obstacle.Radius - 0.001f, $"seed {seed}: decor {i} on an obstacle");
+                    for (int j = i + 1; j < decor.Count; j++)
+                        Assert.GreaterOrEqual(Vector2.Distance(decor[i].Position, decor[j].Position),
+                            decor[i].Radius + decor[j].Radius - 0.001f, $"seed {seed}: decor {i} and {j}");
+                }
+            }
+        }
+
+        [Test]
+        public void Decor_IsDeterministic_AndDoesNotChangeObstacles()
+        {
+            List<ObstaclePlacement> before = Generate(11);
+            AddDecor();
+            List<ObstaclePlacement> after = Generate(11);
+            List<ObstaclePlacement> first = ArenaDressingGenerator.GenerateDecor(_config, Bounds, HeroStart, 11, after);
+            List<ObstaclePlacement> second = ArenaDressingGenerator.GenerateDecor(_config, Bounds, HeroStart, 11, after);
+
+            Assert.AreEqual(before.Count, after.Count);
+            Assert.AreEqual(before[before.Count - 1].Position, after[after.Count - 1].Position);
+            Assert.AreEqual(first.Count, second.Count);
+            for (int i = 0; i < first.Count; i++)
+                Assert.AreEqual(first[i].Position, second[i].Position);
+        }
+
+        [Test]
         public void NoConfig_GivesNoObstacles()
         {
             Assert.IsEmpty(ArenaDressingGenerator.Generate(null, Bounds, HeroStart, 1));
+        }
+
+        private void AddDecor()
+        {
+            _config.decorNearClusterChance = 0.5f;
+            _config.decor = new List<ArenaDressingStaticData.DecorEntry>
+            {
+                new ArenaDressingStaticData.DecorEntry { radius = 1.2f, count = 60 },
+                new ArenaDressingStaticData.DecorEntry { radius = 0.6f, count = 80 },
+            };
         }
 
         private List<ObstaclePlacement> Generate(int seed) =>

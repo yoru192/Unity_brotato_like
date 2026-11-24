@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaDressingStaticData
   obstacles:
   - prefab:
-      m_AssetGUID: 1753540454c6ecd4b8fdebee3a1809e5
+      m_AssetGUID: b8860762d89e3f74dbbdfbcc4ce270a7
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
@@ -23,7 +23,7 @@ MonoBehaviour:
     clusterWeight: 1
     scatterCount: 2
   - prefab:
-      m_AssetGUID: 91586c903d3636449be2952e77e28bc8
+      m_AssetGUID: 7b974d260062c294d8986f894cc1d31d
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
@@ -32,14 +32,59 @@ MonoBehaviour:
     clusterWeight: 2
     scatterCount: 8
   - prefab:
-      m_AssetGUID: 0bdafb2c5ed30824e880646ec788f1a8
+      m_AssetGUID: fe319edf5ee5bcb4f83e6d534e5bd505
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-    radius: 1
+    radius: 2.2
+    clusterWeight: 0.7
+    scatterCount: 4
+  - prefab:
+      m_AssetGUID: 29dc680e7d70d23468f679d2f274a656
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
     clusterWeight: 1.5
-    scatterCount: 50
+    scatterCount: 30
+  - prefab:
+      m_AssetGUID: d60260bf88108f242b8d22d83f9c3929
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.8
+    clusterWeight: 0
+    scatterCount: 10
+  - prefab:
+      m_AssetGUID: 8cefaa539b49a864e92b34ead6f32649
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.1
+    clusterWeight: 0
+    scatterCount: 14
+  - prefab:
+      m_AssetGUID: f7e20ac861190cc448a32a5ea665f61d
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.6
+    clusterWeight: 0
+    scatterCount: 8
+  - prefab:
+      m_AssetGUID: 215c4a8b9049b91478b34b960ac8ce13
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.5
+    clusterWeight: 0
+    scatterCount: 10
   minPassage: 4
   heroClearRadius: 12
   edgeInset: 4
@@ -49,5 +94,55 @@ MonoBehaviour:
   clusterMinMembers: 5
   clusterMaxMembers: 12
   ridgeChance: 0.5
+  decor:
+  - prefab:
+      m_AssetGUID: da463de51a6a09b4fb47291b7cf56954
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    count: 60
+  - prefab:
+      m_AssetGUID: a3739fc1e7e66be44ac04f3b538e10a8
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.3
+    count: 50
+  - prefab:
+      m_AssetGUID: f2aa211dc3029274d9ddb978d80699b5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.7
+    count: 50
+  - prefab:
+      m_AssetGUID: fc68ee0a7e3a20b4694964bc748d90e4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.1
+    count: 25
+  - prefab:
+      m_AssetGUID: ea869218c46292d4ba82776cc579acc4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.9
+    count: 90
+  - prefab:
+      m_AssetGUID: 8a8b341ae5f104642860a68dd888c9bc
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.6
+    count: 50
+  decorNearClusterChance: 0.5
   scatterNearClusterChance: 0.6
   scatterNearClusterRadius: 14

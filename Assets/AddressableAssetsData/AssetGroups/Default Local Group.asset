@@ -30,23 +30,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0bdafb2c5ed30824e880646ec788f1a8
-    m_Address: Obstacle_Rock_Small
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 12c3b0b361e85a24d9323f32d5edae66
     m_Address: WinScreen
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1753540454c6ecd4b8fdebee3a1809e5
-    m_Address: Obstacle_Rock_Big
+  - m_GUID: 215c4a8b9049b91478b34b960ac8ce13
+    m_Address: Arena_Log_Short
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 21b16d7d01bab7c4e917c601b95536e0
     m_Address: XpOrbSmall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29dc680e7d70d23468f679d2f274a656
+    m_Address: Arena_Rock_Pile
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -90,13 +90,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b974d260062c294d8986f894cc1d31d
+    m_Address: Arena_Rock_Boulder
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 877efcf27d4544e4bac9003d00517123
     m_Address: UpgradeScreen
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 91586c903d3636449be2952e77e28bc8
-    m_Address: Obstacle_Rock
+  - m_GUID: 8a8b341ae5f104642860a68dd888c9bc
+    m_Address: Arena_Flowers
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cefaa539b49a864e92b34ead6f32649
+    m_Address: Arena_Stump_Small
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -110,8 +120,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3739fc1e7e66be44ac04f3b538e10a8
+    m_Address: Arena_Bush_Low
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad9327ae309f1cf4cb5090f6b46c0a9c
     m_Address: Tank
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b8860762d89e3f74dbbdfbcc4ce270a7
+    m_Address: Arena_Rock_Formation
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -130,6 +150,26 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d60260bf88108f242b8d22d83f9c3929
+    m_Address: Arena_Stump_Big
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da463de51a6a09b4fb47291b7cf56954
+    m_Address: Arena_Bush_Round
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea869218c46292d4ba82776cc579acc4
+    m_Address: Arena_Grass
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2aa211dc3029274d9ddb978d80699b5
+    m_Address: Arena_Mushrooms
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f2e7146701e0cf34ea1e76908a12d0f9
     m_Address: BroodQueen
     m_ReadOnly: 0
@@ -137,6 +177,21 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f55c69bf3c18b4b4cadbe8e16b53d5d3
     m_Address: Hud
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7e20ac861190cc448a32a5ea665f61d
+    m_Address: Arena_Log_Long
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc68ee0a7e3a20b4694964bc748d90e4
+    m_Address: Arena_Bones
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe319edf5ee5bcb4f83e6d534e5bd505
+    m_Address: Arena_Rock_Slab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

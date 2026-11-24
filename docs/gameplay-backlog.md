@@ -48,7 +48,7 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 ### Decisions (2026-11-24)
 
 - **Hybrid arenas:** hand-made arena layouts (prefabs) + procedural dressing chosen by seed. Not full procedural generation (it gives little for a survivor arena and easily makes bad pockets/chokepoints), not only hand-made maps (they get repetitive over 10 map rows).
-- **Existing art first**, new ground art later — **do not forget the art step** (see Step 3): without it the style clash stays.
+- **Existing art first**, new ground art later — first set generated with Gemini on 2026-11-24 (see Step 3).
 - **Obstacles matter for gameplay** (cover, kiting around them, pulling enemies through gaps), not just decor like Brotato.
 
 ### Level design rules for arenas
@@ -75,8 +75,8 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 - **Biomes:** 2–3 layout pools that change by map row (forest → swamp → hive) / node type. Boss nodes always get their own arena.
 - **Brood Queen arena:** organic hive floor, egg clutches around the edge, slime, green spores in the air, so the boss feels like an event.
 
-**Step 3: new ground art (TODO, needed to close the style gap).**
-- **Art set:** a hand-painted top-down cartoon set close to FantasyMonsters, with 1–2 quiet ground tiles plus separate props (rocks, stumps, bushes, bones, mushrooms). The project has nothing suitable; `Assets/Assets/SomeTiles/0x72_DungeonTilesetII` is pixel art too. The user will look for / buy a set.
+**Step 3: new ground art — first set done (2026-11-24), generated with Gemini.**
+- **Art set:** generated in Gemini (free) as sheets on a white background, cut with `Tools > Art > Cut Sprite Sheet (white background)` (`CodeBase/Editor/Art/SpriteSheetCutter`). Sprites in `Assets/Art/Arena/` (Rocks, Wood, Decor, Ground), prefabs in `Resources_moved/Arena/Props` (Addressables `Arena_*`): 4 rocks (formations), 2 stumps + 2 logs (scatter only), 6 walk-through decor props (`ArenaDressingStaticData.decor`, no collider, order −5). Ground = two tiled layers: grass detail (8-unit tile) + semi-transparent dirt patches (56-unit tile) built procedurally from the Gemini texture (Gemini kept drawing patches in rows). Rocks are tinted grey-olive in the prefabs. Prompt rules that worked: "same style, thick dark outlines, flat cel shading, top-down 3/4 view, light from top-left, muted colours, plain pure white background, no shadow, no text". Gemini sometimes adds labels — the cutter drops them. **Next:** more variants per prop, a second biome set.
 - **Props:** some purely decorative (no collider), some obstacles (with colliders). **Sorting caveat:** characters use fixed `SortingGroup` orders (hero 150, most enemies 100, Ranger 200), so Y-sorting does not work between them or with props; the placeholder rocks sit under all characters (order 0). Tall props (trees, pillars) need a shared order + Y-sort. Swap the art into the existing layout prefabs.
 
 **Small touches:** ambient particles (leaves, spores, fireflies), fading death stains or remains, light fog at the arena edges.

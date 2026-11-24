@@ -42,6 +42,13 @@ namespace CodeBase.StaticData.Arena
         [Tooltip("Chance that a formation grows along one axis (a ridge) instead of in all directions.")]
         [Range(0f, 1f)] public float ridgeChance = 0.5f;
 
+        [Header("Decor (no collision)")]
+        [Tooltip("Walk-through props (bushes, grass, bones): placed after the obstacles, never on top of them.")]
+        public List<DecorEntry> decor = new List<DecorEntry>();
+
+        [Tooltip("Chance that a decor prop is placed near a cluster instead of anywhere.")]
+        [Range(0f, 1f)] public float decorNearClusterChance = 0.5f;
+
         [Header("Scatter")]
         [Tooltip("Chance that a loose obstacle is placed near a cluster instead of anywhere.")]
         [Range(0f, 1f)] public float scatterNearClusterChance = 0.6f;
@@ -63,6 +70,17 @@ namespace CodeBase.StaticData.Arena
             [Tooltip("Loose obstacles of this kind placed after the clusters.")]
             [FormerlySerializedAs("count")]
             [Min(0)] public int scatterCount = 10;
+        }
+
+        [Serializable]
+        public class DecorEntry
+        {
+            public AssetReferenceGameObject prefab;
+
+            [Tooltip("Visual radius; decor never overlaps obstacles or other decor.")]
+            [Min(0.1f)] public float radius = 1f;
+
+            [Min(0)] public int count = 20;
         }
     }
 }

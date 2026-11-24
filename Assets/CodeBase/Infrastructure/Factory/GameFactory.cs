@@ -32,6 +32,7 @@ using CodeBase.Weapon;
 using CodeBase.Weapon.ArrowWeapon;
 using Pathfinding;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace CodeBase.Infrastructure.Factory
 {
@@ -108,22 +109,37 @@ namespace CodeBase.Infrastructure.Factory
             if (dressing == null)
                 return;
 
-            List<ObstaclePlacement> placements =
+            List<ObstaclePlacement> obstacles =
                 ArenaDressingGenerator.Generate(dressing, arena.Bounds, arena.HeroPosition, seed);
+            List<ObstaclePlacement> decor =
+                ArenaDressingGenerator.GenerateDecor(dressing, arena.Bounds, arena.HeroPosition, seed, obstacles);
 
-            var prefabs = new GameObject[dressing.obstacles.Count];
+            var obstacleRefs = new List<AssetReferenceGameObject>(dressing.obstacles.Count);
+            foreach (ArenaDressingStaticData.ObstacleEntry entry in dressing.obstacles)
+                obstacleRefs.Add(entry.prefab);
+            var decorRefs = new List<AssetReferenceGameObject>(dressing.decor.Count);
+            foreach (ArenaDressingStaticData.DecorEntry entry in dressing.decor)
+                decorRefs.Add(entry.prefab);
+
+            await SpawnDressing(obstacles, obstacleRefs, arena.ObstaclesRoot);
+            await SpawnDressing(decor, decorRefs, arena.ObstaclesRoot);
+        }
+
+        private async Task SpawnDressing(List<ObstaclePlacement> placements, List<AssetReferenceGameObject> prefabRefs,
+            Transform parent)
+        {
+            var prefabs = new GameObject[prefabRefs.Count];
             foreach (ObstaclePlacement placement in placements)
             {
                 if (prefabs[placement.EntryIndex] == null)
-                    prefabs[placement.EntryIndex] =
-                        await _assets.Load<GameObject>(dressing.obstacles[placement.EntryIndex].prefab);
+                    prefabs[placement.EntryIndex] = await _assets.Load<GameObject>(prefabRefs[placement.EntryIndex]);
 
-                GameObject obstacle = Object.Instantiate(prefabs[placement.EntryIndex], placement.Position,
-                    Quaternion.identity, arena.ObstaclesRoot);
+                GameObject instance = Object.Instantiate(prefabs[placement.EntryIndex], placement.Position,
+                    Quaternion.identity, parent);
                 if (placement.FlipX)
                 {
-                    Vector3 scale = obstacle.transform.localScale;
-                    obstacle.transform.localScale = new Vector3(-scale.x, scale.y, scale.z);
+                    Vector3 scale = instance.transform.localScale;
+                    instance.transform.localScale = new Vector3(-scale.x, scale.y, scale.z);
                 }
             }
         }

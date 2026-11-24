@@ -1,37 +1,35 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 namespace CodeBase.Logic.Arena
 {
     /// <summary>
-    /// Fills the arena ground tilemap at load time, so a big arena does not store every cell in the prefab.
+    /// Stretches the arena ground layers over the bounds at load time. Each layer is a SpriteRenderer in
+    /// Tiled draw mode repeating a seamless texture (e.g. small grass detail + large semi-transparent
+    /// dirt patches with a different period, so the repetition is hard to see).
     /// </summary>
     public class ArenaGround : MonoBehaviour
     {
-        [SerializeField] private Tilemap tilemap;
-        [SerializeField] private TileBase groundTile;
-        [Tooltip("Extra cells around the arena bounds, so the screen edge never shows empty space.")]
-        [SerializeField] private int margin = 2;
+        [Tooltip("Sprite renderers with seamless sprites (Full Rect mesh, wrap mode Repeat), bottom to top.")]
+        [SerializeField] private SpriteRenderer[] layers;
+        [Tooltip("Extra units around the arena bounds, so the screen edge never shows empty space.")]
+        [SerializeField] private float margin = 2f;
 
         public void Fill(Rect bounds)
         {
-            if (tilemap == null || groundTile == null)
+            if (layers == null || layers.Length == 0)
             {
-                Debug.LogError("ArenaGround: tilemap or ground tile is not set");
+                Debug.LogError("ArenaGround: no ground layers set");
                 return;
             }
 
-            int xMin = Mathf.FloorToInt(bounds.xMin) - margin;
-            int yMin = Mathf.FloorToInt(bounds.yMin) - margin;
-            int width = Mathf.CeilToInt(bounds.xMax) + margin - xMin;
-            int height = Mathf.CeilToInt(bounds.yMax) + margin - yMin;
-
-            var tiles = new TileBase[width * height];
-            for (int i = 0; i < tiles.Length; i++)
-                tiles[i] = groundTile;
-
-            tilemap.ClearAllTiles();
-            tilemap.SetTilesBlock(new BoundsInt(xMin, yMin, 0, width, height, 1), tiles);
+            foreach (SpriteRenderer layer in layers)
+            {
+                if (layer == null)
+                    continue;
+                layer.drawMode = SpriteDrawMode.Tiled;
+                layer.transform.position = new Vector3(bounds.center.x, bounds.center.y, 0f);
+                layer.size = bounds.size + Vector2.one * (margin * 2f);
+            }
         }
     }
 }
