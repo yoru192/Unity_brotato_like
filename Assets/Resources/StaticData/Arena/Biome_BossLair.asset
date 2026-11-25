@@ -19,3 +19,17 @@ MonoBehaviour:
   - {r: 0.88, g: 0.62, b: 0.52, a: 1}
   ambientColor: {r: 0.95, g: 0.76, b: 0.86, a: 1}
   ambientIntensity: 0.74
+  ambientEffects:
+  - m_AssetGUID: 175b63ab45f6a5542a301632aae40612
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFog:
+    m_AssetGUID: 307a9da3c013eaf45bf54e898f6f0e10
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFogColor: {r: 0.62, g: 0.42, b: 0.62, a: 0.32}
+  edgeFogSpacing: 9

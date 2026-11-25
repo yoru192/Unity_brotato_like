@@ -104,6 +104,29 @@ namespace CodeBase.Infrastructure.Factory
             return arena;
         }
 
+        // How far outside the playable edge a border piece can be and still get fog.
+        private const float EdgeFogBand = 3f;
+
+        public async Task CreateAmbientEffects(ArenaBiomeStaticData biome, Transform follow)
+        {
+            if (biome == null || biome.ambientEffects == null || follow == null)
+                return;
+
+            foreach (AssetReferenceGameObject effect in biome.ambientEffects)
+            {
+                if (effect == null || !effect.RuntimeKeyIsValid())
+                    continue;
+
+                GameObject prefab = await _assets.Load<GameObject>(effect);
+                if (follow == null)
+                    return;
+                // The emitter moves with the camera; its particles live in world space, so they stay put on screen
+                // scroll. z = 0 puts them on the gameplay plane in front of the camera.
+                GameObject instance = Object.Instantiate(prefab, follow);
+                instance.transform.position = new Vector3(follow.position.x, follow.position.y, 0f);
+            }
+        }
+
         private async Task PlaceObstacles(ArenaLayout arena, int seed)
         {
             ArenaDressingStaticData dressing = arena.Dressing;
@@ -132,6 +155,45 @@ namespace CodeBase.Infrastructure.Factory
             await SpawnDressing(obstacles, obstacleRefs, arena.ObstaclesRoot);
             await SpawnDressing(border, borderRefs, arena.ObstaclesRoot);
             await SpawnDressing(decor, decorRefs, arena.ObstaclesRoot);
+            await PlaceEdgeFog(arena, border, seed);
+        }
+
+        /// <summary>Soft clouds over the border wall, every edgeFogSpacing units along it (only the pieces at the
+        /// playable edge, not the filler rings in the corners of an elliptical arena).</summary>
+        private async Task PlaceEdgeFog(ArenaLayout arena, List<ObstaclePlacement> border, int seed)
+        {
+            ArenaBiomeStaticData biome = arena.Biome;
+            if (biome == null || biome.edgeFog == null || !biome.edgeFog.RuntimeKeyIsValid() || border.Count == 0)
+                return;
+
+            GameObject prefab = await _assets.Load<GameObject>(biome.edgeFog);
+            if (arena == null)
+                return;
+
+            var random = new System.Random(unchecked(seed * 13 + 5));
+            float minSqr = biome.edgeFogSpacing * biome.edgeFogSpacing;
+            var placed = new List<Vector2>();
+            foreach (ObstaclePlacement piece in border)
+            {
+                if (!arena.Shape.Contains(arena.Bounds, piece.Position, -EdgeFogBand))
+                    continue;
+                bool tooClose = false;
+                foreach (Vector2 other in placed)
+                    if ((other - piece.Position).sqrMagnitude < minSqr)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                if (tooClose)
+                    continue;
+
+                placed.Add(piece.Position);
+                GameObject fog = Object.Instantiate(prefab, piece.Position, Quaternion.identity, arena.ObstaclesRoot);
+                float scale = 1.2f + (float)random.NextDouble() * 0.6f;
+                fog.transform.localScale = new Vector3(random.Next(2) == 0 ? scale : -scale, scale, 1f);
+                foreach (SpriteRenderer sprite in fog.GetComponentsInChildren<SpriteRenderer>())
+                    sprite.color = biome.edgeFogColor;
+            }
         }
 
         private async Task SpawnDressing(List<ObstaclePlacement> placements, List<AssetReferenceGameObject> prefabRefs,

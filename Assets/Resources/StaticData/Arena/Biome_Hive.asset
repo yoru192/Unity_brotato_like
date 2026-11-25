@@ -12,9 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c43528b0f075d48b5718d8c5fd7fb1, type: 3}
   m_Name: Biome_Hive
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaBiomeStaticData
+  layoutAddress: 
   dressing: {fileID: 11400000, guid: b1bec227f0cb61d4d923ca7474bb964e, type: 2}
   groundTints:
   - {r: 0.84, g: 0.7, b: 0.78, a: 1}
   - {r: 0.88, g: 0.62, b: 0.52, a: 1}
   ambientColor: {r: 0.96, g: 0.84, b: 0.94, a: 1}
   ambientIntensity: 0.78
+  ambientEffects:
+  - m_AssetGUID: 175b63ab45f6a5542a301632aae40612
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFog:
+    m_AssetGUID: 307a9da3c013eaf45bf54e898f6f0e10
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFogColor: {r: 0.72, g: 0.56, b: 0.78, a: 0.28}
+  edgeFogSpacing: 9

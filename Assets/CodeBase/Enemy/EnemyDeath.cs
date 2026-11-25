@@ -109,6 +109,9 @@ namespace CodeBase.Enemy
             // Труп не повинен бути ціллю для зброї гравця, поки грає анімація смерті.
             SetCollidersEnabled(false);
 
+            if (_vfx != null)
+                _vfx.Play(VfxId.DeathStain, transform.position);
+
             _monster.Die();
             StartCoroutine(DestroyAfterAnimation());
 

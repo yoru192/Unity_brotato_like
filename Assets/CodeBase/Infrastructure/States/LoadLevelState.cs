@@ -95,6 +95,7 @@ namespace CodeBase.Infrastructure.States
             ArenaLayout arena = await _gameFactory.CreateArena(layout, ArenaSeed(), biome);
             arena.Build();
             cameraFollow.SetBounds(arena.Bounds);
+            await _gameFactory.CreateAmbientEffects(biome, cameraFollow.transform);
 
             GameObject player = await InitPlayer(arena.HeroPosition, heroType);
             GameObject spawner = await _gameFactory.CreateSpawner(new List<Vector2>());

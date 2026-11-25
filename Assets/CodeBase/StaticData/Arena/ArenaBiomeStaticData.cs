@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace CodeBase.StaticData.Arena
 {
@@ -23,5 +24,18 @@ namespace CodeBase.StaticData.Arena
         public Color ambientColor = Color.white;
 
         [Min(0f)] public float ambientIntensity;
+
+        [Tooltip("Particle prefabs (fireflies, spores, leaves) that follow the camera: a world-space emitter covering the view.")]
+        public List<AssetReferenceGameObject> ambientEffects = new List<AssetReferenceGameObject>();
+
+        [Header("Edge fog")]
+        [Tooltip("Soft cloud sprite placed along the border wall; empty = no fog.")]
+        public AssetReferenceGameObject edgeFog;
+
+        [Tooltip("Fog colour; its alpha is the fog strength.")]
+        public Color edgeFogColor = new Color(0.8f, 0.85f, 0.8f, 0.25f);
+
+        [Tooltip("Distance between fog clouds along the wall.")]
+        [Min(1f)] public float edgeFogSpacing = 9f;
     }
 }

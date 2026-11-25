@@ -37,5 +37,8 @@ namespace CodeBase.StaticData.Vfx
 
         /// <summary>Смерть боса.</summary>
         BossDeath = 10,
+
+        /// <summary>Пляма на землі, що поступово згасає, на місці смерті ворога.</summary>
+        DeathStain = 11,
     }
 }

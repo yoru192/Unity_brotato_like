@@ -12,9 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c43528b0f075d48b5718d8c5fd7fb1, type: 3}
   m_Name: Biome_Swamp
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaBiomeStaticData
+  layoutAddress: 
   dressing: {fileID: 11400000, guid: 19632ae6b471e494bb2062f9808c23b1, type: 2}
   groundTints:
   - {r: 0.92, g: 0.9, b: 0.62, a: 1}
   - {r: 0.75, g: 0.78, b: 0.55, a: 1}
   ambientColor: {r: 0.86, g: 0.96, b: 0.86, a: 1}
   ambientIntensity: 0.8
+  ambientEffects:
+  - m_AssetGUID: 024b44c9f903b2348965e306759a52b3
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: f115e121165d7784f9b8f4e8abe2228e
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFog:
+    m_AssetGUID: 307a9da3c013eaf45bf54e898f6f0e10
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFogColor: {r: 0.75, g: 0.9, b: 0.75, a: 0.3}
+  edgeFogSpacing: 9

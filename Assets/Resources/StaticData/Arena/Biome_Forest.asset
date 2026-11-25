@@ -12,7 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c43528b0f075d48b5718d8c5fd7fb1, type: 3}
   m_Name: Biome_Forest
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaBiomeStaticData
+  layoutAddress: 
   dressing: {fileID: 11400000, guid: 5d95b7d49fa7099479706581c2717e7f, type: 2}
   groundTints: []
   ambientColor: {r: 1, g: 1, b: 1, a: 1}
   ambientIntensity: 0
+  ambientEffects:
+  - m_AssetGUID: f115e121165d7784f9b8f4e8abe2228e
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 1554d8855ac63604e983a009831a4bd2
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFog:
+    m_AssetGUID: 307a9da3c013eaf45bf54e898f6f0e10
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  edgeFogColor: {r: 0.85, g: 0.9, b: 0.85, a: 0.22}
+  edgeFogSpacing: 9

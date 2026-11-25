@@ -33,6 +33,8 @@ namespace CodeBase.Logic.Arena
         public ArenaDressingStaticData Dressing =>
             _biome != null && _biome.dressing != null ? _biome.dressing : dressing;
 
+        public ArenaBiomeStaticData Biome => _biome;
+
         public Transform ObstaclesRoot => obstaclesRoot != null ? obstaclesRoot : transform;
 
         /// <summary>Biome that dresses this arena; set by the factory before the obstacles are placed.</summary>

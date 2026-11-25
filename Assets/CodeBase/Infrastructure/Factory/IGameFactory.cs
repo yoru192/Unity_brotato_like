@@ -30,6 +30,9 @@ namespace CodeBase.Infrastructure.Factory
         /// <summary>Creates the arena layout and places its obstacles deterministically for <paramref name="seed"/>;
         /// <paramref name="biome"/> (may be null) overrides the layout's own dressing, ground tint and light.</summary>
         Task<ArenaLayout> CreateArena(string address, int seed, ArenaBiomeStaticData biome);
+
+        /// <summary>Attaches the biome's ambient particle effects to <paramref name="follow"/> (the camera).</summary>
+        Task CreateAmbientEffects(ArenaBiomeStaticData biome, Transform follow);
         Task<GameObject> CreatePlayer(Vector3 at, HeroTypeId heroType);
         Task<GameObject> CreateEnemy(EnemyTypeId enemyId, Vector2 position);
         Task<GameObject> CreateSpawner(List<Vector2> spawnPositions);
