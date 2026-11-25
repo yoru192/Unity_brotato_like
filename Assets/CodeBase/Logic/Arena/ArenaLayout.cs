@@ -14,6 +14,8 @@ namespace CodeBase.Logic.Arena
     public class ArenaLayout : MonoBehaviour
     {
         [SerializeField] private Vector2 size = new Vector2(324f, 180f);
+        [Tooltip("Ellipse: the playable area is the ellipse inscribed in the bounds; the border wall fills the corners.")]
+        [SerializeField] private ArenaShape shape = ArenaShape.Rectangle;
         [SerializeField] private Transform heroSpawn;
         [SerializeField] private ArenaGround ground;
         [Tooltip("Seeded obstacle placement when no biome is set; empty = no generated obstacles.")]
@@ -23,6 +25,8 @@ namespace CodeBase.Logic.Arena
         private ArenaBiomeStaticData _biome;
 
         public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
+
+        public ArenaShape Shape => shape;
 
         public Vector3 HeroPosition => heroSpawn != null ? heroSpawn.position : transform.position;
 
@@ -88,11 +92,27 @@ namespace CodeBase.Logic.Arena
             Rect bounds = Bounds;
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireCube(bounds.center, bounds.size);
+            if (shape == ArenaShape.Ellipse)
+                DrawEllipseGizmo(bounds);
 
             if (heroSpawn != null)
             {
                 Gizmos.color = Color.green;
                 Gizmos.DrawWireSphere(heroSpawn.position, 0.5f);
+            }
+        }
+
+        private static void DrawEllipseGizmo(Rect bounds)
+        {
+            const int segments = 64;
+            Vector2 half = bounds.size * 0.5f;
+            Vector3 previous = bounds.center + new Vector2(half.x, 0f);
+            for (int i = 1; i <= segments; i++)
+            {
+                float angle = i * Mathf.PI * 2f / segments;
+                Vector3 point = bounds.center + new Vector2(Mathf.Cos(angle) * half.x, Mathf.Sin(angle) * half.y);
+                Gizmos.DrawLine(previous, point);
+                previous = point;
             }
         }
     }

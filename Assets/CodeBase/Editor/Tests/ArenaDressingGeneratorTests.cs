@@ -246,10 +246,119 @@ namespace CodeBase.Editor.Tests
             }
         }
 
+        private static readonly Rect BossBounds = new Rect(-60f, -38f, 120f, 76f);
+
+        [Test]
+        public void Ellipse_ObstaclesAndDecorStayInsideTheEllipse()
+        {
+            AddDecor();
+            _config.clusterCount = 5;
+            _config.clusterMinSpacing = 20f;
+            for (int seed = 0; seed < 10; seed++)
+            {
+                List<ObstaclePlacement> obstacles =
+                    ArenaDressingGenerator.Generate(_config, BossBounds, HeroStart, seed, ArenaShape.Ellipse);
+                List<ObstaclePlacement> decor = ArenaDressingGenerator.GenerateDecor(_config, BossBounds, HeroStart,
+                    seed, obstacles, ArenaShape.Ellipse);
+
+                Assert.Greater(obstacles.Count, 0);
+                foreach (ObstaclePlacement obstacle in obstacles)
+                    Assert.IsTrue(ArenaShape.Ellipse.Contains(BossBounds, obstacle.Position,
+                        _config.edgeInset + obstacle.Radius - 0.001f), $"seed {seed}: obstacle outside the ellipse");
+                foreach (ObstaclePlacement prop in decor)
+                    Assert.IsTrue(ArenaShape.Ellipse.Contains(BossBounds, prop.Position, prop.Radius - 0.001f),
+                        $"seed {seed}: decor outside the ellipse");
+            }
+        }
+
+        [Test]
+        public void Ellipse_BorderIsSolidAlongTheEdge_AndFillsTheCorners()
+        {
+            AddBorder();
+            for (int seed = 0; seed < 5; seed++)
+            {
+                List<ObstaclePlacement> wall = ArenaDressingGenerator.GenerateBorder(_config, BossBounds, seed, ArenaShape.Ellipse);
+
+                // Solid: walking from the centre over free ground never gets out of the ellipse.
+                Assert.IsFalse(EscapesEllipse(wall, BossBounds), $"seed {seed}: the wall has a passage");
+
+                // Corners: (almost) every point of the bounds outside the ellipse is under a piece.
+                int outside = 0, uncovered = 0;
+                for (float x = BossBounds.xMin + 0.5f; x < BossBounds.xMax; x += 1f)
+                for (float y = BossBounds.yMin + 0.5f; y < BossBounds.yMax; y += 1f)
+                {
+                    var point = new Vector2(x, y);
+                    if (ArenaShape.Ellipse.Contains(BossBounds, point, 0f))
+                        continue;
+                    outside++;
+                    if (!Covered(wall, point))
+                        uncovered++;
+                }
+                Assert.Less(uncovered, outside * 0.03f, $"seed {seed}: {uncovered} of {outside} corner points uncovered");
+            }
+        }
+
+        [Test]
+        public void Ellipse_WallLeavesTheInsideFree()
+        {
+            AddBorder();
+            List<ObstaclePlacement> wall = ArenaDressingGenerator.GenerateBorder(_config, BossBounds, 3, ArenaShape.Ellipse);
+
+            // Nothing of the wall reaches deeper than borderDepth (+1 unit of jitter) into the ellipse.
+            foreach (ObstaclePlacement piece in wall)
+            {
+                Vector2 towardsCentre = (BossBounds.center - piece.Position).normalized;
+                Vector2 innermost = piece.Position + towardsCentre * piece.Radius;
+                Assert.IsFalse(ArenaShape.Ellipse.Contains(BossBounds, innermost, _config.borderDepth + 1f));
+            }
+        }
+
         [Test]
         public void NoConfig_GivesNoObstacles()
         {
             Assert.IsEmpty(ArenaDressingGenerator.Generate(null, Bounds, HeroStart, 1));
+        }
+
+        /// <summary>Flood fill over a 0.5-unit grid of points not under a wall piece, starting at the centre:
+        /// true if it reaches a point more than a unit outside the ellipse.</summary>
+        private static bool EscapesEllipse(List<ObstaclePlacement> wall, Rect bounds)
+        {
+            const float cell = 0.5f;
+            int width = Mathf.CeilToInt(bounds.width / cell), height = Mathf.CeilToInt(bounds.height / cell);
+            var visited = new bool[width * height];
+            var queue = new Queue<int>();
+            int start = (height / 2) * width + width / 2;
+            visited[start] = true;
+            queue.Enqueue(start);
+            var outer = new Rect(bounds.xMin - 1f, bounds.yMin - 1f, bounds.width + 2f, bounds.height + 2f);
+            while (queue.Count > 0)
+            {
+                int i = queue.Dequeue();
+                int x = i % width, y = i / width;
+                var point = new Vector2(bounds.xMin + (x + 0.5f) * cell, bounds.yMin + (y + 0.5f) * cell);
+                if (!ArenaShape.Ellipse.Contains(outer, point, 0f))
+                    return true;
+                Visit(x - 1, y); Visit(x + 1, y); Visit(x, y - 1); Visit(x, y + 1);
+            }
+            return false;
+
+            void Visit(int x, int y)
+            {
+                if (x < 0 || y < 0 || x >= width || y >= height || visited[y * width + x])
+                    return;
+                visited[y * width + x] = true;
+                var point = new Vector2(bounds.xMin + (x + 0.5f) * cell, bounds.yMin + (y + 0.5f) * cell);
+                if (!Covered(wall, point))
+                    queue.Enqueue(y * width + x);
+            }
+        }
+
+        private static bool Covered(List<ObstaclePlacement> pieces, Vector2 point)
+        {
+            foreach (ObstaclePlacement piece in pieces)
+                if (Vector2.Distance(piece.Position, point) <= piece.Radius)
+                    return true;
+            return false;
         }
 
         private void AddBorder()

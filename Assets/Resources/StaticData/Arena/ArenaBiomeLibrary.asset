@@ -16,4 +16,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3e25bc720743fab43af3ac843e7bf20d, type: 2}
   - {fileID: 11400000, guid: a937e24b4c0e16f4593e891991d5e35b, type: 2}
   - {fileID: 11400000, guid: d1562b1f3e3234a46a279e4d1e0fa121, type: 2}
-  boss: {fileID: 11400000, guid: d1562b1f3e3234a46a279e4d1e0fa121, type: 2}
+  boss: {fileID: 11400000, guid: 2103113d2291fa84b81ee30798ea421b, type: 2}

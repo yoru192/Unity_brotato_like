@@ -88,13 +88,17 @@ namespace CodeBase.Infrastructure.States
                 return;
             }
 
-            ArenaLayout arena = await _gameFactory.CreateArena(AssetsAddress.DefaultArenaPath, ArenaSeed(), ArenaBiome());
+            ArenaBiomeStaticData biome = ArenaBiome();
+            string layout = biome != null && !string.IsNullOrEmpty(biome.layoutAddress)
+                ? biome.layoutAddress
+                : AssetsAddress.DefaultArenaPath;
+            ArenaLayout arena = await _gameFactory.CreateArena(layout, ArenaSeed(), biome);
             arena.Build();
             cameraFollow.SetBounds(arena.Bounds);
 
             GameObject player = await InitPlayer(arena.HeroPosition, heroType);
             GameObject spawner = await _gameFactory.CreateSpawner(new List<Vector2>());
-            spawner.GetComponent<EnemySpawner>().SpawnOffscreen(arena.Bounds, Camera.main);
+            spawner.GetComponent<EnemySpawner>().SpawnOffscreen(arena.Bounds, Camera.main, arena.Shape);
             await _gameFactory.CreateHud();
             cameraFollow.Follow(player);
         }

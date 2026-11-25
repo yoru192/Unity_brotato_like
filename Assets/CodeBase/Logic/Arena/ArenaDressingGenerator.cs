@@ -23,20 +23,25 @@ namespace CodeBase.Logic.Arena
         private const float MaxAttach = 0.92f;
         private const float RidgeAngleJitter = 25f * Mathf.Deg2Rad;
 
+        // Radial distance between the rings that fill the corners of an elliptical arena, in average piece radii.
+        private const float RingSpacing = 1f;
+        private const int MaxRings = 64;
+
         private readonly ArenaDressingStaticData _config;
         private readonly Rect _bounds;
+        private readonly ArenaShape _shape;
         private readonly Vector2 _heroStart;
         private readonly System.Random _random;
         private readonly List<ObstaclePlacement> _placements = new List<ObstaclePlacement>();
         private readonly List<Vector2> _clusterCentres = new List<Vector2>();
 
         public static List<ObstaclePlacement> Generate(ArenaDressingStaticData config, Rect bounds,
-            Vector2 heroStart, int seed)
+            Vector2 heroStart, int seed, ArenaShape shape = ArenaShape.Rectangle)
         {
             if (config == null || config.obstacles == null || config.obstacles.Count == 0)
                 return new List<ObstaclePlacement>();
 
-            var generator = new ArenaDressingGenerator(config, bounds, heroStart, seed);
+            var generator = new ArenaDressingGenerator(config, bounds, shape, heroStart, seed);
             generator.PlaceClusters();
             generator.PlaceScatter();
             return generator._placements;
@@ -46,14 +51,23 @@ namespace CodeBase.Logic.Arena
         /// A solid wall of overlapping obstacles along the arena edge (indices into <c>config.border</c>),
         /// so the boundary is visible. Every footprint stays within <c>borderDepth</c> from the edge
         /// (centres may sit outside the bounds); pieces overlap their neighbours, so there are no gaps.
+        /// For an elliptical arena the wall follows the ellipse and further rings fill the corners of the bounds.
         /// </summary>
-        public static List<ObstaclePlacement> GenerateBorder(ArenaDressingStaticData config, Rect bounds, int seed)
+        public static List<ObstaclePlacement> GenerateBorder(ArenaDressingStaticData config, Rect bounds, int seed,
+            ArenaShape shape = ArenaShape.Rectangle)
         {
             var wall = new List<ObstaclePlacement>();
             if (config == null || config.border == null || config.border.Count == 0 || TotalBorderWeight(config) <= 0f)
                 return wall;
 
-            var generator = new ArenaDressingGenerator(config, bounds, bounds.center, unchecked(seed * 7 + 3));
+            var generator = new ArenaDressingGenerator(config, bounds, shape, bounds.center, unchecked(seed * 7 + 3));
+            if (shape == ArenaShape.Ellipse)
+            {
+                generator.BuildEllipseRings(wall);
+                return wall;
+            }
+
+
             // start, direction along the side, inward normal, length
             generator.BuildWallSide(wall, new Vector2(bounds.xMin, bounds.yMin), Vector2.right, Vector2.up, bounds.width);
             generator.BuildWallSide(wall, new Vector2(bounds.xMin, bounds.yMax), Vector2.right, Vector2.down, bounds.width);
@@ -85,6 +99,84 @@ namespace CodeBase.Logic.Arena
                 offset = nextOffset;
             }
         }
+
+        /// <summary>
+        /// Ring 0 is the wall along the ellipse (inner footprint edges about <c>borderDepth</c> inside it);
+        /// each next ring is pushed outward until the rings cover the corners of the bounds. Pieces whose
+        /// footprint is entirely outside the bounds are skipped (the camera never shows them).
+        /// </summary>
+        private void BuildEllipseRings(List<ObstaclePlacement> wall)
+        {
+            Vector2 centre = _bounds.center;
+            float a = _bounds.width * 0.5f;
+            float b = _bounds.height * 0.5f;
+            float averageRadius = AverageBorderRadius();
+            float ringStep = averageRadius * RingSpacing;
+
+            for (int ring = 0; ring < MaxRings; ring++)
+            {
+                float grow = ring * ringStep;
+                BuildEllipseRing(wall, centre, a + grow, b + grow, ring == 0);
+
+                // The corner (a, b) is inside the ring's inner edge: everything beyond is covered.
+                float innerA = a + grow - averageRadius, innerB = b + grow - averageRadius;
+                if (innerA > 0f && innerB > 0f && (a * a) / (innerA * innerA) + (b * b) / (innerB * innerB) <= 1f)
+                    break;
+            }
+        }
+
+        private void BuildEllipseRing(List<ObstaclePlacement> wall, Vector2 centre, float a, float b, bool innerWall)
+        {
+            float startAngle = (float)(_random.NextDouble() * Mathf.PI * 2f);
+            float angle = 0f;
+            int entry = RandomBorderEntry();
+            float inward = RingOffset(entry, innerWall);
+            while (angle < Mathf.PI * 2f)
+            {
+                float radius = _config.border[entry].radius;
+                float theta = startAngle + angle;
+                var position = new Vector2(
+                    centre.x + Mathf.Cos(theta) * (a - inward),
+                    centre.y + Mathf.Sin(theta) * (b - inward));
+
+                if (position.x > _bounds.xMin - radius && position.x < _bounds.xMax + radius
+                    && position.y > _bounds.yMin - radius && position.y < _bounds.yMax + radius)
+                    wall.Add(new ObstaclePlacement(entry, position, radius, _random.Next(2) == 0,
+                        ObstaclePlacement.NoCluster));
+
+                // Next piece overlaps this one: centre distance (r1 + r2) * 0.6..0.8, taking the difference
+                // of their depths in the ring into account (as for the straight wall).
+                int next = RandomBorderEntry();
+                float nextInward = RingOffset(next, innerWall);
+                float sum = radius + _config.border[next].radius;
+                float target = sum * RandomRange(0.6f, 0.8f);
+                float side = nextInward - inward;
+                float arc = Mathf.Sqrt(Mathf.Max(target * target - side * side, 0.09f * sum * sum));
+                float speed = Mathf.Sqrt(Sq((a - inward) * Mathf.Sin(theta)) + Sq((b - inward) * Mathf.Cos(theta)));
+                angle += arc / Mathf.Max(speed, 0.01f);
+                entry = next;
+                inward = nextInward;
+            }
+        }
+
+        // Ring 0 is the wall (its inner edge near borderDepth); the outer filler rings only jitter a little.
+        private float RingOffset(int entry, bool innerWall) =>
+            innerWall ? WallOffset(entry) : RandomRange(-0.5f, 0.5f);
+
+        private float AverageBorderRadius()
+        {
+            float total = 0f, weighted = 0f;
+            foreach (ArenaDressingStaticData.BorderEntry entry in _config.border)
+            {
+                if (entry == null || entry.weight <= 0f)
+                    continue;
+                total += entry.weight;
+                weighted += entry.weight * entry.radius;
+            }
+            return total > 0f ? weighted / total : 1f;
+        }
+
+        private static float Sq(float value) => value * value;
 
         // Inner edge of the footprint lands 0..1 unit short of borderDepth; the centre may be outside the bounds.
         private float WallOffset(int entry) =>
@@ -122,14 +214,14 @@ namespace CodeBase.Logic.Arena
         /// prop, partly near the cluster centres. Not bound by minPassage, since it has no collision.
         /// </summary>
         public static List<ObstaclePlacement> GenerateDecor(ArenaDressingStaticData config, Rect bounds,
-            Vector2 heroStart, int seed, List<ObstaclePlacement> obstacles)
+            Vector2 heroStart, int seed, List<ObstaclePlacement> obstacles, ArenaShape shape = ArenaShape.Rectangle)
         {
             var decor = new List<ObstaclePlacement>();
             if (config == null || config.decor == null || config.decor.Count == 0)
                 return decor;
 
             // Own random stream, so adding decor never changes the obstacle layout of a seed.
-            var generator = new ArenaDressingGenerator(config, bounds, heroStart, unchecked(seed * 31 + 17));
+            var generator = new ArenaDressingGenerator(config, bounds, shape, heroStart, unchecked(seed * 31 + 17));
             // Clusters are generated one after another and start with their centre.
             int lastCluster = ObstaclePlacement.NoCluster;
             foreach (ObstaclePlacement obstacle in obstacles)
@@ -173,16 +265,13 @@ namespace CodeBase.Logic.Arena
                 return centre + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
             }
 
-            return new Vector2(
-                RandomRange(_bounds.xMin + radius, _bounds.xMax - radius),
-                RandomRange(_bounds.yMin + radius, _bounds.yMax - radius));
+            return RandomPointInShape(radius);
         }
 
         private bool DecorFits(Vector2 position, float radius, List<ObstaclePlacement> obstacles,
             List<ObstaclePlacement> decor)
         {
-            if (position.x < _bounds.xMin + radius || position.x > _bounds.xMax - radius ||
-                position.y < _bounds.yMin + radius || position.y > _bounds.yMax - radius)
+            if (!_shape.Contains(_bounds, position, radius))
                 return false;
 
             // Keep the start area readable.
@@ -198,10 +287,12 @@ namespace CodeBase.Logic.Arena
             return true;
         }
 
-        private ArenaDressingGenerator(ArenaDressingStaticData config, Rect bounds, Vector2 heroStart, int seed)
+        private ArenaDressingGenerator(ArenaDressingStaticData config, Rect bounds, ArenaShape shape,
+            Vector2 heroStart, int seed)
         {
             _config = config;
             _bounds = bounds;
+            _shape = shape;
             _heroStart = heroStart;
             _random = new System.Random(seed);
         }
@@ -331,19 +422,25 @@ namespace CodeBase.Logic.Arena
             return true;
         }
 
-        private bool InsideArea(Vector2 position, float radius)
-        {
-            float inset = _config.edgeInset + radius;
-            return position.x >= _bounds.xMin + inset && position.x <= _bounds.xMax - inset
-                && position.y >= _bounds.yMin + inset && position.y <= _bounds.yMax - inset;
-        }
+        private bool InsideArea(Vector2 position, float radius) =>
+            _shape.Contains(_bounds, position, _config.edgeInset + radius);
 
-        private Vector2 RandomPointInside(float radius)
+        private Vector2 RandomPointInside(float radius) =>
+            RandomPointInShape(_config.edgeInset + radius);
+
+        /// <summary>Uniform point at least <paramref name="inset"/> inside the playable area (rejection sampling
+        /// for the ellipse; falls back to the centre, which the callers then reject as occupied).</summary>
+        private Vector2 RandomPointInShape(float inset)
         {
-            float inset = _config.edgeInset + radius;
-            return new Vector2(
-                RandomRange(_bounds.xMin + inset, _bounds.xMax - inset),
-                RandomRange(_bounds.yMin + inset, _bounds.yMax - inset));
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                var point = new Vector2(
+                    RandomRange(_bounds.xMin + inset, _bounds.xMax - inset),
+                    RandomRange(_bounds.yMin + inset, _bounds.yMax - inset));
+                if (_shape == ArenaShape.Rectangle || _shape.Contains(_bounds, point, inset))
+                    return point;
+            }
+            return _bounds.center;
         }
 
         private void Add(int entry, Vector2 position, int clusterId) =>

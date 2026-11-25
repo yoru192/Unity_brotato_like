@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f6a828cadcb66459094aa599597e07, type: 3}
+  m_Name: ArenaDressing_BossLair
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaDressingStaticData
+  obstacles:
+  - prefab:
+      m_AssetGUID: cdb4890d5cade2c408688c9076b627a6
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.25
+    clusterWeight: 1.5
+    scatterCount: 2
+  - prefab:
+      m_AssetGUID: 1e5a388d0db55174dba129cb29d74c93
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 3.25
+    clusterWeight: 1
+    scatterCount: 0
+  - prefab:
+      m_AssetGUID: 5faaf8743833ad846bd75ed199665dac
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.28
+    clusterWeight: 1
+    scatterCount: 3
+  - prefab:
+      m_AssetGUID: be68e38b9ddae3542953eb50173194a3
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.09
+    clusterWeight: 0.7
+    scatterCount: 2
+  - prefab:
+      m_AssetGUID: 90d2a52fe5f773f419dba13697aa86b5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.3
+    clusterWeight: 0
+    scatterCount: 5
+  - prefab:
+      m_AssetGUID: 530bf2054e3db6b458b5f8ce08d8ddfa
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 4
+    clusterWeight: 0
+    scatterCount: 2
+  - prefab:
+      m_AssetGUID: 605d5cc3a4a422e4ca2fddf99268d82c
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.4
+    clusterWeight: 0.8
+    scatterCount: 0
+  minPassage: 4
+  heroClearRadius: 14
+  edgeInset: 8
+  attemptsPerObstacle: 30
+  clusterCount: 3
+  clusterMinSpacing: 24
+  clusterMinMembers: 3
+  clusterMaxMembers: 5
+  ridgeChance: 0.5
+  border:
+  - prefab:
+      m_AssetGUID: cdb4890d5cade2c408688c9076b627a6
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.25
+    weight: 1.2
+  - prefab:
+      m_AssetGUID: 1e5a388d0db55174dba129cb29d74c93
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 3.25
+    weight: 1.2
+  - prefab:
+      m_AssetGUID: be68e38b9ddae3542953eb50173194a3
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.09
+    weight: 0.6
+  - prefab:
+      m_AssetGUID: 5faaf8743833ad846bd75ed199665dac
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.28
+    weight: 1.5
+  - prefab:
+      m_AssetGUID: 90d2a52fe5f773f419dba13697aa86b5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.5600001
+    weight: 0.3
+  borderDepth: 4
+  decor:
+  - prefab:
+      m_AssetGUID: e146063ddd269694fa64d506e735aab2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.3
+    count: 28
+  - prefab:
+      m_AssetGUID: 2d3d1843c17b9d9469d496f8f5e57b9f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.3
+    count: 20
+  - prefab:
+      m_AssetGUID: 0c50a5dd92a713f48bd83baa903bd69b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.6
+    count: 14
+  - prefab:
+      m_AssetGUID: ccb25c72b3a947f4aa0561c6060eb298
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    count: 10
+  - prefab:
+      m_AssetGUID: fc68ee0a7e3a20b4694964bc748d90e4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.6
+    count: 12
+  decorNearClusterChance: 0.5
+  scatterNearClusterChance: 0.6
+  scatterNearClusterRadius: 14

@@ -4,6 +4,7 @@ using CodeBase.Enemy;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.StaticData.Enemy;
 using Pathfinding;
+using CodeBase.Logic.Arena;
 using UnityEngine;
 
 namespace CodeBase.Logic
@@ -19,6 +20,8 @@ namespace CodeBase.Logic
         [SerializeField] private float offscreenMargin = 3f;
         [Tooltip("Keep spawns this far inside the arena bounds.")]
         [SerializeField] private float boundsInset = 1f;
+        [Tooltip("Elliptical arenas: how far inside the ellipse spawns stay (border wall depth + a margin).")]
+        [SerializeField] private float ellipseWallInset = 6f;
 
         private IGameFactory _gameFactory;
         private List<GameObject> _spawnedEnemies = new List<GameObject>();
@@ -26,6 +29,7 @@ namespace CodeBase.Logic
 
         private bool _spawnOffscreen;
         private Rect _arenaBounds;
+        private ArenaShape _arenaShape;
         private Camera _camera;
 
         public void Construct(IGameFactory gameFactory, List<Vector2> spawnPositions, Transform playerTransform)
@@ -39,10 +43,11 @@ namespace CodeBase.Logic
         /// Spawns enemies on a ring just outside the camera view around the player (clamped to the arena)
         /// instead of the fixed spawn points.
         /// </summary>
-        public void SpawnOffscreen(Rect arenaBounds, Camera viewCamera)
+        public void SpawnOffscreen(Rect arenaBounds, Camera viewCamera, ArenaShape arenaShape = ArenaShape.Rectangle)
         {
             _spawnOffscreen = true;
             _arenaBounds = arenaBounds;
+            _arenaShape = arenaShape;
             _camera = viewCamera;
         }
 
@@ -166,9 +171,9 @@ namespace CodeBase.Logic
             if (!_spawnOffscreen)
                 return position;
 
-            var clamped = new Vector2(
-                Mathf.Clamp(position.x, _arenaBounds.xMin + boundsInset, _arenaBounds.xMax - boundsInset),
-                Mathf.Clamp(position.y, _arenaBounds.yMin + boundsInset, _arenaBounds.yMax - boundsInset));
+            // An elliptical arena has its wall inside the bounds: keep spawns inside the wall, not in the filled corners.
+            float inset = _arenaShape == ArenaShape.Ellipse ? ellipseWallInset : boundsInset;
+            Vector2 clamped = _arenaShape.Clamp(_arenaBounds, position, inset);
 
             if (AstarPath.active == null)
                 return clamped;

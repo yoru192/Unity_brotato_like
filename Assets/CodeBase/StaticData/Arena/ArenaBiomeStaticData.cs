@@ -5,12 +5,15 @@ namespace CodeBase.StaticData.Arena
 {
     /// <summary>
     /// Look of an arena: which props dress it (obstacles, border wall, decor), how the ground layers
-    /// are tinted and the colour of the ambient light. The layout prefab stays the same; the biome is
+    /// are tinted, the colour of the ambient light and optionally its own layout prefab. The biome is
     /// picked per map node by <see cref="ArenaBiomeLibrary"/>.
     /// </summary>
     [CreateAssetMenu(fileName = "ArenaBiome", menuName = "StaticData/Arena/Biome")]
     public class ArenaBiomeStaticData : ScriptableObject
     {
+        [Tooltip("Addressable arena layout prefab; empty = the default arena (AssetsAddress.DefaultArenaPath).")]
+        public string layoutAddress;
+
         public ArenaDressingStaticData dressing;
 
         [Tooltip("Multiplied into each ground layer of the layout's ArenaGround, bottom to top (white = unchanged). Missing entries keep the prefab colour.")]

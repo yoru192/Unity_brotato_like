@@ -111,13 +111,13 @@ namespace CodeBase.Infrastructure.Factory
                 return;
 
             List<ObstaclePlacement> obstacles =
-                ArenaDressingGenerator.Generate(dressing, arena.Bounds, arena.HeroPosition, seed);
-            List<ObstaclePlacement> border = ArenaDressingGenerator.GenerateBorder(dressing, arena.Bounds, seed);
+                ArenaDressingGenerator.Generate(dressing, arena.Bounds, arena.HeroPosition, seed, arena.Shape);
+            List<ObstaclePlacement> border = ArenaDressingGenerator.GenerateBorder(dressing, arena.Bounds, seed, arena.Shape);
             // Decor must stay off the border wall too.
             var solid = new List<ObstaclePlacement>(obstacles);
             solid.AddRange(border);
             List<ObstaclePlacement> decor =
-                ArenaDressingGenerator.GenerateDecor(dressing, arena.Bounds, arena.HeroPosition, seed, solid);
+                ArenaDressingGenerator.GenerateDecor(dressing, arena.Bounds, arena.HeroPosition, seed, solid, arena.Shape);
 
             var obstacleRefs = new List<AssetReferenceGameObject>(dressing.obstacles.Count);
             foreach (ArenaDressingStaticData.ObstacleEntry entry in dressing.obstacles)
