@@ -20,7 +20,7 @@ Done on 2026-11-17: canvas scaling (Menu, LoadoutSelect, Win, GameOver → Scale
 | Campfire | `Resources_moved/UI/CampfireScreen.prefab` | `CampfireScreen` | 1920×1080, match 0.5 |
 | Win / Game Over | `Resources_moved/UI/WinScreen.prefab`, `GameOverScreen.prefab` | `WinUI`, `GameOverUI` | 1920×1080, match 0.5 |
 
-All screen canvases are Scale With Screen Size now (match 0 vs 0.5 only differs on non-16:9 aspect ratios). The `Main` scene canvas and enemy health-bar canvases are world-space; `Curtain` is a full-screen fade and stays Constant Pixel Size.
+All screen canvases are Scale With Screen Size now (match 0 vs 0.5 only differs on non-16:9 aspect ratios). Enemy health-bar canvases are world-space; `Curtain` is a full-screen fade and stays Constant Pixel Size.
 
 UI kit: `Assets/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/` (sprites under `Sprites/Component/`, font `Fonts/Alata-Regular SDF.asset`). Third-party — use its assets, do not edit them.
 

@@ -41,7 +41,7 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 
 ### Current state (2026-11-24)
 
-Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`; set it to `"Main"` to compare with the old baked map, which still works through its `LevelStaticData`).
+Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`). The old baked `Main` map, its `LevelStaticData` and the Avesta Tilemap Generator plugin were removed on 2026-11-25.
 
 - **Arena:** `Arena_Default` prefab (Addressables) with `ArenaLayout`: 324×180 units, hero start in the centre, invisible `ArenaBounds` walls. Camera ortho 20 (~71×40 units visible), clamped to the bounds by `CameraFollow.SetBounds`.
 - **Ground:** `ArenaGround` stretches two tiled sprites at load: grass detail (`Art/Arena/Ground/ground_forest.png`, 8-unit tile) and semi-transparent dirt patches (`ground_patches.png`, 56-unit tile, different period so the repetition is hard to see).
@@ -84,7 +84,7 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`; set it 
 3. ~~Biomes~~ (done 2026-11-25: forest / swamp / hive by map row). Still possible: a layout pool instead of the single `AssetsAddress.DefaultArenaPath`; own ground textures per biome (now the forest textures are only tinted); more decor variety; a playtest of the swamp and hive density at normal zoom.
 4. ~~Brood Queen arena~~ (done 2026-11-25, see "Boss arena" above). Still possible: a hand-made centre piece (a big hive / egg altar), spores floating near the wall, a darker vignette for the boss fight; recheck the fight there by hand (larvae pathing, egg circles near the wall).
 5. ~~Small touches~~ (done 2026-11-25): ambient particles, death stains, edge fog — see "Ambience" above. Still possible: moving fog, fireflies that light the ground (Light2D), stains tinted per enemy type.
-6. Later: remove `Main` and the Avesta sample tiles once nothing uses them.
+6. ~~Remove `Main` and the Avesta tiles~~ (done 2026-11-25: scene, `LevelStaticData`, the legacy branch in `LoadLevelState` and the whole `Plugins/BerserkPixel` plugin).
 
 ### Art pipeline (how the current art was made)
 

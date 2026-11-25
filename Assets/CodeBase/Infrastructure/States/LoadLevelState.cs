@@ -20,7 +20,6 @@ using CodeBase.UI;
 using CodeBase.UI.Elements;
 using CodeBase.Weapon;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace CodeBase.Infrastructure.States
 {
@@ -76,18 +75,7 @@ namespace CodeBase.Infrastructure.States
             HeroTypeId heroType = _persistentProgressService.Progress.worldData.selectedHero;
             CameraFollow cameraFollow = Camera.main.GetComponent<CameraFollow>();
 
-            // Legacy scenes (Main) have the map baked in and a LevelStaticData keyed by scene name;
-            // every other combat scene builds its battlefield from an arena layout prefab.
-            LevelStaticData levelData = LevelStaticData();
-            if (levelData != null)
-            {
-                GameObject legacyPlayer = await InitPlayer(levelData.initialHeroPosition, heroType);
-                await _gameFactory.CreateSpawner(levelData.spawnersPosition);
-                await _gameFactory.CreateHud();
-                cameraFollow.Follow(legacyPlayer);
-                return;
-            }
-
+            // The combat scene builds its battlefield from an arena layout prefab chosen by the biome.
             ArenaBiomeStaticData biome = ArenaBiome();
             string layout = biome != null && !string.IsNullOrEmpty(biome.layoutAddress)
                 ? biome.layoutAddress
@@ -138,12 +126,5 @@ namespace CodeBase.Infrastructure.States
             return player;
         }
 
-        
-        private LevelStaticData LevelStaticData()
-        {
-            string sceneKey = SceneManager.GetActiveScene().name;
-            LevelStaticData levelData = _staticData.ForLevel(sceneKey);
-            return levelData;
-        }
     }
 }

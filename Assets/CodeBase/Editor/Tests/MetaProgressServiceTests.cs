@@ -78,7 +78,7 @@ namespace CodeBase.Editor.Tests
             _hero.maxHealth = 100f;
             _hero.moveSpeed = 7f;
 
-            _persistentProgress = new PersistentProgressService { Progress = new PlayerProgress("Main") };
+            _persistentProgress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
             _perkService = new PerkService(_persistentProgress);
         }
 

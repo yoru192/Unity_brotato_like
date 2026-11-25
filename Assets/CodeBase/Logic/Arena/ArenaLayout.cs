@@ -7,8 +7,7 @@ namespace CodeBase.Logic.Arena
 {
     /// <summary>
     /// Root of an arena layout prefab: playable bounds and hero start. Instantiated by the factory
-    /// into the Arena scene; LoadLevelState reads the level data from it instead of a per-scene
-    /// LevelStaticData. Enemies spawn just off-screen around the hero (EnemySpawner), so the
+    /// into the Arena scene; LoadLevelState reads the level data (bounds, hero start) from it. Enemies spawn just off-screen around the hero (EnemySpawner), so the
     /// layout has no fixed spawn points.
     /// </summary>
     public class ArenaLayout : MonoBehaviour

@@ -11,7 +11,6 @@ namespace CodeBase.StaticData
 {
     public class StaticDataService : IStaticDataService
     {
-        private Dictionary<string, LevelStaticData> _levels;
         private Dictionary<WeaponTypeId, WeaponStaticData> _weapons;
         private Dictionary<EnemyTypeId, EnemyStaticData> _enemies;
         private Dictionary<EnemyTypeId, BossStaticData> _bosses;
@@ -32,8 +31,6 @@ namespace CodeBase.StaticData
 
         public void Load()
         {
-            _levels = Resources.LoadAll<LevelStaticData>("StaticData/Levels")
-                .ToDictionary(x => x.levelKey,  x => x);
             _weapons = Resources.LoadAll<WeaponStaticData>("StaticData/Weapons")
                 .ToDictionary(x => x.weaponTypeId,  x => x);
             _enemies = Resources.LoadAll<EnemyStaticData>("StaticData/Enemy")
@@ -71,10 +68,6 @@ namespace CodeBase.StaticData
                 ? staticData
                 : null;
         
-        public LevelStaticData ForLevel(string sceneKey) =>
-            _levels.TryGetValue(sceneKey, out LevelStaticData staticData)
-                ? staticData
-                : null;
         public WeaponStaticData ForWeapon(WeaponTypeId weaponId) =>
             _weapons.TryGetValue(weaponId, out WeaponStaticData staticData)
                 ? staticData

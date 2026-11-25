@@ -40,8 +40,7 @@ namespace CodeBase.Infrastructure.States
             _progressService.Progress = NewProgress();
         }
         
-        // Combat scene for map nodes: "Arena" builds the battlefield from an arena layout prefab;
-        // "Main" is the old baked map, kept for comparison.
+        // Combat scene for map nodes: builds the battlefield from an arena layout prefab.
         private const string CombatScene = "Arena";
 
         private PlayerProgress NewProgress()
