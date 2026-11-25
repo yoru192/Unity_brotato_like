@@ -33,13 +33,15 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 
 ## Battlefield
 
-### Session handoff (2026-11-24)
+### Session handoff (2026-11-25)
 
-- **Branch `feat/arena-layout`, not merged into `main`.** The first 5 commits were pushed for PR #2 (its description shows the 324×180 state); the last 6 commits (seeded dressing, clusters, Gemini art, Y-sort, border, lighting) are **local only**. The user asked not to use the PR workflow for routine work: commit locally, push or merge only when asked.
-- **Not verified by hand yet:** a full run through the map (Menu → Loadout → Map → node → arena → win/lose) was only tested by entering `LoadLevelState("Arena")` via MCP. Play a run before merging.
-- `ProjectSettings/Packages/com.unity.probuilder/Settings.json` has an unrelated local change from before the session: not ours, leave it.
+- **Branch `feat/arena-layout`, not merged into `main`, nothing pushed since PR #2** (PR #2 shows the old 324×180 state). Everything from `f6ba0cd8` on is local only. Done on 2026-11-25 (local commits): varied border + rock/stump variants (`f4677faf`), biomes forest/swamp/hive (`8d01e914`), clean re-cut sprites via localbg (`0c6bc37a`), green-background art rule (`a6e36257`), oval boss arena (`23c07582`), ambience — particles, edge fog, death stains (`46c30cc5`), removal of `Main` + Avesta (`9842c8b2`). The user does not want the PR workflow for routine work: commit locally, push/merge only when asked.
+- **Still not verified by hand: a full run through the map** (Menu → Loadout → Map → combat/shop/campfire nodes → boss → win/lose). Everything was only checked by entering `LoadLevelState("Arena")` via MCP with a fake selected node. Open questions for that run: swamp/hive/boss-lair obstacle density at normal zoom, leaves/fireflies/stain sizes (stains were enlarged after the last look), edge fog in forest and hive, the boss fight in the lair (larvae pathing near the wall, egg circles near the wall).
+- **Automated map-flow smoke test was started and abandoned:** the plan was to click `LoadoutSelectUI.OnStartGameClicked` / `MapView.OnNodeClicked` via reflection and raise `WaveController.OnRunCompleted` to finish each node, checking scene, `timeScale` and the console after every transition. It stalled because the Editor barely ticks frames when it is not the foreground window and Windows started blocking `SetForegroundWindow`. Next time: ask the user to set `Edit > Preferences > General > Interaction Mode = No Throttling` and/or keep Unity in front, then run it (helper idea: a PowerShell `SetForegroundWindow` loop; see "MCP play-testing gotchas").
+- **Uncommitted local changes that are not ours** (leave them, mention to the user): `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (from before 2026-11-24), `Assets/Art/Arena/Decor/decor_a_5.png.meta` (filterMode 1 → 0), and Unity re-serializations from Play Mode: `Assets/Resources/UI/UpgradeButton.prefab`, `ProjectSettings/QualitySettings.asset` (vSyncCount), `ProjectSettings/TimeManager.asset` (new format). The user was told to revert them with `git checkout --` if not needed (an auto-mode classifier blocked doing it automatically).
+- **Ideas offered as the next work** (none started): own ground textures for swamp/hive (now tinted forest grass — most visible in the hive), a pool of arena layouts instead of the single `Arena_Default`, a hand-made centre piece for the boss lair (big hive / egg altar), boss tuning from "To check / tune", regenerate the pale mushrooms / glowing spore pods (dropped because localbg erased them) and the mangrove roots (flat top) on a green background.
 
-### Current state (2026-11-24)
+### Current state (2026-11-25)
 
 Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`). The old baked `Main` map, its `LevelStaticData` and the Avesta Tilemap Generator plugin were removed on 2026-11-25.
 
