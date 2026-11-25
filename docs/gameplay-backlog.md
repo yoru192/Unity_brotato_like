@@ -47,7 +47,7 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`; set it 
 - **Ground:** `ArenaGround` stretches two tiled sprites at load: grass detail (`Art/Arena/Ground/ground_forest.png`, 8-unit tile) and semi-transparent dirt patches (`ground_patches.png`, 56-unit tile, different period so the repetition is hard to see).
 - **Dressing** (`ArenaDressingGenerator`, config `Resources/StaticData/Arena/ArenaDressing_Default.asset`; seed = map seed + current node, so the same node always gives the same arena; random outside the map flow):
   - ~20 rock **formations / ridges** (overlapping rocks grown from a centre) with clearings between, plus loose scatter (stumps and logs are scatter only);
-  - a solid **border wall** of rocks along the edge (`borderDepth` 4);
+  - a solid **border wall** along the edge (`borderDepth` 4): rocks mixed with bramble, hedges, pines, roots, dead trees and fallen trunks;
   - walk-through **decor** (bushes, grass, mushrooms, bones, flowers) that never overlaps obstacles.
   - Spacing rule: two obstacles either overlap (same formation only) or keep `minPassage` (4) edge to edge; inner obstacles stay `edgeInset` (8 = borderDepth + minPassage) from the edge. Covered by `ArenaDressingGeneratorTests` (27 EditMode tests pass in total).
   - ~930 props per arena, 60 FPS in the Editor.
@@ -55,7 +55,7 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`; set it 
 - **Navigation:** `ArenaLayout.Build` fits the A* grid graph to the arena (324×180 nodes) and scans after the obstacles are placed; obstacle colliders are on `Walls`.
 - **Sorting:** hero, enemies and obstacle props share `SortingGroup` order 100 and are Y-sorted by the Renderer2D custom axis. Below them: ground −10/−9, decor −5, orbs/projectiles/telegraphs around 0.
 - **Look:** cool `Global Light 2D` (0.75) in the scene, warm point `HeroLight` on the player prefab (radius 11, intensity 0.55), vignette 0.38 in `Settings/ArenaVolumeProfile` via a Global Volume, camera post-processing on. Characters use unlit `Sprites-Default`, so the lights only shade the ground, props, orbs and projectiles; characters stay bright on purpose.
-- **Art:** generated in Gemini (see "Art pipeline"), prefabs in `Resources_moved/Arena/Props` (Addressables `Arena_*`).
+- **Art:** generated in Gemini (see "Art pipeline"), prefabs in `Resources_moved/Arena/Props` (Addressables `Arena_*`). Second batch (2026-11-25): border pieces in `Art/Arena/Border` (`Border_Bramble`, `Border_Hedge`, `Border_Pines`, `Border_Roots`, `Tree_Dead`, `Log_Fallen`) and rock/stump variants `rocks_b_*` (`Rock_Tall`, `Rock_Flat`, `Rock_Stack`, `Stump_Broken`, `Stump_Mushroom`); obstacle footprints are circles for all of them.
 
 ### Decisions
 
@@ -75,7 +75,7 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`; set it 
 ### Next steps (suggested order)
 
 1. **Play a full run by hand** and tune: obstacle density, decor counts, light intensity, vignette, `offscreenMargin`.
-2. **More prop variety** via Gemini: second variants of rocks and stumps; varied **border wall** pieces (bushes, roots, dead trees), since the wall is a uniform row of similar boulders now.
+2. ~~More prop variety~~ (done 2026-11-25: varied border wall, second rock/stump variants). Still possible: decor variants (second bush/grass sheet).
 3. **Biomes:** 2–3 dressing configs + ground sets (forest → swamp → hive) chosen by map row / node type; a layout pool instead of the single `AssetsAddress.DefaultArenaPath`.
 4. **Brood Queen arena:** organic hive floor, egg clutches on the edge, slime, spores; boss nodes always get it.
 5. **Small touches:** ambient particles (leaves, spores, fireflies), fading death stains, light fog at the edges.

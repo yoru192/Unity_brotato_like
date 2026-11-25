@@ -25,13 +25,28 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 06c39e1cf9fe5dd4ea9ed8790db6eee4
+    m_Address: Arena_Rock_Flat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0977b6ff0b2660f479596e1ec2896e88
     m_Address: XpOrbMedium
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10268e1ed7c43244d904ec7557101ef9
+    m_Address: Arena_Stump_Broken
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 12c3b0b361e85a24d9323f32d5edae66
     m_Address: WinScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 19290b59d65f79745b796ac00ae2f96b
+    m_Address: Arena_Tree_Dead
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -42,6 +57,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 21b16d7d01bab7c4e917c601b95536e0
     m_Address: XpOrbSmall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24ca15f817fc9f446b29d3242037bcd9
+    m_Address: Arena_Stump_Mushroom
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -60,6 +80,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38cfa5876ceef4c4088400cbab3a1fc4
+    m_Address: Arena_Border_Hedge
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3b2815c86381c0a41b5603f00be24c7f
     m_Address: PauseScreen
     m_ReadOnly: 0
@@ -67,6 +92,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 49d54827c5f9c1b4c9f275be7fc85323
     m_Address: RangedWeapon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50ad62b09b3b85d4d9914347e6cd4df7
+    m_Address: Arena_Border_Bramble
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -80,6 +110,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 605d5cc3a4a422e4ca2fddf99268d82c
+    m_Address: Arena_Rock_Tall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 660e5a5a26562514ebd69bbac6b13086
     m_Address: XpOrbLarge
     m_ReadOnly: 0
@@ -90,6 +125,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72069f20982562643bace61dcafe6d2b
+    m_Address: Arena_Border_Roots
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7b974d260062c294d8986f894cc1d31d
     m_Address: Arena_Rock_Boulder
     m_ReadOnly: 0
@@ -97,6 +137,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 877efcf27d4544e4bac9003d00517123
     m_Address: UpgradeScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 889e4e022233f1143bfde7db2751f52a
+    m_Address: Arena_Rock_Stack
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -117,6 +162,16 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9296682d07c9b414c99e2a995faa9d1d
     m_Address: Ranger
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 952471104ef7e834d857180a2012eb0f
+    m_Address: Arena_Log_Fallen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97195134edbd90f4684ddda0b070c4f1
+    m_Address: Arena_Border_Pines
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

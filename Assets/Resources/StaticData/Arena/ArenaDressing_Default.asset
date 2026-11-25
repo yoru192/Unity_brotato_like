@@ -48,7 +48,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     radius: 1.2
     clusterWeight: 1.5
-    scatterCount: 30
+    scatterCount: 18
   - prefab:
       m_AssetGUID: d60260bf88108f242b8d22d83f9c3929
       m_SubObjectName: 
@@ -57,7 +57,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     radius: 1.8
     clusterWeight: 0
-    scatterCount: 10
+    scatterCount: 6
   - prefab:
       m_AssetGUID: 8cefaa539b49a864e92b34ead6f32649
       m_SubObjectName: 
@@ -66,7 +66,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     radius: 1.1
     clusterWeight: 0
-    scatterCount: 14
+    scatterCount: 8
   - prefab:
       m_AssetGUID: f7e20ac861190cc448a32a5ea665f61d
       m_SubObjectName: 
@@ -75,7 +75,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     radius: 2.6
     clusterWeight: 0
-    scatterCount: 8
+    scatterCount: 5
   - prefab:
       m_AssetGUID: 215c4a8b9049b91478b34b960ac8ce13
       m_SubObjectName: 
@@ -85,6 +85,69 @@ MonoBehaviour:
     radius: 1.5
     clusterWeight: 0
     scatterCount: 10
+  - prefab:
+      m_AssetGUID: 605d5cc3a4a422e4ca2fddf99268d82c
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.4
+    clusterWeight: 1.5
+    scatterCount: 6
+  - prefab:
+      m_AssetGUID: 06c39e1cf9fe5dd4ea9ed8790db6eee4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.1
+    clusterWeight: 0.7
+    scatterCount: 3
+  - prefab:
+      m_AssetGUID: 889e4e022233f1143bfde7db2751f52a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.5
+    clusterWeight: 1
+    scatterCount: 10
+  - prefab:
+      m_AssetGUID: 10268e1ed7c43244d904ec7557101ef9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.1
+    clusterWeight: 0
+    scatterCount: 6
+  - prefab:
+      m_AssetGUID: 24ca15f817fc9f446b29d3242037bcd9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.4
+    clusterWeight: 0
+    scatterCount: 6
+  - prefab:
+      m_AssetGUID: 952471104ef7e834d857180a2012eb0f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.9
+    clusterWeight: 0
+    scatterCount: 4
+  - prefab:
+      m_AssetGUID: 19290b59d65f79745b796ac00ae2f96b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    clusterWeight: 0
+    scatterCount: 6
   minPassage: 4
   heroClearRadius: 12
   edgeInset: 8
@@ -102,7 +165,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 3.5
-    weight: 1.2
+    weight: 0.6
   - prefab:
       m_AssetGUID: 7b974d260062c294d8986f894cc1d31d
       m_SubObjectName: 
@@ -110,7 +173,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 2
-    weight: 2
+    weight: 1
   - prefab:
       m_AssetGUID: 29dc680e7d70d23468f679d2f274a656
       m_SubObjectName: 
@@ -118,7 +181,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 1.2
-    weight: 0.8
+    weight: 0.4
   - prefab:
       m_AssetGUID: d60260bf88108f242b8d22d83f9c3929
       m_SubObjectName: 
@@ -126,7 +189,55 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     radius: 1.8
-    weight: 0.4
+    weight: 0.2
+  - prefab:
+      m_AssetGUID: 50ad62b09b3b85d4d9914347e6cd4df7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.6
+    weight: 1.5
+  - prefab:
+      m_AssetGUID: 38cfa5876ceef4c4088400cbab3a1fc4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.8
+    weight: 1.5
+  - prefab:
+      m_AssetGUID: 97195134edbd90f4684ddda0b070c4f1
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.8
+    weight: 1.5
+  - prefab:
+      m_AssetGUID: 72069f20982562643bace61dcafe6d2b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.4
+    weight: 0.8
+  - prefab:
+      m_AssetGUID: 19290b59d65f79745b796ac00ae2f96b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2
+    weight: 0.8
+  - prefab:
+      m_AssetGUID: 952471104ef7e834d857180a2012eb0f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.9
+    weight: 0.5
   borderDepth: 4
   decor:
   - prefab:
