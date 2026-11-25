@@ -161,14 +161,6 @@ MonoBehaviour:
     radius: 1.2
     count: 30
   - prefab:
-      m_AssetGUID: 701e3f22a301c5f46960dd6c756dfc4c
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    radius: 0.7
-    count: 40
-  - prefab:
       m_AssetGUID: fc68ee0a7e3a20b4694964bc748d90e4
       m_SubObjectName: 
       m_SubObjectType: 

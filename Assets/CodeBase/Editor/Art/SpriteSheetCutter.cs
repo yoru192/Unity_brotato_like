@@ -12,15 +12,30 @@ namespace CodeBase.Editor.Art
     /// </summary>
     public static class SpriteSheetCutter
     {
-        private const int HardWhite = 45;        // whiteness distance treated as background
-        private const int SoftWhite = 140;       // fringe fades out up to this distance
+        // Distances from white (largest channel distance, 0..255).
+        private const int PureWhite = 12;        // JPEG-noisy pure white: what a background gap is made of
+        private const int LightWhite = 40;       // light enough to belong to a background region (halos, gradients)
+        private const int EdgeWhite = 200;       // edge pixels lighter than this (outlines are ~220+) are part white: faded and un-blended
+        private const int EdgeBand = 2;          // how many pixels into the object the edge fade reaches
+        private const byte TransparentAlpha = 20; // in an already transparent sheet, pixels below this count as background
+        // An enclosed light region is background when it has this many pure-white pixels (highlights are smaller).
+        private const int MinHoleSeedPixels = 40;
+        private const float MinHoleSeedShare = 0.00004f;
+        private const float MinHolePureShare = 0.6f;
+        // Smaller enclosed gaps count only when ringed by dark outline pixels.
+        private const int MinSmallGapSeeds = 3;
+        private const float MinSmallGapPureShare = 0.3f;
+        private const int MaxSmallGapPixels = 600;
+        private const int GapRingWidth = 3;
+        private const float DarkLuminance = 95f;
+        private const float MinGapDarkShare = 0.25f;
         private const float MinObjectShare = 0.004f;
         private const int Padding = 6;
 
         [MenuItem("Tools/Art/Cut Sprite Sheet (white background)...")]
         private static void CutFromMenu()
         {
-            string source = EditorUtility.OpenFilePanel("Sprite sheet on white background", "", "png,jpg,jpeg,jfif");
+            string source = EditorUtility.OpenFilePanel("Sprite sheet (white or already transparent background)", "", "png,jpg,jpeg,jfif");
             if (string.IsNullOrEmpty(source))
                 return;
 
@@ -33,15 +48,25 @@ namespace CodeBase.Editor.Art
             Debug.Log($"SpriteSheetCutter: {files.Count} sprites saved to {outDir}");
         }
 
+        /// <param name="sourcePath">A sheet on a white background, or a PNG whose background was already removed
+        /// (e.g. by localbg.app, which handles gaps between leaves and soft edges better): then its alpha is used
+        /// as is and only the splitting into objects is done.</param>
         /// <param name="removeLightInside">Also clears near-white pixels inside objects (gaps between leaves
         /// that the border flood fill can't reach). Only for objects that have no white of their own.</param>
         public static List<string> Cut(string sourcePath, string outDir, string prefix, bool removeLightInside)
         {
-            Color32[] pixels = LoadRgba(sourcePath, out int width, out int height);
+            Color32[] pixels = LoadRgba(sourcePath, out int width, out int height, out bool hasTransparency);
 
-            RemoveBackground(pixels, width, height);
-            if (removeLightInside)
-                RemoveLightInside(pixels);
+            if (hasTransparency)
+            {
+                CleanTransparentSheet(pixels, width, height);
+            }
+            else
+            {
+                RemoveBackground(pixels, width, height);
+                if (removeLightInside)
+                    RemoveLightInside(pixels);
+            }
 
             List<int[]> objects = FindObjects(pixels, width, height);
             Directory.CreateDirectory(outDir);
@@ -59,49 +84,47 @@ namespace CodeBase.Editor.Art
         }
 
         // LoadImage switches the texture to RGB24 for JPEGs, so copy into an RGBA buffer explicitly.
-        private static Color32[] LoadRgba(string path, out int width, out int height)
+        private static Color32[] LoadRgba(string path, out int width, out int height, out bool hasTransparency)
         {
             var source = new Texture2D(2, 2);
             source.LoadImage(File.ReadAllBytes(path));
             width = source.width;
             height = source.height;
+            bool alphaFormat = source.format == TextureFormat.RGBA32 || source.format == TextureFormat.ARGB32;
             Color32[] pixels = source.GetPixels32();
             Object.DestroyImmediate(source);
+
+            hasTransparency = false;
             for (int i = 0; i < pixels.Length; i++)
-                pixels[i].a = 255;
+            {
+                if (!alphaFormat)
+                    pixels[i].a = 255;
+                else if (pixels[i].a < 255)
+                    hasTransparency = true;
+            }
             return pixels;
         }
 
-        private static int Whiteness(Color32 c) => (255 - c.r) + (255 - c.g) + (255 - c.b);
+        /// <summary>How far a pixel is from pure white: the largest channel distance (0 = white, 255 = has a black channel).</summary>
+        private static int DistanceFromWhite(Color32 c) => 255 - Mathf.Min(c.r, Mathf.Min(c.g, c.b));
 
-        private static void RemoveBackground(Color32[] pixels, int width, int height)
+        /// <summary>
+        /// Clears the white background, including white gaps enclosed by the object (between stems, bones,
+        /// branches) and soft light halos, then fades the edge and removes the white mixed into edge pixels.
+        /// <para>Light pixels are grouped into connected regions; a region is background if it touches the
+        /// image border, or if it is enclosed but big and almost all near-pure white. The style's dark outlines
+        /// separate regions, so light parts of objects (bones, eggs, pale caps) stay: they are shaded, and their
+        /// pure white is only highlights.</para>
+        /// </summary>
+        public static void RemoveBackground(Color32[] pixels, int width, int height)
         {
-            var background = new bool[pixels.Length];
-            var queue = new Queue<int>();
-            for (int x = 0; x < width; x++)
-            {
-                queue.Enqueue(x);
-                queue.Enqueue((height - 1) * width + x);
-            }
-            for (int y = 0; y < height; y++)
-            {
-                queue.Enqueue(y * width);
-                queue.Enqueue(y * width + width - 1);
-            }
+            var distance = new int[pixels.Length];
+            for (int i = 0; i < pixels.Length; i++)
+                distance[i] = DistanceFromWhite(pixels[i]);
 
-            while (queue.Count > 0)
-            {
-                int i = queue.Dequeue();
-                if (background[i] || Whiteness(pixels[i]) > HardWhite)
-                    continue;
-                background[i] = true;
-                int x = i % width, y = i / width;
-                if (x > 0) queue.Enqueue(i - 1);
-                if (x < width - 1) queue.Enqueue(i + 1);
-                if (y > 0) queue.Enqueue(i - width);
-                if (y < height - 1) queue.Enqueue(i + width);
-            }
+            bool[] background = FindBackground(distance, pixels, width, height);
 
+            int[] stepsToBackground = StepsToBackground(background, width, height, EdgeBand);
             for (int i = 0; i < pixels.Length; i++)
             {
                 if (background[i])
@@ -110,13 +133,186 @@ namespace CodeBase.Editor.Art
                     continue;
                 }
 
-                int x = i % width, y = i / width;
-                bool edge = (x > 0 && background[i - 1]) || (x < width - 1 && background[i + 1])
-                    || (y > 0 && background[i - width]) || (y < height - 1 && background[i + width]);
-                int whiteness = Whiteness(pixels[i]);
-                if (edge && whiteness < SoftWhite)
-                    pixels[i].a = (byte)Mathf.Clamp(255f * (whiteness - HardWhite) / (SoftWhite - HardWhite), 0f, 255f);
+                if (stepsToBackground[i] > EdgeBand || distance[i] >= EdgeWhite)
+                    continue;
+
+                // The pixel is a mix of the object colour and white: alpha from how far it is from white,
+                // colour un-blended from white so no light rim is left on dark ground.
+                float alpha = Mathf.Clamp01((float)distance[i] / EdgeWhite);
+                Color32 c = pixels[i];
+                pixels[i] = new Color32(Unblend(c.r, alpha), Unblend(c.g, alpha), Unblend(c.b, alpha),
+                    (byte)Mathf.RoundToInt(alpha * 255f));
             }
+        }
+
+        /// <summary>
+        /// Cleans a sheet whose background was already removed by an AI remover (localbg.app). The remover
+        /// handles soft halos and JPEG noise well, but keeps the white-mixed colour in soft edge pixels (a light
+        /// rim on dark ground) and misses small white gaps inside objects (between reeds, thorns). So the sheet
+        /// is laid back onto pure white and run through <see cref="RemoveBackground"/>, which un-blends the
+        /// rim and finds enclosed gaps; the result keeps the lower of the two alphas.
+        /// </summary>
+        public static void CleanTransparentSheet(Color32[] pixels, int width, int height)
+        {
+            var removerAlpha = new byte[pixels.Length];
+            var overWhite = new Color32[pixels.Length];
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                Color32 c = pixels[i];
+                removerAlpha[i] = c.a;
+                float a = c.a / 255f;
+                overWhite[i] = new Color32(OverWhite(c.r, a), OverWhite(c.g, a), OverWhite(c.b, a), 255);
+                pixels[i] = overWhite[i];
+            }
+
+            RemoveBackground(pixels, width, height);
+
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                byte alpha = removerAlpha[i];
+                if (alpha >= pixels[i].a)
+                    continue;
+                if (alpha < TransparentAlpha)
+                {
+                    pixels[i] = new Color32(0, 0, 0, 0);
+                    continue;
+                }
+
+                // The remover's alpha is the lower one: un-blend the white with it instead.
+                Color32 c = overWhite[i];
+                float a = alpha / 255f;
+                pixels[i] = new Color32(Unblend(c.r, a), Unblend(c.g, a), Unblend(c.b, a), alpha);
+            }
+        }
+
+        private static byte OverWhite(byte value, float alpha) =>
+            (byte)Mathf.RoundToInt(value * alpha + 255f * (1f - alpha));
+
+        private static byte Unblend(byte value, float alpha) =>
+            (byte)Mathf.Clamp(Mathf.RoundToInt(255f - (255f - value) / Mathf.Max(alpha, 0.01f)), 0, 255);
+
+        private static bool[] FindBackground(int[] distance, Color32[] pixels, int width, int height)
+        {
+            var region = new int[distance.Length];
+            var background = new bool[distance.Length];
+            var members = new List<int>();
+            var queue = new Queue<int>();
+            int minHoleSeeds = Mathf.Max(MinHoleSeedPixels, Mathf.RoundToInt(distance.Length * MinHoleSeedShare));
+            int next = 0;
+
+            for (int start = 0; start < distance.Length; start++)
+            {
+                if (region[start] != 0 || distance[start] >= LightWhite)
+                    continue;
+
+                next++;
+                members.Clear();
+                int seeds = 0;
+                bool touchesBorder = false;
+                region[start] = next;
+                queue.Enqueue(start);
+                while (queue.Count > 0)
+                {
+                    int i = queue.Dequeue();
+                    members.Add(i);
+                    if (distance[i] < PureWhite)
+                        seeds++;
+                    int x = i % width, y = i / width;
+                    if (x == 0 || y == 0 || x == width - 1 || y == height - 1)
+                        touchesBorder = true;
+                    Visit(x > 0 ? i - 1 : -1);
+                    Visit(x < width - 1 ? i + 1 : -1);
+                    Visit(y > 0 ? i - width : -1);
+                    Visit(y < height - 1 ? i + width : -1);
+                }
+
+                // An enclosed gap is almost all pure white; a light object (eggshell, bone) is shaded with some white.
+                // Small gaps (between thorns, leaves, reeds) are told from highlights by their surroundings:
+                // a gap sits inside the dark outline, a highlight inside the object's own colour.
+                float pureShare = (float)seeds / members.Count;
+                bool bigGap = seeds >= minHoleSeeds && pureShare >= MinHolePureShare;
+                bool smallGap = !bigGap && members.Count <= MaxSmallGapPixels && seeds >= MinSmallGapSeeds
+                                && pureShare >= MinSmallGapPureShare
+                                && DarkShareAround(members, region, next, pixels, width, height) >= MinGapDarkShare;
+                if (touchesBorder || bigGap || smallGap)
+                    foreach (int i in members)
+                        background[i] = true;
+
+                void Visit(int j)
+                {
+                    if (j >= 0 && region[j] == 0 && distance[j] < LightWhite)
+                    {
+                        region[j] = next;
+                        queue.Enqueue(j);
+                    }
+                }
+            }
+
+            return background;
+        }
+
+        /// <summary>
+        /// Share of dark (outline) pixels in a band <see cref="GapRingWidth"/> pixels wide around a region.
+        /// The band is wider than one pixel because the pixels right next to a gap are the light anti-aliased
+        /// transition; the outline starts a pixel or two further out.
+        /// </summary>
+        private static float DarkShareAround(List<int> members, int[] region, int id, Color32[] pixels, int width, int height)
+        {
+            var visited = new HashSet<int>(members);
+            var frontier = new List<int>(members);
+            var nextFrontier = new List<int>();
+            int dark = 0, total = 0;
+
+            for (int ring = 0; ring < GapRingWidth; ring++)
+            {
+                nextFrontier.Clear();
+                foreach (int i in frontier)
+                {
+                    int x = i % width, y = i / width;
+                    Add(x > 0 ? i - 1 : -1);
+                    Add(x < width - 1 ? i + 1 : -1);
+                    Add(y > 0 ? i - width : -1);
+                    Add(y < height - 1 ? i + width : -1);
+                }
+                frontier.Clear();
+                frontier.AddRange(nextFrontier);
+            }
+
+            return total > 0 ? (float)dark / total : 0f;
+
+            void Add(int j)
+            {
+                if (j < 0 || region[j] == id || !visited.Add(j))
+                    return;
+                nextFrontier.Add(j);
+                Color32 c = pixels[j];
+                total++;
+                if (0.299f * c.r + 0.587f * c.g + 0.114f * c.b < DarkLuminance)
+                    dark++;
+            }
+        }
+
+        /// <summary>4-neighbour steps from every pixel to the nearest background pixel, capped at maxSteps + 1.</summary>
+        private static int[] StepsToBackground(bool[] background, int width, int height, int maxSteps)
+        {
+            var steps = new int[background.Length];
+            for (int i = 0; i < steps.Length; i++)
+                steps[i] = background[i] ? 0 : maxSteps + 1;
+
+            for (int step = 1; step <= maxSteps; step++)
+            {
+                for (int i = 0; i < steps.Length; i++)
+                {
+                    if (steps[i] <= step)
+                        continue;
+                    int x = i % width, y = i / width;
+                    if ((x > 0 && steps[i - 1] == step - 1) || (x < width - 1 && steps[i + 1] == step - 1)
+                        || (y > 0 && steps[i - width] == step - 1) || (y < height - 1 && steps[i + width] == step - 1))
+                        steps[i] = step;
+                }
+            }
+
+            return steps;
         }
 
         private static void RemoveLightInside(Color32[] pixels)

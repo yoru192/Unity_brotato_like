@@ -160,11 +160,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 701e3f22a301c5f46960dd6c756dfc4c
-    m_Address: Arena_Spore_Pods
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 72069f20982562643bace61dcafe6d2b
     m_Address: Arena_Border_Roots
     m_ReadOnly: 0
@@ -312,11 +307,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ea869218c46292d4ba82776cc579acc4
     m_Address: Arena_Grass
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: eb5f26a270d15f341813c5c7b40df2b0
-    m_Address: Arena_Mushrooms_Pale
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
