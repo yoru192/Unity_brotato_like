@@ -1,0 +1,207 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f6a828cadcb66459094aa599597e07, type: 3}
+  m_Name: ArenaDressing_Swamp
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaDressingStaticData
+  obstacles:
+  - prefab:
+      m_AssetGUID: f20411910d345e2448598f403b5661bb
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.625
+    clusterWeight: 1.2
+    scatterCount: 3
+  - prefab:
+      m_AssetGUID: bf7809b6677c24947849f155b4778dcf
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2
+    clusterWeight: 1.5
+    scatterCount: 12
+  - prefab:
+      m_AssetGUID: 008b0cb3ebe01fd45aa6ff27e53e6080
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.76
+    clusterWeight: 0.8
+    scatterCount: 4
+  - prefab:
+      m_AssetGUID: 29dc680e7d70d23468f679d2f274a656
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    clusterWeight: 1
+    scatterCount: 8
+  - prefab:
+      m_AssetGUID: d0148b9b9faa9dd4eb2ec3b79b5875b9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.5600001
+    clusterWeight: 0
+    scatterCount: 12
+  - prefab:
+      m_AssetGUID: f34ea8b66a16cb04991aa9e77bf28c74
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.8700001
+    clusterWeight: 0
+    scatterCount: 6
+  - prefab:
+      m_AssetGUID: beef49caed8a3c0428913783de450e43
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 4.32
+    clusterWeight: 0
+    scatterCount: 8
+  - prefab:
+      m_AssetGUID: 10268e1ed7c43244d904ec7557101ef9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.1
+    clusterWeight: 0
+    scatterCount: 6
+  - prefab:
+      m_AssetGUID: 19290b59d65f79745b796ac00ae2f96b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    clusterWeight: 0
+    scatterCount: 4
+  minPassage: 4
+  heroClearRadius: 12
+  edgeInset: 8
+  attemptsPerObstacle: 30
+  clusterCount: 20
+  clusterMinSpacing: 32
+  clusterMinMembers: 5
+  clusterMaxMembers: 12
+  ridgeChance: 0.5
+  border:
+  - prefab:
+      m_AssetGUID: d0148b9b9faa9dd4eb2ec3b79b5875b9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.4
+    weight: 1.2
+  - prefab:
+      m_AssetGUID: bf7809b6677c24947849f155b4778dcf
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.25
+    weight: 1.5
+  - prefab:
+      m_AssetGUID: 008b0cb3ebe01fd45aa6ff27e53e6080
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.88
+    weight: 1
+  - prefab:
+      m_AssetGUID: 72069f20982562643bace61dcafe6d2b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.4
+    weight: 0.6
+  - prefab:
+      m_AssetGUID: 19290b59d65f79745b796ac00ae2f96b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2
+    weight: 0.6
+  - prefab:
+      m_AssetGUID: f20411910d345e2448598f403b5661bb
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 2.75
+    weight: 0.6
+  borderDepth: 4
+  decor:
+  - prefab:
+      m_AssetGUID: 0a86e5a9e3a5dc147b931bf207c9ca5a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1
+    count: 70
+  - prefab:
+      m_AssetGUID: cd14fa0b82da0824f9225b998da9be0b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.2
+    count: 50
+  - prefab:
+      m_AssetGUID: eb5f26a270d15f341813c5c7b40df2b0
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.8
+    count: 40
+  - prefab:
+      m_AssetGUID: e7162057207eb334fb651b6d06230973
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 1.6
+    count: 30
+  - prefab:
+      m_AssetGUID: 9477411dd614c6442be2cc90c564927e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.9
+    count: 25
+  - prefab:
+      m_AssetGUID: ea869218c46292d4ba82776cc579acc4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    radius: 0.9
+    count: 60
+  decorNearClusterChance: 0.5
+  scatterNearClusterChance: 0.6
+  scatterNearClusterRadius: 14

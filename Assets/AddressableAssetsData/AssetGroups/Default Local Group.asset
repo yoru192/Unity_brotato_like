@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: c0ffe91331d1f8f4c9c3662dd8f52cbd
   m_SerializeEntries:
+  - m_GUID: 008b0cb3ebe01fd45aa6ff27e53e6080
+    m_Address: Arena_Swamp_Roots
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 01a6de41ccc2a42439019ed60a1f4f02
     m_Address: Arena_Default
     m_ReadOnly: 0
@@ -35,6 +40,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a86e5a9e3a5dc147b931bf207c9ca5a
+    m_Address: Arena_Reed_Tuft
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c50a5dd92a713f48bd83baa903bd69b
+    m_Address: Arena_Eggshell
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 10268e1ed7c43244d904ec7557101ef9
     m_Address: Arena_Stump_Broken
     m_ReadOnly: 0
@@ -47,6 +62,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 19290b59d65f79745b796ac00ae2f96b
     m_Address: Arena_Tree_Dead
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1e5a388d0db55174dba129cb29d74c93
+    m_Address: Arena_Hive_Mound
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -72,6 +92,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2cc0c268e2166134b89d380864c957d6
     m_Address: WaveController
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d3d1843c17b9d9469d496f8f5e57b9f
+    m_Address: Arena_Slime_Splash
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -105,8 +130,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 530bf2054e3db6b458b5f8ce08d8ddfa
+    m_Address: Arena_Acid_Pool
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 53bf6328472223d46bc48a2f8f0d6b5c
     m_Address: GameOverScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5faaf8743833ad846bd75ed199665dac
+    m_Address: Arena_Egg_Clutch
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -122,6 +157,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6bfb09ad5933e0b42b0a57234573d735
     m_Address: ShopScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 701e3f22a301c5f46960dd6c756dfc4c
+    m_Address: Arena_Spore_Pods
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -155,6 +195,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 90d2a52fe5f773f419dba13697aa86b5
+    m_Address: Arena_Amber_Pillar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 91dac44adf9b66645a47cf5500a496e6
     m_Address: Larva
     m_ReadOnly: 0
@@ -162,6 +207,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9296682d07c9b414c99e2a995faa9d1d
     m_Address: Ranger
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9477411dd614c6442be2cc90c564927e
+    m_Address: Arena_LilyPad
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -190,8 +240,43 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be68e38b9ddae3542953eb50173194a3
+    m_Address: Arena_Bone_Pile
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: beef49caed8a3c0428913783de450e43
+    m_Address: Arena_Swamp_Pool
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf7809b6677c24947849f155b4778dcf
+    m_Address: Arena_Reeds_Tall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6f58321fa7a3454dab95a6453771d38
     m_Address: CampfireScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccb25c72b3a947f4aa0561c6060eb298
+    m_Address: Arena_Resin_Puddle
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd14fa0b82da0824f9225b998da9be0b
+    m_Address: Arena_Moss_Patch
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cdb4890d5cade2c408688c9076b627a6
+    m_Address: Arena_Chitin_Spikes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0148b9b9faa9dd4eb2ec3b79b5875b9
+    m_Address: Arena_Swamp_Tree
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -215,8 +300,28 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e146063ddd269694fa64d506e735aab2
+    m_Address: Arena_Spore_Patch
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e7162057207eb334fb651b6d06230973
+    m_Address: Arena_Mud_Puddle
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ea869218c46292d4ba82776cc579acc4
     m_Address: Arena_Grass
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb5f26a270d15f341813c5c7b40df2b0
+    m_Address: Arena_Mushrooms_Pale
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f20411910d345e2448598f403b5661bb
+    m_Address: Arena_Swamp_MudRock
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -227,6 +332,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f2e7146701e0cf34ea1e76908a12d0f9
     m_Address: BroodQueen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f34ea8b66a16cb04991aa9e77bf28c74
+    m_Address: Arena_Log_Rotten
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

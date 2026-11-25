@@ -95,10 +95,11 @@ namespace CodeBase.Infrastructure.Factory
         }
 
 
-        public async Task<ArenaLayout> CreateArena(string address, int seed)
+        public async Task<ArenaLayout> CreateArena(string address, int seed, ArenaBiomeStaticData biome)
         {
             GameObject arenaObject = await InstantiateRegistered(address, Vector3.zero);
             ArenaLayout arena = arenaObject.GetComponent<ArenaLayout>();
+            arena.SetBiome(biome);
             await PlaceObstacles(arena, seed);
             return arena;
         }

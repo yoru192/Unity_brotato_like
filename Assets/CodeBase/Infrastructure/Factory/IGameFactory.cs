@@ -5,6 +5,7 @@ using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Logic;
 using CodeBase.Logic.Arena;
+using CodeBase.StaticData.Arena;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.Hero;
@@ -26,8 +27,9 @@ namespace CodeBase.Infrastructure.Factory
         GameObject PlayerGameObject { get; set; }
         Task WarmUp();
         void Cleanup();
-        /// <summary>Creates the arena layout and places its obstacles deterministically for <paramref name="seed"/>.</summary>
-        Task<ArenaLayout> CreateArena(string address, int seed);
+        /// <summary>Creates the arena layout and places its obstacles deterministically for <paramref name="seed"/>;
+        /// <paramref name="biome"/> (may be null) overrides the layout's own dressing, ground tint and light.</summary>
+        Task<ArenaLayout> CreateArena(string address, int seed, ArenaBiomeStaticData biome);
         Task<GameObject> CreatePlayer(Vector3 at, HeroTypeId heroType);
         Task<GameObject> CreateEnemy(EnemyTypeId enemyId, Vector2 position);
         Task<GameObject> CreateSpawner(List<Vector2> spawnPositions);

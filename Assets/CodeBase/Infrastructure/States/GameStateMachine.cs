@@ -41,7 +41,8 @@ namespace CodeBase.Infrastructure.States
                     curtain,
                     services.Single<IGameFactory>(),
                     services.Single<IPersistentProgressService>(),
-                    services.Single<IStaticDataService>()),
+                    services.Single<IStaticDataService>(),
+                    services.Single<ISelectedLevelService>()),
                 [typeof(LoadProgressState)] = new LoadProgressState(
                     this, 
                     services.Single<IPersistentProgressService>(), 

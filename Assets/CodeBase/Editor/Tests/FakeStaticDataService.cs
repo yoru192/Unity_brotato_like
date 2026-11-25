@@ -50,6 +50,7 @@ namespace CodeBase.Editor.Tests
         public List<ShopItemStaticData> GetAllShopItems() => new List<ShopItemStaticData>();
         public HeroStaticData ForHero(HeroTypeId heroId) => null;
         public MapLevelLibrary GetMapLevelLibrary() => null;
+        public CodeBase.StaticData.Arena.ArenaBiomeLibrary GetArenaBiomes() => null;
         public AudioStaticData GetAudio() => null;
         public MusicStaticData GetMusic() => null;
         public VfxStaticData GetVfx() => null;

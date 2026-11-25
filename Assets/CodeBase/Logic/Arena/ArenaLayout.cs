@@ -1,6 +1,7 @@
 using CodeBase.StaticData.Arena;
 using Pathfinding;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace CodeBase.Logic.Arena
 {
@@ -15,28 +16,50 @@ namespace CodeBase.Logic.Arena
         [SerializeField] private Vector2 size = new Vector2(324f, 180f);
         [SerializeField] private Transform heroSpawn;
         [SerializeField] private ArenaGround ground;
-        [Tooltip("Seeded obstacle placement; empty = no generated obstacles.")]
+        [Tooltip("Seeded obstacle placement when no biome is set; empty = no generated obstacles.")]
         [SerializeField] private ArenaDressingStaticData dressing;
         [SerializeField] private Transform obstaclesRoot;
+
+        private ArenaBiomeStaticData _biome;
 
         public Rect Bounds => new Rect((Vector2)transform.position - size * 0.5f, size);
 
         public Vector3 HeroPosition => heroSpawn != null ? heroSpawn.position : transform.position;
 
-        public ArenaDressingStaticData Dressing => dressing;
+        public ArenaDressingStaticData Dressing =>
+            _biome != null && _biome.dressing != null ? _biome.dressing : dressing;
 
         public Transform ObstaclesRoot => obstaclesRoot != null ? obstaclesRoot : transform;
 
+        /// <summary>Biome that dresses this arena; set by the factory before the obstacles are placed.</summary>
+        public void SetBiome(ArenaBiomeStaticData biome) =>
+            _biome = biome;
+
         /// <summary>
-        /// Builds the ground and fits + rescans the scene's grid graph to the arena bounds.
-        /// Call after the obstacles are placed, so the graph sees them.
+        /// Builds the ground, applies the biome light and fits + rescans the scene's grid graph to the
+        /// arena bounds. Call after the obstacles are placed, so the graph sees them.
         /// </summary>
         public void Build()
         {
             if (ground != null)
-                ground.Fill(Bounds);
+                ground.Fill(Bounds, _biome != null ? _biome.groundTints : null);
 
+            ApplyAmbientLight();
             ScanNavigation();
+        }
+
+        private void ApplyAmbientLight()
+        {
+            if (_biome == null || _biome.ambientIntensity <= 0f)
+                return;
+
+            foreach (Light2D light in FindObjectsByType<Light2D>(FindObjectsSortMode.None))
+            {
+                if (light.lightType != Light2D.LightType.Global)
+                    continue;
+                light.color = _biome.ambientColor;
+                light.intensity = _biome.ambientIntensity;
+            }
         }
 
         private void ScanNavigation()

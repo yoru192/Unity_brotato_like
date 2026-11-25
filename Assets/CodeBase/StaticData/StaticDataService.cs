@@ -22,6 +22,7 @@ namespace CodeBase.StaticData
         private WaveControllerStaticData _waveController;
         private MapStaticData _mapSettings;
         private MapLevelLibrary _mapLevelLibrary;
+        private Arena.ArenaBiomeLibrary _arenaBiomes;
         private AudioStaticData _audio;
         private MusicStaticData _music;
         private Vfx.VfxStaticData _vfx;
@@ -50,6 +51,7 @@ namespace CodeBase.StaticData
             _waveController = Resources.Load<WaveControllerStaticData>("StaticData/Waves/WaveController");
             _mapSettings = Resources.Load<MapStaticData>("StaticData/Map/MapStaticData");
             _mapLevelLibrary = Resources.Load<MapLevelLibrary>("StaticData/Map/MapLevelLibrary");
+            _arenaBiomes = Resources.Load<Arena.ArenaBiomeLibrary>("StaticData/Arena/ArenaBiomeLibrary");
             _audio = Resources.Load<AudioStaticData>("StaticData/Audio/AudioStaticData");
             _music = Resources.Load<MusicStaticData>("StaticData/Audio/MusicStaticData");
             _vfx = Resources.Load<Vfx.VfxStaticData>("StaticData/Vfx/VfxStaticData");
@@ -101,6 +103,7 @@ namespace CodeBase.StaticData
 
         public MapStaticData GetMapSettings() => _mapSettings;
         public MapLevelLibrary GetMapLevelLibrary() => _mapLevelLibrary;
+        public Arena.ArenaBiomeLibrary GetArenaBiomes() => _arenaBiomes;
         public AudioStaticData GetAudio() => _audio;
         public MusicStaticData GetMusic() => _music;
         

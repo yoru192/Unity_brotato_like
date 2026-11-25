@@ -25,6 +25,9 @@ namespace CodeBase.StaticData
         HeroStaticData ForHero(HeroTypeId heroId);
         MapStaticData GetMapSettings();
         MapLevelLibrary GetMapLevelLibrary();
+
+        /// <summary>Arena biomes by map progress (Resources/StaticData/Arena). null if the asset is missing.</summary>
+        Arena.ArenaBiomeLibrary GetArenaBiomes();
         AudioStaticData GetAudio();
         MusicStaticData GetMusic();
         Vfx.VfxStaticData GetVfx();

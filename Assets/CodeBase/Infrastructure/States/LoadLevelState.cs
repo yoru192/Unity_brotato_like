@@ -7,6 +7,10 @@ using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.SelectedLevel;
+using CodeBase.Infrastructure.Map;
+using CodeBase.StaticData.Arena;
+using CodeBase.StaticData.Map;
 using CodeBase.Logic;
 using CodeBase.Logic.Arena;
 using CodeBase.Player;
@@ -28,12 +32,14 @@ namespace CodeBase.Infrastructure.States
         private readonly IGameFactory _gameFactory;
         private readonly IPersistentProgressService _persistentProgressService;
         private readonly IStaticDataService _staticData;
+        private readonly ISelectedLevelService _selectedLevel;
 
         public LoadLevelState(GameStateMachine gameStateMachine, SceneLoader sceneLoader, LoadingCurtain loadingCurtain,
             IGameFactory gameFactory, IPersistentProgressService persistentProgressService,
-            IStaticDataService staticData)
+            IStaticDataService staticData, ISelectedLevelService selectedLevel)
         {
             _staticData = staticData;
+            _selectedLevel = selectedLevel;
             _persistentProgressService = persistentProgressService;
             _gameFactory = gameFactory;
             _stateMachine = gameStateMachine;
@@ -82,7 +88,7 @@ namespace CodeBase.Infrastructure.States
                 return;
             }
 
-            ArenaLayout arena = await _gameFactory.CreateArena(AssetsAddress.DefaultArenaPath, ArenaSeed());
+            ArenaLayout arena = await _gameFactory.CreateArena(AssetsAddress.DefaultArenaPath, ArenaSeed(), ArenaBiome());
             arena.Build();
             cameraFollow.SetBounds(arena.Bounds);
 
@@ -102,6 +108,21 @@ namespace CodeBase.Infrastructure.States
 
             // Different primes than MapLevelLibrary.WaveConfigFor, so layout and wave choice don't correlate.
             return unchecked(map.seed * 83492791 ^ map.currentNodeId * 50331653);
+        }
+
+        /// <summary>Biome by how far up the map the selected node is (boss nodes get the boss biome); the first biome outside the map flow.</summary>
+        private ArenaBiomeStaticData ArenaBiome()
+        {
+            ArenaBiomeLibrary biomes = _staticData.GetArenaBiomes();
+            if (biomes == null)
+                return null;
+
+            MapNode node = _selectedLevel.SelectedNode;
+            MapStaticData mapSettings = _staticData.GetMapSettings();
+            int rows = mapSettings != null ? mapSettings.rows : 0;
+            return node != null
+                ? biomes.ForNode(node.Row, rows, node.IsBoss)
+                : biomes.ForNode(-1, rows, isBoss: false);
         }
 
         private async Task<GameObject> InitPlayer(Vector3 at, HeroTypeId heroType)
