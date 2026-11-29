@@ -2,6 +2,44 @@
 
 Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or delete them as they are done.
 
+## Playtest feedback (2026-11-29)
+
+From the user's first hand-played run on `feat/arena-layout`. None of it is started yet. UI items are also listed in `docs/ui-design-backlog.md`.
+
+### Bugs
+
+- **Upgrade screen: the card flip animation is broken.** Not reproduced yet. We had the same symptom before: an `MMF_Player` saved with `Direction = BottomToTop` (see "Other notes" in the UI backlog). Note: on 2026-11-29 an uncommitted Unity re-serialization of `Assets/Resources/UI/UpgradeButton.prefab` was reverted. Check the Feel players on that prefab first.
+- **Obstacle clusters: sometimes far too many objects pile up in one place.** Find a seed that reproduces it. Suspects: formation growth, border rings in the corners, decor density near formations. Add a density/overlap check to `ArenaDressingGeneratorTests`.
+
+### Balance / feel
+
+- **Too few enemies for an arena this big.** Raise the wave budget / spawn rate and the alive cap (`Wave_*` assets in `Resources/StaticData/Waves`), then rebalance: enemy HP and damage, XP and gold per kill, player scaling. More enemies make the pools and the A* agents work harder, so check FPS.
+- **Stamina: an "exhausted" state.** When sprinting drains stamina to 0, sprint is locked until stamina regenerates to full. After that it can be used again, like in most games. The HUD should show it (a different bar colour or a blink while exhausted). Where it lives: `Player/PlayerStamina.cs`. Fix the small issues there at the same time:
+  - `GetComponent<Rigidbody2D>()` is called every `Update`;
+  - the lambdas on `Sprint.performed/canceled` are never unsubscribed;
+  - `OnUpgradeStamina` is subscribed in `Construct` but unsubscribed in `OnDisable`.
+
+### Enemies
+
+- **Rethink the Kamikaze: with only a sword it can't really be killed.** `EnemyKamikadzeAttack` explodes on contact, and melee range means contact. Options:
+  - a fuse: it stops near the player, flashes (telegraph) and blows up after ~1 s, so you can step away or kill it during the fuse;
+  - it doesn't explode when killed in melee, or the death explosion is smaller and delayed;
+  - the dash passes through it safely, or knockback pushes it away.
+  
+  Also `SpawnExplosion` uses `Instantiate`/`Destroy`. Move it to `IVfxService`.
+- **Rethink the Ranger (bat) visual: a bat shooting arrows looks odd.** Either give the bat a fitting projectile (sonic wave / spit / blood drop, with its own sprite and VFX), or give the ranged role to an archer-type monster and use the bat for something else (a fast swooping flier).
+- **More enemy types.** Ideas: a charger (telegraphed dash), a shielded enemy (blocks from the front), a splitter (splits into smaller ones), a healer/buffer, a ranged caster with slow AoE, an elite version with an aura. New types go to the END of `EnemyTypeId`.
+
+### Heroes → classes + skin
+
+- **Remove hero selection and turn it into class selection.** A class keeps the current stats and the starting weapon, it is just presented as a class (Warrior / Archer / …).
+- **Add player skin customization.** The player is a HeroEditor `Character`, so its parts (head, hair, armour, colours) can be swapped. Keep the skin separate from the class.
+- Data impact: `HeroStaticData` / `HeroTypeId`, `HeroStaticData.unlockCost`, unlocked heroes in `MetaProgress`. Renaming or re-meaning them can break existing `MetaProgress` saves. Saving the skin choice needs a new field (in `MetaProgress` or `SettingsData`).
+
+### HUD / Pause
+
+- **Show what items and upgrades the player has.** Preferred: in the Pause (Esc) screen, the menu on the left and the build on the right (stat upgrades with totals, perks with pick counts, shop items). Maybe a compact perk strip in the HUD as well.
+
 ## Boss: Brood Queen
 
 ### Done (2026-11-23)

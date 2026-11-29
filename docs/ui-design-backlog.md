@@ -70,6 +70,15 @@ Used by Pause/Settings and the HUD — reuse for other screens.
 
 **Meta upgrade tree** — restyled 2026-11-17 (gold buy button with essence gem, `statusText` shows MAX / branch requirement instead of a dead button, Cinzel title and branch headers, framed dark branch panels and nodes, essence plate like the HUD balance).
 
+## Playtest feedback (2026-11-29)
+
+Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backlog.md`. UI parts:
+
+- **Choose Upgrade:** the card flip animation is broken again. Check the `MMF_Player` direction on `UpgradeButton.prefab` (see the Feel gotcha below).
+- **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
+- **Loadout:** "Heroes" becomes **class selection** plus a **skin customization** panel.
+- **HUD:** show the stamina "exhausted" state, maybe a compact perk strip.
+
 ## Other notes
 
 - Feel gotcha (cause of the old "cards don't flip" bug): an `MMF_Player` with `AutoChangeDirectionOnEnd` keeps its current `Direction` in the prefab. If it gets saved as `BottomToTop`, the autoplay runs the sequence backwards. Keep `Direction = TopToBottom` in prefabs.
