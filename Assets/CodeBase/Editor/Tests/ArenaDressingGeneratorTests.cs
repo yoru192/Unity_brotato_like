@@ -137,6 +137,28 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
+        public void Formations_DoNotPileMembersOnTopOfEachOther()
+        {
+            // Regression (2026-11-29): a member could land almost on another one (only its anchor was checked),
+            // so big formations turned into heaps of props drawn over each other.
+            for (int seed = 0; seed < 20; seed++)
+            {
+                List<ObstaclePlacement> placements = Generate(seed);
+                for (int i = 0; i < placements.Count; i++)
+                for (int j = i + 1; j < placements.Count; j++)
+                {
+                    ObstaclePlacement a = placements[i];
+                    ObstaclePlacement b = placements[j];
+                    if (a.ClusterId == ObstaclePlacement.NoCluster || a.ClusterId != b.ClusterId)
+                        continue;
+
+                    Assert.GreaterOrEqual(Vector2.Distance(a.Position, b.Position), (a.Radius + b.Radius) * 0.5f - 0.001f,
+                        $"seed {seed}: members {i} and {j} of formation {a.ClusterId}");
+                }
+            }
+        }
+
+        [Test]
         public void ClusterCentres_KeepMinSpacing()
         {
             List<ObstaclePlacement> placements = Generate(9);

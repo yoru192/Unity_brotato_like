@@ -9,7 +9,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 ### Bugs
 
 - ~~Upgrade screen card flip~~ (fixed 2026-11-29, `ac12f9e5`): Feel's `MMTwoSidedUI` initialised the sides inverted, so the mirrored front showed through the whole flip. `UpgradeButton.prefab` now uses `CardTwoSidedUI`.
-- **Obstacle clusters: sometimes far too many objects pile up in one place.** Find a seed that reproduces it. Suspects: formation growth, border rings in the corners, decor density near formations. Add a density/overlap check to `ArenaDressingGeneratorTests`.
+- ~~Obstacle heaps~~ (fixed 2026-11-29): a formation member was checked only against its anchor, so it could land almost on top of another member. Big formations (10–12 members) became heaps of overlapping props. Now members keep their centres ≥ 0.5 × (r1 + r2) apart (`ArenaDressingGenerator.MinMemberDistance`, test `Formations_DoNotPileMembersOnTopOfEachOther`). Over 200 seeds the densest 24×24 cell dropped from ~40% to ~27% coverage. Side effect: formations are smaller than `clusterMinMembers..clusterMaxMembers` (avg ~6 in the forest, ~4 in the swamp), because the "overlap or keep `minPassage`" rule leaves little room once stacking is not allowed. If the arenas feel too empty, raise `clusterCount` / scatter counts rather than loosening the rule.
 
 ### Balance / feel
 

@@ -22,6 +22,9 @@ namespace CodeBase.Logic.Arena
         private const float MinAttach = 0.65f;
         private const float MaxAttach = 0.92f;
         private const float RidgeAngleJitter = 25f * Mathf.Deg2Rad;
+        // Closest two members of one formation may be, as a fraction of their radii (see IsFree): they still
+        // overlap, but a new member never lands on top of an existing one.
+        private const float MinMemberDistance = 0.5f;
 
         // Radial distance between the rings that fill the corners of an elliptical arena, in average piece radii.
         private const float RingSpacing = 1f;
@@ -394,6 +397,8 @@ namespace CodeBase.Logic.Arena
 
         /// <summary>
         /// Two obstacles either overlap (only inside one formation) or keep minPassage edge to edge.
+        /// Members of one formation keep their centres at least <see cref="MinMemberDistance"/> of their radii
+        /// apart, so a formation grows outward instead of piling props on top of each other.
         /// </summary>
         private bool IsFree(Vector2 position, float radius, int clusterId)
         {
@@ -402,8 +407,11 @@ namespace CodeBase.Logic.Arena
 
             foreach (ObstaclePlacement other in _placements)
             {
-                float gap = Vector2.Distance(position, other.Position) - radius - other.Radius;
+                float distance = Vector2.Distance(position, other.Position);
+                float gap = distance - radius - other.Radius;
                 bool sameFormation = clusterId != ObstaclePlacement.NoCluster && other.ClusterId == clusterId;
+                if (sameFormation && distance < (radius + other.Radius) * MinMemberDistance)
+                    return false;
                 if (sameFormation && gap < 0f)
                     continue;
                 if (gap < _config.minPassage)
