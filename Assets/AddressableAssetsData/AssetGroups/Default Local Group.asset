@@ -325,6 +325,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e69e318ff5e6ab6478cdab96a233fd66
+    m_Address: Charger
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e7162057207eb334fb651b6d06230973
     m_Address: Arena_Mud_Puddle
     m_ReadOnly: 0

@@ -19,6 +19,11 @@ MonoBehaviour:
   waveDuration: 45
   spawnInterval: 1.2
   maxAlive: 14
+  spawnBoss: 0
+  bossTypeId: 4
+  bossSpawnDelay: 2
+  bossSpawnDistance: 9
+  bossDefeatedDelay: 3
   enemyConfigs:
   - enemyTypeId: 1
     cost: 3
@@ -26,3 +31,5 @@ MonoBehaviour:
     cost: 2
   - enemyTypeId: 2
     cost: 1
+  - enemyTypeId: 6
+    cost: 3

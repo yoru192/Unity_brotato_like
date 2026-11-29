@@ -27,7 +27,13 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   Also `SpawnExplosion` uses `Instantiate`/`Destroy`. Move it to `IVfxService`.
 - ~~Ranger (bat) projectile~~ (done 2026-11-29): the bat fires a sonic wave instead of an arrow. `Resources/Weapons/BatSonicWave.prefab` (flies straight, `ProjectileLauncher._arcHeight` 0 on `Ranger.prefab`, no shadow) draws a quad with the custom shader `Art/Enemies/Bat/SonicWave.shader` (`Game/Enemy/SonicWave`: unlit additive crescents that run toward the flight direction; colours, ring count/width, speed, arc angle, wobble on `SonicWave.mat`). `EnemyRangerProjectile` (arrow) is still used by the Brood Queen's spit. `Ranger.asset` `projectileSpeed` 30 -> 18 so the wave is readable and dodgeable. Original note:
 - **Rethink the Ranger (bat) visual: a bat shooting arrows looks odd.** Either give the bat a fitting projectile (sonic wave / spit / blood drop, with its own sprite and VFX), or give the ranged role to an archer-type monster and use the bat for something else (a fast swooping flier).
-- **More enemy types.** Ideas: a charger (telegraphed dash), a shielded enemy (blocks from the front), a splitter (splits into smaller ones), a healer/buffer, a ranged caster with slow AoE, an elite version with an aura. New types go to the END of `EnemyTypeId`.
+- ~~Charger~~ (done 2026-11-29): `EnemyTypeId.Charger` = 6, a boar (`Resources_moved/Enemy/Charger.prefab`, Addressables `Charger`, data `StaticData/Enemy/Charger.asset`, in `Wave_Combat_Hard` and `Wave_Elite` at cost 3). `EnemyChargerAttack`: chase; when ready and within `radius` (7), it stands still for `chargeWindup` (0.7 s), pulsing red, with a lane on the ground showing the dash. Then it dashes `chargeDistance` (9) at `chargeSpeed` (20), stopping at Walls and hitting the player once within `chargeHitRadius`. Then it stands for `chargeRecover` (0.8 s) and the `cooldown` (3.5 s) starts. Gotchas found on the way:
+  - Steering the dash with pathfinding (far destination + high max speed) barely moves the agent, so the dash uses `FollowerEntity.Move` with `simulateMovement` off and a CircleCast against `PhysicsLayers.WallsMask`.
+  - `isStopped` only brakes smoothly (it drifted ~2.5 units).
+  - With `positionSmoothing` 0.5 the transform trails the agent (~1.8 units), so the windup teleports the agent to the visual first.
+  - The Boar art faces left, hence `spriteScale.x` = -0.8.
+  - `CooldownIndicator` now finds any `IAttackWithCooldown`.
+- **More enemy types.** Ideas: a shielded enemy (blocks from the front), a splitter (splits into smaller ones), a healer/buffer, a ranged caster with slow AoE, an elite version with an aura. New types go to the END of `EnemyTypeId`.
 
 ### Heroes → classes + skin
 

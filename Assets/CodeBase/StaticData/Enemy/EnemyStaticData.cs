@@ -33,5 +33,21 @@ namespace CodeBase.StaticData.Enemy
         [Min(0.1f)] public float fuseDuration = 1f;
         [Tooltip("Colour of the warning circle on the ground and of the pulsing tint.")]
         public Color fuseColor = new Color(1f, 0.25f, 0.2f, 0.45f);
+
+        [Header("Only Charger")]
+        [Tooltip("Seconds it stands still showing the charge lane before it dashes.")]
+        [Min(0.1f)] public float chargeWindup = 0.7f;
+        [Tooltip("Speed of the dash (units per second).")]
+        [Min(1f)] public float chargeSpeed = 20f;
+        [Tooltip("Length of the dash; the warning lane has this length.")]
+        [Min(1f)] public float chargeDistance = 9f;
+        [Tooltip("Seconds it stands still after the dash (the window to hit it back).")]
+        [Min(0f)] public float chargeRecover = 0.8f;
+        [Tooltip("Distance from its centre at which the dash hits the player.")]
+        [Min(0.1f)] public float chargeHitRadius = 1.3f;
+        [Tooltip("Width of the warning lane on the ground.")]
+        [Min(0.1f)] public float chargeLaneWidth = 1.6f;
+        [Tooltip("Colour of the warning lane and of the pulsing tint.")]
+        public Color chargeColor = new Color(1f, 0.35f, 0.2f, 0.45f);
     }
 }

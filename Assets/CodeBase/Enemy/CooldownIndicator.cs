@@ -11,8 +11,8 @@ namespace CodeBase.Enemy
         {
             _animator = GetComponentInChildren<Animator>();
             
-            _attack = GetComponentInParent<EnemyAttack>() as IAttackWithCooldown
-                      ?? GetComponentInParent<EnemyRangerAttack>() as IAttackWithCooldown;
+            // Any attack of the enemy (melee, ranger, charger) reports its cooldown through the interface.
+            _attack = GetComponentInParent<IAttackWithCooldown>();
         }
 
         private void OnEnable()
