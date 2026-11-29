@@ -76,13 +76,34 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 ## Battlefield
 
-### Session handoff (2026-11-25)
+### Session handoff (2026-11-29)
 
-- **Branch `feat/arena-layout`, not merged into `main`, nothing pushed since PR #2** (PR #2 shows the old 324×180 state). Everything from `f6ba0cd8` on is local only. Done on 2026-11-25 (local commits): varied border + rock/stump variants (`f4677faf`), biomes forest/swamp/hive (`8d01e914`), clean re-cut sprites via localbg (`0c6bc37a`), green-background art rule (`a6e36257`), oval boss arena (`23c07582`), ambience — particles, edge fog, death stains (`46c30cc5`), removal of `Main` + Avesta (`9842c8b2`). The user does not want the PR workflow for routine work: commit locally, push/merge only when asked.
-- **Still not verified by hand: a full run through the map** (Menu → Loadout → Map → combat/shop/campfire nodes → boss → win/lose). Everything was only checked by entering `LoadLevelState("Arena")` via MCP with a fake selected node. Open questions for that run: swamp/hive/boss-lair obstacle density at normal zoom, leaves/fireflies/stain sizes (stains were enlarged after the last look), edge fog in forest and hive, the boss fight in the lair (larvae pathing near the wall, egg circles near the wall).
-- **Automated map-flow smoke test was started and abandoned:** the plan was to click `LoadoutSelectUI.OnStartGameClicked` / `MapView.OnNodeClicked` via reflection and raise `WaveController.OnRunCompleted` to finish each node, checking scene, `timeScale` and the console after every transition. It stalled because the Editor barely ticks frames when it is not the foreground window and Windows started blocking `SetForegroundWindow`. Next time: ask the user to set `Edit > Preferences > General > Interaction Mode = No Throttling` and/or keep Unity in front, then run it (helper idea: a PowerShell `SetForegroundWindow` loop; see "MCP play-testing gotchas").
-- **Uncommitted local changes that are not ours** (leave them, mention to the user): `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (from before 2026-11-24), `Assets/Art/Arena/Decor/decor_a_5.png.meta` (filterMode 1 → 0), and Unity re-serializations from Play Mode: `Assets/Resources/UI/UpgradeButton.prefab`, `ProjectSettings/QualitySettings.asset` (vSyncCount), `ProjectSettings/TimeManager.asset` (new format). The user was told to revert them with `git checkout --` if not needed (an auto-mode classifier blocked doing it automatically).
-- **Ideas offered as the next work** (none started): own ground textures for swamp/hive (now tinted forest grass — most visible in the hive), a pool of arena layouts instead of the single `Arena_Default`, a hand-made centre piece for the boss lair (big hive / egg altar), boss tuning from "To check / tune", regenerate the pale mushrooms / glowing spore pods (dropped because localbg erased them) and the mangrove roots (flat top) on a green background.
+- **Branch `feat/arena-layout`:** not merged into `main`. 27 local commits are ahead of `origin/feat/arena-layout`; nothing has been pushed since PR #2. The user does not want the PR workflow: commit locally, push/merge only when asked. The working tree was clean at the end of the session.
+- **Done on 2026-11-29** (all verified in Play Mode via MCP, details in "Playtest feedback (2026-11-29)" above and in the UI backlog):
+  - card flip fix (`ac12f9e5`) and staggered flip (`5687911d`);
+  - card animations (`8c5b4f9f`) and the mirrored "?" (`c7b56c23`);
+  - stamina exhaustion (`087459a1`) and arena heaps (`164ce5f5`);
+  - kamikaze fuse (`30104236`, `301231bf`) and the bat sonic wave (`4bde7408`);
+  - the Charger (`2a1ee9c8`).
+- **The user played a real run** (2026-11-29) and gave the feedback list above. Still open from it, in the agreed order:
+  1. more enemy types (shielded, splitter, healer, caster, elite aura);
+  2. more enemies on the map + balance;
+  3. the player's build in the Pause screen;
+  4. classes instead of heroes + skin customization.
+- **To check by hand next time:**
+  - Kamikaze: radius 2.5 and a 1 s fuse vs. melee reach.
+  - Charger: 0.7 s windup, speed 20, lane visibility in a crowd.
+  - Bat wave speed 18.
+  - Card hover/press: press is untested, it needs a real mouse.
+  - Upgrade card `Horizontal Position Swap`: a pre-existing Feel feedback on `UpgradeButton.prefab` shifts a flipping card ~150 px onto its neighbour. Offered to reduce or remove it; the user has not decided.
+  - Still open from 2026-11-25: swamp/hive/boss-lair density at normal zoom, edge fog in forest and hive, the boss fight in the lair (larvae near the wall).
+- **Recurring noise:** Unity rewrites `ProjectSettings/Packages/com.unity.probuilder/Settings.json` almost every time it compiles or enters Play Mode. It is not ours. Revert it with `git checkout --` and never commit it.
+- **Arena ideas** (from 2026-11-25, not started):
+  - own ground textures for swamp/hive;
+  - a pool of arena layouts;
+  - a centre piece for the boss lair;
+  - regenerate the pale mushrooms / glowing spore pods and the mangrove roots on a green background.
+- **The automated map-flow smoke test** (2026-11-25) is still not done. It needs Unity in the foreground or `Interaction Mode = No Throttling`.
 
 ### Current state (2026-11-25)
 
@@ -151,4 +172,13 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`). The ol
 - The player prefab had a dead missing-script `YSorting` component (old per-frame sorting, deleted in June) that made the prefab impossible to save; removed. If a prefab refuses to save, look for missing scripts.
 - MCP play-testing: back up the `MetaProgress` / `Settings` PlayerPrefs, set `Application.runInBackground`, enter `LoadLevelState("Arena")` from `LoadoutSelect` through the bootstrapper's state machine, then restore the prefs and `PlayerSettings.runInBackground = false`. "PlayerLoop internal function has been called recursively" errors showed up during those MCP sessions; most likely caused by the editor-side calls, not the game (unverified).
 - MCP play-testing gotchas (2026-11-25): (1) the Editor barely ticks frames while it is not the foreground window, even with `runInBackground` (5 frames in 40 s) — bring it forward (`(New-Object -ComObject WScript.Shell).AppActivate(<Unity pid>)` from PowerShell). (2) `SceneLoader` skips loading when the target scene is already active, so re-entering `LoadLevelState("Arena")` from the arena stacks a second arena on top; restart Play Mode between tests (the real flow always goes through `LevelMap`). (3) To test a biome, `ISelectedLevelService.Select(new MapNode(row, 0) { Type = NodeType.Combat }, null)` before entering `LoadLevelState`. (4) Play Mode may dirty `ProjectSettings` (`runInBackground`, `vSyncCount`, TimeManager format) — do not commit those.
+- MCP enemy/UI testing recipe (2026-11-29, used for every check this session):
+  1. Back up `MetaProgress` / `Settings` into `EditorPrefs` (`ClaudeBackup_*`) and restore them at the end.
+  2. In `LoadoutSelect`, set `progress.worldData.selectedHero` + `IMetaProgressService.ApplyRunBonuses(hero)` before entering `LoadLevelState("Arena")`. Without that the hero has 1 HP and stamina 1, and dies into `GameOverState`, which writes `MetaProgress`.
+  3. Wait for `GameLoopState` (`_activeState` via reflection) before entering another state: `LoadLevelState` finishing later overrides it.
+  4. Disable `WaveController` + `EnemySpawner` and kill the existing enemies.
+  5. Spawn with `IGameFactory.CreateEnemy(type, pos)`; make test enemies immortal with `EnemyHealth.IsInvulnerable` (the hero's auto-attacks kill them otherwise).
+  6. Log the phase changes from an `EditorApplication.update` callback.
+  7. Take screenshots with `ScreenCapture.CaptureScreenshot("Temp/Captures/x.png")` from that callback, so they land at exact moments and include overlay UI. MCP `manage_camera screenshot` renders through the camera (an overlay canvas comes out white) and only saves inside the project. Delete `Temp/Captures` afterwards.
+  8. Slow motion for screenshots: `Time.timeScale` 0.15–0.2.
 - Bringing the Editor forward: `WScript.Shell.AppActivate` stops working once the user is active in another window; `SetForegroundWindow(hwnd)` after a synthetic Alt key press (`keybd_event(0x12, ...)`) still works. Focus is lost again when the user clicks elsewhere — check `InternalEditorUtility.isApplicationActive` / `Time.frameCount` before trusting a screenshot.

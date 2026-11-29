@@ -75,6 +75,14 @@ Used by Pause/Settings and the HUD — reuse for other screens.
 Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backlog.md`. UI parts:
 
 - ~~**Choose Upgrade:** card flip~~: fixed 2026-11-29 (`CardTwoSidedUI` replaces Feel's `MMTwoSidedUI`, whose initial side is inverted).
+- **Choose Upgrade animations** (done 2026-11-29):
+  - The cards land face down and flip one by one, left to right. Inspector fields on `UpgradeScreen`: `flipInterval` 0.65, `firstFlipDelay` 0.3, `dealStagger` 0.05.
+  - Each card sits in a runtime `CardRig` with `UpgradeCardAnimator`, so its motion never fights the card's own Feel flip, which animates the card root. The rig adds: a deal-in (fade, scale 0.6→1 with overshoot, tilt); a wobble 0.3 s before the flip (timed from `UpgradeButton.FlipStartDelay`); on reveal a scale punch plus a glow burst behind the card (gold for stats, larger and purple for perks); a hover lift with the other cards dimmed; a press squash.
+  - `CardBack` is pre-mirrored (scale x −1), because the back shows while the card's scale is negative.
+  - Open:
+    - press is untested (it needs a real mouse);
+    - the glow slightly overlaps the neighbour card;
+    - the Feel `Horizontal Position Swap` shifts a flipping card ~150 px onto its neighbour (pre-existing; offered to reduce or remove it).
 - **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
 - **Loadout:** "Heroes" becomes **class selection** plus a **skin customization** panel.
 - **HUD:** ~~stamina "exhausted" state~~ (done 2026-11-29: the fill turns `_staminaExhaustedColor`); maybe a compact perk strip.
