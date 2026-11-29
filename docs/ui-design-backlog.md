@@ -74,7 +74,7 @@ Used by Pause/Settings and the HUD — reuse for other screens.
 
 Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backlog.md`. UI parts:
 
-- **Choose Upgrade:** the card flip animation is broken again. Check the `MMF_Player` direction on `UpgradeButton.prefab` (see the Feel gotcha below).
+- ~~**Choose Upgrade:** card flip~~: fixed 2026-11-29 (`CardTwoSidedUI` replaces Feel's `MMTwoSidedUI`, whose initial side is inverted).
 - **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
 - **Loadout:** "Heroes" becomes **class selection** plus a **skin customization** panel.
 - **HUD:** show the stamina "exhausted" state, maybe a compact perk strip.

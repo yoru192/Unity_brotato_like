@@ -8,7 +8,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 ### Bugs
 
-- **Upgrade screen: the card flip animation is broken.** Not reproduced yet. We had the same symptom before: an `MMF_Player` saved with `Direction = BottomToTop` (see "Other notes" in the UI backlog). Note: on 2026-11-29 an uncommitted Unity re-serialization of `Assets/Resources/UI/UpgradeButton.prefab` was reverted. Check the Feel players on that prefab first.
+- ~~Upgrade screen card flip~~ (fixed 2026-11-29, `ac12f9e5`): Feel's `MMTwoSidedUI` initialised the sides inverted, so the mirrored front showed through the whole flip. `UpgradeButton.prefab` now uses `CardTwoSidedUI`.
 - **Obstacle clusters: sometimes far too many objects pile up in one place.** Find a seed that reproduces it. Suspects: formation growth, border rings in the corners, decor density near formations. Add a density/overlap check to `ArenaDressingGeneratorTests`.
 
 ### Balance / feel
