@@ -1283,8 +1283,8 @@ GameObject:
   - component: {fileID: 4851563213308990070}
   - component: {fileID: 1191663570869000879}
   - component: {fileID: 3784284219355011486}
-  - component: {fileID: 7602772839856470549}
   - component: {fileID: 4094000157650172728}
+  - component: {fileID: 989836286685578095}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -4419,28 +4419,6 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
---- !u!114 &7602772839856470549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7957725041375369040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4c4ad5c65605834a8f3d6718580bd06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Tools.MMTwoSidedUI
-  Front: {fileID: 6638218933715581812}
-  Back: {fileID: 8129876718595621471}
-  FlipAxis: 0
-  ScaleThreshold: 0
-  OnFlip:
-    m_PersistentCalls:
-      m_Calls: []
-  DebugMode: 0
-  ScaleValue: 0
-  BackVisible: 0
 --- !u!82 &4094000157650172728
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4538,6 +4516,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &989836286685578095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7957725041375369040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e405fe4561cb5114baae51c09b24e23d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.UI.Elements.CardTwoSidedUI
+  Front: {fileID: 6638218933715581812}
+  Back: {fileID: 8129876718595621471}
+  FlipAxis: 0
+  ScaleThreshold: 0
+  OnFlip:
+    m_PersistentCalls:
+      m_Calls: []
+  DebugMode: 0
+  ScaleValue: 0
+  BackVisible: 0
 --- !u!1 &8129876718595621471
 GameObject:
   m_ObjectHideFlags: 0
