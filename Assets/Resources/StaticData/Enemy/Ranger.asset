@@ -27,4 +27,7 @@ MonoBehaviour:
     m_SubObjectGUID: 
     m_EditorAssetChanged: 1
   spriteScale: {x: 0.45, y: 0.45, z: 1}
-  projectileSpeed: 30
+  projectileSpeed: 18
+  fuseTriggerRange: 1.9
+  fuseDuration: 1
+  fuseColor: {r: 1, g: 0.25, b: 0.2, a: 0.45}

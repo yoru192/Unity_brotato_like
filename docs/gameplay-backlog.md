@@ -25,6 +25,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   - the dash passes through it safely, or knockback pushes it away.
   
   Also `SpawnExplosion` uses `Instantiate`/`Destroy`. Move it to `IVfxService`.
+- ~~Ranger (bat) projectile~~ (done 2026-11-29): the bat fires a sonic wave instead of an arrow. `Resources/Weapons/BatSonicWave.prefab` (flies straight, `ProjectileLauncher._arcHeight` 0 on `Ranger.prefab`, no shadow) draws a quad with the custom shader `Art/Enemies/Bat/SonicWave.shader` (`Game/Enemy/SonicWave`: unlit additive crescents that run toward the flight direction; colours, ring count/width, speed, arc angle, wobble on `SonicWave.mat`). `EnemyRangerProjectile` (arrow) is still used by the Brood Queen's spit. `Ranger.asset` `projectileSpeed` 30 -> 18 so the wave is readable and dodgeable. Original note:
 - **Rethink the Ranger (bat) visual: a bat shooting arrows looks odd.** Either give the bat a fitting projectile (sonic wave / spit / blood drop, with its own sprite and VFX), or give the ranged role to an archer-type monster and use the bat for something else (a fast swooping flier).
 - **More enemy types.** Ideas: a charger (telegraphed dash), a shielded enemy (blocks from the front), a splitter (splits into smaller ones), a healer/buffer, a ranged caster with slow AoE, an elite version with an aura. New types go to the END of `EnemyTypeId`.
 
