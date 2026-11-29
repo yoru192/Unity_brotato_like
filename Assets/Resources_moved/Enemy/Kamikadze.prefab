@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 784f8ef172a54119b1a489124e4a509f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.Enemy.EnemyKamikadzeAttack
-  explosionPrefab: {fileID: 2504214343621411470, guid: 3ed0d324122d7b24eaec75c55c74aafc, type: 3}
+  _warningPrefab: {fileID: 4142222509606728597, guid: c5c8a501035057d47bd4d610e374f624, type: 3}
 --- !u!70 &5300673318683121729
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

@@ -1,33 +1,69 @@
-﻿using CodeBase.Common;
+﻿using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.HitFeel;
+using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.Logic;
 using CodeBase.Player;
+using CodeBase.StaticData.Vfx;
+using Pathfinding;
 using UnityEngine;
 
 namespace CodeBase.Enemy
 {
+    /// <summary>
+    /// Runs at the player and, once within <c>fuseTriggerRange</c>, stops and lights a fuse: a warning circle of the
+    /// blast radius on the ground and a red pulse that speeds up. When the fuse burns out it blows up (damage if the
+    /// player is inside the circle) and is gone without rewards. Killed before that, it does not explode — so a
+    /// melee player can either kill it in time or step out of the circle.
+    /// </summary>
     [RequireComponent(typeof(EnemyHealth))]
     [RequireComponent(typeof(EnemyDeath))]
     public class EnemyKamikadzeAttack : MonoBehaviour, IPoolable
     {
+        private const float PulseStartFrequency = 2f;
+        private const float PulseEndFrequency = 8f;
+        private const float BlastShakeAmplitude = 0.25f;
+        private const float BlastShakeDuration = 0.2f;
+
+        [Tooltip("Pooled warning circle (same prefab as the boss egg warning).")]
+        [SerializeField] private GroundTelegraph _warningPrefab;
+
         private Transform _playerTransform;
+        private PlayerHealth _playerHealth;
         private int _explosionDamage;
         private float _explosionRadius;
-        private bool _hasExploded;
-        private EnemyDeath _enemyDeath;
-        private int _playerLayer;
-        public GameObject explosionPrefab;
+        private float _triggerRange;
+        private float _fuseDuration;
+        private Color _fuseColor;
 
-        public void Construct(Transform playerTransform, int damage, float explosionRadius)
+        private EnemyDeath _enemyDeath;
+        private IAstarAI _ai;
+        private EnemyHitFeedback _hitFeedback;
+        private IVfxService _vfx;
+        private IHitFeelService _hitFeel;
+
+        private bool _isFusing;
+        private bool _isDone;
+        private float _fuseTimer;
+        private GroundTelegraph _warning;
+
+        public void Construct(Transform playerTransform, int damage, float explosionRadius, float triggerRange,
+            float fuseDuration, Color fuseColor)
         {
             _playerTransform = playerTransform;
+            _playerHealth = playerTransform != null ? playerTransform.GetComponent<PlayerHealth>() : null;
             _explosionDamage = damage;
             _explosionRadius = explosionRadius;
+            _triggerRange = triggerRange;
+            _fuseDuration = fuseDuration;
+            _fuseColor = fuseColor;
         }
 
         private void Awake()
         {
             _enemyDeath = GetComponent<EnemyDeath>();
-            _playerLayer = PhysicsLayers.Player;
+            _ai = GetComponent<IAstarAI>();
+            _vfx = AllServices.Container.Single<IVfxService>();
+            _hitFeel = AllServices.Container.Single<IHitFeelService>();
         }
 
         private void Start()
@@ -41,57 +77,121 @@ namespace CodeBase.Enemy
                 _enemyDeath.OnDying -= OnEnemyDying;
         }
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        private void Update()
         {
-            if (collision.gameObject.layer == _playerLayer)
+            if (_isDone || _playerTransform == null)
+                return;
+
+            if (!_isFusing)
             {
-                Explode(collision.gameObject);
+                Vector2 toPlayer = _playerTransform.position - transform.position;
+                if (toPlayer.sqrMagnitude <= _triggerRange * _triggerRange)
+                    LightFuse();
+                return;
+            }
+
+            _fuseTimer -= Time.deltaTime;
+            PulseTint();
+            if (_fuseTimer <= 0f)
+                Detonate();
+        }
+
+        private void LightFuse()
+        {
+            _isFusing = true;
+            _fuseTimer = _fuseDuration;
+            if (_ai != null)
+                _ai.isStopped = true;
+
+            if (_warningPrefab != null)
+            {
+                _warning = ObjectPoolManager.SpawnObject(_warningPrefab, transform.position, Quaternion.identity,
+                    ObjectPoolManager.PoolType.Projectile);
+                _warning.Show(_explosionRadius, _fuseDuration, _fuseColor);
             }
         }
 
-        private void OnEnemyDying()
+        private void Detonate()
         {
-            if (_hasExploded) return;
+            _isDone = true;
+            ClearFuseVisuals(hideWarning: false);
 
-            if (_playerTransform != null)
-            {
-                float distance = Vector2.Distance(transform.position, _playerTransform.position);
-                if (distance <= _explosionRadius && _playerTransform.TryGetComponent<PlayerHealth>(out var playerHealth))
-                    playerHealth.TakeDamage(_explosionDamage);
-            }
+            Vector3 position = transform.position;
+            if (_vfx != null)
+                _vfx.Play(VfxId.DeathExplosion, position);
+            if (_hitFeel != null)
+                _hitFeel.Shake(BlastShakeAmplitude, BlastShakeDuration);
 
-            _hasExploded = true;
-            SpawnExplosion();
-        }
+            if (_playerHealth != null &&
+                ((Vector2)(_playerTransform.position - position)).sqrMagnitude <= _explosionRadius * _explosionRadius)
+                _playerHealth.TakeDamage(_explosionDamage);
 
-        private void Explode(GameObject player)
-        {
-            if (_hasExploded) return;
-            _hasExploded = true;
-            
-            if (player.TryGetComponent<PlayerHealth>(out var health))
-            {
-                health.TakeDamage(_explosionDamage);
-            }
-            
-            SpawnExplosion();
             ObjectPoolManager.ReturnObjectToPool(gameObject, ObjectPoolManager.PoolType.Enemy);
         }
 
-        private void SpawnExplosion()
+        // Killed before the blast: a dud.
+        private void OnEnemyDying()
         {
-            if (explosionPrefab != null)
-            {
-                GameObject explosionEffect = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                Destroy(explosionEffect, 1f);
-            }
+            _isDone = true;
+            ClearFuseVisuals(hideWarning: true);
+        }
+
+        private void PulseTint()
+        {
+            EnemyHitFeedback hitFeedback = HitFeedback();
+            if (hitFeedback != null)
+                hitFeedback.SetTelegraphTint(Color.Lerp(Color.white, OpaqueFuseColor(), PulseAmount()));
+        }
+
+        // 0..1, a sine whose frequency rises from PulseStartFrequency to PulseEndFrequency over the fuse.
+        private float PulseAmount()
+        {
+            float progress = 1f - Mathf.Clamp01(_fuseTimer / _fuseDuration);
+            float elapsed = _fuseDuration - _fuseTimer;
+            float frequency = Mathf.Lerp(PulseStartFrequency, PulseEndFrequency, progress);
+            return 0.5f + 0.5f * Mathf.Sin(elapsed * frequency * Mathf.PI * 2f);
+        }
+
+        private Color OpaqueFuseColor()
+        {
+            Color color = _fuseColor;
+            color.a = 1f;
+            return color;
+        }
+
+        private void ClearFuseVisuals(bool hideWarning)
+        {
+            EnemyHitFeedback hitFeedback = HitFeedback();
+            if (hitFeedback != null)
+                hitFeedback.SetTelegraphTint(Color.white);
+
+            // The warning returns itself to the pool when its time runs out (= at the blast).
+            if (hideWarning && _warning != null)
+                _warning.Hide();
+            _warning = null;
+        }
+
+        // Added by the factory after Construct, so it is looked up lazily.
+        private EnemyHitFeedback HitFeedback()
+        {
+            if (_hitFeedback == null)
+                _hitFeedback = GetComponent<EnemyHitFeedback>();
+            return _hitFeedback;
         }
 
         public void OnSpawn()
         {
-            _hasExploded = false;
+            _isFusing = false;
+            _isDone = false;
+            _fuseTimer = 0f;
+            _warning = null;
         }
 
-        public void OnDespawn() { }
+        public void OnDespawn()
+        {
+            if (_isFusing && !_isDone)
+                ClearFuseVisuals(hideWarning: true);
+            _isFusing = false;
+        }
     }
 }

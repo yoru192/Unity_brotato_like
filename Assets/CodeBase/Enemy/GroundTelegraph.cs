@@ -43,7 +43,7 @@ namespace CodeBase.Enemy
                 areaColor.a *= _areaAlphaFactor;
                 _area.color = areaColor;
                 float areaScale = _radius * 2f / Mathf.Max(0.01f, _area.sprite != null ? _area.sprite.bounds.size.x : 1f);
-                _area.transform.localScale = new Vector3(areaScale, areaScale, 1f);
+                SetCenteredScale(_area, areaScale);
             }
 
             if (_ring != null)
@@ -73,11 +73,24 @@ namespace CodeBase.Enemy
             if (_fill != null)
             {
                 float scale = progress * _radius * 2f / _fillSpriteDiameter;
-                _fill.transform.localScale = new Vector3(scale, scale, 1f);
+                SetCenteredScale(_fill, scale);
             }
 
             if (progress >= 1f)
                 Hide();
+        }
+
+        /// <summary>
+        /// Scales a circle sprite and keeps its centre on the telegraph's origin. The circle sprite from the UI kit
+        /// has its pivot on the left edge, so without the offset the disc sat one radius to the right of the ring.
+        /// </summary>
+        private static void SetCenteredScale(SpriteRenderer circle, float scale)
+        {
+            Transform circleTransform = circle.transform;
+            circleTransform.localScale = new Vector3(scale, scale, 1f);
+
+            Vector3 spriteCentre = circle.sprite != null ? circle.sprite.bounds.center : Vector3.zero;
+            circleTransform.localPosition = new Vector3(-spriteCentre.x * scale, -spriteCentre.y * scale, 0f);
         }
 
         private void BuildRing()

@@ -18,6 +18,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 ### Enemies
 
+- ~~Kamikaze rethink~~ (done 2026-11-29): no contact or on-death blast any more. Within `EnemyStaticData.fuseTriggerRange` (1.4) it stops and lights a fuse (`fuseDuration` 1 s): a `GroundTelegraph` circle of the blast `radius` (2) plus a red pulse that speeds up. Then it explodes (`VfxId.DeathExplosion`, shake, `damage` if the player is inside) and returns to the pool without rewards. Killed before that, it is a dud. The same session fixed `GroundTelegraph` drawing its disc one radius to the right of the ring (the UI-kit circle sprite has its pivot on the left edge); boss egg warnings had the same offset. Still to tune by hand: fuse length vs. melee reach. Original note:
 - **Rethink the Kamikaze: with only a sword it can't really be killed.** `EnemyKamikadzeAttack` explodes on contact, and melee range means contact. Options:
   - a fuse: it stops near the player, flashes (telegraph) and blows up after ~1 s, so you can step away or kill it during the fuse;
   - it doesn't explode when killed in melee, or the death explosion is smaller and delayed;

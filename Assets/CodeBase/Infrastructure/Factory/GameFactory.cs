@@ -402,7 +402,8 @@ namespace CodeBase.Infrastructure.Factory
             RegisterProgressWatchers(enemy);
 
             if (enemy.TryGetComponent<EnemyKamikadzeAttack>(out var kamikadze))
-                kamikadze.Construct(PlayerGameObject.transform, enemyData.damage, enemyData.radius);
+                kamikadze.Construct(PlayerGameObject.transform, enemyData.damage, enemyData.radius,
+                    enemyData.fuseTriggerRange, enemyData.fuseDuration, enemyData.fuseColor);
 
             if (enemy.TryGetComponent<EnemyAttack>(out var attack))
                 attack.Construct(PlayerGameObject.transform, enemyData.cooldown, enemyData.radius, enemyData.damage);
