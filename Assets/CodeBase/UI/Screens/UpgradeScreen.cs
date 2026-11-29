@@ -14,6 +14,9 @@ namespace CodeBase.UI.Screens
         [SerializeField] private UpgradeButton upgradeButtonPrefab;
         [SerializeField] private Transform[] upgradesContainers;
 
+        [Tooltip("Cards land face down together, then flip one by one from left to right this many seconds apart.")]
+        [SerializeField] private float flipInterval = 0.65f;
+
         [Header("Reroll")]
         [SerializeField] private Button rerollButton;
         [SerializeField] private TextMeshProUGUI rerollCostText;
@@ -58,6 +61,7 @@ namespace CodeBase.UI.Screens
             {
                 UpgradeButton button = Instantiate(upgradeButtonPrefab, upgradesContainers[i]);
                 button.Initialize(upgrades[i], OnButtonClicked);
+                button.DelayFlip(i * flipInterval);
                 _activeButtons.Add(button);
             }
         }

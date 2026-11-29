@@ -1,5 +1,6 @@
 ﻿using System;
 using CodeBase.StaticData;
+using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,10 +23,31 @@ namespace CodeBase.UI.Elements
 
         private UpgradeStaticData _upgradeData;
         private Action<UpgradeStaticData> _onClick;
+        private MMF_Player _flipPlayer;
 
         private void Awake()
         {
+            _flipPlayer = GetComponent<MMF_Player>();
             button.onClick.AddListener(OnClick);
+        }
+
+        /// <summary>
+        /// Keeps the card face down longer before it flips: extends the holding pause between the
+        /// "card lands" and "card flips" parts of the flip feedback. Call before the player autoplays (Start).
+        /// </summary>
+        public void DelayFlip(float extraDelay)
+        {
+            if (_flipPlayer == null || extraDelay <= 0f)
+                return;
+
+            foreach (MMF_Feedback feedback in _flipPlayer.FeedbacksList)
+            {
+                if (feedback is MMF_HoldingPause pause)
+                {
+                    pause.PauseDuration += extraDelay;
+                    return;
+                }
+            }
         }
 
         public void Initialize(UpgradeStaticData upgradeData, Action<UpgradeStaticData> onClick)
