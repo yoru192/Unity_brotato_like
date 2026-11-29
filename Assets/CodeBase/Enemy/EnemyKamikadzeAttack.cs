@@ -24,6 +24,13 @@ namespace CodeBase.Enemy
         private const float BlastShakeAmplitude = 0.25f;
         private const float BlastShakeDuration = 0.2f;
 
+        // In a crowd it may never get within the trigger range: other enemies block the way and keep jostling it.
+        // If it is this close (blast radius + StuckExtraRange) and has not got ProgressStep closer for StuckTime,
+        // it lights the fuse anyway.
+        private const float StuckExtraRange = 1f;
+        private const float ProgressStep = 0.15f;
+        private const float StuckTime = 0.5f;
+
         [Tooltip("Pooled warning circle (same prefab as the boss egg warning).")]
         [SerializeField] private GroundTelegraph _warningPrefab;
 
@@ -44,6 +51,8 @@ namespace CodeBase.Enemy
         private bool _isFusing;
         private bool _isDone;
         private float _fuseTimer;
+        private float _stuckTimer;
+        private float _closestDistance = float.MaxValue;
         private GroundTelegraph _warning;
 
         public void Construct(Transform playerTransform, int damage, float explosionRadius, float triggerRange,
@@ -84,16 +93,45 @@ namespace CodeBase.Enemy
 
             if (!_isFusing)
             {
-                Vector2 toPlayer = _playerTransform.position - transform.position;
-                if (toPlayer.sqrMagnitude <= _triggerRange * _triggerRange)
+                if (ShouldLightFuse())
                     LightFuse();
                 return;
             }
+
+            // Other enemies can push it while it stands: the warning (and the blast centre) move with it.
+            if (_warning != null)
+                _warning.transform.position = transform.position;
 
             _fuseTimer -= Time.deltaTime;
             PulseTint();
             if (_fuseTimer <= 0f)
                 Detonate();
+        }
+
+        private bool ShouldLightFuse()
+        {
+            float sqrDistance = ((Vector2)(_playerTransform.position - transform.position)).sqrMagnitude;
+            if (sqrDistance <= _triggerRange * _triggerRange)
+                return true;
+
+            float stuckRange = _explosionRadius + StuckExtraRange;
+            if (sqrDistance > stuckRange * stuckRange)
+            {
+                _stuckTimer = 0f;
+                _closestDistance = float.MaxValue;
+                return false;
+            }
+
+            float distance = Mathf.Sqrt(sqrDistance);
+            if (distance < _closestDistance - ProgressStep)
+            {
+                _closestDistance = distance;
+                _stuckTimer = 0f;
+                return false;
+            }
+
+            _stuckTimer += Time.deltaTime;
+            return _stuckTimer >= StuckTime;
         }
 
         private void LightFuse()
@@ -184,6 +222,8 @@ namespace CodeBase.Enemy
             _isFusing = false;
             _isDone = false;
             _fuseTimer = 0f;
+            _stuckTimer = 0f;
+            _closestDistance = float.MaxValue;
             _warning = null;
         }
 

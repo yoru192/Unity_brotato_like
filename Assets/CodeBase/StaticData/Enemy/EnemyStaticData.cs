@@ -27,8 +27,8 @@ namespace CodeBase.StaticData.Enemy
         public float projectileSpeed;
 
         [Header("Only Kamikadze")]
-        [Tooltip("Distance to the player at which it stops and lights the fuse. Keep it below radius (the blast), so standing still gets you hit.")]
-        [Min(0.1f)] public float fuseTriggerRange = 1.4f;
+        [Tooltip("Distance to the player at which it stops and lights the fuse. Keep it clearly above the body contact distance (~1.4) and below radius (the blast), so standing still gets you hit.")]
+        [Min(0.1f)] public float fuseTriggerRange = 1.9f;
         [Tooltip("Seconds from lighting the fuse to the blast. Killing it before that cancels the blast.")]
         [Min(0.1f)] public float fuseDuration = 1f;
         [Tooltip("Colour of the warning circle on the ground and of the pulsing tint.")]

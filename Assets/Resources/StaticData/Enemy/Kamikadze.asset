@@ -17,7 +17,7 @@ MonoBehaviour:
   damage: 4
   moveSpeed: 3.5
   cooldown: 2
-  radius: 2
+  radius: 2.5
   xpReward: 7
   balanceReward: 5
   prefabReference:
@@ -28,3 +28,6 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   spriteScale: {x: 0.4, y: 0.4, z: 1}
   projectileSpeed: 0
+  fuseTriggerRange: 1.9
+  fuseDuration: 1
+  fuseColor: {r: 1, g: 0.25, b: 0.2, a: 0.45}
