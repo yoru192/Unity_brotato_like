@@ -32,6 +32,30 @@ namespace CodeBase.UI.Elements
         }
 
         /// <summary>
+        /// Seconds from the flip feedback's autoplay until the flip itself starts: the "card lands" part
+        /// (everything before the holding pause that the pause waits for) plus the pause.
+        /// </summary>
+        public float FlipStartDelay
+        {
+            get
+            {
+                if (_flipPlayer == null)
+                    return 0f;
+
+                float landing = 0f;
+                foreach (MMF_Feedback feedback in _flipPlayer.FeedbacksList)
+                {
+                    if (feedback is MMF_HoldingPause pause)
+                        return landing + pause.PauseDuration;
+                    if (!feedback.Active || feedback.Timing.ExcludeFromHoldingPauses)
+                        continue;
+                    landing = Mathf.Max(landing, feedback.Timing.InitialDelay + feedback.FeedbackDuration);
+                }
+                return landing;
+            }
+        }
+
+        /// <summary>
         /// Keeps the card face down longer before it flips: extends the holding pause between the
         /// "card lands" and "card flips" parts of the flip feedback. Call before the player autoplays (Start).
         /// </summary>
