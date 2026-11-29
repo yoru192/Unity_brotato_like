@@ -31,6 +31,8 @@ namespace CodeBase.UI
         [Header("Stamina")]
         [SerializeField] private Image _staminaBarFill;
         [SerializeField] private TextMeshProUGUI _staminaAmount;
+        [Tooltip("Fill colour while the player is exhausted (sprint locked until stamina is full again).")]
+        [SerializeField] private Color _staminaExhaustedColor = new Color(0.55f, 0.3f, 0.3f, 1f);
         [Header("Balance")]
         [SerializeField] private TextMeshProUGUI _balanceAmount;
         [Header("Stats")]
@@ -71,6 +73,7 @@ namespace CodeBase.UI
         private IAbility _currentAbility;
         private ISettingsService _settings;
         private Canvas _canvas;
+        private Color _staminaNormalColor;
 
         public void Construct( IBalanceService balanceService, IProgressService progressService, 
             IPersistentProgressService persistentProgressService, 
@@ -98,6 +101,9 @@ namespace CodeBase.UI
             _heroData = _staticData.ForHero(_persistentProgressService.Progress.worldData.selectedHero);
             
              _settings = AllServices.Container.Single<ISettingsService>();
+
+            if (_staminaBarFill != null)
+                _staminaNormalColor = _staminaBarFill.color;
             
             Subscribe();
             UpdateLevel();
@@ -242,6 +248,7 @@ namespace CodeBase.UI
         private void UpdateStamina()
         {
             SetFill(_staminaBarFill, _playerStamina.CurrentStamina / _playerStamina.MaxStamina);
+            _staminaBarFill.color = _playerStamina.IsExhausted ? _staminaExhaustedColor : _staminaNormalColor;
             
             if (_staminaAmount != null)
             {

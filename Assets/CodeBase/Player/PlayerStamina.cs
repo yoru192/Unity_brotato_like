@@ -4,9 +4,9 @@ using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.Player.Movement;
-using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace CodeBase.Player
 {
@@ -15,9 +15,11 @@ namespace CodeBase.Player
         public event Action OnStaminaChanged;
         private IPersistentProgressService _persistentProgressService;
         private PlayerMovement _playerMovement;
+        private Rigidbody2D _rigidbody;
         private PlayerControls _controls;
         private Character _character;
         private bool _isSprinting;
+        private bool _isExhausted;
 
         private float _currentStamina;
         private float _maxStamina;
@@ -30,6 +32,12 @@ namespace CodeBase.Player
         public float CurrentStamina => _currentStamina;
         public float MaxStamina => _maxStamina;
 
+        /// <summary>
+        /// Sprint drained stamina to 0: sprinting is locked until stamina regenerates to full.
+        /// Changes only together with the stamina value, so <see cref="OnStaminaChanged"/> covers it.
+        /// </summary>
+        public bool IsExhausted => _isExhausted;
+
         public void Construct(IPersistentProgressService persistentProgressService, IUpgradeService upgradeService, HeroStaticData heroStaticData)
         {
             _persistentProgressService = persistentProgressService;
@@ -41,13 +49,12 @@ namespace CodeBase.Player
         private void Awake()
         {
             _playerMovement = GetComponent<PlayerMovement>();
+            _rigidbody = GetComponent<Rigidbody2D>();
             _character = GetComponent<Character>();
             _controls = new PlayerControls();
-            _controls.Player.Sprint.performed += ctx => _isSprinting = true;
-            _controls.Player.Sprint.canceled += ctx => _isSprinting = false;
+            _controls.Player.Sprint.performed += OnSprintPerformed;
+            _controls.Player.Sprint.canceled += OnSprintCanceled;
         }
-
-        private void Start() { }
 
         private void OnEnable()
         {
@@ -57,18 +64,36 @@ namespace CodeBase.Player
         private void OnDisable()
         {
             _controls.Disable();
-            _upgradeService.OnUpgradeStamina -= UpgradeStamina;
         }
+
+        private void OnDestroy()
+        {
+            _controls.Player.Sprint.performed -= OnSprintPerformed;
+            _controls.Player.Sprint.canceled -= OnSprintCanceled;
+            _controls.Dispose();
+
+            if (_upgradeService != null)
+                _upgradeService.OnUpgradeStamina -= UpgradeStamina;
+        }
+
+        private void OnSprintPerformed(InputAction.CallbackContext context) => _isSprinting = true;
+
+        private void OnSprintCanceled(InputAction.CallbackContext context) => _isSprinting = false;
+
         private void Update()
         {
-            bool canSprint = _currentStamina > 0f;
-            bool isMoving = _playerMovement.GetComponent<Rigidbody2D>().linearVelocity.magnitude > 0.1f;
+            bool isMoving = _rigidbody.linearVelocity.sqrMagnitude > 0.01f;
             float previousStamina = _currentStamina;
 
-            if (_isSprinting && isMoving && canSprint)
+            if (_isSprinting && isMoving && !_isExhausted && _currentStamina > 0f)
             {
                 _currentStamina -= _staminaUnregenRate * Time.deltaTime;
-                _currentStamina = Mathf.Max(0f, _currentStamina);
+                if (_currentStamina <= 0f)
+                {
+                    _currentStamina = 0f;
+                    _isExhausted = true;
+                }
+
                 _playerMovement.SpeedMultiplier = sprintMultiplier;
                 _playerMovement.IsSprinting = true;
                 _character.SetState(CharacterState.Run);
@@ -82,6 +107,9 @@ namespace CodeBase.Player
                     _currentStamina += _staminaRegenRate * Time.deltaTime;
                     _currentStamina = Mathf.Min(_maxStamina, _currentStamina);
                 }
+
+                if (_isExhausted && _currentStamina >= _maxStamina)
+                    _isExhausted = false;
             }
 
             if (!Mathf.Approximately(previousStamina, _currentStamina))
@@ -92,7 +120,6 @@ namespace CodeBase.Player
         {
             _maxStamina = _persistentProgressService.Progress.playerState.maxStamina;
             _staminaRegenRate = _persistentProgressService.Progress.playerState.regenRateStamina;
-            
         }
 
         public void LoadProgress(PlayerProgress progress)
@@ -105,6 +132,8 @@ namespace CodeBase.Player
 
             _maxStamina = progress.playerState.maxStamina;
             _currentStamina = progress.playerState.currentStamina;
+            // A level that ended mid-exhaustion starts the next one still exhausted (stamina carries over).
+            _isExhausted = _currentStamina <= 0f;
             _staminaRegenRate =  progress.playerState.regenRateStamina == 0
                 ? _heroData.regenRateStamina
                 : progress.playerState.regenRateStamina;

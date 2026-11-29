@@ -77,7 +77,7 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
 - ~~**Choose Upgrade:** card flip~~: fixed 2026-11-29 (`CardTwoSidedUI` replaces Feel's `MMTwoSidedUI`, whose initial side is inverted).
 - **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
 - **Loadout:** "Heroes" becomes **class selection** plus a **skin customization** panel.
-- **HUD:** show the stamina "exhausted" state, maybe a compact perk strip.
+- **HUD:** ~~stamina "exhausted" state~~ (done 2026-11-29: the fill turns `_staminaExhaustedColor`); maybe a compact perk strip.
 
 ## Other notes
 

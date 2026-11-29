@@ -14,10 +14,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 ### Balance / feel
 
 - **Too few enemies for an arena this big.** Raise the wave budget / spawn rate and the alive cap (`Wave_*` assets in `Resources/StaticData/Waves`), then rebalance: enemy HP and damage, XP and gold per kill, player scaling. More enemies make the pools and the A* agents work harder, so check FPS.
-- **Stamina: an "exhausted" state.** When sprinting drains stamina to 0, sprint is locked until stamina regenerates to full. After that it can be used again, like in most games. The HUD should show it (a different bar colour or a blink while exhausted). Where it lives: `Player/PlayerStamina.cs`. Fix the small issues there at the same time:
-  - `GetComponent<Rigidbody2D>()` is called every `Update`;
-  - the lambdas on `Sprint.performed/canceled` are never unsubscribed;
-  - `OnUpgradeStamina` is subscribed in `Construct` but unsubscribed in `OnDisable`.
+- ~~Stamina "exhausted" state~~ (done 2026-11-29): `PlayerStamina.IsExhausted` is set when sprint drains stamina to 0 and cleared when it is full again; sprint is locked meanwhile. The HUD stamina fill uses `HudUI._staminaExhaustedColor` while exhausted. Still possible: a blink, or tuning the drain rate (`_staminaUnregenRate` 10/s is hardcoded; move it to `HeroStaticData`).
 
 ### Enemies
 
