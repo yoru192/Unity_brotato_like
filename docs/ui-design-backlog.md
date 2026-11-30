@@ -86,6 +86,8 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
 - **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
 - **Loadout:** "Heroes" becomes **class selection** plus a **skin customization** panel.
 - **HUD:** ~~stamina "exhausted" state~~ (done 2026-11-29: the fill turns `_staminaExhaustedColor`); maybe a compact perk strip.
+- ~~**Damage numbers:** rotating colours on plain hits~~ (done 2026-11-30, user request): plain hits are white, crits stay red and big, Miss/Block grey; colour only for elements (fire orange, frost light blue, poison purple) and heals (green "+N"). Colours are inspector fields on the `DamageNumber` prefab; the kind comes from `DamageNumberKind`.
+- **Slowed hero:** shown only by the `Chilled` particles around the hero (Caster trap, 2026-11-30). A HUD status icon could make it clearer; not requested yet.
 
 ## Other notes
 

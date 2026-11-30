@@ -80,15 +80,22 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 ## Battlefield
 
-### Session handoff (2026-11-29)
+### Session handoff (2026-11-30)
 
-- **Branch `feat/arena-layout`:** not merged into `main`. 27 local commits are ahead of `origin/feat/arena-layout`; nothing has been pushed since PR #2. The user does not want the PR workflow: commit locally, push/merge only when asked. The working tree was clean at the end of the session.
-- **Done on 2026-11-29** (all verified in Play Mode via MCP, details in "Playtest feedback (2026-11-29)" above and in the UI backlog):
-  - card flip fix (`ac12f9e5`) and staggered flip (`5687911d`);
-  - card animations (`8c5b4f9f`) and the mirrored "?" (`c7b56c23`);
-  - stamina exhaustion (`087459a1`) and arena heaps (`164ce5f5`);
-  - kamikaze fuse (`30104236`, `301231bf`) and the bat sonic wave (`4bde7408`);
-  - the Charger (`2a1ee9c8`).
+- **Branch `feat/arena-layout`:** not merged into `main`. 34 local commits are ahead of `origin/feat/arena-layout`; nothing has been pushed since PR #2. The user does not want the PR workflow: commit locally, push/merge only when asked.
+- **Uncommitted at the end of the session:** `Assets/Resources/StaticData/Enemy/Shielded.asset` with `shieldTurnSpeed` 70. The user changed it in the inspector during a test round (the committed value is 45). Ask whether to keep 70 and commit it; do not revert it on your own.
+- **Done on 2026-11-30** (each verified in Play Mode via MCP; details per enemy in "Enemies" above):
+  - Shielded / scarab (`5e03b1ad`, tuned in `8b6593d2`); the user played a test round: 90°/s was overpowered, 45°/s "normal".
+  - Splitter → 3 Splitlings / green parasite (`494a98c7`); the user played a test round: "норм".
+  - White damage numbers for plain hits; colour only for elements and heals (`b382d878`): `DamageElement` (Physical/Fire/Frost/Poison) on `EnemyHealth.TakeStatusDamage`, `DamageNumberKind` on `DamageNumber.Initialize`. Burn = Fire; Thorns, Death Explosion and the dash stay white (physical). The user asked for this.
+  - Healer / ghost (`b704e82c`); no test round played by the user yet.
+  - Caster / ice parasite with frost trap + hero slow (`5334aefb`); no test round played by the user yet.
+- **Done on 2026-11-29** (card flip and animations, stamina exhaustion, arena heaps, kamikaze fuse, bat sonic wave, Charger): see the handoff in commit `ae2527ee`.
+- **Next session, in the agreed order:**
+  1. Offer test rounds for the Healer (mix it with rats/tanks, it heals nobody alone) and the Caster, if the user wants them.
+  2. Last enemy from the list: **elite with an aura** (not designed yet). Rough idea to propose: an `EliteAura` modifier on an existing type (bigger sprite, more HP, a coloured ring) that buffs nearby allies (speed or damage reduction) while alive; ties into the "Elite nodes: champion modifier" idea under the boss section.
+  3. Then the rest of the playtest list: more enemies on the map + balance (the new types are only in `Wave_Combat_Hard` / `Wave_Elite`, `Wave_Combat_Easy` has none), the player's build in the Pause screen, classes instead of heroes + skin customization.
+- **Test rounds for the user** (used for Shielded and Splitter): enter Play Mode from `Initial`, select the Melee hero + `ApplyRunBonuses`, enter `LoadLevelState("Arena")`, and from an `EditorApplication.update` callback (after `GameLoopState`) disable `WaveController`, deactivate the existing enemies, spawn the type with `IGameFactory.CreateEnemy` and register it with `IGameFactory.EnemySpawner.Track`, then top it up (e.g. 2 more when fewer than 3 alive, with a cap on the total). Back up `MetaProgress` / `Settings` PlayerPrefs before and restore them after the user stops Play Mode.
 - **The user played a real run** (2026-11-29) and gave the feedback list above. Still open from it, in the agreed order:
   1. more enemy types (~~shielded~~, ~~splitter~~, ~~healer~~, ~~caster~~ done 2026-11-30; elite aura);
   2. more enemies on the map + balance;
@@ -98,14 +105,14 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   - Kamikaze: radius 2.5 and a 1 s fuse vs. melee reach.
   - Charger: 0.7 s windup, speed 20, lane visibility in a crowd.
   - Bat wave speed 18.
-  - Shielded: 45°/s turn and 80% block — can you get round it with the sword? Is the arc readable in a crowd?
+  - Shielded: turn speed (45 committed, the user tried 70) and 80% block in a real run; is the arc readable in a crowd?
   - Splitter: 3 children at HP 2 — too swarmy? Splitling speed 6.5 vs. the hero (7).
   - Healer: 30% every 4 s, 0.8 s windup — can a melee hero reach it through the crowd?
   - Caster: 1 s to step out of a 2.2 trap, 45% slow for 2.5 s — fair in a crowd?
   - Card hover/press: press is untested, it needs a real mouse.
   - Upgrade card `Horizontal Position Swap`: a pre-existing Feel feedback on `UpgradeButton.prefab` shifts a flipping card ~150 px onto its neighbour. Offered to reduce or remove it; the user has not decided.
   - Still open from 2026-11-25: swamp/hive/boss-lair density at normal zoom, edge fog in forest and hive, the boss fight in the lair (larvae near the wall).
-- **Recurring noise:** Unity rewrites `ProjectSettings/Packages/com.unity.probuilder/Settings.json` almost every time it compiles or enters Play Mode. It is not ours. Revert it with `git checkout --` and never commit it.
+- **Recurring noise:** Unity rewrites `ProjectSettings/Packages/com.unity.probuilder/Settings.json` almost every time it compiles or enters Play Mode, re-serializes some JMO Cartoon FX and FantasyMonsters prefabs (e.g. `EvilEye.prefab`, format-only changes) and resets the Addressables settings hash. None of it is ours. Revert with `git checkout --` and never commit it.
 - **Arena ideas** (from 2026-11-25, not started):
   - own ground textures for swamp/hive;
   - a pool of arena layouts;
