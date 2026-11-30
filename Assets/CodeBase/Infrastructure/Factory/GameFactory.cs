@@ -411,6 +411,9 @@ namespace CodeBase.Infrastructure.Factory
             if (enemy.TryGetComponent<EnemyChargerAttack>(out var charger))
                 charger.Construct(PlayerGameObject.transform, enemyData);
 
+            if (enemy.TryGetComponent<EnemyShield>(out var shield))
+                shield.Construct(PlayerGameObject.transform, enemyData);
+
             if (enemy.TryGetComponent<EnemyRangerAttack>(out var ranger))
                 ranger.Construct(enemyData.damage, enemyData.cooldown, enemyData.projectileSpeed, enemyData.radius);
 

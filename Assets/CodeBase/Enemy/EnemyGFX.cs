@@ -17,11 +17,18 @@ namespace CodeBase.Enemy
 
         private Vector3 _spriteScale;
         private int _facing = 1;
+        private int _facingOverride;
 
         public void Construct(Vector3 spriteScale)
         {
             _spriteScale = spriteScale;
         }
+
+        /// <summary>
+        /// Forces the sprite to face right (1) or left (-1) regardless of movement, e.g. the way the
+        /// shield points (<see cref="EnemyShield"/>). 0 returns to the normal facing.
+        /// </summary>
+        public void SetFacingOverride(int facing) => _facingOverride = facing;
 
         void Start()
         {
@@ -42,6 +49,12 @@ namespace CodeBase.Enemy
 
         private void UpdateFacing()
         {
+            if (_facingOverride != 0)
+            {
+                _facing = _facingOverride;
+                return;
+            }
+
             if (followerEntity == null) return;
 
             // Поруч із ціллю швидкість ненадійна: ворог штовхається з гравцем та сусідами,

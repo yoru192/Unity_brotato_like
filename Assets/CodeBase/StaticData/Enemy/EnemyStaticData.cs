@@ -49,5 +49,15 @@ namespace CodeBase.StaticData.Enemy
         [Min(0.1f)] public float chargeLaneWidth = 1.6f;
         [Tooltip("Colour of the warning lane and of the pulsing tint.")]
         public Color chargeColor = new Color(1f, 0.35f, 0.2f, 0.45f);
+
+        [Header("Only Shielded")]
+        [Tooltip("Full width of the shield's front arc, in degrees. Hits from the player inside it are reduced.")]
+        [Range(10f, 360f)] public float shieldArc = 120f;
+        [Tooltip("How fast the shield turns toward the player (degrees per second). Lower = easier to get round it.")]
+        [Min(1f)] public float shieldTurnSpeed = 90f;
+        [Tooltip("Part of the damage the shield absorbs (0.8 = 80%).")]
+        [Range(0f, 1f)] public float shieldBlockFraction = 0.8f;
+        [Tooltip("Colour of the shield arc on the ground.")]
+        public Color shieldColor = new Color(0.55f, 0.8f, 1f, 0.5f);
     }
 }

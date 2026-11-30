@@ -36,6 +36,9 @@ namespace CodeBase.Enemy
         private EnemyHealth _health;
         private IPerkService _perkService;
 
+        /// <summary>The attack animation is playing (the Shielded enemy lowers its shield meanwhile).</summary>
+        public bool IsAttacking => _isAttacking;
+
         public void Construct(Transform playerTransform, float attackCooldown,
             float radius, int damage)
         {

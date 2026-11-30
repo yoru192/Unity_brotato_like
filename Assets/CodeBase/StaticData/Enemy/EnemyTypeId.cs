@@ -11,5 +11,6 @@
         BroodQueen = 4,
         Larva = 5,
         Charger = 6,
+        Shielded = 7,
     }
 }

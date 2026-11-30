@@ -22,6 +22,7 @@ namespace CodeBase.Enemy
 
         private ICritDamageService _critDamageService;
         private ISettingsService _settings;
+        private EnemyShield _shield;
 
         public event Action HealthChanged;
 
@@ -38,6 +39,7 @@ namespace CodeBase.Enemy
         {
             _critDamageService = AllServices.Container.Single<ICritDamageService>();
             _settings = AllServices.Container.Single<ISettingsService>();
+            _shield = GetComponent<EnemyShield>();
         }
 
         /// <summary>
@@ -51,11 +53,15 @@ namespace CodeBase.Enemy
         {
             if (Current <= 0 || IsInvulnerable) return;
 
+            bool blocked = false;
+            if (_shield != null)
+                damage = _shield.Filter(damage, out blocked);
+
             Vector3 spawnPos = GetSpawnPosition();
 
             Current -= damage;
 
-            SpawnDamageNumber(damage, spawnPos, isCritical);
+            SpawnDamageNumber(damage, spawnPos, isCritical, isBlocked: blocked);
 
             Damaged?.Invoke(damage, isCritical);
             HealthChanged?.Invoke();
@@ -98,7 +104,8 @@ namespace CodeBase.Enemy
                 0f);
         }
 
-        private void SpawnDamageNumber(float damage, Vector3 spawnPos, bool isCritical, bool isMiss = false)
+        private void SpawnDamageNumber(float damage, Vector3 spawnPos, bool isCritical, bool isMiss = false,
+            bool isBlocked = false)
         {
             if (_settings != null && !_settings.DamageNumbers)
                 return;
@@ -116,7 +123,7 @@ namespace CodeBase.Enemy
 
             DamageNumber number = DamageNumberCanvas.Instance.Spawn(damageNumberPrefab, spawnPos);
             if (number != null)
-                number.Initialize(damage, isCritical, isMiss);
+                number.Initialize(damage, isCritical, isMiss, isBlocked);
         }
     }
 }

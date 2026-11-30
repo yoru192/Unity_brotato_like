@@ -40,5 +40,8 @@ namespace CodeBase.StaticData.Vfx
 
         /// <summary>Пляма на землі, що поступово згасає, на місці смерті ворога.</summary>
         DeathStain = 11,
+
+        /// <summary>Hit absorbed by the Shielded enemy's shield.</summary>
+        ShieldBlock = 12,
     }
 }

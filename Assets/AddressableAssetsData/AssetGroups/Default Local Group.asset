@@ -80,6 +80,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1e26989dbad63b943b9710d94a8ced2f
+    m_Address: Shielded
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1e5a388d0db55174dba129cb29d74c93
     m_Address: Arena_Hive_Mound
     m_ReadOnly: 0

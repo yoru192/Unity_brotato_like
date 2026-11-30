@@ -35,7 +35,7 @@ namespace CodeBase.UI.Elements
             _typewriter = GetComponent<TypewriterByCharacter>();
         }
 
-        public void Initialize(float damage, bool isCritical = false, bool isMiss = false)
+        public void Initialize(float damage, bool isCritical = false, bool isMiss = false, bool isBlocked = false)
         {
             string text;
 
@@ -43,6 +43,11 @@ namespace CodeBase.UI.Elements
             {
                 string hex = ColorUtility.ToHtmlStringRGB(missColor);
                 text = $"<color=#{hex}><i>Miss!</i></color>";
+            }
+            else if (isBlocked)
+            {
+                string hex = ColorUtility.ToHtmlStringRGB(missColor);
+                text = $"<color=#{hex}><size=75%><i>Block</i></size> -{damage}</color>";
             }
             else if (isCritical)
             {
