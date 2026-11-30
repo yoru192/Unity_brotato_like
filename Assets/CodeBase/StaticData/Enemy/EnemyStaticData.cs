@@ -81,5 +81,21 @@ namespace CodeBase.StaticData.Enemy
         [Min(0f)] public float keepAwayDistance = 6f;
         [Tooltip("Colour of the heal circle on the ground and of the pulsing tint.")]
         public Color healColor = new Color(0.35f, 1f, 0.45f, 0.45f);
+
+        [Header("Only Caster (cast range = radius, trap damage = damage)")]
+        [Tooltip("Seconds it stands still before marking the trap.")]
+        [Min(0f)] public float castWindup = 0.4f;
+        [Tooltip("Seconds from the warning circle appearing to the trap landing (time to step out).")]
+        [Min(0.1f)] public float castDelay = 1f;
+        [Tooltip("Radius of the frost trap.")]
+        [Min(0.5f)] public float castRadius = 2.2f;
+        [Tooltip("How much slower the hero gets (0.45 = 45% slower).")]
+        [Range(0f, 0.95f)] public float slowFraction = 0.45f;
+        [Tooltip("Seconds the slow lasts.")]
+        [Min(0f)] public float slowDuration = 2.5f;
+        [Tooltip("Distance it tries to keep from the player.")]
+        [Min(2f)] public float preferredDistance = 9.5f;
+        [Tooltip("Colour of the trap circle and of the pulsing tint.")]
+        public Color castColor = new Color(0.45f, 0.8f, 1f, 0.45f);
     }
 }

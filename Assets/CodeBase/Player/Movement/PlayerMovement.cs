@@ -3,7 +3,10 @@ using CodeBase.Data;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Vfx;
+using CodeBase.Logic;
 using CodeBase.StaticData.Hero;
+using CodeBase.StaticData.Vfx;
 using UnityEngine;
 
 namespace CodeBase.Player.Movement
@@ -19,16 +22,36 @@ namespace CodeBase.Player.Movement
         private HeroStaticData _heroData;
         private State _state;
         private IAudioService _audioService;
+        private IVfxService _vfx;
         private AudioClipId? _currentMovementClip;
+        private readonly SlowEffect _slow = new SlowEffect();
+        private GameObject _slowVfx;
 
         public void Construct(HeroStaticData heroData)
         {
             _heroData = heroData;
             _audioService = AllServices.Container.Single<IAudioService>();
+            _vfx = AllServices.Container.Single<IVfxService>();
         }
-        
+
         public bool IsSprinting { get; set; }
+
+        /// <summary>Owned by the sprint (PlayerStamina), which rewrites it every frame. Slows go through ApplySlow.</summary>
         public float SpeedMultiplier { get; set; } = 1f;
+
+        public bool IsSlowed => _slow.IsActive;
+
+        /// <summary>
+        /// Slows the hero by <paramref name="fraction"/> (0.45 = 45% slower) for <paramref name="duration"/> seconds.
+        /// Slows do not stack: the strongest wins, a new one extends the time. The dash ignores slows.
+        /// </summary>
+        public void ApplySlow(float fraction, float duration)
+        {
+            _slow.Apply(fraction, duration);
+
+            if (_slow.IsActive && _slowVfx == null && _vfx != null)
+                _slowVfx = _vfx.PlayFollowing(VfxId.Chilled, transform);
+        }
 
         /// <summary>
         /// Рухом тимчасово керує здібність (ривок): введення не застосовується, звук ходьби мовчить.
@@ -61,16 +84,21 @@ namespace CodeBase.Player.Movement
             StopMovementSound();
         }
 
+        private void OnDestroy() => StopSlowVfx();
+
         private void FixedUpdate()
         {
             if (IsMovementOverridden) return;
 
             Vector2 movement = _moveInput.normalized;
-            _rb.linearVelocity = movement * (BaseMoveSpeed * SpeedMultiplier);
+            _rb.linearVelocity = movement * (BaseMoveSpeed * SpeedMultiplier * _slow.Multiplier);
         }
 
         private void Update()
         {
+            if (_slow.Tick(Time.deltaTime))
+                StopSlowVfx();
+
             UpdateCharacterState();
             UpdateDirection();
             UpdateMovementSound();
@@ -120,6 +148,15 @@ namespace CodeBase.Player.Movement
             StopMovementSound();
             _audioService.PlayLoop(desiredClip);
             _currentMovementClip = desiredClip;
+        }
+
+        private void StopSlowVfx()
+        {
+            if (_slowVfx == null) return;
+
+            if (_vfx != null)
+                _vfx.Stop(_slowVfx);
+            _slowVfx = null;
         }
 
         private void StopMovementSound()

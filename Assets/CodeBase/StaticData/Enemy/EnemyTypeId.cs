@@ -15,5 +15,6 @@
         Splitter = 8,
         Splitling = 9,
         Healer = 10,
+        Caster = 11,
     }
 }

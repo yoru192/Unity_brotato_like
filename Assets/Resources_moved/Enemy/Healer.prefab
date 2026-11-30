@@ -41,7 +41,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -6564687137703182850, guid: 79171cc7afbd7524da1e002766f5d634, type: 3}
       propertyPath: movement.stopDistance
-      value: 3
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -6564687137703182850, guid: 79171cc7afbd7524da1e002766f5d634, type: 3}
       propertyPath: movement.follower.speed

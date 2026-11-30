@@ -49,5 +49,8 @@ namespace CodeBase.StaticData.Vfx
 
         /// <summary>The Healer releases its heal.</summary>
         HealPulse = 14,
+
+        /// <summary>Frost around the hero while the Caster's slow lasts (follows the hero).</summary>
+        Chilled = 15,
     }
 }

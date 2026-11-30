@@ -1,3 +1,4 @@
+using System;
 using CodeBase.Logic;
 using UnityEngine;
 
@@ -22,9 +23,22 @@ namespace CodeBase.Enemy
         private float _elapsed;
         private float _radius;
         private float _fillSpriteDiameter = 1f;
+        private Action _onComplete;
+
+        /// <summary>
+        /// Like <see cref="Show(float, float, Color)"/>, and calls <paramref name="onComplete"/> when the fill reaches
+        /// the edge. Lets the effect land even if whoever cast it has died meanwhile (the Caster's frost trap).
+        /// Not called when the warning is hidden early.
+        /// </summary>
+        public void Show(float radius, float duration, Color color, Action onComplete)
+        {
+            Show(radius, duration, color);
+            _onComplete = onComplete;
+        }
 
         public void Show(float radius, float duration, Color color)
         {
+            _onComplete = null;
             _radius = radius;
             _duration = Mathf.Max(0.01f, duration);
             _elapsed = 0f;
@@ -61,6 +75,7 @@ namespace CodeBase.Enemy
         /// <summary>Прибрати достроково (бос загинув до падіння яйця).</summary>
         public void Hide()
         {
+            _onComplete = null;
             if (gameObject.activeInHierarchy)
                 ObjectPoolManager.ReturnObjectToPool(gameObject, ObjectPoolManager.PoolType.Projectile);
         }
@@ -77,7 +92,11 @@ namespace CodeBase.Enemy
             }
 
             if (progress >= 1f)
+            {
+                Action onComplete = _onComplete;
                 Hide();
+                onComplete?.Invoke();
+            }
         }
 
         /// <summary>
