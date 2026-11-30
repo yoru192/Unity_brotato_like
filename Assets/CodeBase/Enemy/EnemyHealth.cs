@@ -87,6 +87,19 @@ namespace CodeBase.Enemy
             HealthChanged?.Invoke();
         }
 
+        /// <summary>Лікування (хілер): не вище Max, показує зелене "+N". Мертвих не лікує.</summary>
+        public void Heal(float amount)
+        {
+            if (Current <= 0 || amount <= 0f) return;
+
+            float restored = Mathf.Min(amount, Max - Current);
+            if (restored <= 0f) return;
+
+            Current += restored;
+            SpawnDamageNumber(EnemyShield.RoundDamage(restored), GetSpawnPosition(), DamageNumberKind.Heal);
+            HealthChanged?.Invoke();
+        }
+
         /// <summary>Атака була спрямована на цього ворога, але промазала. HP не змінюється, крит не рахуємо.</summary>
         public void Miss()
         {

@@ -46,5 +46,8 @@ namespace CodeBase.StaticData.Vfx
 
         /// <summary>The Splitter bursts into smaller enemies.</summary>
         Split = 13,
+
+        /// <summary>The Healer releases its heal.</summary>
+        HealPulse = 14,
     }
 }

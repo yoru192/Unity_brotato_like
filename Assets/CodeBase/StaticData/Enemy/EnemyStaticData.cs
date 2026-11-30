@@ -67,5 +67,19 @@ namespace CodeBase.StaticData.Enemy
         [Min(0)] public int splitCount = 3;
         [Tooltip("Distance from the corpse at which the children appear.")]
         [Min(0f)] public float splitScatter = 1.5f;
+
+        [Header("Only Healer")]
+        [Tooltip("Seconds between heals (counted after a heal or a cancelled windup).")]
+        [Min(0.1f)] public float healInterval = 4f;
+        [Tooltip("Seconds it stands still glowing before the heal. A hit during it cancels the heal.")]
+        [Min(0.1f)] public float healWindup = 0.8f;
+        [Tooltip("Radius of the heal around the healer.")]
+        [Min(0.5f)] public float healRadius = 5f;
+        [Tooltip("Share of each ally's max HP restored (0.3 = 30%), at least 1.")]
+        [Range(0f, 1f)] public float healFraction = 0.3f;
+        [Tooltip("Closer than this to the player it backs off.")]
+        [Min(0f)] public float keepAwayDistance = 6f;
+        [Tooltip("Colour of the heal circle on the ground and of the pulsing tint.")]
+        public Color healColor = new Color(0.35f, 1f, 0.45f, 0.45f);
     }
 }

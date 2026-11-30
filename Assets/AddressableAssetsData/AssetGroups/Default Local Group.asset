@@ -170,6 +170,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e5be8d4f2662a84887b2b62a5fd5469
+    m_Address: Healer
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5faaf8743833ad846bd75ed199665dac
     m_Address: Arena_Egg_Clutch
     m_ReadOnly: 0
