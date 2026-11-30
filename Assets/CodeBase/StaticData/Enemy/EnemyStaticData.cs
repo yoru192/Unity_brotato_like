@@ -59,5 +59,13 @@ namespace CodeBase.StaticData.Enemy
         [Range(0f, 1f)] public float shieldBlockFraction = 0.8f;
         [Tooltip("Colour of the shield arc on the ground.")]
         public Color shieldColor = new Color(0.55f, 0.8f, 1f, 0.5f);
+
+        [Header("Only Splitter")]
+        [Tooltip("Enemy type spawned when it dies.")]
+        public EnemyTypeId splitIntoTypeId = EnemyTypeId.Splitling;
+        [Tooltip("How many enemies it splits into.")]
+        [Min(0)] public int splitCount = 3;
+        [Tooltip("Distance from the corpse at which the children appear.")]
+        [Min(0f)] public float splitScatter = 1.5f;
     }
 }

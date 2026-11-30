@@ -73,3 +73,8 @@ MonoBehaviour:
     scale: 0.6
     offset: {x: 0, y: 0, z: 0}
     lifetime: 0
+  - id: 13
+    prefab: {fileID: 4553287630450876385, guid: 15483e51212e3d74886ea57291f4639a, type: 3}
+    scale: 0.8
+    offset: {x: 0, y: 0, z: 0}
+    lifetime: 0

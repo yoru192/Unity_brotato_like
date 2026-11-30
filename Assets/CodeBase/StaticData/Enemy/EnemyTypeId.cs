@@ -12,5 +12,7 @@
         Larva = 5,
         Charger = 6,
         Shielded = 7,
+        Splitter = 8,
+        Splitling = 9,
     }
 }

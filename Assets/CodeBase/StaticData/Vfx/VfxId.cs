@@ -43,5 +43,8 @@ namespace CodeBase.StaticData.Vfx
 
         /// <summary>Hit absorbed by the Shielded enemy's shield.</summary>
         ShieldBlock = 12,
+
+        /// <summary>The Splitter bursts into smaller enemies.</summary>
+        Split = 13,
     }
 }

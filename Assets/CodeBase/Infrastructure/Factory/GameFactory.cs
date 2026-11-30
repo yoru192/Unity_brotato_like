@@ -42,6 +42,7 @@ namespace CodeBase.Infrastructure.Factory
         public List<ISavedProgress> ProgressWriters { get; } = new();
         public GameObject PlayerGameObject { get; set; }
         public WaveController WaveController { get; private set; }
+        public EnemySpawner EnemySpawner { get; private set; }
         public PauseInputHandler PauseInputHandler { get; private set; }
         
         public AbilityController AbilityController { get; private set; }
@@ -414,6 +415,9 @@ namespace CodeBase.Infrastructure.Factory
             if (enemy.TryGetComponent<EnemyShield>(out var shield))
                 shield.Construct(PlayerGameObject.transform, enemyData);
 
+            if (enemy.TryGetComponent<EnemySplitOnDeath>(out var splitter))
+                splitter.Construct(this, enemyData);
+
             if (enemy.TryGetComponent<EnemyRangerAttack>(out var ranger))
                 ranger.Construct(enemyData.damage, enemyData.cooldown, enemyData.projectileSpeed, enemyData.radius);
 
@@ -442,6 +446,7 @@ namespace CodeBase.Infrastructure.Factory
             WaveController.Construct(waveConfig);
 
             EnemySpawner enemySpawner = spawner.GetComponent<EnemySpawner>();
+            EnemySpawner = enemySpawner;
             if (enemySpawner != null)
                 enemySpawner.Construct(this, spawnPositions, PlayerGameObject.transform);
 

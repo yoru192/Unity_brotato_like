@@ -52,6 +52,12 @@ namespace CodeBase.Enemy
 
         public bool IsConstructed { get; set; }
 
+        /// <summary>
+        /// Set before a clean-up kill (<see cref="Logic.EnemySpawner.KillAll"/> after the boss dies): the death
+        /// skips on-death effects (Splitter children, Death Explosion). Reset when the enemy is re-enabled.
+        /// </summary>
+        public bool SuppressOnDeathEffects { get; set; }
+
         private void Awake()
         {
             _perkService = AllServices.Container.Single<IPerkService>();
@@ -74,6 +80,7 @@ namespace CodeBase.Enemy
         private void OnEnable()
         {
             SetCollidersEnabled(true);
+            SuppressOnDeathEffects = false;
 
             if (IsConstructed)
             {
@@ -116,7 +123,7 @@ namespace CodeBase.Enemy
             StartCoroutine(DestroyAfterAnimation());
 
             float explosionDamage = _perkService != null ? _perkService.GetValue(PerkId.DeathExplosion) : 0f;
-            if (explosionDamage > 0f)
+            if (explosionDamage > 0f && !SuppressOnDeathEffects)
                 StartCoroutine(ExplodeAfterDelay(explosionDamage));
         }
 

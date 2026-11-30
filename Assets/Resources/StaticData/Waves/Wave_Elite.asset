@@ -35,3 +35,5 @@ MonoBehaviour:
     cost: 3
   - enemyTypeId: 7
     cost: 3
+  - enemyTypeId: 8
+    cost: 3

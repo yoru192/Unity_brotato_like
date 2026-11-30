@@ -63,22 +63,31 @@ namespace CodeBase.Logic
             GameObject enemy = await _gameFactory.CreateEnemy(enemyTypeId, spawnPosition);
 
             if (enemy != null)
-            {
-                _spawnedEnemies.Add(enemy);
-
-                EnemyDeath death = enemy.GetComponent<EnemyDeath>();
-                if (death != null)
-                {
-                    void HandleDying()
-                    {
-                        _spawnedEnemies.Remove(enemy);
-                        death.OnDying -= HandleDying;
-                    }
-                    death.OnDying += HandleDying;
-                }
-            }
+                Track(enemy);
 
             return enemy;
+        }
+
+        /// <summary>
+        /// Counts an enemy spawned elsewhere (Splitter children) as part of the current wave: the wave waits
+        /// for it and <see cref="KillAll"/> reaches it. Ignores <c>maxAlive</c>.
+        /// </summary>
+        public void Track(GameObject enemy)
+        {
+            if (enemy == null || _spawnedEnemies.Contains(enemy)) return;
+
+            _spawnedEnemies.Add(enemy);
+
+            EnemyDeath death = enemy.GetComponent<EnemyDeath>();
+            if (death != null)
+            {
+                void HandleDying()
+                {
+                    _spawnedEnemies.Remove(enemy);
+                    death.OnDying -= HandleDying;
+                }
+                death.OnDying += HandleDying;
+            }
         }
 
         /// <summary>
@@ -123,7 +132,11 @@ namespace CodeBase.Logic
             {
                 if (enemy == null || !enemy.activeInHierarchy) continue;
                 if (enemy.TryGetComponent(out EnemyHealth health) && health.Current > 0f)
+                {
+                    if (enemy.TryGetComponent(out EnemyDeath death))
+                        death.SuppressOnDeathEffects = true;
                     health.TakeStatusDamage(health.Current);
+                }
             }
         }
 

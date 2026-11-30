@@ -20,6 +20,8 @@ namespace CodeBase.Infrastructure.Factory
         List<ISavedProgressReader> ProgressReaders { get; }
         List<ISavedProgress> ProgressWriters { get; }
         WaveController WaveController { get; }
+        /// <summary>The spawner of the current level; null (destroyed) outside a combat scene.</summary>
+        EnemySpawner EnemySpawner { get; }
         PauseInputHandler PauseInputHandler { get; }
         AbilityController AbilityController { get; }
         /// <summary>The HUD of the current level; null (destroyed) outside a combat scene.</summary>

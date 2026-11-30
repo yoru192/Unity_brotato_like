@@ -34,7 +34,8 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   - The Boar art faces left, hence `spriteScale.x` = -0.8.
   - `CooldownIndicator` now finds any `IAttackWithCooldown`.
 - ~~Shielded~~ (done 2026-11-30): `EnemyTypeId.Shielded` = 7, a Scarab (`Resources_moved/Enemy/Shielded.prefab`, Addressables `Shielded`, data `StaticData/Enemy/Shielded.asset`, in `Wave_Combat_Hard` and `Wave_Elite` at cost 3; HP 8, damage 2, `FollowerEntity.maxSpeed` 3.5). `EnemyShield`: a front arc (`shieldArc` 120°) that turns toward the player at `shieldTurnSpeed` (45°/s; 90 felt overpowered in the first playtest), so you can get round it; hits from inside the arc lose `shieldBlockFraction` (80%), shown as a grey "Block -0.6" number and a `VfxId.ShieldBlock` spark. The shield drops while it swings (`EnemyAttack.IsAttacking`) and on death; burn (`TakeStatusDamage`) ignores it. The hit direction is the player's position (sword, dash and arrows all come from the player; a neighbour's Death Explosion is judged the same way). The arc is a procedural mesh with `Sprite-Unlit-Default`; the sprite faces the shield via `EnemyGFX.SetFacingOverride`. Scarab art faces left (`spriteScale.x` -0.85) and has no `AttackEnded` event (`_endAttackOnHitEvent` on). Covered by `EnemyShieldTests`. Still to tune by hand: turn speed vs. flanking, the open window (only the ~0.5 s windup before the bite).
-- **More enemy types.** Ideas: a splitter (splits into smaller ones), a healer/buffer, a ranged caster with slow AoE, an elite version with an aura. New types go to the END of `EnemyTypeId`.
+- ~~Splitter~~ (done 2026-11-30): `EnemyTypeId.Splitter` = 8 and `Splitling` = 9, both GreenParasite (`Resources_moved/Enemy/Splitter.prefab` / `Splitling.prefab`, Addressables by type name, data `StaticData/Enemy/Splitter.asset` / `Splitling.asset`; the Splitter is in `Wave_Combat_Hard` and `Wave_Elite` at cost 3). Splitter: HP 10, damage 2, speed 3. Splitling: HP 2, damage 1, speed 6.5, does not split. `EnemySplitOnDeath` listens to `EnemyDeath.OnDying` and spawns `splitCount` (3) `splitIntoTypeId` on a circle of `splitScatter` (1.5) around the corpse; a point inside `Walls` is pulled to half the distance, then to the corpse (`PickSplitPoints`, covered by `EnemySplitOnDeathTests`). Plays `VfxId.Split` (CFXR2 Blood Shape Splash). Children are registered with `EnemySpawner.Track` (exposed as `IGameFactory.EnemySpawner`), so the wave waits for them and `KillAll` reaches them; `maxAlive` does not apply to them. `KillAll` sets `EnemyDeath.SuppressOnDeathEffects`, so a clean-up kill does not split and does not trigger Death Explosion (reset in `OnEnable`). GreenParasite art faces left (negative `spriteScale.x`) and has no `AttackEnded` event (`_endAttackOnHitEvent` on). Known gap: children already loading when `KillAll` runs still appear (Addressables are cached, so the window is a frame or two).
+- **More enemy types.** Ideas: a healer/buffer, a ranged caster with slow AoE, an elite version with an aura. New types go to the END of `EnemyTypeId`.
 
 ### Heroes → classes + skin
 
@@ -87,7 +88,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   - kamikaze fuse (`30104236`, `301231bf`) and the bat sonic wave (`4bde7408`);
   - the Charger (`2a1ee9c8`).
 - **The user played a real run** (2026-11-29) and gave the feedback list above. Still open from it, in the agreed order:
-  1. more enemy types (~~shielded~~ done 2026-11-30; splitter, healer, caster, elite aura);
+  1. more enemy types (~~shielded~~, ~~splitter~~ done 2026-11-30; healer, caster, elite aura);
   2. more enemies on the map + balance;
   3. the player's build in the Pause screen;
   4. classes instead of heroes + skin customization.
@@ -96,6 +97,7 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   - Charger: 0.7 s windup, speed 20, lane visibility in a crowd.
   - Bat wave speed 18.
   - Shielded: 45°/s turn and 80% block — can you get round it with the sword? Is the arc readable in a crowd?
+  - Splitter: 3 children at HP 2 — too swarmy? Splitling speed 6.5 vs. the hero (7).
   - Card hover/press: press is untested, it needs a real mouse.
   - Upgrade card `Horizontal Position Swap`: a pre-existing Feel feedback on `UpgradeButton.prefab` shifts a flipping card ~150 px onto its neighbour. Offered to reduce or remove it; the user has not decided.
   - Still open from 2026-11-25: swamp/hive/boss-lair density at normal zoom, edge fog in forest and hive, the boss fight in the lair (larvae near the wall).
