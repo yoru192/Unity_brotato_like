@@ -120,7 +120,7 @@ namespace CodeBase.Enemy
             if (_burnTickTimer <= 0f)
             {
                 _burnTickTimer += burnTickInterval;
-                _health.TakeStatusDamage(_burnDamagePerSecond * burnTickInterval);
+                _health.TakeStatusDamage(_burnDamagePerSecond * burnTickInterval, DamageElement.Fire);
             }
 
             if (_burnTimeLeft <= 0f || _health.Current <= 0f)

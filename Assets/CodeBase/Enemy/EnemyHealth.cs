@@ -61,7 +61,10 @@ namespace CodeBase.Enemy
 
             Current -= damage;
 
-            SpawnDamageNumber(damage, spawnPos, isCritical, isBlocked: blocked);
+            DamageNumberKind kind = blocked ? DamageNumberKind.Blocked
+                : isCritical ? DamageNumberKind.Critical
+                : DamageNumberKind.Normal;
+            SpawnDamageNumber(damage, spawnPos, kind);
 
             Damaged?.Invoke(damage, isCritical);
             HealthChanged?.Invoke();
@@ -70,8 +73,9 @@ namespace CodeBase.Enemy
         /// <summary>
         /// Урон від статус-ефекту (горіння тощо). На відміну від TakeDamage не шле подію Damaged,
         /// тому не викликає віддачу/тряску і не запускає нові ефекти "при ударі".
+        /// <paramref name="element"/> задає колір цифри урону.
         /// </summary>
-        public void TakeStatusDamage(float damage)
+        public void TakeStatusDamage(float damage, DamageElement element)
         {
             if (Current <= 0 || IsInvulnerable) return;
 
@@ -79,7 +83,7 @@ namespace CodeBase.Enemy
 
             Current -= damage;
 
-            SpawnDamageNumber(damage, spawnPos, isCritical: false);
+            SpawnDamageNumber(damage, spawnPos, KindFor(element));
             HealthChanged?.Invoke();
         }
 
@@ -89,7 +93,18 @@ namespace CodeBase.Enemy
             if (Current <= 0) return;
 
             Vector3 spawnPos = GetSpawnPosition();
-            SpawnDamageNumber(0f, spawnPos, isCritical: false, isMiss: true);
+            SpawnDamageNumber(0f, spawnPos, DamageNumberKind.Miss);
+        }
+
+        private static DamageNumberKind KindFor(DamageElement element)
+        {
+            switch (element)
+            {
+                case DamageElement.Fire: return DamageNumberKind.Fire;
+                case DamageElement.Frost: return DamageNumberKind.Frost;
+                case DamageElement.Poison: return DamageNumberKind.Poison;
+                default: return DamageNumberKind.Normal;
+            }
         }
 
         private Vector3 GetSpawnPosition()
@@ -104,8 +119,7 @@ namespace CodeBase.Enemy
                 0f);
         }
 
-        private void SpawnDamageNumber(float damage, Vector3 spawnPos, bool isCritical, bool isMiss = false,
-            bool isBlocked = false)
+        private void SpawnDamageNumber(float amount, Vector3 spawnPos, DamageNumberKind kind)
         {
             if (_settings != null && !_settings.DamageNumbers)
                 return;
@@ -123,7 +137,7 @@ namespace CodeBase.Enemy
 
             DamageNumber number = DamageNumberCanvas.Instance.Spawn(damageNumberPrefab, spawnPos);
             if (number != null)
-                number.Initialize(damage, isCritical, isMiss, isBlocked);
+                number.Initialize(amount, kind);
         }
     }
 }

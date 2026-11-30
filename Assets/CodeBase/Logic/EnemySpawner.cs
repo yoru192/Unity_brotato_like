@@ -135,7 +135,7 @@ namespace CodeBase.Logic
                 {
                     if (enemy.TryGetComponent(out EnemyDeath death))
                         death.SuppressOnDeathEffects = true;
-                    health.TakeStatusDamage(health.Current);
+                    health.TakeStatusDamage(health.Current, DamageElement.Physical);
                 }
             }
         }

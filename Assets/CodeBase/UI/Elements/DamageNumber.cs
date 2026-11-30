@@ -13,17 +13,16 @@ namespace CodeBase.UI.Elements
         [SerializeField] private float moveSpeedY = 1.5f;
         [SerializeField] private float moveSpeedX = 0.4f;
 
-        [Header("Кольори по черзі (критикал завжди червоний)")]
-        [SerializeField] private Color[] sequentialColors = new Color[]
-        {
-            Color.white, Color.yellow, Color.cyan, Color.green,
-            new Color(1f, 0.5f, 0f), new Color(0.6f, 0.4f, 1f),
-        };
+        [Header("Кольори (звичайний удар білий, критикал червоний; колір мають лише стихії та лікування)")]
+        [SerializeField] private Color normalColor = Color.white;
+        [SerializeField] private Color fireColor = new Color(1f, 0.55f, 0.15f);
+        [SerializeField] private Color frostColor = new Color(0.5f, 0.85f, 1f);
+        [SerializeField] private Color poisonColor = new Color(0.75f, 0.45f, 1f);
+        [SerializeField] private Color healColor = new Color(0.35f, 1f, 0.45f);
 
-        [Header("Miss")]
+        [Header("Miss / Block")]
         [SerializeField] private Color missColor = new Color(0.7f, 0.7f, 0.7f);
 
-        private static int _nextColorIndex = 0;
         private float _timer;
         private float _directionX;
         private TypewriterByCharacter _typewriter;
@@ -35,29 +34,28 @@ namespace CodeBase.UI.Elements
             _typewriter = GetComponent<TypewriterByCharacter>();
         }
 
-        public void Initialize(float damage, bool isCritical = false, bool isMiss = false, bool isBlocked = false)
+        /// <param name="amount">Damage taken, or HP restored for <see cref="DamageNumberKind.Heal"/>.</param>
+        public void Initialize(float amount, DamageNumberKind kind = DamageNumberKind.Normal)
         {
             string text;
 
-            if (isMiss)
+            switch (kind)
             {
-                string hex = ColorUtility.ToHtmlStringRGB(missColor);
-                text = $"<color=#{hex}><i>Miss!</i></color>";
-            }
-            else if (isBlocked)
-            {
-                string hex = ColorUtility.ToHtmlStringRGB(missColor);
-                text = $"<color=#{hex}><size=75%><i>Block</i></size> -{damage}</color>";
-            }
-            else if (isCritical)
-            {
-                text = $"<color=red><size=140%>-{damage}!</size></color>";
-            }
-            else
-            {
-                Color color = GetNextSequentialColor();
-                string hex = ColorUtility.ToHtmlStringRGB(color);
-                text = $"<color=#{hex}>-{damage}</color>";
+                case DamageNumberKind.Miss:
+                    text = $"<color=#{Hex(missColor)}><i>Miss!</i></color>";
+                    break;
+                case DamageNumberKind.Blocked:
+                    text = $"<color=#{Hex(missColor)}><size=75%><i>Block</i></size> -{amount}</color>";
+                    break;
+                case DamageNumberKind.Critical:
+                    text = $"<color=red><size=140%>-{amount}!</size></color>";
+                    break;
+                case DamageNumberKind.Heal:
+                    text = $"<color=#{Hex(healColor)}>+{amount}</color>";
+                    break;
+                default:
+                    text = $"<color=#{Hex(ColorFor(kind))}>-{amount}</color>";
+                    break;
             }
 
             _typewriter.ShowText(text);
@@ -92,14 +90,17 @@ namespace CodeBase.UI.Elements
                 Destroy(gameObject);
         }
 
-        private Color GetNextSequentialColor()
+        private Color ColorFor(DamageNumberKind kind)
         {
-            if (sequentialColors == null || sequentialColors.Length == 0)
-                return Color.white;
-
-            Color color = sequentialColors[_nextColorIndex % sequentialColors.Length];
-            _nextColorIndex++;
-            return color;
+            switch (kind)
+            {
+                case DamageNumberKind.Fire: return fireColor;
+                case DamageNumberKind.Frost: return frostColor;
+                case DamageNumberKind.Poison: return poisonColor;
+                default: return normalColor;
+            }
         }
+
+        private static string Hex(Color color) => ColorUtility.ToHtmlStringRGB(color);
     }
 }

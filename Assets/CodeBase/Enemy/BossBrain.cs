@@ -408,7 +408,7 @@ namespace CodeBase.Enemy
             {
                 EnemyHealth minion = _minions[i];
                 if (minion != null && minion.gameObject.activeInHierarchy && minion.Current > 0f)
-                    minion.TakeStatusDamage(minion.Current);
+                    minion.TakeStatusDamage(minion.Current, DamageElement.Physical);
             }
             _minions.Clear();
 
