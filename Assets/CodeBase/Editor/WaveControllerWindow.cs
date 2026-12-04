@@ -73,20 +73,21 @@ namespace CodeBase.Editor
 
             _serializedSo.Update();
 
-            DrawLabeledField("Wave Value Multiplier", "waveValueMultiplier");
-            DrawLabeledField("Max Enemies Per Wave",  "maxEnemiesPerWave");
-            DrawLabeledField("Initial Spawn Timer (s)",   "initialSpawnTimer");
-            DrawLabeledField("Wave Duration (s)",     "waveDuration");
-            DrawLabeledField("Spawn Interval (s)",    "spawnInterval");
-            DrawLabeledField("Max Alive Enemies",     "maxAlive");
+            DrawLabeledField("Max Waves",               "maxWaves");
+            DrawLabeledField("Initial Spawn Timer (s)", "initialSpawnTimer");
+            DrawLabeledField("First Wave Kills",        "firstWaveKills");
+            DrawLabeledField("Kills Per Wave",          "killsPerWave");
+            DrawLabeledField("Spawn Interval (s)",      "spawnInterval");
+            DrawLabeledField("Max Alive Enemies",       "maxAlive");
+            DrawLabeledField("Min Alive (fast refill)", "minAlive");
 
             EditorGUILayout.Space(6);
             DrawEnemyConfigsTable();
 
             if (_serializedSo.ApplyModifiedProperties())
             {
+                // The running WaveController reads the same asset, so edits apply live.
                 EditorUtility.SetDirty(_soData);
-                _runtimeController?.Construct(_soData);
             }
 
             EditorGUILayout.EndVertical();
@@ -168,7 +169,8 @@ namespace CodeBase.Editor
             using (new EditorGUI.DisabledScope(true))
             {
                 EditorGUILayout.IntField("Current Wave",  _runtimeController.currentWave);
-                EditorGUILayout.IntField("Wave Budget",   _runtimeController.waveBudget);
+                if (_runtimeController.Objective != null)
+                    EditorGUILayout.TextField("Objective", _runtimeController.Objective.ProgressText);
             }
             
             
@@ -183,23 +185,21 @@ namespace CodeBase.Editor
             GUI.backgroundColor = new Color(0.4f, 0.8f, 1f);
             if (GUILayout.Button("⏭ Next Wave", GUILayout.Height(30)))
             {
-                _runtimeController.currentWave++;
-                _runtimeController.GenerateWave();
+                _runtimeController.StartWave(_runtimeController.currentWave + 1);
             }
 
             GUI.backgroundColor = new Color(1f, 0.8f, 0.3f);
             if (GUILayout.Button("↺ Restart Wave", GUILayout.Height(30)))
             {
                 _runtimeSpawner.ReturnAllEnemies();
-                _runtimeController.GenerateWave();
+                _runtimeController.StartWave(Mathf.Max(1, _runtimeController.currentWave));
             }
                
 
             GUI.backgroundColor = new Color(0.4f, 0.9f, 0.4f);
             if (GUILayout.Button("▶ Wave 1", GUILayout.Height(30)))
             {
-                _runtimeController.currentWave = 1;
-                _runtimeController.GenerateWave();
+                _runtimeController.StartWave(1);
             }
 
             GUI.backgroundColor = Color.white;
@@ -214,8 +214,7 @@ namespace CodeBase.Editor
             GUI.backgroundColor = new Color(0.8f, 0.5f, 1f);
             if (GUILayout.Button("Go", GUILayout.Width(40)))
             {
-                _runtimeController.currentWave = _jumpToWave;
-                _runtimeController.GenerateWave();
+                _runtimeController.StartWave(Mathf.Max(1, _jumpToWave));
             }
             GUI.backgroundColor = Color.white;
             

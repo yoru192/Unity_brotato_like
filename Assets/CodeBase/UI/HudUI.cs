@@ -47,6 +47,8 @@ namespace CodeBase.UI
         [SerializeField] private TextMeshProUGUI _waveText;
         [Tooltip("Плашка з лічильником хвиль; ховається в бою з босом, на її місці — смуга HP боса.")]
         [SerializeField] private GameObject _wavePanel;
+        [Tooltip("Colour of the wave objective (\"Kills 7/20\") after the wave number.")]
+        [SerializeField] private Color _objectiveColor = new Color(0.85f, 0.7f, 0.42f);
         [Header("Boss")]
         [SerializeField] private CodeBase.UI.Elements.BossHealthBar _bossHealthBar;
         [SerializeField] private CodeBase.UI.Elements.BossIntroBanner _bossIntroBanner;
@@ -163,6 +165,7 @@ namespace CodeBase.UI
         {
             _waveController = waveController;
             _waveController.OnWaveCompleted += UpdateWaveText;
+            _waveController.OnObjectiveProgress += UpdateWaveText;
             _waveController.OnBossSpawned += OnBossSpawned;
             UpdateWaveText();
         }
@@ -173,6 +176,7 @@ namespace CodeBase.UI
             if (_waveController != null)
             {
                 _waveController.OnWaveCompleted -= UpdateWaveText;
+                _waveController.OnObjectiveProgress -= UpdateWaveText;
                 _waveController.OnBossSpawned -= OnBossSpawned;
             }
         }
@@ -282,7 +286,10 @@ namespace CodeBase.UI
                 return;
 
             int displayed = Mathf.Max(1, _waveController.currentWave);
-            _waveText.text = $"Wave {displayed}/{_waveController.MaxWaves}";
+            string objective = _waveController.Objective != null
+                ? $"  <size=70%><color=#{ColorUtility.ToHtmlStringRGB(_objectiveColor)}>Kills {_waveController.Objective.ProgressText}</color></size>"
+                : string.Empty;
+            _waveText.text = $"Wave {displayed}/{_waveController.MaxWaves}{objective}";
         }
 
         private static float Stat(float value, float defaultValue) => value == 0 ? defaultValue : value;

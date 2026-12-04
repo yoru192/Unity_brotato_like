@@ -23,6 +23,17 @@ namespace CodeBase.Logic
         [Tooltip("Elliptical arenas: how far inside the ellipse spawns stay (border wall depth + a margin).")]
         [SerializeField] private float ellipseWallInset = 6f;
 
+        [Header("Recycling (enemies left far behind come back just off-screen)")]
+        [Tooltip("An enemy further than this outside the camera view is moved to a fresh off-screen spot.")]
+        [SerializeField] private float recycleMargin = 14f;
+        [Tooltip("Seconds between checks.")]
+        [SerializeField] private float recycleInterval = 0.5f;
+
+        private float _recycleTimer;
+
+        /// <summary>A tracked enemy died (the wave objective counts these).</summary>
+        public event System.Action EnemyKilled;
+
         private IGameFactory _gameFactory;
         private List<GameObject> _spawnedEnemies = new List<GameObject>();
         private List<Vector2> _spawnPositions;
@@ -49,6 +60,56 @@ namespace CodeBase.Logic
             _arenaBounds = arenaBounds;
             _arenaShape = arenaShape;
             _camera = viewCamera;
+        }
+
+        private void Update()
+        {
+            if (!_spawnOffscreen) return;
+
+            _recycleTimer -= Time.deltaTime;
+            if (_recycleTimer > 0f) return;
+            _recycleTimer = recycleInterval;
+
+            RecycleFarEnemies();
+        }
+
+        /// <summary>
+        /// Like Vampire Survivors: an enemy left far behind (the hero ran off) does not walk across the whole arena
+        /// through A*; it reappears just off-screen. Enemies in a scripted move (dash, escape) are left alone.
+        /// </summary>
+        private void RecycleFarEnemies()
+        {
+            Vector2 center = ViewCenter();
+            Vector2 half = ViewHalfSize();
+            for (int i = 0; i < _spawnedEnemies.Count; i++)
+            {
+                GameObject enemy = _spawnedEnemies[i];
+                if (enemy == null || !enemy.activeInHierarchy) continue;
+
+                Vector2 offset = (Vector2)enemy.transform.position - center;
+                if (!IsFarOutsideView(offset, half, recycleMargin)) continue;
+
+                if (!enemy.TryGetComponent(out FollowerEntity ai) || !ai.simulateMovement) continue;
+                if (enemy.TryGetComponent(out EnemyHealth health) && health.Current <= 0f) continue;
+
+                ai.Teleport(OffscreenSpawnPosition(), true);
+            }
+        }
+
+        /// <summary>Whether a point at <paramref name="offset"/> from the view centre is more than
+        /// <paramref name="margin"/> outside a view of <paramref name="halfSize"/>.</summary>
+        public static bool IsFarOutsideView(Vector2 offset, Vector2 halfSize, float margin) =>
+            Mathf.Abs(offset.x) > halfSize.x + margin || Mathf.Abs(offset.y) > halfSize.y + margin;
+
+        private Vector2 ViewCenter() =>
+            _camera != null ? (Vector2)_camera.transform.position
+            : player != null ? (Vector2)player.position : _arenaBounds.center;
+
+        private Vector2 ViewHalfSize()
+        {
+            float halfHeight = _camera != null ? _camera.orthographicSize : 20f;
+            float halfWidth = _camera != null ? halfHeight * _camera.aspect : halfHeight * 16f / 9f;
+            return new Vector2(halfWidth, halfHeight);
         }
 
         public Task<GameObject> TrySpawnEnemy(EnemyTypeId enemyTypeId, int maxAlive) =>
@@ -104,6 +165,7 @@ namespace CodeBase.Logic
                 {
                     _spawnedEnemies.Remove(enemy);
                     death.OnDying -= HandleDying;
+                    EnemyKilled?.Invoke();
                 }
                 death.OnDying += HandleDying;
             }
@@ -143,7 +205,8 @@ namespace CodeBase.Logic
         }
 
         /// <summary>Добиває всіх живих ворогів зі спавнера (після смерті боса). Нагороди падають як завжди.</summary>
-        public void KillAll()
+        /// <param name="withRewards">False at the end of a won fight: the leftovers vanish without XP or gold.</param>
+        public void KillAll(bool withRewards = true)
         {
             // Копія: смерть прибирає ворога з _spawnedEnemies через OnDying.
             GameObject[] alive = _spawnedEnemies.ToArray();
@@ -153,7 +216,11 @@ namespace CodeBase.Logic
                 if (enemy.TryGetComponent(out EnemyHealth health) && health.Current > 0f)
                 {
                     if (enemy.TryGetComponent(out EnemyDeath death))
+                    {
                         death.SuppressOnDeathEffects = true;
+                        if (!withRewards)
+                            death.RewardMultiplier = 0f;
+                    }
                     health.TakeStatusDamage(health.Current, DamageElement.Physical);
                 }
             }
@@ -163,11 +230,8 @@ namespace CodeBase.Logic
         {
             // Centre on the camera, not the player: near the arena edge the camera is clamped and the
             // player is no longer in the middle of the view.
-            Vector2 center = _camera != null ? (Vector2)_camera.transform.position
-                : player != null ? (Vector2)player.position : _arenaBounds.center;
-            float halfHeight = _camera != null ? _camera.orthographicSize : 20f;
-            float halfWidth = _camera != null ? halfHeight * _camera.aspect : halfHeight * 16f / 9f;
-            Vector2 half = new Vector2(halfWidth + offscreenMargin, halfHeight + offscreenMargin);
+            Vector2 center = ViewCenter();
+            Vector2 half = ViewHalfSize() + new Vector2(offscreenMargin, offscreenMargin);
 
             // A random point on the rectangle just outside the view. Near the arena edge one side may be
             // outside the walls; clamping would pull it back on screen, so retry a few times.

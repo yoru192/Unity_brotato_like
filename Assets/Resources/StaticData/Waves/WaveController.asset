@@ -13,12 +13,27 @@ MonoBehaviour:
   m_Name: WaveController
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.WaveControllerStaticData
   maxWaves: 10
-  waveValueMultiplier: 8
-  maxEnemiesPerWave: 40
   initialSpawnTimer: 3
-  waveDuration: 40
+  objective: 0
+  firstWaveKills: 20
+  killsPerWave: 10
   spawnInterval: 2
   maxAlive: 8
+  firstWaveAliveShare: 0.6
+  minAlive: 5
+  packSizeMin: 1
+  packSizeMax: 1
+  packScatter: 2
+  minMapRow: 0
+  maxMapRow: -1
+  spawnBoss: 0
+  bossTypeId: 4
+  bossSpawnDelay: 2
+  bossSpawnDistance: 9
+  bossDefeatedDelay: 3
+  guaranteedChampions: 0
+  championChance: 0
+  maxChampionsAlive: 1
   enemyConfigs:
   - enemyTypeId: 0
     cost: 1

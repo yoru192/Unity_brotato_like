@@ -1161,6 +1161,7 @@ MonoBehaviour:
   _xpAmount: {fileID: 2027332025741210904}
   _staminaBarFill: {fileID: 1112228909114416367}
   _staminaAmount: {fileID: 5426024113139586997}
+  _staminaExhaustedColor: {r: 0.55, g: 0.3, b: 0.3, a: 1}
   _balanceAmount: {fileID: 924018994091240505}
   _statsPanel: {fileID: 2541592939472375225}
   _meleeDamage: {fileID: 8641410559483891472}
@@ -1171,6 +1172,7 @@ MonoBehaviour:
   _moveSpeed: {fileID: 2533925310546285971}
   _waveText: {fileID: 4154950482453526854}
   _wavePanel: {fileID: 6295859965373457787}
+  _objectiveColor: {r: 0.85, g: 0.7, b: 0.42, a: 1}
   _bossHealthBar: {fileID: 733391823899026275}
   _bossIntroBanner: {fileID: 5377486508214887782}
   _abilityIcon: {fileID: 4208242870884076141}
@@ -4813,7 +4815,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -20}
-  m_SizeDelta: {x: 300, y: 64}
+  m_SizeDelta: {x: 420, y: 64}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1983709758511501196
 CanvasRenderer:

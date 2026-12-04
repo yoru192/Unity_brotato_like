@@ -40,20 +40,15 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
-        public void GuaranteedSlot_OneChampion_IsInTheMiddle()
+        public void ChampionThreshold_OneChampion_IsHalfwayThroughTheWave() =>
+            Assert.AreEqual(15, WaveController.ChampionKillThreshold(0, 1, 30));
+
+        [Test]
+        public void ChampionThreshold_TwoChampions_AtThirds()
         {
-            Assert.IsTrue(WaveController.IsGuaranteedSlot(5, 10, 1));
-            Assert.IsFalse(WaveController.IsGuaranteedSlot(0, 10, 1));
-            Assert.IsFalse(WaveController.IsGuaranteedSlot(9, 10, 1));
+            Assert.AreEqual(10, WaveController.ChampionKillThreshold(0, 2, 30));
+            Assert.AreEqual(20, WaveController.ChampionKillThreshold(1, 2, 30));
         }
-
-        [Test]
-        public void GuaranteedSlot_SingleEnemyWave_IsTheChampion() =>
-            Assert.IsTrue(WaveController.IsGuaranteedSlot(0, 1, 1));
-
-        [Test]
-        public void GuaranteedSlot_NoChampions_NeverMarked() =>
-            Assert.IsFalse(WaveController.IsGuaranteedSlot(5, 10, 0));
 
         [Test]
         public void BuffTarget_LivingAlly_IsBuffed() =>

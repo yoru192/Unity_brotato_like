@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Wave_Combat_Hard
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.WaveControllerStaticData
   maxWaves: 4
-  waveValueMultiplier: 24
-  maxEnemiesPerWave: 120
   initialSpawnTimer: 3
-  waveDuration: 40
+  objective: 0
+  firstWaveKills: 25
+  killsPerWave: 10
   spawnInterval: 1.4
   maxAlive: 40
+  firstWaveAliveShare: 0.55
+  minAlive: 12
   packSizeMin: 3
   packSizeMax: 5
   packScatter: 2

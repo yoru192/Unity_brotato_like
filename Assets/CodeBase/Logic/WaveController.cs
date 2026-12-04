@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using CodeBase.Enemy;
+using CodeBase.Logic.Waves;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Enemy;
 using UnityEngine;
@@ -10,25 +10,17 @@ using Random = UnityEngine.Random;
 
 namespace CodeBase.Logic
 {
+    /// <summary>
+    /// Runs one combat fight. Enemies come in packs just off-screen (picked with weight 1 / cost), up to an alive cap
+    /// that grows over the waves; below <see cref="WaveControllerStaticData.minAlive"/> packs come faster. A wave ends
+    /// when its objective (<see cref="IWaveObjective"/>, kill count for now) is met; enemies alive then stay. After the
+    /// last wave the leftovers vanish without rewards and the run completes. In a boss fight there is no objective:
+    /// enemies are background and the boss's death ends the run.
+    /// </summary>
     public class WaveController : MonoBehaviour
     {
-        [Serializable]
-        public class EnemyWaveConfig
-        {
-            public EnemyTypeId enemyTypeId;
-            public int cost;
-        }
-
-        private int _waveValueMultiplier;
-        private int _maxEnemiesPerWave;
-        private float _initialSpawnTimer;
-        private int _maxWaves;
-
-        [Header("Wave Settings")]
-        public List<EnemyWaveConfig> enemyConfigs = new List<EnemyWaveConfig>();
-        public int waveDuration;
-        public float spawnInterval;
-        public int maxAlive;
+        // Below minAlive the next pack comes this many times sooner.
+        private const float RefillIntervalFactor = 0.3f;
 
         [Header("End of Run Delay")]
         [Tooltip("Час (сек) після фінальної хвилі перед переходом. Дає гравцю зібрати орби.")]
@@ -36,30 +28,21 @@ namespace CodeBase.Logic
 
         [Header("Wave Info")]
         public int currentWave;
-        public int waveBudget;
 
-        private int _waveValue;
-        private int _enemiesThisWave;
         private EnemySpawner _spawner;
-        private float waveTimer;
-        private float spawnTimer;
-        private Queue<EnemyTypeId> enemiesToSpawn = new Queue<EnemyTypeId>();
+        private WaveControllerStaticData _data;
+        private float _objectiveMultiplier = 1f;
+        private int _maxWaves;
+        private float _initialTimer;
+        private float _spawnTimer;
+        private bool _isSpawning;
+        private bool _isFinished;
+        private IWaveObjective _objective;
 
-        private enum ChampionRoll
-        {
-            None,
-            Random,
-            Guaranteed,
-        }
-
-        // One entry per queued enemy (dequeued together with enemiesToSpawn).
-        private readonly Queue<ChampionRoll> _championRolls = new Queue<ChampionRoll>();
         private readonly List<ChampionAura> _champions = new List<ChampionAura>();
-        // Guaranteed champions that could not be placed yet (empty wave, excluded type): go to the next spawns.
-        private int _pendingGuaranteedChampions;
-        private WaveControllerStaticData _waveControllerData;
-        private bool _isSpawning = false;
-        private bool _isWaveCompleting = false;
+        // Kill counts (within the current wave) at which the wave's guaranteed champions are due.
+        private readonly List<int> _championThresholds = new List<int>();
+        private int _nextChampion;
 
         private bool _isBossFight;
         private float _bossSpawnTimer;
@@ -72,36 +55,30 @@ namespace CodeBase.Logic
         /// <summary>Бій з босом: забіг закінчується смертю боса, а не лічильником хвиль.</summary>
         public bool IsBossFight => _isBossFight;
 
+        /// <summary>The current wave's goal; null before the first wave and in boss fights.</summary>
+        public IWaveObjective Objective => _objective;
+
         public event Action OnWaveCompleted;
         public event Action OnRunCompleted;
+
+        /// <summary>The objective moved (a kill counted): for the HUD.</summary>
+        public event Action OnObjectiveProgress;
 
         /// <summary>Бос з'явився на арені (для смуги HP у HUD).</summary>
         public event Action<GameObject> OnBossSpawned;
 
-        /// <param name="budgetMultiplier">Extra wave budget for deeper map rows (see MapDifficulty).</param>
-        public void Construct(WaveControllerStaticData waveControllerData, float budgetMultiplier = 1f)
+        /// <param name="objectiveMultiplier">Bigger objectives on deeper map rows (see MapDifficulty).</param>
+        public void Construct(WaveControllerStaticData data, float objectiveMultiplier = 1f)
         {
-            _waveControllerData  = waveControllerData;
-            _waveValueMultiplier = Mathf.Max(1, Mathf.RoundToInt(_waveControllerData.waveValueMultiplier * budgetMultiplier));
-            _maxEnemiesPerWave   = _waveControllerData.maxEnemiesPerWave;
-            _initialSpawnTimer   = _waveControllerData.initialSpawnTimer;
-            _maxWaves            = _waveControllerData.maxWaves;
-            waveDuration         = _waveControllerData.waveDuration;
-            spawnInterval        = _waveControllerData.spawnInterval;
-            maxAlive             = _waveControllerData.maxAlive;
-            enemyConfigs         = _waveControllerData.enemyConfigs
-                .Select(e => new EnemyWaveConfig { enemyTypeId = e.enemyTypeId, cost = e.cost })
-                .ToList();
-            _isBossFight         = _waveControllerData.spawnBoss;
-            _bossSpawnTimer      = _waveControllerData.bossSpawnDelay;
-
-            GenerateWave();
-        }
-
-        private void OnDestroy()
-        {
-            if (_bossDeath != null)
-                _bossDeath.OnDying -= OnBossDying;
+            _data = data;
+            _objectiveMultiplier = objectiveMultiplier;
+            _maxWaves = Mathf.Max(1, data.maxWaves);
+            _initialTimer = data.initialSpawnTimer;
+            _isBossFight = data.spawnBoss;
+            _bossSpawnTimer = data.bossSpawnDelay;
+            currentWave = 0;
+            _objective = null;
+            _isFinished = false;
         }
 
         private void Awake()
@@ -111,8 +88,28 @@ namespace CodeBase.Logic
                 Debug.LogError("EnemySpawner component not found on the same GameObject!");
         }
 
-        void FixedUpdate()
+        private void OnEnable()
         {
+            if (_spawner != null)
+                _spawner.EnemyKilled += OnEnemyKilled;
+        }
+
+        private void OnDisable()
+        {
+            if (_spawner != null)
+                _spawner.EnemyKilled -= OnEnemyKilled;
+        }
+
+        private void OnDestroy()
+        {
+            if (_bossDeath != null)
+                _bossDeath.OnDying -= OnBossDying;
+        }
+
+        private void FixedUpdate()
+        {
+            if (_data == null || _isFinished) return;
+
             if (_isBossFight)
             {
                 // Після смерті боса нових ворогів немає — лише очікування переходу.
@@ -123,52 +120,117 @@ namespace CodeBase.Logic
                     SpawnBoss();
             }
 
-            _initialSpawnTimer -= Time.fixedDeltaTime;
-            waveTimer -= Time.fixedDeltaTime;
+            if (currentWave == 0)
+            {
+                _initialTimer -= Time.fixedDeltaTime;
+                if (_initialTimer <= 0f)
+                    StartWave(1);
+                return;
+            }
 
-            if (spawnTimer > 0)
-                spawnTimer -= Time.fixedDeltaTime;
-
-            if (!_isSpawning && spawnTimer <= 0 && enemiesToSpawn.Count > 0)
-                TrySpawnNextEnemy();
+            if (_objective != null)
+            {
+                _objective.Tick(Time.fixedDeltaTime);
+                if (_objective.IsComplete)
+                {
+                    CompleteWave();
+                    return;
+                }
+            }
 
             _spawner.CleanupDeadEnemies();
+            int alive = _spawner.GetAliveEnemiesCount();
+            _spawnTimer -= alive < _data.minAlive ? Time.fixedDeltaTime / RefillIntervalFactor : Time.fixedDeltaTime;
 
-            bool allEnemiesDefeated = enemiesToSpawn.Count == 0 && !_isSpawning && _spawner.GetAliveEnemiesCount() <= 0;
-            bool waveCleared = allEnemiesDefeated && (_enemiesThisWave > 0 || waveTimer <= 0);
-            if ((!_isWaveCompleting && waveCleared) || (currentWave == 0 && _initialSpawnTimer <= 0))
-                CompleteWave();
+            if (!_isSpawning && _spawnTimer <= 0f && alive < AliveCap(currentWave))
+                SpawnPack();
         }
 
-        private async void TrySpawnNextEnemy()
-        {
-            if (enemiesToSpawn.Count == 0 || _isSpawning) return;
+        // ---------- Waves ----------
 
+        /// <summary>Starts <paramref name="wave"/> (1-based): new objective, champions due in it.</summary>
+        public void StartWave(int wave)
+        {
+            currentWave = wave;
+            _spawnTimer = 0f;
+            _objective = _isBossFight ? null : CreateObjective(wave);
+            PlanChampions(wave);
+            OnWaveCompleted?.Invoke();
+            OnObjectiveProgress?.Invoke();
+        }
+
+        private IWaveObjective CreateObjective(int wave)
+        {
+            switch (_data.objective)
+            {
+                default:
+                    return new KillCountObjective(
+                        KillCountObjective.TargetFor(wave, _data.firstWaveKills, _data.killsPerWave, _objectiveMultiplier));
+            }
+        }
+
+        private void CompleteWave()
+        {
+            if (currentWave >= _maxWaves)
+            {
+                FinishFight();
+                return;
+            }
+
+            StartWave(currentWave + 1);
+        }
+
+        private void FinishFight()
+        {
+            _isFinished = true;
+            // Leftovers vanish (no XP, no gold, no splits): the fight is won.
+            _spawner.KillAll(withRewards: false);
+            OnWaveCompleted?.Invoke();
+            StartCoroutine(NotifyRunCompletedDelayed());
+        }
+
+        private void OnEnemyKilled()
+        {
+            if (_objective == null || _isFinished) return;
+
+            _objective.OnEnemyKilled();
+            OnObjectiveProgress?.Invoke();
+        }
+
+        /// <summary>Alive cap in <paramref name="wave"/>: firstWaveAliveShare of maxAlive, growing to all of it.</summary>
+        public static int AliveCap(int wave, int maxWaves, int maxAlive, float firstWaveShare)
+        {
+            float t = maxWaves > 1 ? Mathf.Clamp01((wave - 1) / (float)(maxWaves - 1)) : 1f;
+            return Mathf.Max(1, Mathf.RoundToInt(maxAlive * Mathf.Lerp(firstWaveShare, 1f, t)));
+        }
+
+        private int AliveCap(int wave) => AliveCap(wave, _maxWaves, _data.maxAlive, _data.firstWaveAliveShare);
+
+        // ---------- Spawning ----------
+
+        private async void SpawnPack()
+        {
             _isSpawning = true;
+            _spawnTimer = _data.spawnInterval;
             try
             {
-                // A pack: several enemies from one point just off-screen.
                 int packSize = PackSize();
                 Vector2 packCenter = _spawner.PickSpawnPosition();
-                float scatter = _waveControllerData != null ? _waveControllerData.packScatter : 0f;
+                int cap = AliveCap(currentWave);
 
-                for (int i = 0; i < packSize && enemiesToSpawn.Count > 0; i++)
+                for (int i = 0; i < packSize; i++)
                 {
-                    EnemyTypeId enemyTypeId = enemiesToSpawn.Peek();
-                    GameObject spawnedEnemy = await _spawner.TrySpawnEnemyAt(enemyTypeId, maxAlive, packCenter, scatter);
-                    if (spawnedEnemy == null || this == null)
+                    EnemyTypeId enemyTypeId = PickEnemyType();
+                    GameObject enemy = await _spawner.TrySpawnEnemyAt(enemyTypeId, cap, packCenter, _data.packScatter);
+                    if (enemy == null || this == null || _isFinished)
                         break;
 
-                    enemiesToSpawn.Dequeue();
-                    ChampionRoll roll = _championRolls.Count > 0 ? _championRolls.Dequeue() : ChampionRoll.None;
-                    TryMakeChampion(spawnedEnemy, enemyTypeId, roll);
-                    spawnTimer = spawnInterval;
+                    TryMakeChampion(enemy, enemyTypeId);
                 }
             }
             catch (Exception e)
             {
-                Debug.LogError($"Failed to spawn enemy: {e.Message}");
-                spawnTimer = spawnInterval;
+                Debug.LogException(e);
             }
             finally
             {
@@ -176,28 +238,102 @@ namespace CodeBase.Logic
             }
         }
 
-        private void CompleteWave()
+        private int PackSize()
         {
-            _isWaveCompleting = true;
-            currentWave++;
+            int min = Mathf.Max(1, _data.packSizeMin);
+            int max = Mathf.Max(min, _data.packSizeMax);
+            return Random.Range(min, max + 1);
+        }
 
-            if (!_isBossFight && _maxWaves > 0 && currentWave > _maxWaves)
+        private EnemyTypeId PickEnemyType()
+        {
+            List<WaveControllerStaticData.EnemyConfig> configs = _data.enemyConfigs;
+            float total = 0f;
+            for (int i = 0; i < configs.Count; i++)
+                total += Weight(configs[i]);
+
+            float roll = Random.value * total;
+            for (int i = 0; i < configs.Count; i++)
             {
-                StartCoroutine(NotifyRunCompletedDelayed());
-                return;
+                roll -= Weight(configs[i]);
+                if (roll <= 0f)
+                    return configs[i].enemyTypeId;
+            }
+            return configs.Count > 0 ? configs[configs.Count - 1].enemyTypeId : EnemyTypeId.Base;
+        }
+
+        private static float Weight(WaveControllerStaticData.EnemyConfig config) => 1f / Mathf.Max(1, config.cost);
+
+        // ---------- Champions ----------
+
+        private void PlanChampions(int wave)
+        {
+            _championThresholds.Clear();
+            _nextChampion = 0;
+            if (_objective == null) return;
+
+            int count = GuaranteedChampionsInWave(_data.guaranteedChampions, _maxWaves, wave);
+            for (int j = 0; j < count; j++)
+                _championThresholds.Add(ChampionKillThreshold(j, count, _objective.Target));
+        }
+
+        private void TryMakeChampion(GameObject enemy, EnemyTypeId enemyTypeId)
+        {
+            bool guaranteedDue = _objective != null && _nextChampion < _championThresholds.Count
+                && _objective.Progress >= _championThresholds[_nextChampion];
+
+            if (!guaranteedDue)
+            {
+                if (Random.value >= _data.championChance || AliveChampions() >= _data.maxChampionsAlive)
+                    return;
             }
 
-            OnWaveCompleted?.Invoke();
-            GenerateWave();
-            _isWaveCompleting = false;
+            // An excluded type (Larva, Splitling) fails: a due guaranteed champion then waits for the next spawn.
+            if (!_spawner.MakeChampion(enemy, enemyTypeId))
+                return;
+
+            _champions.Add(enemy.GetComponent<ChampionAura>());
+            if (guaranteedDue)
+                _nextChampion++;
         }
+
+        private int AliveChampions()
+        {
+            _champions.RemoveAll(champion => champion == null || !champion.IsActive);
+            return _champions.Count;
+        }
+
+        /// <summary>
+        /// How many of <paramref name="guaranteed"/> champions per fight come in <paramref name="wave"/> (1-based):
+        /// champion i comes in wave 1 + i * maxWaves / guaranteed, so they spread over the fight.
+        /// </summary>
+        public static int GuaranteedChampionsInWave(int guaranteed, int maxWaves, int wave)
+        {
+            if (guaranteed <= 0 || wave <= 0) return 0;
+
+            int waves = Mathf.Max(1, maxWaves);
+            int result = 0;
+            for (int i = 0; i < guaranteed; i++)
+            {
+                if (1 + i * waves / guaranteed == wave)
+                    result++;
+            }
+            return result;
+        }
+
+        /// <summary>Kills into the wave after which champion <paramref name="index"/> of <paramref name="count"/>
+        /// is due: evenly inside the wave (one champion = halfway).</summary>
+        public static int ChampionKillThreshold(int index, int count, int target) =>
+            (index + 1) * target / (count + 1);
+
+        // ---------- Boss ----------
 
         private async void SpawnBoss()
         {
             _bossRequested = true;
             try
             {
-                GameObject boss = await _spawner.SpawnUntracked(_waveControllerData.bossTypeId, _waveControllerData.bossSpawnDistance);
+                GameObject boss = await _spawner.SpawnUntracked(_data.bossTypeId, _data.bossSpawnDistance);
                 if (boss == null || this == null) return;
 
                 _bossDeath = boss.GetComponent<EnemyDeath>();
@@ -217,16 +353,15 @@ namespace CodeBase.Logic
             _bossDeath.OnDying -= OnBossDying;
             _bossDeath = null;
             _bossDefeated = true;
+            _isFinished = true;
 
-            enemiesToSpawn.Clear();
-            _championRolls.Clear();
             _spawner.KillAll();
             StartCoroutine(NotifyBossDefeatedDelayed());
         }
 
         private IEnumerator NotifyBossDefeatedDelayed()
         {
-            yield return new WaitForSeconds(_waveControllerData.bossDefeatedDelay);
+            yield return new WaitForSeconds(_data.bossDefeatedDelay);
             OnRunCompleted?.Invoke();
         }
 
@@ -234,133 +369,6 @@ namespace CodeBase.Logic
         {
             yield return new WaitForSeconds(_runCompletedDelay);
             OnRunCompleted?.Invoke();
-            _isWaveCompleting = false;
-        }
-
-        public void GenerateWave()
-        {
-            _waveValue = currentWave * _waveValueMultiplier;
-            waveBudget = _waveValue;
-            GenerateEnemies();
-            waveTimer = waveDuration;
-            spawnTimer = spawnInterval;
-            Debug.Log($"Wave {currentWave} started with {enemiesToSpawn.Count} enemies");
-        }
-
-        private void GenerateEnemies()
-        {
-            List<EnemyTypeId> generatedEnemies = new List<EnemyTypeId>();
-
-            while (_waveValue > 0 && generatedEnemies.Count < _maxEnemiesPerWave)
-            {
-                List<EnemyWaveConfig> affordable = enemyConfigs.Where(e => e.cost <= _waveValue).ToList();
-                if (affordable.Count == 0) break;
-
-                EnemyWaveConfig chosen = affordable[Random.Range(0, affordable.Count)];
-                generatedEnemies.Add(chosen.enemyTypeId);
-                _waveValue -= chosen.cost;
-            }
-
-            enemiesToSpawn.Clear();
-            foreach (var enemy in generatedEnemies)
-                enemiesToSpawn.Enqueue(enemy);
-
-            _enemiesThisWave = enemiesToSpawn.Count;
-            RollChampions(generatedEnemies.Count);
-        }
-
-        private int PackSize()
-        {
-            if (_waveControllerData == null) return 1;
-            int min = Mathf.Max(1, _waveControllerData.packSizeMin);
-            int max = Mathf.Max(min, _waveControllerData.packSizeMax);
-            return Random.Range(min, max + 1);
-        }
-
-        // ---------- Champions ----------
-
-        private void RollChampions(int count)
-        {
-            _championRolls.Clear();
-            if (_waveControllerData == null) return;
-
-            int guaranteed = GuaranteedChampionsInWave(_waveControllerData.guaranteedChampions, _maxWaves, currentWave);
-            if (count == 0)
-            {
-                _pendingGuaranteedChampions += guaranteed;
-                return;
-            }
-            if (guaranteed > count)
-                _pendingGuaranteedChampions += guaranteed - count;
-
-            for (int i = 0; i < count; i++)
-            {
-                bool isGuaranteed = IsGuaranteedSlot(i, count, guaranteed);
-                _championRolls.Enqueue(isGuaranteed ? ChampionRoll.Guaranteed
-                    : Random.value < _waveControllerData.championChance ? ChampionRoll.Random
-                    : ChampionRoll.None);
-            }
-        }
-
-        private void TryMakeChampion(GameObject enemy, EnemyTypeId enemyTypeId, ChampionRoll roll)
-        {
-            bool fromPending = roll != ChampionRoll.Guaranteed && _pendingGuaranteedChampions > 0;
-            if (fromPending)
-                roll = ChampionRoll.Guaranteed;
-
-            if (roll == ChampionRoll.None)
-                return;
-            if (roll == ChampionRoll.Random && AliveChampions() >= _waveControllerData.maxChampionsAlive)
-                return;
-
-            if (_spawner.MakeChampion(enemy, enemyTypeId))
-            {
-                _champions.Add(enemy.GetComponent<ChampionAura>());
-                if (fromPending)
-                    _pendingGuaranteedChampions--;
-            }
-            else if (!fromPending)
-            {
-                // This type cannot be a champion: the next spawn takes over.
-                _pendingGuaranteedChampions++;
-            }
-        }
-
-        private int AliveChampions()
-        {
-            _champions.RemoveAll(champion => champion == null || !champion.IsActive);
-            return _champions.Count;
-        }
-
-        /// <summary>
-        /// How many of <paramref name="guaranteed"/> champions per fight come in <paramref name="wave"/> (1-based):
-        /// champion i comes in wave 1 + i * maxWaves / guaranteed, so they spread over the fight.
-        /// Fights without a wave limit (boss) get them all in wave 1.
-        /// </summary>
-        public static int GuaranteedChampionsInWave(int guaranteed, int maxWaves, int wave)
-        {
-            if (guaranteed <= 0 || wave <= 0) return 0;
-
-            int waves = Mathf.Max(1, maxWaves);
-            int result = 0;
-            for (int i = 0; i < guaranteed; i++)
-            {
-                if (1 + i * waves / guaranteed == wave)
-                    result++;
-            }
-            return result;
-        }
-
-        /// <summary>Whether queue slot <paramref name="index"/> of <paramref name="count"/> holds one of the
-        /// wave's <paramref name="guaranteed"/> champions: they sit evenly inside the wave (one = the middle).</summary>
-        public static bool IsGuaranteedSlot(int index, int count, int guaranteed)
-        {
-            for (int j = 0; j < guaranteed && j < count; j++)
-            {
-                if ((j + 1) * count / (guaranteed + 1) == index)
-                    return true;
-            }
-            return false;
         }
     }
 }

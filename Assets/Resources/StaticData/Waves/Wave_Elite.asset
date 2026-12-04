@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Wave_Elite
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.WaveControllerStaticData
   maxWaves: 3
-  waveValueMultiplier: 30
-  maxEnemiesPerWave: 140
   initialSpawnTimer: 2
-  waveDuration: 45
+  objective: 0
+  firstWaveKills: 30
+  killsPerWave: 15
   spawnInterval: 1.2
   maxAlive: 50
+  firstWaveAliveShare: 0.6
+  minAlive: 15
   packSizeMin: 3
   packSizeMax: 6
   packScatter: 2

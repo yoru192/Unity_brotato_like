@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fb975c6dfe746a8a1276b2452c86ab2, type: 3}
   m_Name: Wave_Boss
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.WaveControllerStaticData
-  maxWaves: 2
-  waveValueMultiplier: 10
-  maxEnemiesPerWave: 80
+  maxWaves: 1
   initialSpawnTimer: 2
-  waveDuration: 60
+  objective: 0
+  firstWaveKills: 999
+  killsPerWave: 0
   spawnInterval: 1.2
   maxAlive: 25
+  firstWaveAliveShare: 1
+  minAlive: 6
   packSizeMin: 2
   packSizeMax: 4
   packScatter: 2

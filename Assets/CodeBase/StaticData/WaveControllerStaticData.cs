@@ -1,21 +1,38 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using CodeBase.StaticData.Enemy;
 using UnityEngine;
 
 namespace CodeBase.StaticData
 {
+    /// <summary>
+    /// One combat fight: enemies keep coming in packs (up to the alive cap) until the wave objective is met;
+    /// after <see cref="maxWaves"/> waves the fight is won and the enemies still alive vanish without rewards.
+    /// </summary>
     [CreateAssetMenu(fileName = "WaveData", menuName = "StaticData/Wave")]
     public class WaveControllerStaticData : ScriptableObject
     {
-        [Header("Wave Settings")]
-        public int maxWaves = 20;
-        public int waveValueMultiplier = 10;
-        public int maxEnemiesPerWave = 50;
-        public float initialSpawnTimer;
-        public int waveDuration = 60;
+        [Header("Waves")]
+        [Min(1)] public int maxWaves = 3;
+        [Tooltip("Seconds before the first wave starts.")]
+        public float initialSpawnTimer = 2f;
+
+        [Header("Objective")]
+        public WaveObjectiveKind objective = WaveObjectiveKind.KillCount;
+        [Tooltip("Kill count: kills needed in the first wave.")]
+        [Min(1)] public int firstWaveKills = 20;
+        [Tooltip("Kill count: extra kills needed per later wave.")]
+        [Min(0)] public int killsPerWave = 10;
+
+        [Header("Spawning")]
+        [Tooltip("Seconds between packs.")]
         public float spawnInterval = 2f;
+        [Tooltip("Most enemies alive at once in the last wave.")]
         public int maxAlive = 10;
+        [Tooltip("Share of maxAlive allowed in the first wave; grows linearly to 1 by the last wave.")]
+        [Range(0.1f, 1f)] public float firstWaveAliveShare = 0.6f;
+        [Tooltip("Below this many alive, packs come several times faster (keeps the arena busy).")]
+        [Min(0)] public int minAlive = 5;
 
         [Header("Packs")]
         [Tooltip("Enemies come in packs of this many (random in range) from one side of the screen.")]
@@ -32,8 +49,8 @@ namespace CodeBase.StaticData
         public bool FitsRow(int row) => row >= minMapRow && (maxMapRow < 0 || row <= maxMapRow);
 
         [Header("Boss")]
-        [Tooltip("Бій з босом: бос з'являється на старті, а забіг закінчується його смертю (maxWaves ігнорується). " +
-                 "Звичайні хвилі з enemyConfigs ідуть далі як фон.")]
+        [Tooltip("Бій з босом: бос з'являється на старті, а забіг закінчується його смертю (хвилі й мета ігноруються). " +
+                 "Вороги з enemyConfigs ідуть далі як фон.")]
         public bool spawnBoss;
         public EnemyTypeId bossTypeId = EnemyTypeId.BroodQueen;
         [Tooltip("Секунди від старту рівня до появи боса.")]
@@ -44,7 +61,7 @@ namespace CodeBase.StaticData
         public float bossDefeatedDelay = 3f;
 
         [Header("Champions (see ChampionStaticData)")]
-        [Tooltip("Champions guaranteed per fight, spread over the waves (each in the middle of its wave).")]
+        [Tooltip("Champions guaranteed per fight, spread over the waves (evenly inside their wave by kills).")]
         [Min(0)] public int guaranteedChampions;
         [Tooltip("Chance (0..1) for any other spawned enemy to be a champion.")]
         [Range(0f, 1f)] public float championChance;
@@ -52,13 +69,14 @@ namespace CodeBase.StaticData
         [Min(1)] public int maxChampionsAlive = 1;
 
         [Header("Enemy Configs")]
+        [Tooltip("Enemy types of this fight. Higher cost = rarer (picked with weight 1 / cost).")]
         public List<EnemyConfig> enemyConfigs = new List<EnemyConfig>();
 
         [Serializable]
         public class EnemyConfig
         {
             public EnemyTypeId enemyTypeId;
-            public int cost = 1;
+            [Min(1)] public int cost = 1;
         }
     }
 }

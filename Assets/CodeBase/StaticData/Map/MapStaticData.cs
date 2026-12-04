@@ -32,7 +32,7 @@ namespace CodeBase.StaticData.Map
         [Min(0f)] public float enemyHealthPerRow = 0.1f;
         [Tooltip("Damage the hero takes grows by this share per map row.")]
         [Min(0f)] public float enemyDamagePerRow = 0.05f;
-        [Tooltip("Wave budget (enemy count) grows by this share per map row.")]
+        [Tooltip("Wave objective (kills needed) grows by this share per map row.")]
         [Min(0f)] public float waveBudgetPerRow = 0.05f;
 
         [Header("Meta Rewards (есенція між забігами)")]
