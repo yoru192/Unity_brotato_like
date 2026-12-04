@@ -39,7 +39,6 @@ namespace CodeBase.Enemy
         private float _burnTickTimer;
 
         private float _slowTimeLeft;
-        private float _speedBeforeSlow;
         private bool _isSlowed;
 
         private void Awake()
@@ -135,8 +134,8 @@ namespace CodeBase.Enemy
         {
             if (!_isSlowed && _ai != null)
             {
-                _speedBeforeSlow = _ai.maxSpeed;
-                _ai.maxSpeed = _speedBeforeSlow * slowSpeedFactor;
+                // Relative (not a saved absolute speed), so it stacks with the champion Haste aura in any order.
+                _ai.maxSpeed *= slowSpeedFactor;
                 _isSlowed = true;
             }
 
@@ -162,7 +161,7 @@ namespace CodeBase.Enemy
             _slowTimeLeft = 0f;
 
             if (_isSlowed && _ai != null)
-                _ai.maxSpeed = _speedBeforeSlow;
+                _ai.maxSpeed /= slowSpeedFactor;
             _isSlowed = false;
 
             RefreshTint();

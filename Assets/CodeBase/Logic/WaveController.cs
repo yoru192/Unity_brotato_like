@@ -44,6 +44,19 @@ namespace CodeBase.Logic
         private float waveTimer;
         private float spawnTimer;
         private Queue<EnemyTypeId> enemiesToSpawn = new Queue<EnemyTypeId>();
+
+        private enum ChampionRoll
+        {
+            None,
+            Random,
+            Guaranteed,
+        }
+
+        // One entry per queued enemy (dequeued together with enemiesToSpawn).
+        private readonly Queue<ChampionRoll> _championRolls = new Queue<ChampionRoll>();
+        private readonly List<ChampionAura> _champions = new List<ChampionAura>();
+        // Guaranteed champions that could not be placed yet (empty wave, excluded type): go to the next spawns.
+        private int _pendingGuaranteedChampions;
         private WaveControllerStaticData _waveControllerData;
         private bool _isSpawning = false;
         private bool _isWaveCompleting = false;
@@ -139,6 +152,8 @@ namespace CodeBase.Logic
                 if (spawnedEnemy != null)
                 {
                     enemiesToSpawn.Dequeue();
+                    ChampionRoll roll = _championRolls.Count > 0 ? _championRolls.Dequeue() : ChampionRoll.None;
+                    TryMakeChampion(spawnedEnemy, enemyTypeId, roll);
                     spawnTimer = spawnInterval;
                 }
             }
@@ -196,6 +211,7 @@ namespace CodeBase.Logic
             _bossDefeated = true;
 
             enemiesToSpawn.Clear();
+            _championRolls.Clear();
             _spawner.KillAll();
             StartCoroutine(NotifyBossDefeatedDelayed());
         }
@@ -242,6 +258,93 @@ namespace CodeBase.Logic
                 enemiesToSpawn.Enqueue(enemy);
 
             _enemiesThisWave = enemiesToSpawn.Count;
+            RollChampions(generatedEnemies.Count);
+        }
+
+        // ---------- Champions ----------
+
+        private void RollChampions(int count)
+        {
+            _championRolls.Clear();
+            if (_waveControllerData == null) return;
+
+            int guaranteed = GuaranteedChampionsInWave(_waveControllerData.guaranteedChampions, _maxWaves, currentWave);
+            if (count == 0)
+            {
+                _pendingGuaranteedChampions += guaranteed;
+                return;
+            }
+            if (guaranteed > count)
+                _pendingGuaranteedChampions += guaranteed - count;
+
+            for (int i = 0; i < count; i++)
+            {
+                bool isGuaranteed = IsGuaranteedSlot(i, count, guaranteed);
+                _championRolls.Enqueue(isGuaranteed ? ChampionRoll.Guaranteed
+                    : Random.value < _waveControllerData.championChance ? ChampionRoll.Random
+                    : ChampionRoll.None);
+            }
+        }
+
+        private void TryMakeChampion(GameObject enemy, EnemyTypeId enemyTypeId, ChampionRoll roll)
+        {
+            bool fromPending = roll != ChampionRoll.Guaranteed && _pendingGuaranteedChampions > 0;
+            if (fromPending)
+                roll = ChampionRoll.Guaranteed;
+
+            if (roll == ChampionRoll.None)
+                return;
+            if (roll == ChampionRoll.Random && AliveChampions() >= _waveControllerData.maxChampionsAlive)
+                return;
+
+            if (_spawner.MakeChampion(enemy, enemyTypeId))
+            {
+                _champions.Add(enemy.GetComponent<ChampionAura>());
+                if (fromPending)
+                    _pendingGuaranteedChampions--;
+            }
+            else if (!fromPending)
+            {
+                // This type cannot be a champion: the next spawn takes over.
+                _pendingGuaranteedChampions++;
+            }
+        }
+
+        private int AliveChampions()
+        {
+            _champions.RemoveAll(champion => champion == null || !champion.IsActive);
+            return _champions.Count;
+        }
+
+        /// <summary>
+        /// How many of <paramref name="guaranteed"/> champions per fight come in <paramref name="wave"/> (1-based):
+        /// champion i comes in wave 1 + i * maxWaves / guaranteed, so they spread over the fight.
+        /// Fights without a wave limit (boss) get them all in wave 1.
+        /// </summary>
+        public static int GuaranteedChampionsInWave(int guaranteed, int maxWaves, int wave)
+        {
+            if (guaranteed <= 0 || wave <= 0) return 0;
+
+            int waves = Mathf.Max(1, maxWaves);
+            int result = 0;
+            for (int i = 0; i < guaranteed; i++)
+            {
+                if (1 + i * waves / guaranteed == wave)
+                    result++;
+            }
+            return result;
+        }
+
+        /// <summary>Whether queue slot <paramref name="index"/> of <paramref name="count"/> holds one of the
+        /// wave's <paramref name="guaranteed"/> champions: they sit evenly inside the wave (one = the middle).</summary>
+        public static bool IsGuaranteedSlot(int index, int count, int guaranteed)
+        {
+            for (int j = 0; j < guaranteed && j < count; j++)
+            {
+                if ((j + 1) * count / (guaranteed + 1) == index)
+                    return true;
+            }
+            return false;
         }
     }
 }

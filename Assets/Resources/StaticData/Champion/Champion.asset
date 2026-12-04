@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43452ade17b7d534a8ee3e5c92facf30, type: 3}
+  m_Name: Champion
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Enemy.ChampionStaticData
+  healthMultiplier: 4
+  scaleMultiplier: 1.6
+  rewardMultiplier: 5
+  excludedTypes: 0500000009000000
+  auraRadius: 5
+  hasteSpeedMultiplier: 1.3
+  armorDamageReduction: 0.4
+  furyAttackSpeedMultiplier: 1.5
+  hasteColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  armorColor: {r: 0.35, g: 0.65, b: 1, a: 1}
+  furyColor: {r: 1, g: 0.3, b: 0.25, a: 1}
+  ringMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  ringWidth: 0.12
+  ringAlpha: 0.75
+  areaSprite: {fileID: 21300000, guid: cbde5c9a9bf2d4797b2acd76a6da0e03, type: 3}
+  areaMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  areaAlpha: 0.12
+  markerRadius: 0.9
+  markerWidth: 0.16

@@ -24,6 +24,9 @@ MonoBehaviour:
   bossSpawnDelay: 2
   bossSpawnDistance: 9
   bossDefeatedDelay: 3
+  guaranteedChampions: 0
+  championChance: 0.05
+  maxChampionsAlive: 1
   enemyConfigs:
   - enemyTypeId: 0
     cost: 1

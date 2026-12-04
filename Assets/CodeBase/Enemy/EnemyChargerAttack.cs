@@ -87,8 +87,11 @@ namespace CodeBase.Enemy
         // while chasing here), which aimed the lane and the dash past the player.
         private Vector2 Position => _ai != null ? (Vector2)_ai.position : (Vector2)transform.position;
 
+        private EnemyAuraBuffs _buffs;
+
         public void Construct(Transform playerTransform, EnemyStaticData data)
         {
+            _buffs = GetComponent<EnemyAuraBuffs>();
             _playerTransform = playerTransform;
             _playerHealth = playerTransform != null ? playerTransform.GetComponent<PlayerHealth>() : null;
             _damage = data.damage;
@@ -156,7 +159,7 @@ namespace CodeBase.Enemy
         {
             if (_cooldownTimer > 0f)
             {
-                _cooldownTimer -= Time.deltaTime;
+                _cooldownTimer -= EnemyAuraBuffs.AttackSpeed(_buffs);
                 if (_cooldownTimer <= 0f)
                     OnCooldownEnded?.Invoke();
                 return;

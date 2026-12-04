@@ -31,6 +31,9 @@ namespace CodeBase.StaticData
         MusicStaticData GetMusic();
         Vfx.VfxStaticData GetVfx();
 
+        /// <summary>Champion modifier (Resources/StaticData/Champion). null if the asset is missing.</summary>
+        ChampionStaticData GetChampion();
+
         /// <summary>Усі мета-апгрейди, відсортовані за гілкою та порядком у гілці.</summary>
         List<MetaUpgrade.MetaUpgradeStaticData> GetAllMetaUpgrades();
         MetaUpgrade.MetaUpgradeStaticData ForMetaUpgrade(MetaUpgrade.MetaUpgradeId id);

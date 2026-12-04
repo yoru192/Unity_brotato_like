@@ -25,6 +25,7 @@ namespace CodeBase.StaticData
         private AudioStaticData _audio;
         private MusicStaticData _music;
         private Vfx.VfxStaticData _vfx;
+        private ChampionStaticData _champion;
         private List<MetaUpgrade.MetaUpgradeStaticData> _metaUpgradeList;
         private Dictionary<MetaUpgrade.MetaUpgradeId, MetaUpgrade.MetaUpgradeStaticData> _metaUpgrades;
 
@@ -52,6 +53,7 @@ namespace CodeBase.StaticData
             _audio = Resources.Load<AudioStaticData>("StaticData/Audio/AudioStaticData");
             _music = Resources.Load<MusicStaticData>("StaticData/Audio/MusicStaticData");
             _vfx = Resources.Load<Vfx.VfxStaticData>("StaticData/Vfx/VfxStaticData");
+            _champion = Resources.Load<ChampionStaticData>("StaticData/Champion/Champion");
             _metaUpgradeList = Resources.LoadAll<MetaUpgrade.MetaUpgradeStaticData>("StaticData/MetaUpgrades")
                 .OrderBy(x => x.branch)
                 .ThenBy(x => x.order)
@@ -60,6 +62,8 @@ namespace CodeBase.StaticData
         }
 
         public Vfx.VfxStaticData GetVfx() => _vfx;
+
+        public ChampionStaticData GetChampion() => _champion;
 
         public List<MetaUpgrade.MetaUpgradeStaticData> GetAllMetaUpgrades() => _metaUpgradeList;
 

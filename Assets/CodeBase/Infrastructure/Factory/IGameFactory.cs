@@ -37,6 +37,12 @@ namespace CodeBase.Infrastructure.Factory
         Task CreateAmbientEffects(ArenaBiomeStaticData biome, Transform follow);
         Task<GameObject> CreatePlayer(Vector3 at, HeroTypeId heroType);
         Task<GameObject> CreateEnemy(EnemyTypeId enemyId, Vector2 position);
+
+        /// <summary>
+        /// Turns a freshly created enemy into a champion with a random aura. False (and nothing changes) if the type
+        /// cannot be a champion (bosses, excluded types) or the champion data is missing.
+        /// </summary>
+        bool MakeChampion(GameObject enemy, EnemyTypeId enemyId);
         Task<GameObject> CreateSpawner(List<Vector2> spawnPositions);
         Task<GameObject> CreateHud();
         Task<GameObject> CreateGameOverScreen();

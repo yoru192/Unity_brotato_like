@@ -87,8 +87,11 @@ namespace CodeBase.Enemy
 
         private Vector2 Position => _ai != null ? (Vector2)_ai.position : (Vector2)transform.position;
 
+        private EnemyAuraBuffs _buffs;
+
         public void Construct(Transform player, EnemyStaticData data)
         {
+            _buffs = GetComponent<EnemyAuraBuffs>();
             _player = player;
             _interval = data.healInterval;
             _windup = data.healWindup;
@@ -163,7 +166,7 @@ namespace CodeBase.Enemy
 
             if (_cooldown > 0f)
             {
-                _cooldown -= Time.deltaTime;
+                _cooldown -= EnemyAuraBuffs.AttackSpeed(_buffs);
                 if (_cooldown <= 0f)
                     OnCooldownEnded?.Invoke();
                 return;

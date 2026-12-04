@@ -29,6 +29,14 @@ namespace CodeBase.StaticData
         [Tooltip("Секунди від смерті боса до завершення забігу.")]
         public float bossDefeatedDelay = 3f;
 
+        [Header("Champions (see ChampionStaticData)")]
+        [Tooltip("Champions guaranteed per fight, spread over the waves (each in the middle of its wave).")]
+        [Min(0)] public int guaranteedChampions;
+        [Tooltip("Chance (0..1) for any other spawned enemy to be a champion.")]
+        [Range(0f, 1f)] public float championChance;
+        [Tooltip("Random champions are not made while this many are alive (guaranteed ones ignore it).")]
+        [Min(1)] public int maxChampionsAlive = 1;
+
         [Header("Enemy Configs")]
         public List<EnemyConfig> enemyConfigs = new List<EnemyConfig>();
 

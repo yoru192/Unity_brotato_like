@@ -30,6 +30,9 @@ namespace CodeBase.Enemy
         /// </summary>
         public void SetFacingOverride(int facing) => _facingOverride = facing;
 
+        /// <summary>Extra size on top of the data scale (champions). Reset to 1 by whoever set it.</summary>
+        public float ScaleMultiplier { get; set; } = 1f;
+
         void Start()
         {
             if (followerEntity == null)
@@ -44,7 +47,7 @@ namespace CodeBase.Enemy
             if (_spriteScale == Vector3.zero) return;
 
             UpdateFacing();
-            transform.localScale = new Vector3(_facing * _spriteScale.x, _spriteScale.y, _spriteScale.z);
+            transform.localScale = new Vector3(_facing * _spriteScale.x, _spriteScale.y, _spriteScale.z) * ScaleMultiplier;
         }
 
         private void UpdateFacing()

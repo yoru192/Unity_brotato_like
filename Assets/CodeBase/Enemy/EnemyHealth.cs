@@ -35,6 +35,12 @@ namespace CodeBase.Enemy
         /// <summary>Урон ігнорується (бос під час зміни фази). Скидає той, хто ввімкнув.</summary>
         public bool IsInvulnerable { get; set; }
 
+        /// <summary>
+        /// Multiplier on hit damage (<see cref="TakeDamage(float, bool)"/>): below 1 under a champion's Armor aura
+        /// (<see cref="EnemyAuraBuffs"/>). Status damage ignores it, so clean-up kills still kill.
+        /// </summary>
+        public float DamageTakenMultiplier { get; set; } = 1f;
+
         private void Awake()
         {
             _critDamageService = AllServices.Container.Single<ICritDamageService>();
@@ -52,6 +58,9 @@ namespace CodeBase.Enemy
         public void TakeDamage(float damage, bool isCritical)
         {
             if (Current <= 0 || IsInvulnerable) return;
+
+            if (DamageTakenMultiplier < 1f)
+                damage = EnemyShield.RoundDamage(damage * DamageTakenMultiplier);
 
             bool blocked = false;
             if (_shield != null)

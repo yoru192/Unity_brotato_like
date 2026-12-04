@@ -23,8 +23,11 @@ namespace CodeBase.Enemy
         private bool _isReady;
         private int _playerLayer;
 
+        private EnemyAuraBuffs _buffs;
+
         public void Construct(int damage, float shootRate, float projectileSpeed, float radius)
         {
+            _buffs = GetComponent<EnemyAuraBuffs>();
             _damage = damage;
             _shootRate = shootRate;
             _projectileSpeed = projectileSpeed;
@@ -40,7 +43,7 @@ namespace CodeBase.Enemy
 
         private void Update()
         {
-            _shootTimer -= Time.deltaTime;
+            _shootTimer -= EnemyAuraBuffs.AttackSpeed(_buffs);
             if (_shootTimer > 0f) return;
 
             // Подію шлемо один раз на кулдаун, а не щокадру, поки чекаємо на ціль.

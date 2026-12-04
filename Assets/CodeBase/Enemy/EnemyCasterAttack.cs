@@ -64,8 +64,11 @@ namespace CodeBase.Enemy
 
         public bool IsCasting => _isCasting;
 
+        private EnemyAuraBuffs _buffs;
+
         public void Construct(Transform player, EnemyStaticData data)
         {
+            _buffs = GetComponent<EnemyAuraBuffs>();
             _player = player;
             _playerHealth = player != null ? player.GetComponent<PlayerHealth>() : null;
             _playerMovement = player != null ? player.GetComponent<PlayerMovement>() : null;
@@ -123,7 +126,7 @@ namespace CodeBase.Enemy
 
             if (_cooldown > 0f)
             {
-                _cooldown -= Time.deltaTime;
+                _cooldown -= EnemyAuraBuffs.AttackSpeed(_buffs);
                 if (_cooldown <= 0f)
                     OnCooldownEnded?.Invoke();
                 return;

@@ -53,5 +53,6 @@ namespace CodeBase.Editor.Tests
         public AudioStaticData GetAudio() => null;
         public MusicStaticData GetMusic() => null;
         public VfxStaticData GetVfx() => null;
+        public ChampionStaticData GetChampion() => null;
     }
 }

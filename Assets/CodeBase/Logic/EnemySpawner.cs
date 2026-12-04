@@ -68,6 +68,10 @@ namespace CodeBase.Logic
             return enemy;
         }
 
+        /// <summary>Turns a just-spawned enemy into a champion (see <see cref="IGameFactory.MakeChampion"/>).</summary>
+        public bool MakeChampion(GameObject enemy, EnemyTypeId enemyTypeId) =>
+            _gameFactory.MakeChampion(enemy, enemyTypeId);
+
         /// <summary>
         /// Counts an enemy spawned elsewhere (Splitter children) as part of the current wave: the wave waits
         /// for it and <see cref="KillAll"/> reaches it. Ignores <c>maxAlive</c>.

@@ -58,6 +58,9 @@ namespace CodeBase.Enemy
         /// </summary>
         public bool SuppressOnDeathEffects { get; set; }
 
+        /// <summary>Multiplier on the XP and gold dropped (champions). Reset to 1 when the enemy is re-enabled.</summary>
+        public float RewardMultiplier { get; set; } = 1f;
+
         private void Awake()
         {
             _perkService = AllServices.Container.Single<IPerkService>();
@@ -81,6 +84,7 @@ namespace CodeBase.Enemy
         {
             SetCollidersEnabled(true);
             SuppressOnDeathEffects = false;
+            RewardMultiplier = 1f;
 
             if (IsConstructed)
             {
@@ -106,7 +110,7 @@ namespace CodeBase.Enemy
             OnDying?.Invoke();
 
             SpawnXpOrbs();
-            _balanceService.AddBalance(_enemyData.balanceReward);
+            _balanceService.AddBalance(Mathf.RoundToInt(_enemyData.balanceReward * RewardMultiplier));
 
             if (TryGetComponent<IAstarAI>(out var ai)) ai.isStopped = true;
             if (TryGetComponent<EnemyAttack>(out var attack)) attack.enabled = false;
@@ -184,7 +188,7 @@ namespace CodeBase.Enemy
 
         private void SpawnXpOrbs()
         {
-            int remaining = _enemyData.xpReward;
+            int remaining = Mathf.RoundToInt(_enemyData.xpReward * RewardMultiplier);
 
             (int value, XpOrb prefab)[] denominations =
             {

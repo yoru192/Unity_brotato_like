@@ -390,6 +390,18 @@ namespace CodeBase.Infrastructure.Factory
             return enemy;
         }
 
+        public bool MakeChampion(GameObject enemy, EnemyTypeId enemyId)
+        {
+            ChampionStaticData data = _staticData.GetChampion();
+            if (data == null || enemy == null || !data.Allows(enemyId) || enemy.GetComponent<BossBrain>() != null)
+                return false;
+
+            if (!enemy.TryGetComponent(out ChampionAura aura))
+                aura = enemy.AddComponent<ChampionAura>();
+            aura.Activate(ChampionAura.RandomKind(), data);
+            return true;
+        }
+
         private async Task<XpOrbSet> LoadXpOrbSet()
         {
             GameObject large = await _assets.Load<GameObject>(AssetsAddress.XpOrbLargePath);
@@ -401,6 +413,10 @@ namespace CodeBase.Infrastructure.Factory
         private void SetupEnemy(GameObject enemy, EnemyStaticData enemyData, XpOrbSet xpOrbSet)
         {
             RegisterProgressWatchers(enemy);
+
+            // Before the attacks' Construct: they cache it for the champion Fury aura.
+            if (!enemy.TryGetComponent<EnemyAuraBuffs>(out _))
+                enemy.AddComponent<EnemyAuraBuffs>();
 
             if (enemy.TryGetComponent<EnemyKamikadzeAttack>(out var kamikadze))
                 kamikadze.Construct(PlayerGameObject.transform, enemyData.damage, enemyData.radius,

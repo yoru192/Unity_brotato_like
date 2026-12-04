@@ -39,9 +39,12 @@ namespace CodeBase.Enemy
         /// <summary>The attack animation is playing (the Shielded enemy lowers its shield meanwhile).</summary>
         public bool IsAttacking => _isAttacking;
 
+        private EnemyAuraBuffs _buffs;
+
         public void Construct(Transform playerTransform, float attackCooldown,
             float radius, int damage)
         {
+            _buffs = GetComponent<EnemyAuraBuffs>();
             _playerTransform = playerTransform;
             _playerCollider = playerTransform != null ? playerTransform.GetComponent<Collider2D>() : null;
             _attackCooldown = attackCooldown;
@@ -104,7 +107,7 @@ namespace CodeBase.Enemy
         {
             if (!CooldownIsUp())
             {
-                _currentAttackCooldown -= Time.deltaTime;
+                _currentAttackCooldown -= EnemyAuraBuffs.AttackSpeed(_buffs);
 
                 if (CooldownIsUp())
                     OnCooldownEnded?.Invoke();
