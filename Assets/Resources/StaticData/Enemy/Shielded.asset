@@ -39,6 +39,9 @@ MonoBehaviour:
   chargeLaneWidth: 1.6
   chargeColor: {r: 1, g: 0.35, b: 0.2, a: 0.45}
   shieldArc: 120
-  shieldTurnSpeed: 45
+  shieldTurnSpeed: 70
   shieldBlockFraction: 0.8
   shieldColor: {r: 0.55, g: 0.8, b: 1, a: 0.5}
+  splitIntoTypeId: 9
+  splitCount: 3
+  splitScatter: 1.5
