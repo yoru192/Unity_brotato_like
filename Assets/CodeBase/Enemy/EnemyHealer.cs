@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Assets.FantasyMonsters.Common.Scripts;
+using CodeBase.Common;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.Logic;
@@ -17,6 +18,8 @@ namespace CodeBase.Enemy
     /// (green pulse + a circle on the ground) and then heals every wounded ally in
     /// <see cref="EnemyStaticData.healRadius"/> by <see cref="EnemyStaticData.healFraction"/> of their max HP.
     /// A hit during the windup cancels the heal. It never heals itself or a boss.
+    /// When the player gets within <see cref="EnemyStaticData.escapeTriggerDistance"/> it dashes away (stopped agent
+    /// moved with <see cref="FollowerEntity.Move"/>, cast against walls, sliding sideways when cornered).
     /// </summary>
     [RequireComponent(typeof(EnemyHealth))]
     public class EnemyHealer : MonoBehaviour, IAttackWithCooldown, IPoolable
@@ -26,6 +29,12 @@ namespace CodeBase.Enemy
         private const float AllySearchRadius = 16f;
         private const float StandBehindAlly = 2f;
         private const float FleeDistance = 4f;
+        // Body radius cast ahead of the escape dash against obstacles, and the gap it keeps from them.
+        private const float BodyRadius = 0.5f;
+        private const float WallGap = 0.05f;
+        // The escape tries straight away from the player first, then these angles to either side.
+        private static readonly float[] EscapeAngles = { 0f, 40f, -40f, 80f, -80f };
+        private static readonly float[] EscapeFree = new float[5];
 
         private static readonly Collider2D[] Buffer = new Collider2D[96];
         private static readonly ContactFilter2D AllLayers = new ContactFilter2D { useTriggers = true };
@@ -45,6 +54,10 @@ namespace CodeBase.Enemy
         private float _fraction;
         private float _keepAway;
         private Color _color;
+        private float _escapeTrigger;
+        private float _escapeDistance;
+        private float _escapeSpeed;
+        private float _escapeCooldownDuration;
 
         private EnemyHealth _health;
         private EnemyDeath _death;
@@ -62,7 +75,17 @@ namespace CodeBase.Enemy
         private float _scanTimer;
         private GroundTelegraph _warning;
 
+        private ContactFilter2D _wallFilter;
+        private readonly RaycastHit2D[] _wallHits = new RaycastHit2D[1];
+        private bool _isEscaping;
+        private float _escapeCooldown;
+        private float _escapeLeft;
+        private Vector2 _escapeDirection;
+
         public bool IsWindingUp => _isWindingUp;
+        public bool IsEscaping => _isEscaping;
+
+        private Vector2 Position => _ai != null ? (Vector2)_ai.position : (Vector2)transform.position;
 
         public void Construct(Transform player, EnemyStaticData data)
         {
@@ -73,6 +96,10 @@ namespace CodeBase.Enemy
             _fraction = data.healFraction;
             _keepAway = data.keepAwayDistance;
             _color = data.healColor;
+            _escapeTrigger = data.escapeTriggerDistance;
+            _escapeDistance = data.escapeDistance;
+            _escapeSpeed = data.escapeSpeed;
+            _escapeCooldownDuration = data.escapeCooldown;
             _cooldown = _interval;
         }
 
@@ -85,6 +112,8 @@ namespace CodeBase.Enemy
             _mover = GetComponent<EnemyMover>();
             _monster = GetComponentInChildren<Monster>();
             _vfx = AllServices.Container.Single<IVfxService>();
+            _wallFilter = new ContactFilter2D { useTriggers = false };
+            _wallFilter.SetLayerMask(PhysicsLayers.WallsMask);
         }
 
         private void OnEnable()
@@ -109,9 +138,24 @@ namespace CodeBase.Enemy
         {
             if (_player == null || _health.Current <= 0f) return;
 
+            if (_isEscaping)
+            {
+                UpdateEscape();
+                return;
+            }
+
+            if (_escapeCooldown > 0f)
+                _escapeCooldown -= Time.deltaTime;
+
             if (_isWindingUp)
             {
                 UpdateWindup();
+                return;
+            }
+
+            if (CanEscape())
+            {
+                StartEscape();
                 return;
             }
 
@@ -184,6 +228,115 @@ namespace CodeBase.Enemy
             return best < float.MaxValue;
         }
 
+        // ---------- Escape dash ----------
+
+        private bool CanEscape() =>
+            _escapeCooldownDuration > 0f && _escapeDistance > 0f && _escapeCooldown <= 0f
+            && ((Vector2)_player.position - Position).sqrMagnitude <= _escapeTrigger * _escapeTrigger;
+
+        private void StartEscape()
+        {
+            // The visual trails the agent (position smoothing): start the dash from where the ghost is drawn.
+            if (_ai != null)
+                _ai.Teleport(transform.position, false);
+
+            Vector2 position = Position;
+            Vector2 fromPlayer = position - (Vector2)_player.position;
+            Vector2 away = fromPlayer.sqrMagnitude > 0.0001f ? fromPlayer.normalized : Vector2.right;
+
+            for (int i = 0; i < EscapeAngles.Length; i++)
+            {
+                Vector2 direction = Rotate(away, EscapeAngles[i]);
+                EscapeFree[i] = Physics2D.CircleCast(position, BodyRadius, direction, _wallFilter, _wallHits, _escapeDistance) > 0
+                    ? Mathf.Max(0f, _wallHits[0].distance - WallGap)
+                    : _escapeDistance;
+            }
+
+            int best = PickEscape(EscapeFree, _escapeDistance);
+            _escapeDirection = Rotate(away, EscapeAngles[best]);
+            _escapeLeft = EscapeFree[best];
+            _isEscaping = true;
+            _escapeCooldown = _escapeCooldownDuration;
+
+            if (_ai != null)
+            {
+                _ai.isStopped = true;
+                _ai.simulateMovement = false;
+                // Only makes EnemyGFX face the end of the dash.
+                _ai.destination = position + _escapeDirection * _escapeLeft;
+            }
+            if (_mover != null)
+                _mover.SetAttacking(true);
+            if (_monster != null)
+                _monster.SetState(MonsterState.Run);
+            if (_vfx != null)
+                _vfx.Play(VfxId.DashStart, position);
+        }
+
+        private void UpdateEscape()
+        {
+            float step = Mathf.Min(_escapeSpeed * Time.deltaTime, _escapeLeft);
+            Vector2 position = Position;
+
+            // A wall can still be met if something moved into the lane: stop there.
+            bool hitWall = Physics2D.CircleCast(position, BodyRadius, _escapeDirection, _wallFilter, _wallHits, step) > 0;
+            if (hitWall)
+                step = Mathf.Max(0f, _wallHits[0].distance - WallGap);
+
+            if (_ai != null)
+                _ai.Move(_escapeDirection * step);
+            else
+                transform.position = position + _escapeDirection * step;
+            _escapeLeft -= step;
+
+            if (hitWall || _escapeLeft <= 0.001f)
+                EndEscape(releaseAgent: true);
+        }
+
+        private void EndEscape(bool releaseAgent)
+        {
+            _isEscaping = false;
+            if (_ai != null)
+            {
+                _ai.simulateMovement = true;
+                if (releaseAgent)
+                {
+                    _ai.isStopped = false;
+                    _ai.SearchPath();
+                }
+            }
+            if (releaseAgent && _mover != null)
+                _mover.SetAttacking(false);
+            if (_monster != null)
+                _monster.SetState(MonsterState.Idle);
+            _repathTimer = 0f;
+        }
+
+        /// <summary>
+        /// Index of the escape direction to take: the first (in priority order) with at least 70% of the wanted
+        /// distance free, otherwise the one with the most room.
+        /// </summary>
+        public static int PickEscape(float[] free, float wanted)
+        {
+            int longest = 0;
+            for (int i = 0; i < free.Length; i++)
+            {
+                if (free[i] >= wanted * 0.7f)
+                    return i;
+                if (free[i] > free[longest])
+                    longest = i;
+            }
+            return longest;
+        }
+
+        private static Vector2 Rotate(Vector2 v, float degrees)
+        {
+            float rad = degrees * Mathf.Deg2Rad;
+            float cos = Mathf.Cos(rad);
+            float sin = Mathf.Sin(rad);
+            return new Vector2(v.x * cos - v.y * sin, v.x * sin + v.y * cos);
+        }
+
         // ---------- Heal ----------
 
         private void StartWindup()
@@ -245,6 +398,8 @@ namespace CodeBase.Enemy
         {
             if (_isWindingUp)
                 Cancel(releaseAgent: false);
+            if (_isEscaping)
+                EndEscape(releaseAgent: false);
         }
 
         private void Cancel(bool releaseAgent = true)
@@ -320,9 +475,13 @@ namespace CodeBase.Enemy
         public void OnSpawn()
         {
             _isWindingUp = false;
+            _isEscaping = false;
+            _escapeCooldown = 0f;
             _warning = null;
             _cooldown = _interval;
             _repathTimer = 0f;
+            if (_ai != null)
+                _ai.simulateMovement = true;
             SetHolding(false);
         }
 
@@ -330,6 +489,8 @@ namespace CodeBase.Enemy
         {
             if (_isWindingUp)
                 Cancel();
+            if (_isEscaping)
+                EndEscape(releaseAgent: true);
         }
     }
 }

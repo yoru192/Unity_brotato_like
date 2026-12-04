@@ -53,7 +53,7 @@ MonoBehaviour:
   healColor: {r: 0.35, g: 1, b: 0.45, a: 0.45}
   castWindup: 0.4
   castDelay: 1
-  castRadius: 2.2
+  castRadius: 2.7
   slowFraction: 0.45
   slowDuration: 2.5
   preferredDistance: 9.5

@@ -81,6 +81,14 @@ namespace CodeBase.StaticData.Enemy
         [Min(0f)] public float keepAwayDistance = 6f;
         [Tooltip("Colour of the heal circle on the ground and of the pulsing tint.")]
         public Color healColor = new Color(0.35f, 1f, 0.45f, 0.45f);
+        [Tooltip("When the player gets this close, it dashes away (if the dash is ready).")]
+        [Min(0f)] public float escapeTriggerDistance = 3.5f;
+        [Tooltip("Length of the escape dash.")]
+        [Min(0f)] public float escapeDistance = 5f;
+        [Tooltip("Speed of the escape dash, units per second.")]
+        [Min(0.1f)] public float escapeSpeed = 16f;
+        [Tooltip("Seconds between escape dashes. 0 disables the dash.")]
+        [Min(0f)] public float escapeCooldown = 4f;
 
         [Header("Only Caster (cast range = radius, trap damage = damage)")]
         [Tooltip("Seconds it stands still before marking the trap.")]

@@ -66,6 +66,18 @@ namespace CodeBase.Editor.Tests
             Assert.IsFalse(EnemyHealer.IsHealTarget(boss, healer));
         }
 
+        [Test]
+        public void PickEscape_StraightAwayIsFree_TakesIt() =>
+            Assert.AreEqual(0, EnemyHealer.PickEscape(new[] { 5f, 5f, 5f, 5f, 5f }, 5f));
+
+        [Test]
+        public void PickEscape_WallBehind_TakesFirstSideWithRoom() =>
+            Assert.AreEqual(2, EnemyHealer.PickEscape(new[] { 0.5f, 2f, 4f, 5f, 5f }, 5f));
+
+        [Test]
+        public void PickEscape_Cornered_TakesMostRoom() =>
+            Assert.AreEqual(3, EnemyHealer.PickEscape(new[] { 0.2f, 1f, 0.5f, 2.5f, 1.5f }, 5f));
+
         private EnemyHealth Enemy(float current, float max)
         {
             var go = new GameObject("Enemy");
