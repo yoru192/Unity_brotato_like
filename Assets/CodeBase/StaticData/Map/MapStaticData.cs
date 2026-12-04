@@ -27,6 +27,14 @@ namespace CodeBase.StaticData.Map
         [Min(0)] public int guaranteedCombatRows = 2;
         public bool forceCampfireBeforeBoss = true;
 
+        [Header("Difficulty by row (boss nodes are tuned by hand and not scaled)")]
+        [Tooltip("Enemy max HP grows by this share per map row (0.1 = +10% per row).")]
+        [Min(0f)] public float enemyHealthPerRow = 0.1f;
+        [Tooltip("Damage the hero takes grows by this share per map row.")]
+        [Min(0f)] public float enemyDamagePerRow = 0.05f;
+        [Tooltip("Wave budget (enemy count) grows by this share per map row.")]
+        [Min(0f)] public float waveBudgetPerRow = 0.05f;
+
         [Header("Meta Rewards (есенція між забігами)")]
         [Tooltip("Скільки есенції дається за кожен пройдений вузол карти наприкінці забігу.")]
         [Min(0)] public int essencePerCompletedNode = 5;

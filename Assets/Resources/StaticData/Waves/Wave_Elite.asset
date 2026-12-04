@@ -13,12 +13,17 @@ MonoBehaviour:
   m_Name: Wave_Elite
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.WaveControllerStaticData
   maxWaves: 3
-  waveValueMultiplier: 12
-  maxEnemiesPerWave: 50
+  waveValueMultiplier: 30
+  maxEnemiesPerWave: 140
   initialSpawnTimer: 2
   waveDuration: 45
   spawnInterval: 1.2
-  maxAlive: 14
+  maxAlive: 50
+  packSizeMin: 3
+  packSizeMax: 6
+  packScatter: 2
+  minMapRow: 0
+  maxMapRow: -1
   spawnBoss: 0
   bossTypeId: 4
   bossSpawnDelay: 2

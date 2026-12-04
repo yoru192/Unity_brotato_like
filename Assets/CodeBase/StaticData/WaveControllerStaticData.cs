@@ -17,6 +17,20 @@ namespace CodeBase.StaticData
         public float spawnInterval = 2f;
         public int maxAlive = 10;
 
+        [Header("Packs")]
+        [Tooltip("Enemies come in packs of this many (random in range) from one side of the screen.")]
+        [Min(1)] public int packSizeMin = 1;
+        [Min(1)] public int packSizeMax = 1;
+        [Tooltip("How far pack members appear from the pack's spawn point.")]
+        [Min(0f)] public float packScatter = 2f;
+
+        [Header("Map rows (MapLevelLibrary picks only configs whose range holds the node's row)")]
+        [Min(0)] public int minMapRow;
+        [Tooltip("-1 = no upper limit.")]
+        public int maxMapRow = -1;
+
+        public bool FitsRow(int row) => row >= minMapRow && (maxMapRow < 0 || row <= maxMapRow);
+
         [Header("Boss")]
         [Tooltip("Бій з босом: бос з'являється на старті, а забіг закінчується його смертю (maxWaves ігнорується). " +
                  "Звичайні хвилі з enemyConfigs ідуть далі як фон.")]

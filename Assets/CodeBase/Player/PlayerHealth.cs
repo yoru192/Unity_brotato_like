@@ -73,10 +73,18 @@ namespace CodeBase.Player
         
         
 
+        /// <summary>
+        /// Multiplier on all damage the hero takes (enemies are the only source): grows with the map row
+        /// (<see cref="Infrastructure.Map.MapDifficulty"/>), set by the factory when the level's spawner is created.
+        /// </summary>
+        public float IncomingDamageMultiplier { get; set; } = 1f;
+
         public void TakeDamage(float damage)
         {
             if(Current <= 0)
                 return;
+
+            damage *= IncomingDamageMultiplier;
 
             if (Current - damage <= 0 && TryUseSecondChance())
                 return;

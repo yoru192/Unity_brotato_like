@@ -78,10 +78,11 @@ namespace CodeBase.Logic
         /// <summary>Бос з'явився на арені (для смуги HP у HUD).</summary>
         public event Action<GameObject> OnBossSpawned;
 
-        public void Construct(WaveControllerStaticData waveControllerData)
+        /// <param name="budgetMultiplier">Extra wave budget for deeper map rows (see MapDifficulty).</param>
+        public void Construct(WaveControllerStaticData waveControllerData, float budgetMultiplier = 1f)
         {
             _waveControllerData  = waveControllerData;
-            _waveValueMultiplier = _waveControllerData.waveValueMultiplier;
+            _waveValueMultiplier = Mathf.Max(1, Mathf.RoundToInt(_waveControllerData.waveValueMultiplier * budgetMultiplier));
             _maxEnemiesPerWave   = _waveControllerData.maxEnemiesPerWave;
             _initialSpawnTimer   = _waveControllerData.initialSpawnTimer;
             _maxWaves            = _waveControllerData.maxWaves;
@@ -146,11 +147,18 @@ namespace CodeBase.Logic
             _isSpawning = true;
             try
             {
-                EnemyTypeId enemyTypeId = enemiesToSpawn.Peek();
-                GameObject spawnedEnemy = await _spawner.TrySpawnEnemy(enemyTypeId, maxAlive);
+                // A pack: several enemies from one point just off-screen.
+                int packSize = PackSize();
+                Vector2 packCenter = _spawner.PickSpawnPosition();
+                float scatter = _waveControllerData != null ? _waveControllerData.packScatter : 0f;
 
-                if (spawnedEnemy != null)
+                for (int i = 0; i < packSize && enemiesToSpawn.Count > 0; i++)
                 {
+                    EnemyTypeId enemyTypeId = enemiesToSpawn.Peek();
+                    GameObject spawnedEnemy = await _spawner.TrySpawnEnemyAt(enemyTypeId, maxAlive, packCenter, scatter);
+                    if (spawnedEnemy == null || this == null)
+                        break;
+
                     enemiesToSpawn.Dequeue();
                     ChampionRoll roll = _championRolls.Count > 0 ? _championRolls.Dequeue() : ChampionRoll.None;
                     TryMakeChampion(spawnedEnemy, enemyTypeId, roll);
@@ -259,6 +267,14 @@ namespace CodeBase.Logic
 
             _enemiesThisWave = enemiesToSpawn.Count;
             RollChampions(generatedEnemies.Count);
+        }
+
+        private int PackSize()
+        {
+            if (_waveControllerData == null) return 1;
+            int min = Mathf.Max(1, _waveControllerData.packSizeMin);
+            int max = Mathf.Max(min, _waveControllerData.packSizeMax);
+            return Random.Range(min, max + 1);
         }
 
         // ---------- Champions ----------

@@ -13,14 +13,33 @@ MonoBehaviour:
   m_Name: Wave_Combat_Easy
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.WaveControllerStaticData
   maxWaves: 3
-  waveValueMultiplier: 6
-  maxEnemiesPerWave: 25
+  waveValueMultiplier: 16
+  maxEnemiesPerWave: 80
   initialSpawnTimer: 3
   waveDuration: 30
-  spawnInterval: 2
-  maxAlive: 6
+  spawnInterval: 1.6
+  maxAlive: 25
+  packSizeMin: 2
+  packSizeMax: 4
+  packScatter: 2
+  minMapRow: 0
+  maxMapRow: 3
+  spawnBoss: 0
+  bossTypeId: 4
+  bossSpawnDelay: 2
+  bossSpawnDistance: 9
+  bossDefeatedDelay: 3
+  guaranteedChampions: 0
+  championChance: 0
+  maxChampionsAlive: 1
   enemyConfigs:
   - enemyTypeId: 0
     cost: 1
   - enemyTypeId: 3
     cost: 1
+  - enemyTypeId: 2
+    cost: 2
+  - enemyTypeId: 8
+    cost: 3
+  - enemyTypeId: 1
+    cost: 4

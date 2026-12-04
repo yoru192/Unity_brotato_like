@@ -5,6 +5,7 @@ using CodeBase.Ability.Concrete;
 using CodeBase.Enemy;
 using CodeBase.Loot;
 using CodeBase.Infrastructure.AssetManagement;
+using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Buff;
@@ -378,9 +379,11 @@ namespace CodeBase.Infrastructure.Factory
                 SetupEnemy(enemy, enemyData, xpOrbSet);
             }
             
+            // Deeper map rows have tougher enemies; bosses are tuned by hand.
+            float healthMultiplier = enemy.GetComponent<BossBrain>() != null ? 1f : CurrentDifficulty().EnemyHealth;
             IHealth health = enemy.GetComponent<IHealth>();
-            health.Current = enemyData.health;
-            health.Max = enemyData.health;
+            health.Current = enemyData.health * healthMultiplier;
+            health.Max = enemyData.health * healthMultiplier;
 
             enemy.GetComponent<AIDestinationSetter>().target = PlayerGameObject.transform;
             
@@ -389,6 +392,9 @@ namespace CodeBase.Infrastructure.Factory
 
             return enemy;
         }
+
+        private MapDifficulty CurrentDifficulty() =>
+            MapDifficulty.For(_selectedLevel.SelectedNode, _staticData.GetMapSettings());
 
         public bool MakeChampion(GameObject enemy, EnemyTypeId enemyId)
         {
@@ -465,7 +471,10 @@ namespace CodeBase.Infrastructure.Factory
             // Use the wave config of the node picked on the level map; fall back to the global
             // config when launched outside the map flow (e.g. direct play in the editor).
             WaveControllerStaticData waveConfig = _selectedLevel.SelectedWaveConfig ?? _staticData.GetWaveController();
-            WaveController.Construct(waveConfig);
+            MapDifficulty difficulty = CurrentDifficulty();
+            WaveController.Construct(waveConfig, difficulty.WaveBudget);
+            if (PlayerGameObject != null && PlayerGameObject.TryGetComponent(out PlayerHealth playerHealth))
+                playerHealth.IncomingDamageMultiplier = difficulty.EnemyDamage;
 
             EnemySpawner enemySpawner = spawner.GetComponent<EnemySpawner>();
             EnemySpawner = enemySpawner;

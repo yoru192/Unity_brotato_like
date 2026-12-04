@@ -18,8 +18,8 @@ MonoBehaviour:
   moveSpeed: 4
   cooldown: 3.5
   radius: 7
-  xpReward: 8
-  balanceReward: 5
+  xpReward: 5
+  balanceReward: 3
   prefabReference:
     m_AssetGUID: e69e318ff5e6ab6478cdab96a233fd66
     m_SubObjectName: 
@@ -38,3 +38,27 @@ MonoBehaviour:
   chargeHitRadius: 1.3
   chargeLaneWidth: 1.6
   chargeColor: {r: 1, g: 0.35, b: 0.2, a: 0.45}
+  shieldArc: 120
+  shieldTurnSpeed: 90
+  shieldBlockFraction: 0.8
+  shieldColor: {r: 0.55, g: 0.8, b: 1, a: 0.5}
+  splitIntoTypeId: 9
+  splitCount: 3
+  splitScatter: 1.5
+  healInterval: 4
+  healWindup: 0.8
+  healRadius: 5
+  healFraction: 0.3
+  keepAwayDistance: 6
+  healColor: {r: 0.35, g: 1, b: 0.45, a: 0.45}
+  escapeTriggerDistance: 3.5
+  escapeDistance: 5
+  escapeSpeed: 16
+  escapeCooldown: 4
+  castWindup: 0.4
+  castDelay: 1
+  castRadius: 2.2
+  slowFraction: 0.45
+  slowDuration: 2.5
+  preferredDistance: 9.5
+  castColor: {r: 0.45, g: 0.8, b: 1, a: 0.45}

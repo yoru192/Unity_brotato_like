@@ -21,3 +21,8 @@ MonoBehaviour:
   minEliteRow: 3
   guaranteedCombatRows: 2
   forceCampfireBeforeBoss: 1
+  enemyHealthPerRow: 0.1
+  enemyDamagePerRow: 0.05
+  waveBudgetPerRow: 0.05
+  essencePerCompletedNode: 5
+  essenceForWin: 50

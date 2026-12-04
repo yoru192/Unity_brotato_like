@@ -32,9 +32,18 @@ namespace CodeBase.StaticData.Map
                 return null;
             }
 
+            // Only configs meant for this row (Combat: Easy early, Hard later); all of them if none fits.
+            List<WaveControllerStaticData> candidates = ForRow(pool, node.Row);
+
             // Deterministic per node: same map + same node => same config, but varied across the map.
-            int index = new System.Random(mapSeed * 73856093 ^ node.Id * 19349663).Next(pool.Count);
-            return pool[index];
+            int index = new System.Random(mapSeed * 73856093 ^ node.Id * 19349663).Next(candidates.Count);
+            return candidates[index];
+        }
+
+        public static List<WaveControllerStaticData> ForRow(List<WaveControllerStaticData> pool, int row)
+        {
+            List<WaveControllerStaticData> fitting = pool.Where(config => config != null && config.FitsRow(row)).ToList();
+            return fitting.Count > 0 ? fitting : pool;
         }
 
         private List<WaveControllerStaticData> PoolFor(NodeType type) =>

@@ -51,7 +51,22 @@ namespace CodeBase.Logic
             _camera = viewCamera;
         }
 
-        public async Task<GameObject> TrySpawnEnemy(EnemyTypeId enemyTypeId, int maxAlive)
+        public Task<GameObject> TrySpawnEnemy(EnemyTypeId enemyTypeId, int maxAlive) =>
+            TrySpawnEnemyAt(enemyTypeId, maxAlive, PickSpawnPosition(), 0f);
+
+        /// <summary>A spawn point for the next enemy or pack: just off-screen in arenas, else a fixed point.</summary>
+        public Vector2 PickSpawnPosition()
+        {
+            if (_spawnOffscreen)
+                return OffscreenSpawnPosition();
+            return _spawnPositions != null && _spawnPositions.Count > 0 ? GetValidSpawnPosition() : Vector2.zero;
+        }
+
+        /// <summary>
+        /// Spawns within <paramref name="scatter"/> of <paramref name="center"/> (a pack member), moved onto a walkable
+        /// spot inside the arena. Null when <paramref name="maxAlive"/> enemies are already alive.
+        /// </summary>
+        public async Task<GameObject> TrySpawnEnemyAt(EnemyTypeId enemyTypeId, int maxAlive, Vector2 center, float scatter)
         {
             if (_spawnedEnemies.Count >= maxAlive)
                 return null;
@@ -59,7 +74,7 @@ namespace CodeBase.Logic
             if (!_spawnOffscreen && (_spawnPositions == null || _spawnPositions.Count == 0))
                 return null;
 
-            Vector2 spawnPosition = _spawnOffscreen ? OffscreenSpawnPosition() : GetValidSpawnPosition();
+            Vector2 spawnPosition = scatter > 0f ? ClampToArena(center + Random.insideUnitCircle * scatter) : center;
             GameObject enemy = await _gameFactory.CreateEnemy(enemyTypeId, spawnPosition);
 
             if (enemy != null)

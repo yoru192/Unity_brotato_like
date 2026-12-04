@@ -18,8 +18,8 @@ MonoBehaviour:
   moveSpeed: 2.5
   cooldown: 4
   radius: 1
-  xpReward: 8
-  balanceReward: 5
+  xpReward: 5
+  balanceReward: 3
   prefabReference:
     m_AssetGUID: 5e5be8d4f2662a84887b2b62a5fd5469
     m_SubObjectName: 
@@ -51,3 +51,14 @@ MonoBehaviour:
   healFraction: 0.3
   keepAwayDistance: 6
   healColor: {r: 0.35, g: 1, b: 0.45, a: 0.45}
+  escapeTriggerDistance: 3.5
+  escapeDistance: 5
+  escapeSpeed: 16
+  escapeCooldown: 4
+  castWindup: 0.4
+  castDelay: 1
+  castRadius: 2.2
+  slowFraction: 0.45
+  slowDuration: 2.5
+  preferredDistance: 9.5
+  castColor: {r: 0.45, g: 0.8, b: 1, a: 0.45}
