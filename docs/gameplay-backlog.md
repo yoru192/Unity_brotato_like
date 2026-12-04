@@ -91,15 +91,23 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
   - Shielded `shieldTurnSpeed` 70 committed after the user's test (`01a12f24`).
   - The user played Healer and Caster rounds. Healer "ok, but too easy to reach" → escape dash (`EnemyHealer`: player within `escapeTriggerDistance` 3.5 → dash `escapeDistance` 5 at `escapeSpeed` 16, every `escapeCooldown` 4 s; picks straight away or ±40°/±80° with the most room, CircleCast against walls; not during the heal windup). Caster "rarely hits" → `castRadius` 2.2 → 2.7 (`20694173`). Neither change has been played by the user yet.
   - **Champion** modifier (the "elite with an aura"; design agreed with the user): see "Champions" under Enemies. Verified in Play Mode via MCP (three forced auras on rats; a natural Elite fight made the Healer a champion with Armor in the middle of wave 1). Not played by the user yet.
+  - **Horde + difficulty by map row** (`08f18ea2`, the user chose "horde", packs, light enemies in Easy): see "Too few enemies" under Enemies. Not played by the user yet.
+  - **Kill-count wave objectives + endless pack spawning** (`a2abe935`, the user's design: "there may be hundreds of enemies, but you need to kill e.g. 10"; other objective kinds may come later) and **recycling of far enemies** (the user liked the Vampire Survivors idea): see the two bullets under "Too few enemies". Verified via MCP (Easy row 1: 21/31/42 kills, cleanup, back to the map; recycling after moving the hero 60 units). Not played by the user yet.
+  - **Profiling** with 60 enemies: A* is cheap (~1.4 ms); animators (~3 ms) and enemy health-bar canvases (~1.7 ms) are the main costs. The user agreed earlier to "full pathfinding only near obstacles" as an idea, but the profile showed it is not needed; offered animator culling + health bars only after the first hit instead, not decided.
+  - How Vampire Survivors / Brotato do waves was discussed (time-based waves with a minimum alive count, VS recycling, Brotato per-wave HP scaling and spawn markers); the user picked kill objectives + recycling from it.
 - **Next session, in the agreed order:**
-  1. Offer a test round: a normal run through the map (kill objectives, horde density, packs, recycling, row scaling), an Elite node (champions), the Healer dash.
-  2. Balance after that round: hero damage vs. horde, XP/gold per fight, FPS in a build.
-  3. The player's build in the Pause screen.
-  4. Classes instead of heroes + skin customization.
+  1. Offer a test round: a normal run through the map (kill objectives, horde density, packs, recycling, row scaling, Easy rows 0–3 → Hard from row 4), an Elite node (champions), the Healer dash and Caster trap.
+  2. Balance after that round: hero damage vs. the horde, kills per wave, XP/gold per fight (rewards were roughly halved), alive caps vs. FPS. Possibly cut `_runCompletedDelay` (15 s on the Spawner prefab; the arena is empty after the last wave now).
+  3. Performance if needed: animator culling off-screen, enemy health bars only after the first hit (ask first).
+  4. The player's build in the Pause screen.
+  5. Classes instead of heroes + skin customization.
+  - Ideas for later wave objectives: survive N seconds, kill the champion, protect/collect something.
 - **Test rounds for the user** (used for Shielded and Splitter): enter Play Mode from `Initial`, select the Melee hero + `ApplyRunBonuses`, enter `LoadLevelState("Arena")`, and from an `EditorApplication.update` callback (after `GameLoopState`) disable `WaveController`, deactivate the existing enemies, spawn the type with `IGameFactory.CreateEnemy` and register it with `IGameFactory.EnemySpawner.Track`, then top it up (e.g. 2 more when fewer than 3 alive, with a cap on the total). For an Elite fight instead: `ISelectedLevelService.Select(new MapNode(1, 0) { Type = NodeType.Elite }, Resources.Load<WaveControllerStaticData>("StaticData/Waves/Wave_Elite"))` before `LoadLevelState`. Back up `MetaProgress` / `Settings` PlayerPrefs before and restore them after the user stops Play Mode.
 - **To check by hand next time:**
   - Champions: HP ×4, Armor −40% on allies (champion Tank ≈ very tanky crowd?), Fury ×1.5 attack speed, Haste ×1.3; is the champion readable in a big crowd (scale ×1.6 + foot ring)?
   - Healer dash: too slippery for a melee hero? Caster trap 2.7.
+  - Horde: is the melee hero overwhelmed at row 0 (Easy cap 25)? Do packs read as packs? Kill targets too long/short? Recycling visible (enemies popping in)?
+  - Row scaling at rows 6–8 (HP ×1.6–1.8, damage ×1.3–1.4).
   - Kamikaze: radius 2.5 and a 1 s fuse vs. melee reach.
   - Charger: 0.7 s windup, speed 20, lane visibility in a crowd.
   - Bat wave speed 18.
