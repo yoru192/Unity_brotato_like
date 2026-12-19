@@ -34,3 +34,7 @@ Open Assets/ArtPrototype/DuskwardPreview.unity by itself and press Play. Continu
 The Canvas uses a 1920 x 1080 stage, Unity UI, Alata and Cinzel TMP assets. Toggle the Pause and Combat HUD children of Stage to edit either layout. The combat background is a cropped still. The fixed 16:9 stage can letterbox. All values are samples. The scene is excluded from Build Settings and uses persistent button events only. The keyboard shortcuts and build presets in the browser study are not wired in Unity.
 
 For integration, bind the real pause handler, balance and stat services, reflow slots with inventory size, and replace the still with the active arena. Review these changes separately before connecting destructive actions.
+
+### Web parity pass
+
+The Unity scene now uses Gilt.png for panel edges, clipped buttons, stat symbols and meters. Use the chevrons below Items to switch First steps, Moonrise and Last stand. Health, stamina, gold, combat counters and inventory are sample values for each preset. Continue and Pause are clickable. Keyboard shortcuts, timed ability cooldowns and hover tooltips remain specific to the browser study. In Unity, click the icons to inspect their descriptions.

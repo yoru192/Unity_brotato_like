@@ -3651,10 +3651,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &300930704
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5988,7 +5988,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 507935329}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
@@ -9577,10 +9577,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &802512629
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9652,10 +9652,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &806304810
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9907,10 +9907,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &840191817
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16634,10 +16634,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &1408213880
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17480,10 +17480,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &1493162705
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18095,10 +18095,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &1527631343
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18701,10 +18701,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &1573382736
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18810,7 +18810,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1583328440}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
@@ -20756,8 +20756,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -440, y: 0}
-  m_SizeDelta: {x: 1040, y: 1080}
+  m_AnchoredPosition: {x: -432, y: 0}
+  m_SizeDelta: {x: 1056, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1717354673
 MonoBehaviour:
@@ -22128,10 +22128,10 @@ MonoBehaviour:
   m_Texture: {fileID: 2800000, guid: 7255877fbf133c74ca42135ac8097921, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.4597168
-    y: 0.41308594
-    width: 0.24560547
-    height: 0.09309896
+    x: 0.00024414062
+    y: 0.34407553
+    width: 0.44970703
+    height: 0.65559894
 --- !u!222 &1860195392
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -24460,7 +24460,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2020207947}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
