@@ -5,7 +5,8 @@
 body{margin:0;display:grid;place-items:center;background:#0e0813;color:var(--paper);height:100dvh;font-family:'Segoe UI',sans-serif}
 main{position:relative;width:min(100vw,205dvh);height:min(100dvh,75vw);container-type:size;overflow:hidden}
 section{position:absolute;inset:0;font-size:2.32cqmin}
-#pause{background:linear-gradient(90deg,#0d05185c,transparent 36%,#160d1c 56%),url(valley.jpg) left 49% / 55% auto no-repeat,#160d1c}
+#pause{--valley:max(55cqw,80.1cqh);background:linear-gradient(90deg,#0d05185c,transparent 36%),url(valley.jpg) left 49% / var(--valley) auto no-repeat,#160d1c;overflow:hidden}
+#pause::before{content:'';position:absolute;left:calc(var(--valley) - .5px);top:0;bottom:0;width:var(--valley);transform:scaleX(-1);background:linear-gradient(90deg,#0d05185c,transparent 68%),url(valley.jpg) center 49% / 100% auto no-repeat;pointer-events:none}
 nav{position:absolute;left:5%;top:10%;text-align:center;width:26cqW;max-width:46cqh;text-shadow:0 2px 8px #160b18}
 h1,h2,h3,small,.action,strong,footer{font-family:var(--serif);font-weight:normal;margin:0}
 small{font-size:1.88cqh;color:var(--gold);letter-spacing:.17em;text-transform:uppercase}
@@ -67,4 +68,4 @@ dialog h2{font-size:4cqh}
 #body{margin:3cqh 0}
 label{display:block;margin:2cqh}
 input{accent-color:#efa943}
-@container (aspect-ratio < 3/2){#pause{background-size:auto,auto 100%}article{width:51%}.slot{width:7cqh}nav{left:3%}.tile{font-size:1.95cqh}}
+@container (aspect-ratio < 3/2){article{width:51%}.slot{width:7cqh}nav{left:3%}.tile{font-size:1.95cqh}}
