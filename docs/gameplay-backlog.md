@@ -53,6 +53,33 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 - **Show what items and upgrades the player has.** Preferred: in the Pause (Esc) screen, the menu on the left and the build on the right (stat upgrades with totals, perks with pick counts, shop items). Maybe a compact perk strip in the HUD as well.
 
+## Weapon transformations, shop rework, elite chest (idea, 2026-12-14)
+
+Discussed with the user, nothing started. Decisions are the user's; numbers are balance work.
+
+### Weapon transformations
+
+A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** sends a fire wave. Several per weapon, designed so each is a side-grade with a trade-off, not a pure upgrade.
+
+- **One transformation per weapon per run.** Once taken, the others for that weapon are no longer offered.
+- **Levels 1–3**: lvl 1 = the new behaviour; lvl 2 = bigger numbers (damage, radius, rate); lvl 3 = an "awakening" feature unique to that transformation (e.g. Fire Dragon leaves a burning trail, Ricochet gets +2 bounces with rising damage).
+- **Source: the shop.** With ~40% chance per shop visit one slot is a transformation (a separate roll, not a `weight`; keep the chance in static data). Before one is taken the slot offers a transformation for the current weapon; afterwards it offers only the next level of the owned one. Price grows with the level (exact numbers are balance). The elite chest (below) can also drop one, rarely.
+- **Existing perks**: a transformation inherits the weapon's perks (`Ignite`, `Frost`, `Vampirism`, …), but no fixed global rule: balance it with conditions on the perk side, the transformation side or both (e.g. a perk works only on direct hits, or a transformation lists which perks it passes on and at what strength). Decide per case while balancing.
+- **Stat upgrades** apply to transformations unchanged. All stat upgrades will probably need a general nerf once transformations exist (balance work).
+- Example ideas. Sword: Fire Dragon (every Nth swing a fire wave), Whirlwind (360° swing, slower), Frost Blade (slowing ice trail), Blade Throw (boomerang). Bow: Ricochet, Arrow Rain (AoE with telegraph instead of a shot), Explosive Tip, Charged Shot (hold to charge a piercing arrow).
+- **Architecture sketch**: the perk rule "no per-perk classes" doesn't fit, since this is new behaviour. Weapons expose hooks (`OnSwing`, `OnHit`, `OnProjectileFired`, …); a transformation is an `IWeaponMutation` component the factory attaches to the weapon and that subscribes to the hooks; it may also override the attack entirely (Arrow Rain). Data: `WeaponMutationStaticData` (`weaponTypeId`, mutation id, per-level numbers, VFX); the run state stores the taken mutation and its level. New ids go to the END of their enum. VFX through `IVfxService`.
+
+### Shop rework
+
+- **Remove weapons from the shop** (`ShopItemCategory.Weapon`): heroes are becoming classes, and two weapons at once is not balanced. Leave the multi-weapon code (`OwnedWeapons`, `ApplyRunBonuses` seeding both weapons) in place for now. "Merging two classes" as a rare reward is a possible future idea, undecided.
+- Add a transformation category (see above). Perks are not sold in the shop today (they come from level-up) and stay out of it, or at most very rare.
+
+### Elite chest
+
+- An Elite node drops a chest with some chance (in static data). Opening it gives **one** reward, rolled from a weighted pool.
+- Pool as its own ScriptableObject (`LootTableStaticData`: entries of reward type + weight), so other chests (boss, gold) can use different tables later. Candidates: gold, essence, heal, a perk, a stat upgrade, rarely a transformation or its next level.
+- Presentation: the chest drops on the arena, the player opens it, a short reveal (could reuse the upgrade card animation).
+
 ## Boss: Brood Queen
 
 ### Done (2026-11-23)
