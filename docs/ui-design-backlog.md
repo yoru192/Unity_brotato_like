@@ -122,3 +122,7 @@ Companion to the first-minute entry in gameplay-backlog.md. Extend the existing 
 - [ ] Mock results with kills, damage dealt, survival time and cause of death alongside nodes and essence. Include a zero-reward first death. Mark unavailable metrics as future data.
 - [ ] Apply the same style to class selection, map events, upgrades and curses, shop, campfire, meta tree, settings, loading and victory/defeat. Include locked, hovered, focused, disabled and unaffordable states.
 - [ ] Assemble standalone previews with dummy data outside Assets. Review at 16:9, 16:10, 4:3 and ultrawide, including small text and long labels. Hand off icons, sliced frames, spacing and interaction notes separately. Integration requires a separate task.
+
+### Run items in Pause (2026-12-19)
+
+- [ ] See the gameplay backlog proposal for passive run items. Keep perks and items in separate rows. Show name, effect and quantity on focus as well as hover. Plan for an empty inventory, duplicate purchases and overflow. The prototype uses example data only.

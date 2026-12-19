@@ -272,3 +272,13 @@ Extend the 2026-12-14 proposal above. Keep its shop, tier and perk rules. Protot
 
 - [ ] Question-mark nodes can reveal a wandering trader, a demon contract, a wounded knight, a wager or an abandoned shrine. Show cost, potential outcome and whether the player can walk away.
 - [ ] Adaptive score with aligned stems. Wave 1 starts atmospheric, wave 2 adds drums, wave 3 adds heavy guitars. Layer an aggressive elite motif and give the boss an independent score with phase transitions. Respect music volume, pause and scene exits. Audio was not assessed in this test.
+
+## Run items (2026-12-19, design proposal)
+
+The November pause notes already call for showing purchases. The current shop supports buffs, stat upgrades and weapons. Consider passive items that keep their identity until the run ends. These are separate from immediate healing, level-up perks, permanent meta upgrades and weapon transformations.
+
+- [ ] Track owned item IDs and counts across arena, map and shop transitions. Clear on a fresh run. Avoid applying a bonus twice when a scene reloads.
+- [ ] Start with shop offers. Consider the proposed weighted elite chest pool later. Keep transformation offers distinct.
+- [ ] Pause shows icon, name, effect and stack count. Preview the resulting total and price before purchase. Show duplicates and empty states clearly.
+- [ ] Sample art only: Winged Boots for movement, Emerald Heart for health, Dusk Tonic for stamina recovery. Decide whether the tonic should instead be consumable.
+- [ ] Decide how duplicates stack, whether capacity is limited, how overflow works and how these bonuses interact with perks. The three sample slots do not set a gameplay cap.
