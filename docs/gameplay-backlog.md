@@ -228,3 +228,47 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`). The ol
   7. Take screenshots with `ScreenCapture.CaptureScreenshot("Temp/Captures/x.png")` from that callback, so they land at exact moments and include overlay UI. MCP `manage_camera screenshot` renders through the camera (an overlay canvas comes out white) and only saves inside the project. Delete `Temp/Captures` afterwards.
   8. Slow motion for screenshots: `Time.timeScale` 0.15–0.2.
 - Bringing the Editor forward: `WScript.Shell.AppActivate` stops working once the user is active in another window; `SetForegroundWindow(hwnd)` after a synthetic Alt key press (`keybd_event(0x12, ...)`) still works. Focus is lost again when the user clicks elsewhere — check `InternalEditorUtility.isApplicationActive` / `Time.frameCount` before trusting a screenshot.
+
+## First minute and run variety (2026-12-19, proposals)
+
+Two MCP runs with simulated keyboard input. Abrams reached wave 2 at 3 HP and about 47/50 XP, Talon died in wave 1. Neither reached a draft. The movement patterns were scripted, so confirm with human players before tuning. Shop, boss and late biomes were not tested. See the matching UI entry for presentation and defects. All values below are experiments.
+
+### First minute
+
+- [ ] Compare the current curve with 15 / 30 / 50 / 75 / 110 XP required per level to reach levels 2 through 6. Aim for the first meaningful build choice at 15-25 seconds and several choices in the first minute. Measure first pick time, uncollected XP, health at wave transition, kills and deaths by class. Check later scaling before adopting.
+- [ ] Try slight sword knockback on weak enemies only. Check that the next swing can still connect. Tune the existing hit effects separately (UI backlog).
+- [ ] Investigate recursive PlayerLoop console errors seen with MCP. Compare a manual run from Initial without MCP calls before classifying as a gameplay bug.
+
+### Arena decisions
+
+- [ ] Explosive barrels to lure packs into. Telegraph radius before detonation.
+- [ ] Cursed altars trade health for a chosen upgrade. Preview cost and effect.
+- [ ] Guarded chests require holding ground for a few seconds. Reuse the proposed loot tables. Keep separate from elite death drops.
+- [ ] Breakable cover can drop gold or healing. Check pathfinding after destruction.
+- [ ] Temporary power zones reward leaving a safe orbit. Show their remaining duration.
+
+### Weapon transformation candidates
+
+Extend the 2026-12-14 proposal above. Keep its shop, tier and perk rules. Prototype one path per weapon first. Track the hit source to prevent unintended recursive procs. Give each form a distinct weapon silhouette and effect.
+
+| Weapon | Form | Behaviour to test |
+| --- | --- | --- |
+| Sword | Blood Reaper | Every third swing releases a blood wave. |
+| Sword | Judgment | A hit streak calls down a celestial sword. |
+| Sword | Black Hole | A strike pulls nearby enemies together. |
+| Bow | Stormcaller | Arrows chain lightning between targets. |
+| Bow | Parasite | Slain enemies release extra arrows. |
+| Bow | Void Hunter | Arrows pierce and return. |
+
+### Optional cursed upgrades
+
+- [ ] Glass King gives +150% damage and -70% maximum HP.
+- [ ] Blood Debt heals on every tenth kill and disables natural regeneration. Verify that the drawback affects the current build.
+- [ ] Overpopulation doubles enemy count and grants +75% XP. Stress test pools and frame time.
+- [ ] Gambler rolls 20-250% damage per hit. Check expected damage alongside crits.
+- [ ] Last Breath increases attack speed as HP falls. Cap the bonus and test healing interactions.
+
+### World map and sound
+
+- [ ] Question-mark nodes can reveal a wandering trader, a demon contract, a wounded knight, a wager or an abandoned shrine. Show cost, potential outcome and whether the player can walk away.
+- [ ] Adaptive score with aligned stems. Wave 1 starts atmospheric, wave 2 adds drums, wave 3 adds heavy guitars. Layer an aggressive elite motif and give the boss an independent score with phase transitions. Respect music volume, pause and scene exits. Audio was not assessed in this test.
