@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duskward • Pause & HUD study</title>
+<link rel="stylesheet" href="kit.css">
+<main>
+<section id="pause">
+<nav>
+<small>✦　D U S K W A R D　✦</small>
+<h1>Paused</h1>
+<button class="action primary" id="resume">Continue</button>
+<button class="action" id="settings">Settings</button>
+<button class="action" id="restart">Restart</button>
+<button class="action" id="give">Give Up</button>
+</nav>
+<article>
+<div class="star">✧</div>
+<header><div><h2>Abrams</h2><small>Warrior</small></div><span class="money">60</span></header>
+<div id="bars"></div>
+<div id="stats"></div>
+<h3>Perks</h3>
+<div id="perks"></div>
+<h3>Items</h3>
+<div id="items"></div>
+<footer><button id="prev" aria-label="Previous build">‹</button><span id="state"></span><button id="next" aria-label="Next build">›</button></footer>
+</article>
+</section>
+<section id="combat" hidden>
+<div id="vitals" class="plate"></div>
+<div id="wave" class="plate"><strong>Wave 2 / 3</strong>　 14 / 30 kills<div class="xp">Lv 3 <div class="track"><i style="width:66%"></i></div>33 / 50</div></div>
+<div id="corner"><span class="money plate">60</span><button id="esc" class="plate" aria-label="Pause">Ⅱ　Esc</button></div>
+<div id="slow" class="plate">❄　Chilled</div>
+<button id="dash" aria-label="Preview dash cooldown"><span>Q</span></button>
+</section>
+<dialog><h2 id="title"></h2><div id="body"></div><button id="back" class="action">Back</button></dialog>
+<aside role="tooltip" hidden></aside>
+</main>
+<script src="preview.js"></script>
+</html>
