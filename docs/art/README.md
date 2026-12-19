@@ -26,3 +26,11 @@ Use Cinzel for headings and Alata for body and numbers. Start with 56 / 36 / 26 
 4. Review class silhouettes, weapon forms and effect studies separately from balance changes.
 
 Preview with sample data. Keep existing scenes, prefabs, settings, saves and game code untouched. Coordinate bindings and merge with the gameplay maintainer.
+
+## Unity preview (2026-12-19)
+
+Open Assets/ArtPrototype/DuskwardPreview.unity by itself and press Play. Continue and Pause swap the two layouts. Click perk and item icons for example descriptions. Back closes each dialog. Settings, Restart and Give Up only open example panels. No save or game services are called.
+
+The Canvas uses a 1920 x 1080 stage, Unity UI, Alata and Cinzel TMP assets. Toggle the Pause and Combat HUD children of Stage to edit either layout. The combat background is a cropped still. The fixed 16:9 stage can letterbox. All values are samples. The scene is excluded from Build Settings and uses persistent button events only. The keyboard shortcuts and build presets in the browser study are not wired in Unity.
+
+For integration, bind the real pause handler, balance and stat services, reflow slots with inventory size, and replace the still with the active arena. Review these changes separately before connecting destructive actions.
