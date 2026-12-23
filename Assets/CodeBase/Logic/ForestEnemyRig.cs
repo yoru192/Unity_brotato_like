@@ -30,6 +30,7 @@ namespace Duskward
                 old.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             var rig = Instantiate(prefab, gfx.transform, false);
             rig.Bind(enemy, scale);
+            enemy.AddComponent<HealthBarAnchor>().Attach(gfx, rig.transform, scale.y);
         }
 
         private void Bind(GameObject enemy, Vector3 scale)

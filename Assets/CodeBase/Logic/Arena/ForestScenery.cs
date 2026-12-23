@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CodeBase.Enemy;
 using CodeBase.Logic.Arena;
 using CodeBase.StaticData.Arena;
 using UnityEngine;
@@ -12,6 +13,11 @@ namespace Duskward
         protected float _clock;
         private bool _combat;
         private Transform _follow;
+        private const float ScanInterval=.2f, TallProp=6;
+        private static readonly Collider2D[] Overlaps=new Collider2D[64];
+        private static readonly ContactFilter2D EveryLayer=new ContactFilter2D{useTriggers=true};
+        private readonly List<bool> _hides=new();
+        private float _scanTimer;
         public void Follow(Transform actor) => _follow = actor;
 
         public void BuildCombat(DuskwardStyle style, ArenaLayout layout, int mapSeed)
@@ -261,15 +267,44 @@ namespace Duskward
                 leaf.rotation=Quaternion.Euler(0,0,60*Mathf.Sin(wind));
                 leaf.position+=new Vector3(1+3*Mathf.Sin(wind),-3.2f,0)*Time.deltaTime;
             }
-            foreach(var prop in _props)
+            FindHiddenEnemies();
+            for(int i=0;i<_props.Count;i++)
             {
+                var prop=_props[i];
                 if(!prop.view.isVisible) continue;
                 var b=prop.view.bounds;
                 bool cover=!_map && p.y>prop.p.y && p.y<b.max.y && Mathf.Abs(p.x-prop.p.x)<b.extents.x+1;
                 var c=prop.view.color;
-                c.a=Mathf.MoveTowards(c.a,cover?.26f:1,Time.deltaTime*6);
+                c.a=Mathf.MoveTowards(c.a,cover?.26f:_hides[i]?.5f:1,Time.deltaTime*6);
                 prop.view.color=c;
             }
+        }
+
+        // Tall scenery also fades a little while an enemy stands behind it. Checked a few times a second.
+        private void FindHiddenEnemies()
+        {
+            while(_hides.Count<_props.Count) _hides.Add(false);
+            if(!_combat || (_scanTimer-=Time.deltaTime)>0) return;
+            _scanTimer=ScanInterval;
+            for(int i=0;i<_props.Count;i++)
+            {
+                var prop=_props[i];
+                var b=prop.view.bounds;
+                _hides[i]=prop.view.isVisible && b.size.y>=TallProp && EnemyBehind(prop.p,b);
+            }
+        }
+
+        private static bool EnemyBehind(Vector2 foot,Bounds b)
+        {
+            var min=new Vector2(b.min.x+b.size.x*.1f,foot.y);
+            var max=new Vector2(b.max.x-b.size.x*.1f,b.max.y);
+            int count=Physics2D.OverlapArea(min,max,EveryLayer,Overlaps);
+            for(int i=0;i<count;i++)
+            {
+                var enemy=Overlaps[i].GetComponentInParent<EnemyHealth>();
+                if(enemy && enemy.Current>0 && enemy.transform.position.y>foot.y) return true;
+            }
+            return false;
         }
 
         protected bool Free(Vector2 p,float margin)

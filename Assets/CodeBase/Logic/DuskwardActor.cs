@@ -22,7 +22,7 @@ namespace Duskward
         private float _flash, _fall;
         private bool _attacking, _dead;
 
-        public void Attach(DuskwardStyle style, bool mouse)
+        public void Attach(DuskwardStyle style, bool mouse, float spriteScale = 1f)
         {
             var parent = mouse ? GetComponentInChildren<EnemyGFX>().transform : transform;
             foreach (var part in parent.GetComponentsInChildren<SpriteRenderer>(true))
@@ -38,6 +38,8 @@ namespace Duskward
             _skin.transform.localScale = _size;
             _skin.GetComponent<SortingGroup>().sortingOrder = mouse ? 0 : 100;
             _previous = transform.position;
+            if (mouse)
+                gameObject.AddComponent<HealthBarAnchor>().Attach(parent.GetComponent<EnemyGFX>(), _skin.transform, spriteScale);
 
             var shadow = new GameObject("Contact shadow").AddComponent<SpriteRenderer>();
             shadow.transform.SetParent(_skin.transform,false);

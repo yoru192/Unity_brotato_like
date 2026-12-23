@@ -288,4 +288,6 @@ Optional later experiments include shrines with a cost, guarded chests and envir
 
 - [x] Place seven landmarks in the main forest arena using the node seed. Use circular Walls footprints and foreground fading. A* blocked all 104 sampled obstacle centers in one run.
 - [x] Arena edge: `Bounds` in `Arena_Default.prefab` moved to the `Walls` layer, because the forest border is only decoration. In Play Mode the boar used to dash out to x = 164.5 (the edge is 162), now it stops at 161.5. The healer now measures its escape against the edge too.
-- [ ] Check full paths around clusters over multiple seeds, especially dash exits and large groups. Check telegraphs and XP under foliage. Landmark interiors are still closed. See [game context](game-context.md) for test coverage.
+- [x] Horde check (2026-12-23): Elite wave 3 at the 50 alive cap on seeds 13, 421 and 7777, immortal hero circling a landmark. No stuck enemies, no walkable area cut off from the hero, 55-62 fps in the Editor. Fixed on the way: HP bars follow the puppet height (`HealthBarAnchor`), tall scenery fades to 50% while an enemy stands behind it.
+- [ ] Still open: hero dash exits near landmarks, XP under foliage. Landmark interiors are still closed. See [game context](game-context.md) for test coverage.
+- [ ] Balance, to look at with the first-minute work: in the horde check an unupgraded hero got 0-6 kills in 28 s of game time (scripted movement, waves 1-2 skipped).

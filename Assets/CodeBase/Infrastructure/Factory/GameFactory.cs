@@ -477,7 +477,7 @@ namespace CodeBase.Infrastructure.Factory
             enemy.GetComponentInChildren<EnemyGFX>().Construct(enemyData.spriteScale);
 
             if (_style && enemyData.enemyTypeId == EnemyTypeId.Base && !enemy.TryGetComponent<DuskwardActor>(out _))
-                enemy.AddComponent<DuskwardActor>().Attach(_style, true);
+                enemy.AddComponent<DuskwardActor>().Attach(_style, true, enemyData.spriteScale.y);
             else if (_style && _style.enemies != null && !enemy.GetComponentInChildren<ForestEnemyRig>())
             {
                 foreach (var rig in _style.enemies)
