@@ -1,4 +1,4 @@
-﻿using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.Logic;
@@ -49,6 +49,7 @@ namespace CodeBase.Enemy
         private IHitFeelService _hitFeel;
 
         private bool _isFusing;
+        public float FuseProgress => _isFusing && _fuseDuration > 0 ? 1 - Mathf.Clamp01(_fuseTimer / _fuseDuration) : 0;
         private bool _isDone;
         private float _fuseTimer;
         private float _stuckTimer;

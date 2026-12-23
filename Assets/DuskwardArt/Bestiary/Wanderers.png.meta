@@ -1,0 +1,659 @@
+fileFormatVersion: 2
+guid: d29db402bc9f3c443a01cb041ec2c8f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1216357121763261221
+    second: Wanderers_0
+  - first:
+      213: -2225919368059139394
+    second: Wanderers_1
+  - first:
+      213: 1468737465357597476
+    second: Wanderers_2
+  - first:
+      213: -3687745585251339641
+    second: Wanderers_3
+  - first:
+      213: 8834543475342467008
+    second: Wanderers_4
+  - first:
+      213: -9081961898927890364
+    second: Wanderers_5
+  - first:
+      213: 2236887997638990717
+    second: Wanderers_6
+  - first:
+      213: 1010969302525562791
+    second: Wanderers_7
+  - first:
+      213: 1307051929925010682
+    second: Wanderers_8
+  - first:
+      213: 617700356596532112
+    second: Wanderers_9
+  - first:
+      213: -7824222660098182622
+    second: Wanderers_10
+  - first:
+      213: 4229265192632855818
+    second: Wanderers_11
+  - first:
+      213: -8463313581044926408
+    second: Wanderers_12
+  - first:
+      213: 2154313438653578936
+    second: Wanderers_13
+  - first:
+      213: -2125105622949339162
+    second: Wanderers_14
+  - first:
+      213: -9061085079770299642
+    second: Wanderers_15
+  - first:
+      213: 7004154788179913187
+    second: Wanderers_16
+  - first:
+      213: -7503101806649681328
+    second: Wanderers_17
+  - first:
+      213: 398865634011097383
+    second: Wanderers_18
+  - first:
+      213: -5288713175627160005
+    second: Wanderers_19
+  - first:
+      213: 2708915060498639859
+    second: Wanderers_20
+  - first:
+      213: -4594620894977871902
+    second: Wanderers_21
+  - first:
+      213: -8610125257083536833
+    second: Wanderers_22
+  - first:
+      213: 7230693240832462686
+    second: Wanderers_23
+  - first:
+      213: 5535815157471701259
+    second: Wanderers_24
+  - first:
+      213: -1058201511473544268
+    second: Wanderers_25
+  - first:
+      213: -6136062573519423596
+    second: Wanderers_26
+  - first:
+      213: 3087047434885253476
+    second: Wanderers_27
+  - first:
+      213: 5072493071558373372
+    second: Wanderers_28
+  - first:
+      213: -5127294756409168240
+    second: Wanderers_29
+  - first:
+      213: -8244310684148953414
+    second: Wanderers_30
+  - first:
+      213: 4209865040558045242
+    second: Wanderers_31
+  - first:
+      213: 5897390612992310483
+    second: Wanderers_32
+  - first:
+      213: 2507195507897672548
+    second: Wanderers_33
+  - first:
+      213: -4896955351933593275
+    second: Wanderers_34
+  - first:
+      213: 922962394083217120
+    second: Wanderers_35
+  - first:
+      213: -1918595423783422879
+    second: Wanderers_36
+  - first:
+      213: 2140434332135735408
+    second: Wanderers_37
+  - first:
+      213: -1966821894137707170
+    second: Wanderers_38
+  - first:
+      213: 5682020249152480119
+    second: Wanderers_39
+  - first:
+      213: 2114219465274948981
+    second: Wanderers_40
+  - first:
+      213: -5118212339745003329
+    second: Wanderers_41
+  - first:
+      213: 2147597011540157486
+    second: Wanderers_42
+  - first:
+      213: 4685367084863432280
+    second: Wanderers_43
+  - first:
+      213: -2722604836026875052
+    second: Wanderers_44
+  - first:
+      213: -1443852674266355340
+    second: Wanderers_45
+  - first:
+      213: -7690464080224505551
+    second: Wanderers_46
+  - first:
+      213: -2187079937059352903
+    second: Wanderers_47
+  - first:
+      213: -3330317210815384254
+    second: Wanderers_48
+  - first:
+      213: 4308842828872524432
+    second: Wanderers_49
+  - first:
+      213: -2789885235277624109
+    second: Wanderers_50
+  - first:
+      213: -9150490354764362010
+    second: Wanderers_51
+  - first:
+      213: -8833921305920692887
+    second: Wanderers_52
+  - first:
+      213: 6872256920637726505
+    second: Wanderers_53
+  - first:
+      213: 911791805873931652
+    second: Wanderers_54
+  - first:
+      213: -5675861595857358964
+    second: Wanderers_55
+  - first:
+      213: 3626961657742060433
+    second: Wanderers_56
+  - first:
+      213: -9203514057961220629
+    second: Wanderers_57
+  - first:
+      213: -1386625833619051041
+    second: Wanderers_58
+  - first:
+      213: -6057150129275906756
+    second: Wanderers_59
+  - first:
+      213: -5306238684578108785
+    second: Wanderers_60
+  - first:
+      213: -327396322897774397
+    second: Wanderers_61
+  - first:
+      213: 2685104162639964784
+    second: Wanderers_62
+  - first:
+      213: -5036080406190781243
+    second: Wanderers_63
+  - first:
+      213: -2476881604537146237
+    second: Wanderers_64
+  - first:
+      213: 2873406711550222562
+    second: Wanderers_65
+  - first:
+      213: -5952887435295115416
+    second: Wanderers_66
+  - first:
+      213: 7858027599857667149
+    second: Wanderers_67
+  - first:
+      213: -8383877558029261975
+    second: Wanderers_68
+  - first:
+      213: 4583691333554048691
+    second: Wanderers_69
+  - first:
+      213: -1901999080085310054
+    second: Wanderers_70
+  - first:
+      213: -769655074144709593
+    second: Wanderers_71
+  - first:
+      213: 8584176857803593375
+    second: Wanderers_72
+  - first:
+      213: 4087417465008704383
+    second: Wanderers_73
+  - first:
+      213: -2978238346249790012
+    second: Wanderers_74
+  - first:
+      213: -3217749044264042936
+    second: Wanderers_75
+  - first:
+      213: -6317425404864592648
+    second: Wanderers_76
+  - first:
+      213: -2103596001423378227
+    second: Wanderers_77
+  - first:
+      213: 2899142103393372023
+    second: Wanderers_78
+  - first:
+      213: 6184687423275699183
+    second: Wanderers_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hood
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 658
+        width: 355
+        height: 354
+      alignment: 9
+      pivot: {x: 0.515493, y: 0.25141242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d91e79f5d924e74c9ba632804b3c330
+      internalID: 1274958830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coat
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 659
+        width: 350
+        height: 320
+      alignment: 9
+      pivot: {x: 0.48285714, y: 0.509375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2920b3d4fe8934c44bd61ef7de88574b
+      internalID: 1050785308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arm
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 651
+        width: 260
+        height: 365
+      alignment: 9
+      pivot: {x: 0.48076922, y: 0.7150685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19b502815eb578b428c50e7b4d96b3a7
+      internalID: -2071633850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cleaver
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 709
+        width: 364
+        height: 205
+      alignment: 9
+      pivot: {x: 0.25, y: 0.58536583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84b53a898d004ca43b0ac96e8487f1f7
+      internalID: -1119317009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boar
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 344
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.44333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fcd818d23c94f74e92b43e89bc445ef
+      internalID: 724495991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mane
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 344
+        width: 376
+        height: 299
+      alignment: 9
+      pivot: {x: 0.4893617, y: 0.48160535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8be8d666d888704d9912270390bd52d
+      internalID: 861601835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoof
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 351
+        width: 186
+        height: 255
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7176471}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f8b68fb7f81234bbf7a13e6f4ae52f
+      internalID: 809746819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tail
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 358
+        width: 291
+        height: 263
+      alignment: 9
+      pivot: {x: 0.24398625, y: 0.14828898}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b845ed83225a9e94fbd65cdba6ae361e
+      internalID: -2028553708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Witch
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 365
+        height: 327
+      alignment: 9
+      pivot: {x: 0.6082192, y: 0.28440368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3572835a56a4114d88f9c1eb02e8506
+      internalID: -1441752516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cape
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 17
+        width: 340
+        height: 271
+      alignment: 9
+      pivot: {x: 0.5647059, y: 0.6863469}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cf83176d266c0c439ad98bff26aa52e
+      internalID: -1792952116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 6
+        width: 192
+        height: 334
+      alignment: 9
+      pivot: {x: 0.375, y: 0.39520958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 095d2ae7543dfc249bc6ce25aa9f091b
+      internalID: 2088400034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boot
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 82
+        width: 163
+        height: 157
+      alignment: 9
+      pivot: {x: 0.44785276, y: 0.7133758}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccfebaab648e8924fb7303903b8ead32
+      internalID: 237964090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a2182d68940674748bd7d30c5579a980
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Arm: -2071633850
+      Boar: 724495991
+      Boot: 237964090
+      Cape: -1792952116
+      Cleaver: -1119317009
+      Coat: 1050785308
+      Hood: 1274958830
+      Hoof: 809746819
+      Mane: 861601835
+      Staff: 2088400034
+      Tail: -2028553708
+      Witch: -1441752516
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

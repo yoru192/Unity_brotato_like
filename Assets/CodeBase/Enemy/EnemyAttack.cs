@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Assets.FantasyMonsters.Common.Scripts;
 using CodeBase.Common;
 using CodeBase.Infrastructure.Services;
@@ -38,6 +38,7 @@ namespace CodeBase.Enemy
 
         /// <summary>The attack animation is playing (the Shielded enemy lowers its shield meanwhile).</summary>
         public bool IsAttacking => _isAttacking;
+        public bool HasSwung { get; private set; }
 
         private EnemyAuraBuffs _buffs;
 
@@ -84,6 +85,7 @@ namespace CodeBase.Enemy
             switch (eventName)
             {
                 case AnimationEventNames.Attack:
+                    HasSwung = true;
                     OnAttack();
                     if (_endAttackOnHitEvent)
                         OnAttackEnded();
@@ -171,6 +173,7 @@ namespace CodeBase.Enemy
 
         private void StartAttack()
         {
+            HasSwung = false;
             _monster.Attack();
             _isAttacking = true;
             _mover.SetAttacking(true);

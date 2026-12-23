@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
+using Duskward;
 using CodeBase.Ability;
 using CodeBase.Ability.Concrete;
 using CodeBase.Enemy;
@@ -49,6 +50,8 @@ namespace CodeBase.Infrastructure.Factory
         public AbilityController AbilityController { get; private set; }
         public HudUI Hud { get; private set; }
 
+        private readonly DuskwardStyle _style = Resources.Load<DuskwardStyle>("StaticData/DuskwardStyle");
+        private ForestScenery _forest;
         private readonly IAssets _assets;
         private readonly IStaticDataService _staticData;
         private readonly IProgressService _progress;
@@ -102,7 +105,15 @@ namespace CodeBase.Infrastructure.Factory
             GameObject arenaObject = await InstantiateRegistered(address, Vector3.zero);
             ArenaLayout arena = arenaObject.GetComponent<ArenaLayout>();
             arena.SetBiome(biome);
-            await PlaceObstacles(arena, seed);
+            _forest = null;
+            if (_style && biome && biome == _style.forest)
+            {
+                arena.UseCustomGround();
+                _forest = arenaObject.AddComponent<ForestScenery>();
+                _forest.BuildCombat(_style, arena, seed);
+            }
+            else
+                await PlaceObstacles(arena, seed);
             return arena;
         }
 
@@ -111,7 +122,7 @@ namespace CodeBase.Infrastructure.Factory
 
         public async Task CreateAmbientEffects(ArenaBiomeStaticData biome, Transform follow)
         {
-            if (biome == null || biome.ambientEffects == null || follow == null)
+            if (_forest || biome == null || biome.ambientEffects == null || follow == null)
                 return;
 
             foreach (AssetReferenceGameObject effect in biome.ambientEffects)
@@ -238,6 +249,10 @@ namespace CodeBase.Infrastructure.Factory
                 : new List<WeaponTypeId>(heroData.startWeapons);
             foreach (WeaponTypeId weaponId in weaponsToEquip)
                 await CreateAndEquipWeapon(weaponHolder, weaponId);
+
+            if (_forest) _forest.Follow(PlayerGameObject.transform);
+            if (_style && heroType == HeroTypeId.Melee)
+                PlayerGameObject.AddComponent<DuskwardActor>().Attach(_style, false);
 
             AbilityController abilityController = PlayerGameObject.AddComponent<AbilityController>();
             PlayerAbilityInput abilityInput = PlayerGameObject.AddComponent<PlayerAbilityInput>();
@@ -455,6 +470,18 @@ namespace CodeBase.Infrastructure.Factory
             enemy.GetComponent<EnemyDeath>().Construct(_balanceService, _progress, enemyData, xpOrbSet, PlayerGameObject.transform);
             enemy.GetComponent<ActorUI>().Construct(enemy.GetComponent<IHealth>());
             enemy.GetComponentInChildren<EnemyGFX>().Construct(enemyData.spriteScale);
+
+            if (_style && enemyData.enemyTypeId == EnemyTypeId.Base && !enemy.TryGetComponent<DuskwardActor>(out _))
+                enemy.AddComponent<DuskwardActor>().Attach(_style, true);
+            else if (_style && _style.enemies != null && !enemy.GetComponentInChildren<ForestEnemyRig>())
+            {
+                foreach (var rig in _style.enemies)
+                {
+                    if (!rig || rig.kind != enemyData.enemyTypeId) continue;
+                    ForestEnemyRig.Attach(enemy, rig, enemyData.spriteScale);
+                    break;
+                }
+            }
 
             if (!enemy.TryGetComponent<EnemyHitFeedback>(out _))
                 enemy.AddComponent<EnemyHitFeedback>();

@@ -53,6 +53,13 @@ namespace CodeBase.Logic.Arena
             ScanNavigation();
         }
 
+        public void UseCustomGround()
+        {
+            if (ground == null) return;
+            ground.gameObject.SetActive(false);
+            ground = null;
+        }
+
         private void ApplyAmbientLight()
         {
             if (_biome == null || _biome.ambientIntensity <= 0f)

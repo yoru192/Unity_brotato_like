@@ -1,0 +1,551 @@
+fileFormatVersion: 2
+guid: 5f1c92cce124e3c40b855d764ae6f4d5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6987615213105630014
+    second: Parts_0
+  - first:
+      213: 6658516375458014310
+    second: Parts_1
+  - first:
+      213: 3854670643217274881
+    second: Parts_2
+  - first:
+      213: -3311347935980118092
+    second: Parts_3
+  - first:
+      213: 4181045462435566371
+    second: Parts_4
+  - first:
+      213: -6055630789501853989
+    second: Parts_5
+  - first:
+      213: 8602164171127035671
+    second: Parts_6
+  - first:
+      213: 3215425007756295294
+    second: Parts_7
+  - first:
+      213: 3217107314111560957
+    second: Parts_8
+  - first:
+      213: 564435766711921853
+    second: Parts_9
+  - first:
+      213: 2636099315891649933
+    second: Parts_10
+  - first:
+      213: -5387971213818490782
+    second: Parts_11
+  - first:
+      213: -7900827286378787393
+    second: Parts_12
+  - first:
+      213: 6012758000996152350
+    second: Parts_13
+  - first:
+      213: -5277459936963045593
+    second: Parts_14
+  - first:
+      213: 5975161268133665404
+    second: Parts_15
+  - first:
+      213: 8782277557340573025
+    second: Parts_16
+  - first:
+      213: -1706060608324597780
+    second: Parts_17
+  - first:
+      213: -5306597980550175598
+    second: Parts_18
+  - first:
+      213: -7982610886054285735
+    second: Parts_19
+  - first:
+      213: -2412194377700111107
+    second: Parts_20
+  - first:
+      213: 6922826515642116586
+    second: Parts_21
+  - first:
+      213: 5521285753929265471
+    second: Parts_22
+  - first:
+      213: 3134064079502224622
+    second: Parts_23
+  - first:
+      213: -4675556494037076702
+    second: Parts_24
+  - first:
+      213: 947456644059542688
+    second: Parts_25
+  - first:
+      213: 5158753386856834778
+    second: Parts_26
+  - first:
+      213: 2748179268226535885
+    second: Parts_27
+  - first:
+      213: -1433595848297821553
+    second: Parts_28
+  - first:
+      213: 5236109532403712327
+    second: Parts_29
+  - first:
+      213: -3012331909546041455
+    second: Parts_30
+  - first:
+      213: -9008858175684777142
+    second: Parts_31
+  - first:
+      213: -4236151349343574195
+    second: Parts_32
+  - first:
+      213: -8356667087022287017
+    second: Parts_33
+  - first:
+      213: -5582474925147327751
+    second: Parts_34
+  - first:
+      213: -963993219578297537
+    second: Parts_35
+  - first:
+      213: 4522670083605362959
+    second: Parts_36
+  - first:
+      213: 1116518538862492811
+    second: Parts_37
+  - first:
+      213: -5027839843163407530
+    second: Parts_38
+  - first:
+      213: 4363122099014238295
+    second: Parts_39
+  - first:
+      213: 2769236830221460510
+    second: Parts_40
+  - first:
+      213: -3489528123053272277
+    second: Parts_41
+  - first:
+      213: -5354425298642934142
+    second: Parts_42
+  - first:
+      213: 5572225173663619585
+    second: Parts_43
+  - first:
+      213: 1209158129750807361
+    second: Parts_44
+  - first:
+      213: -4092295223545938652
+    second: Parts_45
+  - first:
+      213: -8644623013793601219
+    second: Parts_46
+  - first:
+      213: 2409206515810698292
+    second: Parts_47
+  - first:
+      213: -3772189510138672571
+    second: Parts_48
+  - first:
+      213: -2035306223462971200
+    second: Parts_49
+  - first:
+      213: -1906513358011634271
+    second: Parts_50
+  - first:
+      213: 7239341630880290793
+    second: Parts_51
+  - first:
+      213: -6999627036009107886
+    second: Parts_52
+  - first:
+      213: -4144727636761590535
+    second: Parts_53
+  - first:
+      213: 1073354545443782274
+    second: Parts_54
+  - first:
+      213: 6990472281437082339
+    second: Parts_55
+  - first:
+      213: 5955628015469883112
+    second: Parts_56
+  - first:
+      213: -5279034135221429927
+    second: Parts_57
+  - first:
+      213: 946942286717326846
+    second: Parts_58
+  - first:
+      213: 9120409477047530549
+    second: Parts_59
+  - first:
+      213: -4296529195913864528
+    second: Parts_60
+  - first:
+      213: 5505710129247113973
+    second: Parts_61
+  - first:
+      213: -8872592748758508862
+    second: Parts_62
+  - first:
+      213: 5733858015989609720
+    second: Parts_63
+  - first:
+      213: 6120958997713021586
+    second: Parts_64
+  - first:
+      213: -2967652784633608113
+    second: Parts_65
+  - first:
+      213: -6038467983689886383
+    second: Parts_66
+  - first:
+      213: 1209695524322916868
+    second: Parts_67
+  - first:
+      213: 3709444605143512041
+    second: Parts_68
+  - first:
+      213: -761927928680171716
+    second: Parts_69
+  - first:
+      213: 5898488433744614079
+    second: Parts_70
+  - first:
+      213: -3160526358621449220
+    second: Parts_71
+  - first:
+      213: 8828262991105133517
+    second: Parts_72
+  - first:
+      213: -2970325192079924427
+    second: Parts_73
+  - first:
+      213: 7753025667052336019
+    second: Parts_74
+  - first:
+      213: 5380712392872389064
+    second: Parts_75
+  - first:
+      213: -2239354220254650819
+    second: Parts_76
+  - first:
+      213: -916747182518817148
+    second: Parts_77
+  - first:
+      213: 312413559233887806
+    second: Parts_78
+  - first:
+      213: 7552097302639119941
+    second: Parts_79
+  - first:
+      213: 6765130857348643446
+    second: Parts_80
+  - first:
+      213: 5047898598032081054
+    second: Parts_81
+  - first:
+      213: 7313513897779937133
+    second: Parts_82
+  - first:
+      213: -3385376892341971154
+    second: Parts_83
+  - first:
+      213: -241608899670491399
+    second: Parts_84
+  - first:
+      213: -4564618060980373791
+    second: Parts_85
+  - first:
+      213: -8229071286046623713
+    second: Parts_86
+  - first:
+      213: -250903595773152466
+    second: Parts_87
+  - first:
+      213: -1347733545560985993
+    second: Parts_88
+  - first:
+      213: -219918354074349321
+    second: Parts_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Helm
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 554
+        width: 380
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbac64c3d68222d4e87e0343f2fbdcc3
+      internalID: 360742477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chest
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 566
+        width: 350
+        height: 334
+      alignment: 9
+      pivot: {x: 0.49714285, y: 0.30838323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 794871a4f37e5d04aa8319dce13398ea
+      internalID: -2012091704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 554
+        width: 374
+        height: 384
+      alignment: 9
+      pivot: {x: 0.4973262, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1870eecc4ad9348458e02287d78990ad
+      internalID: -1294794451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blade
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 144
+        width: 470
+        height: 215
+      alignment: 9
+      pivot: {x: 0.7659575, y: 0.46976745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4869beb7863cfa4f95a3c52b2ea3c58
+      internalID: -2098639599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boot
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 102
+        width: 270
+        height: 300
+      alignment: 9
+      pivot: {x: 0.6703704, y: 0.78}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfbebbcbc822aaa4c832582f0534062d
+      internalID: -2094338583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scarf
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 122
+        width: 481
+        height: 264
+      alignment: 9
+      pivot: {x: 0.07692308, y: 0.43560606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f2b2176b6526ea4c8dc47ae19f7bf87
+      internalID: -1496988612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e780edf4896f3e4f9a0975b17a86e8b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blade: -2098639599
+      Boot: -2094338583
+      Chest: -2012091704
+      Helm: 360742477
+      Scarf: -1496988612
+      Shield: -1294794451
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

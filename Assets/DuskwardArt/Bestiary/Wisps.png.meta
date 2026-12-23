@@ -1,0 +1,758 @@
+fileFormatVersion: 2
+guid: f1e64579b20294b4c9fc304b2f6ec554
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3845131293370776754
+    second: Wisps_0
+  - first:
+      213: -3147876657871832392
+    second: Wisps_1
+  - first:
+      213: 8198753333546593809
+    second: Wisps_2
+  - first:
+      213: 4643255307666164858
+    second: Wisps_3
+  - first:
+      213: 8552943787454371411
+    second: Wisps_4
+  - first:
+      213: 8190639296187319729
+    second: Wisps_5
+  - first:
+      213: -9220287105780713200
+    second: Wisps_6
+  - first:
+      213: 5347210940486641097
+    second: Wisps_7
+  - first:
+      213: -7774365020970355375
+    second: Wisps_8
+  - first:
+      213: -5849558253546346593
+    second: Wisps_9
+  - first:
+      213: -272280390384936316
+    second: Wisps_10
+  - first:
+      213: -1553598619515617241
+    second: Wisps_11
+  - first:
+      213: -681516173665165936
+    second: Wisps_12
+  - first:
+      213: -795907856738204266
+    second: Wisps_13
+  - first:
+      213: 5926804399601802334
+    second: Wisps_14
+  - first:
+      213: -2160907365777467921
+    second: Wisps_15
+  - first:
+      213: -7024551328161778081
+    second: Wisps_16
+  - first:
+      213: 6958041738442878135
+    second: Wisps_17
+  - first:
+      213: 4480022546650753083
+    second: Wisps_18
+  - first:
+      213: 1304293360374406492
+    second: Wisps_19
+  - first:
+      213: 608323471987530625
+    second: Wisps_20
+  - first:
+      213: -7545580608870309863
+    second: Wisps_21
+  - first:
+      213: -2820300720017045287
+    second: Wisps_22
+  - first:
+      213: 7851536476459462983
+    second: Wisps_23
+  - first:
+      213: 5126714134630959380
+    second: Wisps_24
+  - first:
+      213: -665018159435095869
+    second: Wisps_25
+  - first:
+      213: 5511395387997968516
+    second: Wisps_26
+  - first:
+      213: -880063105506634752
+    second: Wisps_27
+  - first:
+      213: 2834739396502976783
+    second: Wisps_28
+  - first:
+      213: -2766212978497749844
+    second: Wisps_29
+  - first:
+      213: -2185273069116093064
+    second: Wisps_30
+  - first:
+      213: -2755441642670230254
+    second: Wisps_31
+  - first:
+      213: -1525103523117796641
+    second: Wisps_32
+  - first:
+      213: 6844295586024122362
+    second: Wisps_33
+  - first:
+      213: 1812790257451927349
+    second: Wisps_34
+  - first:
+      213: -5611613306177266460
+    second: Wisps_35
+  - first:
+      213: 7820933595846691300
+    second: Wisps_36
+  - first:
+      213: 2680807724968139459
+    second: Wisps_37
+  - first:
+      213: 1722556942469521671
+    second: Wisps_38
+  - first:
+      213: -7855444357820809603
+    second: Wisps_39
+  - first:
+      213: 4510092213040115757
+    second: Wisps_40
+  - first:
+      213: 8048884851455703818
+    second: Wisps_41
+  - first:
+      213: 458089040256843589
+    second: Wisps_42
+  - first:
+      213: 6368954110056597858
+    second: Wisps_43
+  - first:
+      213: 1034622715687905331
+    second: Wisps_44
+  - first:
+      213: -6844211361992636567
+    second: Wisps_45
+  - first:
+      213: -6204259728868321523
+    second: Wisps_46
+  - first:
+      213: 8211282741604601159
+    second: Wisps_47
+  - first:
+      213: 1439555961780270695
+    second: Wisps_48
+  - first:
+      213: -8702105338549011937
+    second: Wisps_49
+  - first:
+      213: 6179084380601947381
+    second: Wisps_50
+  - first:
+      213: -2769499372683237493
+    second: Wisps_51
+  - first:
+      213: 6695978435486609037
+    second: Wisps_52
+  - first:
+      213: -1922647269223744884
+    second: Wisps_53
+  - first:
+      213: 122430082402422601
+    second: Wisps_54
+  - first:
+      213: 2493825802844111001
+    second: Wisps_55
+  - first:
+      213: 1562625988970792860
+    second: Wisps_56
+  - first:
+      213: -3682364005487893667
+    second: Wisps_57
+  - first:
+      213: -243572266034407466
+    second: Wisps_58
+  - first:
+      213: 3786008255366852012
+    second: Wisps_59
+  - first:
+      213: 1993971365842529697
+    second: Wisps_60
+  - first:
+      213: 2568154993847840836
+    second: Wisps_61
+  - first:
+      213: 2475092313266772999
+    second: Wisps_62
+  - first:
+      213: 4438942927165828171
+    second: Wisps_63
+  - first:
+      213: 3837679775378007832
+    second: Wisps_64
+  - first:
+      213: 1526008385579599932
+    second: Wisps_65
+  - first:
+      213: 8555041480819327557
+    second: Wisps_66
+  - first:
+      213: -5376421311233060667
+    second: Wisps_67
+  - first:
+      213: -738423876231874358
+    second: Wisps_68
+  - first:
+      213: -3915168626123940336
+    second: Wisps_69
+  - first:
+      213: -8410309514764774755
+    second: Wisps_70
+  - first:
+      213: 2793215316695922264
+    second: Wisps_71
+  - first:
+      213: -2809440813465356665
+    second: Wisps_72
+  - first:
+      213: -4610322430539720475
+    second: Wisps_73
+  - first:
+      213: -6176040417592760931
+    second: Wisps_74
+  - first:
+      213: 5496796484868065896
+    second: Wisps_75
+  - first:
+      213: 6980161943636559314
+    second: Wisps_76
+  - first:
+      213: -3665318620302306969
+    second: Wisps_77
+  - first:
+      213: 2470720674277130895
+    second: Wisps_78
+  - first:
+      213: 2186344082485721686
+    second: Wisps_79
+  - first:
+      213: 109741294135157404
+    second: Wisps_80
+  - first:
+      213: -407429322790762875
+    second: Wisps_81
+  - first:
+      213: -8750609346068079560
+    second: Wisps_82
+  - first:
+      213: 1333307513183177661
+    second: Wisps_83
+  - first:
+      213: 1550203130880692962
+    second: Wisps_84
+  - first:
+      213: 1750029051101606878
+    second: Wisps_85
+  - first:
+      213: 2772572887657492672
+    second: Wisps_86
+  - first:
+      213: 7155575737200646293
+    second: Wisps_87
+  - first:
+      213: -1157390841360056546
+    second: Wisps_88
+  - first:
+      213: -6135810777604414110
+    second: Wisps_89
+  - first:
+      213: 5999304439088102418
+    second: Wisps_90
+  - first:
+      213: 4564128844225902566
+    second: Wisps_91
+  - first:
+      213: -8004869403999601546
+    second: Wisps_92
+  - first:
+      213: 8049540678173932824
+    second: Wisps_93
+  - first:
+      213: -8866443349094346702
+    second: Wisps_94
+  - first:
+      213: -7351243207585108543
+    second: Wisps_95
+  - first:
+      213: 4853531900927790630
+    second: Wisps_96
+  - first:
+      213: 4715655552840773118
+    second: Wisps_97
+  - first:
+      213: -8802431649858669717
+    second: Wisps_98
+  - first:
+      213: 8238684008401648738
+    second: Wisps_99
+  - first:
+      213: -644016445212540017
+    second: Wisps_100
+  - first:
+      213: 6918639780595787656
+    second: Wisps_101
+  - first:
+      213: 3349126591915764113
+    second: Wisps_102
+  - first:
+      213: 3370461821252696393
+    second: Wisps_103
+  - first:
+      213: 4433651141390217662
+    second: Wisps_104
+  - first:
+      213: 2690453300594727459
+    second: Wisps_105
+  - first:
+      213: -6482319429665389139
+    second: Wisps_106
+  - first:
+      213: -7135246260184934226
+    second: Wisps_107
+  - first:
+      213: -5694136721663514608
+    second: Wisps_108
+  - first:
+      213: -2007540828922227960
+    second: Wisps_109
+  - first:
+      213: -4359496012793565144
+    second: Wisps_110
+  - first:
+      213: -6289381209583005108
+    second: Wisps_111
+  - first:
+      213: 5862392821612340391
+    second: Wisps_112
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Spore
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 668
+        width: 358
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5139665, y: 0.4845679}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea08dfd51c26faa4ea6ecfc7b752552a
+      internalID: -1800174918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wick
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 734
+        width: 181
+        height: 197
+      alignment: 9
+      pivot: {x: 0.28176796, y: 0.20304568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5fa49c22160c084b99f3ea2f66f0272
+      internalID: 891123761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spark
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 662
+        width: 355
+        height: 350
+      alignment: 9
+      pivot: {x: 0.48732394, y: 0.4942857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb22c208f2a8a4429c3267c4134f34f
+      internalID: 355498529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Toe
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 738
+        width: 156
+        height: 164
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.6707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9184dd80d3b243e4eaf7723c5fc014f8
+      internalID: 757241163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bat
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 356
+        width: 236
+        height: 298
+      alignment: 9
+      pivot: {x: 0.5211864, y: 0.44630873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48d22399e44308245b35d0f8be34e607
+      internalID: -745942480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WingL
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 381
+        width: 350
+        height: 270
+      alignment: 9
+      pivot: {x: 0.82, y: 0.31851852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425bd57988fd7ec46af4d1617fa7273b
+      internalID: 980211573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WingR
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 381
+        width: 328
+        height: 270
+      alignment: 9
+      pivot: {x: 0.17987806, y: 0.32222223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 816b400088e928446979e37a2cce75b0
+      internalID: 2004773100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bolt
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 358
+        width: 362
+        height: 298
+      alignment: 9
+      pivot: {x: 0.22928177, y: 0.73489934}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0959ef76ec783c644a3d6d68c2fb15a6
+      internalID: -197718762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spirit
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 7
+        width: 285
+        height: 335
+      alignment: 9
+      pivot: {x: 0.48070174, y: 0.54626864}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 173d4d934a968c541a6c4d2f844fe508
+      internalID: 1758178268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WispA
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 85
+        width: 353
+        height: 183
+      alignment: 9
+      pivot: {x: 0.8356941, y: 0.47540984}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25f25317c30a24a4bbb20223344d0457
+      internalID: -580731230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WispB
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 80
+        width: 321
+        height: 189
+      alignment: 9
+      pivot: {x: 0.7943925, y: 0.4021164}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72214a21acf653a4db0889074b1a64a1
+      internalID: -1528666764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heal
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 69
+        width: 225
+        height: 220
+      alignment: 9
+      pivot: {x: 0.47555557, y: 0.48636365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731b40f54aeeee940ae0395e230a2f65
+      internalID: -353626987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a0872f4d560a66044b1bb3123ee39dc9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bat: -745942480
+      Bolt: -197718762
+      Heal: -353626987
+      Spark: 355498529
+      Spirit: 1758178268
+      Spore: -1800174918
+      Toe: 757241163
+      Wick: 891123761
+      WingL: 980211573
+      WingR: 2004773100
+      WispA: -580731230
+      WispB: -1528666764
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

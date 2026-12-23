@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: df3f063cefcbcaf449bfe9beaf3b8bb4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -837433140190092898
+    second: Landmarks_0
+  - first:
+      213: 6831700268223090499
+    second: Landmarks_1
+  - first:
+      213: -1659913776034097204
+    second: Landmarks_2
+  - first:
+      213: 7553953515430150561
+    second: Landmarks_3
+  - first:
+      213: -2462341833722506340
+    second: Landmarks_4
+  - first:
+      213: 347410968769116926
+    second: Landmarks_5
+  - first:
+      213: 7080786627227741642
+    second: Landmarks_6
+  - first:
+      213: -6084934502310422015
+    second: Landmarks_7
+  - first:
+      213: -7832843982795294141
+    second: Landmarks_8
+  - first:
+      213: 8640693985508519513
+    second: Landmarks_9
+  - first:
+      213: -2006348212466333332
+    second: Landmarks_10
+  - first:
+      213: -30934405457106901
+    second: Landmarks_11
+  - first:
+      213: 9125308772257091622
+    second: Landmarks_12
+  - first:
+      213: 5409702722658480277
+    second: Landmarks_13
+  - first:
+      213: 8975276052966655445
+    second: Landmarks_14
+  - first:
+      213: -7872535998548042115
+    second: Landmarks_15
+  - first:
+      213: -8978872957273185481
+    second: Landmarks_16
+  - first:
+      213: -6630930346170214396
+    second: Landmarks_17
+  - first:
+      213: 8307698651501745722
+    second: Landmarks_18
+  - first:
+      213: -4943640130929855605
+    second: Landmarks_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Landmarks_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 841
+        width: 401
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9164d3fef6d064f0800000000000000
+      internalID: -837433140190092898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_1
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1181
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fc063b2331fce50800000000000000
+      internalID: 6831700268223090499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_2
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 769
+        width: 397
+        height: 447
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7d5bd173dc6f8e0800000000000000
+      internalID: -1659913776034097204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_3
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1184
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1070123b805d860800000000000000
+      internalID: 7553953515430150561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_4
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1144
+        width: 47
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93d265f52104ddd0800000000000000
+      internalID: -2462341833722506340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_5
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 859
+        width: 403
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efabe887f6042d400800000000000000
+      internalID: 347410968769116926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_6
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1160
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acdee3efbe1044260800000000000000
+      internalID: 7080786627227741642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_7
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1156
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ad44c3f48fd8ba0800000000000000
+      internalID: -6084934502310422015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_8
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1142
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a3e68d5e52c4390800000000000000
+      internalID: -7832843982795294141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 785
+        width: 5
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ee6134669e9e770800000000000000
+      internalID: 8640693985508519513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 355
+        width: 393
+        height: 449
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c69443c4ee40824e0800000000000000
+      internalID: -2006348212466333332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_11
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 360
+        width: 413
+        height: 458
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2824677259129ff0800000000000000
+      internalID: -30934405457106901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_12
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 411
+        width: 383
+        height: 353
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620d32cfafb93ae70800000000000000
+      internalID: 9125308772257091622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_13
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 761
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 590b584e6ff131b40800000000000000
+      internalID: 5409702722658480277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_14
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 401
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d5c52264069e8c70800000000000000
+      internalID: 8975276052966655445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_15
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 23
+        width: 418
+        height: 333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e911548322fb290800000000000000
+      internalID: -7872535998548042115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_16
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 353
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733ee521e92a46380800000000000000
+      internalID: -8978872957273185481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_17
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 16
+        width: 390
+        height: 377
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4089a2a7bf33af3a0800000000000000
+      internalID: -6630930346170214396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_18
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 41
+        width: 393
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36d0cf48efda4370800000000000000
+      internalID: 8307698651501745722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmarks_19
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 310
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b837f825e79a46bb0800000000000000
+      internalID: -4943640130929855605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Landmarks_0: -837433140190092898
+      Landmarks_1: 6831700268223090499
+      Landmarks_10: -2006348212466333332
+      Landmarks_11: -30934405457106901
+      Landmarks_12: 9125308772257091622
+      Landmarks_13: 5409702722658480277
+      Landmarks_14: 8975276052966655445
+      Landmarks_15: -7872535998548042115
+      Landmarks_16: -8978872957273185481
+      Landmarks_17: -6630930346170214396
+      Landmarks_18: 8307698651501745722
+      Landmarks_19: -4943640130929855605
+      Landmarks_2: -1659913776034097204
+      Landmarks_3: 7553953515430150561
+      Landmarks_4: -2462341833722506340
+      Landmarks_5: 347410968769116926
+      Landmarks_6: 7080786627227741642
+      Landmarks_7: -6084934502310422015
+      Landmarks_8: -7832843982795294141
+      Landmarks_9: 8640693985508519513
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

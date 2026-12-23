@@ -22,6 +22,12 @@ namespace CodeBase.Weapon
             }
         }
         
-        public void PlayAttack() => _animator.SetTrigger(AttackHash);
+        public event System.Action SwingStarted;
+
+        public void PlayAttack()
+        {
+            _animator.SetTrigger(AttackHash);
+            SwingStarted?.Invoke();
+        }
     }
 }

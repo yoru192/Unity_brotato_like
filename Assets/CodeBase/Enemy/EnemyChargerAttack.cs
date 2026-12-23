@@ -74,6 +74,8 @@ namespace CodeBase.Enemy
         private SpriteRenderer _laneFill;
 
         private Phase _phase;
+        public bool IsPreparing => _phase == Phase.Windup;
+        public bool IsDashing => _phase == Phase.Dash;
         private float _timer;
         private float _cooldownTimer;
         private float _travelled;
