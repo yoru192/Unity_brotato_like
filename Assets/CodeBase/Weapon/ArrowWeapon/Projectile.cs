@@ -96,7 +96,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             }
 
             RecalculateFlightDuration();
-            _projectileVisual.Initialize(_arcHeight);
+            _projectileVisual.Initialize(_arcHeight, _fixedTargetPosition - _startPoint);
         }
 
         private void Update()

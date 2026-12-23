@@ -22,6 +22,13 @@ namespace CodeBase.Weapon.ArrowWeapon
         [Range(0f, 100f)]
         [SerializeField] private float _maxMissChance = 70f;
 
+        [Header("Bow draw (visual)")]
+        [Tooltip("Скільки до пострілу герой натягує лук. На темп стрільби не впливає.")]
+        [SerializeField] private float _drawDuration = 0.45f;
+        [Tooltip("Натягування не довше за цю частку перезарядки (для швидкої стрільби).")]
+        [Range(0.1f, 1f)]
+        [SerializeField] private float _maxDrawFraction = 0.6f;
+
         private const float TargetSearchInterval = 0.1f;
 
         // Спільний буфер для пошуку цілей: без алокації масиву на кожен запит.
@@ -44,11 +51,22 @@ namespace CodeBase.Weapon.ArrowWeapon
         private float _damage;
 
         private ProjectileLauncher _launcher;
+        private Transform _aimOrigin;
         private float _shootTimer;
+        private Transform _aimTarget;
+        private float _aimSearchTimer;
         private int _hittableLayer;
         private int _critChance;
         private float _critRate;
         private ICritDamageService _critDamageService;
+
+        /// <summary>Raised when the arrows leave the bow, with the direction to the nearest target.</summary>
+        public event System.Action<Vector2> Shot;
+
+        /// <summary>0 = the bow is not being drawn, 1 = the shot is about to go.</summary>
+        public float DrawProgress { get; private set; }
+        public Vector2 AimDirection { get; private set; } = Vector2.right;
+        public Sprite ArrowSprite => _launcher.ProjectileSprite;
 
         public int Damage
         {
@@ -96,12 +114,21 @@ namespace CodeBase.Weapon.ArrowWeapon
                 useTriggers = Physics2D.queriesHitTriggers
             };
             _shootTimer = _shootRate;
+            // Не від самої зброї: вона в руці, яка рухається разом із натягуванням.
+            WeaponAnimator body = GetComponentInParent<WeaponAnimator>();
+            _aimOrigin = body != null ? body.transform : transform;
         }
 
         private void Update()
         {
             _shootTimer -= Time.deltaTime;
-            if (_shootTimer > 0f) return;
+            if (_shootTimer > 0f)
+            {
+                UpdateDraw();
+                return;
+            }
+
+            DrawProgress = 0f;
 
             // Перк MultiShot: додаткові стріли летять у наступних за близькістю ворогів.
             int arrows = 1 + ExtraArrows();
@@ -115,6 +142,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             }
 
             _shootTimer = Cooldown;
+            AimAt(TargetBuffer[0].transform);
 
             // Якщо ворогів менше, ніж стріл, зайві стріли йдуть по колу в тих самих ворогів.
             for (int i = 0; i < arrows; i++)
@@ -122,6 +150,44 @@ namespace CodeBase.Weapon.ArrowWeapon
 
             TargetBuffer.Clear();
             _audioService?.PlaySfx(AudioClipId.ArrowShoot);
+            Shot?.Invoke(AimDirection);
+        }
+
+        // Лук натягується наприкінці перезарядки, якщо є в кого стріляти. Сам постріл обирає ціль заново.
+        private void UpdateDraw()
+        {
+            float duration = Mathf.Min(_drawDuration, Cooldown * _maxDrawFraction);
+            if (_shootTimer >= duration)
+            {
+                DrawProgress = 0f;
+                _aimTarget = null;
+                _aimSearchTimer = 0f;
+                return;
+            }
+
+            _aimSearchTimer -= Time.deltaTime;
+            if (_aimSearchTimer <= 0f)
+            {
+                _aimSearchTimer = TargetSearchInterval;
+                _aimTarget = CollectTargets(sortByDistance: false) > 0 ? TargetBuffer[0].transform : null;
+                TargetBuffer.Clear();
+            }
+
+            if (_aimTarget == null)
+            {
+                DrawProgress = 0f;
+                return;
+            }
+
+            AimAt(_aimTarget);
+            DrawProgress = Mathf.Clamp01(1f - _shootTimer / duration);
+        }
+
+        private void AimAt(Transform target)
+        {
+            Vector2 direction = target.position - _aimOrigin.position;
+            if (direction.sqrMagnitude > 0.0001f)
+                AimDirection = direction.normalized;
         }
 
         private int ExtraArrows()

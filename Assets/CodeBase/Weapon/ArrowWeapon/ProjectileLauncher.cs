@@ -7,6 +7,9 @@ namespace CodeBase.Weapon.ArrowWeapon
     {
         [SerializeField] private GameObject _projectilePrefab;
 
+        /// <summary>For the arrow shown on the bow string before the shot.</summary>
+        public Sprite ProjectileSprite => _projectilePrefab.GetComponentInChildren<SpriteRenderer>(true).sprite;
+
         [Header("Arc")]
         [Tooltip("Висота дуги снаряда у world units.")]
         [SerializeField] private float _arcHeight = 2f;

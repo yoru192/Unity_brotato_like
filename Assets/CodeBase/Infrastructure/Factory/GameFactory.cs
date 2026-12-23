@@ -300,8 +300,10 @@ namespace CodeBase.Infrastructure.Factory
                     break;
 
                 case WeaponTypeId.Arrow:
-                    weaponGo.GetComponent<ArrowAttack>()
-                        .Construct(data.damage, data.shootRate, data.projectileSpeed, data.radius, data.critChance, data.critRate, _critDamageService);
+                    ArrowAttack arrowAttack = weaponGo.GetComponent<ArrowAttack>();
+                    arrowAttack.Construct(data.damage, data.shootRate, data.projectileSpeed, data.radius, data.critChance, data.critRate, _critDamageService);
+                    if (PlayerGameObject.TryGetComponent(out HeroAppearance archer))
+                        archer.AnimateBow(arrowAttack);
                     break;
             }
 
