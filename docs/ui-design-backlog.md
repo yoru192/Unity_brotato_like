@@ -107,7 +107,7 @@ Companion to the first-minute entry in gameplay-backlog.md. Extend the existing 
 ### Observed in two runs
 
 - [x] Starting gold showed as 0 in the arena HUD until the first pickup. Fixed 2026-12-23: `HudUI.Construct` never refreshed the balance.
-- [x] Talon looked like the knight with a sword. Not a Play Again bug: every hero shared the look of the player prefab. Fixed 2026-12-23 with `HeroStaticData.look` + `HeroAppearance` (HeroEditor parts). Still open: a Duskward-style Talon and a bow shot animation (the animator stays in the Melee1H stance, because sword damage comes from the Slash clip).
+- [x] Talon looked like the knight with a sword. Not a Play Again bug: every hero shared the look of the player prefab. Fixed 2026-12-23 with `HeroStaticData.look` + `HeroAppearance` (HeroEditor parts). Still open: a Duskward-style Talon and a bow shot animation (the animator stays in the Melee1H stance, because sword damage comes from the Slash clip). Update 2026-12-23: concept drawn, see "Session handoff (2026-12-23)" in `gameplay-backlog.md`.
 - [x] Solid blue between screens. Fixed 2026-12-23: it was the default camera colour of the empty `Initial` scene, seen for ~0.6 s on restart. All cameras now clear to deep plum #241C30 (covered by `SceneAndPauseTests`).
 - [x] The right stats list overlapped enemies. Moved to the pause screen 2026-12-23 (`PauseStatsPanel`, menu left, stats right). The Stats switch in Settings and `SettingsData.stats` are gone (old saves still load). Still open: perks, upgrades and items on the same panel.
 - [ ] Medium. Reconcile map, hero select and result screens with the same type scale, button states, frames and icon language.
