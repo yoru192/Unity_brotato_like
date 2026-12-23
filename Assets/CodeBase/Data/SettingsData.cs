@@ -20,6 +20,5 @@ namespace CodeBase.Data
         public bool vSync = true;
 
         public bool damageNumbers = true;
-        public bool stats = true;
     }
 }

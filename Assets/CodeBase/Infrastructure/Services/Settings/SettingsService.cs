@@ -99,16 +99,6 @@ namespace CodeBase.Infrastructure.Services.Settings
             }
         }
 
-        public bool Stats
-        {
-            get => _data.stats;
-            set
-            {
-                _data.stats = value;
-                Changed?.Invoke();
-            }
-        }
-
         public void Load()
         {
             _mixer = Resources.Load<AudioMixer>(MixerPath);

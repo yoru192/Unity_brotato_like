@@ -324,7 +324,6 @@ namespace CodeBase.Infrastructure.Factory
         public async Task<GameObject> CreateHud()
         {
             WeaponStaticData meleeWeaponData = _staticData.ForWeapon(WeaponTypeId.Melee);
-            WeaponStaticData rangedWeaponData = _staticData.ForWeapon(WeaponTypeId.Arrow);
             GameObject hud = await InstantiateRegistered(AssetsAddress.HudPath);
             PauseInputHandler = hud.AddComponent<PauseInputHandler>();
             HudUI hudUI = hud.GetComponent<HudUI>();
@@ -336,9 +335,7 @@ namespace CodeBase.Infrastructure.Factory
                 PlayerGameObject.GetComponent<PlayerStamina>(),
                 PlayerGameObject.GetComponent<PlayerHealth>(),
                 meleeWeaponData,
-                rangedWeaponData,
                 _upgradeService,
-                _staticData,
                 _buffService,
                 AbilityController
             );
