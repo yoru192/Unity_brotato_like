@@ -99,3 +99,26 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
 - Jump between screens with `AllServices.Container.Single<IGameStateMachine>().Enter<TState>()` (`PauseState`, `UpgradeState`, `ShopState`, `CampfireState`, `GameOverState`, `MenuState`); click buttons with `button.onClick.Invoke()`.
 - Screens load asynchronously: take the screenshot one call after entering the state. Use `manage_camera` `screenshot` without a camera (overlay canvases are only captured in Play Mode).
 - `GameOverState` / `WinState` call `CompleteRun` and write the `MetaProgress` PlayerPrefs key — back it up before and restore after.
+
+## Visual direction and playtest follow-up (2026-12-19, design only)
+
+Companion to the first-minute entry in gameplay-backlog.md. Extend the existing Pause / HUD / class proposals. All future screens are illustrative. No runtime changes, prefab replacement or new game logic in the design pass.
+
+### Observed in two runs
+
+- [ ] High. Map showed 10 starting gold, arena showed 0 while IBalanceService returned 10. The display changed after loot. Check initial HudUI binding plus later balance events on every arena entry.
+- [ ] High. After Play Again, selecting Talon showed the knight with sword on the arena despite archer health and active ArrowAttack. Check fresh and repeat runs. Preview, equipped weapon and stance should match the chosen class even with shared skins.
+- [ ] Medium. Solid blue appeared between loadout and map, also during restart. Check without MCP. Keep a themed loading cover visible until the next screen is ready.
+- [ ] Medium. The right stats list overlaps enemies. Extend the planned split pause screen below.
+- [ ] Medium. Reconcile map, hero select and result screens with the same type scale, button states, frames and icon language.
+
+### Duskward art direction
+
+- Use the world map as the anchor. Ink silhouettes, layered violet fog, warm lanterns and a crescent or compass rose. Preserve the cartoon hero silhouettes. Keep decorative lines at panel edges and out of combat.
+- Keep Cinzel headings and Alata text. Start with deep plum #241C30, ivory #F5EBD2, gold #F6E19C and amber #FAB037 for the primary action. Reserve red for danger/health, mint for stamina and cyan for essence. Pair colour with symbols and labels.
+- [ ] Start with a standalone 1920x1080 pause concept. Left side holds Continue, Settings, Restart and Give Up. Right side holds class, gold, HP, stamina, relevant damage/cooldown, movement, stat upgrades, perk pick counts and items. Mock empty, stacked and overflow states. Sample values only.
+- [ ] Pair with an unobstructed combat mockup. Keep HP/stamina top left, wave/kills/XP top centre, gold top right, ability cooldowns bottom right. Move detailed stats into Esc in the mockup. Include a thin hero outline, subtle light at the feet and dash direction cue. Test against a dense pack and hazard circles.
+- [ ] Show sword trails, clearer arrow impacts, distinct critical hits and a multi-kill accent as separate effect studies. Keep hit flashes short and preserve enemy tells. Draw a recognisable silhouette and projectile or trail for each of the six proposed weapon forms.
+- [ ] Mock results with kills, damage dealt, survival time and cause of death alongside nodes and essence. Include a zero-reward first death. Mark unavailable metrics as future data.
+- [ ] Apply the same style to class selection, map events, upgrades and curses, shop, campfire, meta tree, settings, loading and victory/defeat. Include locked, hovered, focused, disabled and unaffordable states.
+- [ ] Assemble standalone previews with dummy data outside Assets. Review at 16:9, 16:10, 4:3 and ultrawide, including small text and long labels. Hand off icons, sliced frames, spacing and interaction notes separately. Integration requires a separate task.
