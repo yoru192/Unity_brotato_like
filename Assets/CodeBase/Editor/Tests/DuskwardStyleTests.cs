@@ -75,6 +75,30 @@ namespace CodeBase.Editor.Tests
                 Assert.IsNotNull(part.sprite, part.name);
         }
 
+        [TestCase("Shielded", 0)]
+        [TestCase("Splitter", 4)]
+        [TestCase("Splitling", 2)]
+        [TestCase("Larva", 3)]
+        [TestCase("BroodQueen", 2)]
+        public void SwarmPuppetIsUniqueVisualOnlyAndComplete(string kind, int feet)
+        {
+            var matches = System.Array.FindAll(_style.enemies, r => r && r.kind.ToString() == kind);
+            Assert.AreEqual(1, matches.Length);
+            var rig = matches[0];
+            Assert.IsNotNull(rig.GetComponent<SortingGroup>());
+            Assert.IsEmpty(rig.GetComponentsInChildren<Collider2D>(true));
+            Assert.IsNotNull(rig.body);
+            Assert.AreEqual(feet, rig.feet.Length);
+            CollectionAssert.AllItemsAreNotNull(rig.feet);
+            if (kind != "Splitling") Assert.IsNotNull(rig.head);
+            if (kind == "Shielded") { Assert.IsNotNull(rig.prop); Assert.IsNotNull(rig.left); Assert.IsNotNull(rig.right); }
+            if (kind == "Larva") Assert.IsNotNull(rig.extra);
+            if (kind == "BroodQueen")
+                CollectionAssert.AllItemsAreNotNull(new[] { rig.left, rig.right, rig.prop, rig.extra, rig.rearLeft, rig.rearRight, rig.jawLeft, rig.jawRight });
+            foreach (var part in rig.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsNotNull(part.sprite, part.name);
+        }
+
         [TestCase(true, "Bite")]
         [TestCase(false, "Slash")]
         public void VisualRigHasNoGameplayCollidersAndDefinesCombatClips(bool mouse, string attack)

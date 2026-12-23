@@ -26,5 +26,10 @@ MonoBehaviour:
   - {fileID: 6665809034907994775, guid: 86d29f2df92c5684bac1c67b67dc6ff3, type: 3}
   - {fileID: 1083096084701185820, guid: 20c3724ed2b4c9344868c016e4f31508, type: 3}
   - {fileID: 8863934461370254988, guid: dd6773333a874174e81b59ec28166dc0, type: 3}
+  - {fileID: 6561223743086740439, guid: acdeb721ffa2e0343aa6f95344fb334d, type: 3}
+  - {fileID: 226444349612272027, guid: dd531d2577088ce42975542cad140be4, type: 3}
+  - {fileID: 5663674682582878405, guid: 5deff802c581cac498acdf054a8cf3cb, type: 3}
+  - {fileID: 8527455566346826841, guid: 208fe75207a47564380417733e7b4c8d, type: 3}
+  - {fileID: 683199051293021522, guid: 681b1a64e8e76ed44b68f4b9059fe4cb, type: 3}
   heroScale: 0.62
   mouseScale: 1.13

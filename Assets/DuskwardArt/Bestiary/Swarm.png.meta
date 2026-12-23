@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: c8b6db070f76bab43991ccad37353fe5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8331513071762735151
+    second: Swarm_0
+  - first:
+      213: 8151774516347130528
+    second: Swarm_1
+  - first:
+      213: 5322959829332886794
+    second: Swarm_2
+  - first:
+      213: 2113285667624323700
+    second: Swarm_3
+  - first:
+      213: 3813392394646849446
+    second: Swarm_4
+  - first:
+      213: -3943711900395521131
+    second: Swarm_5
+  - first:
+      213: -1113844111546813382
+    second: Swarm_6
+  - first:
+      213: -8197231131545817263
+    second: Swarm_7
+  - first:
+      213: 4969633094145157498
+    second: Swarm_8
+  - first:
+      213: 9205308276380415372
+    second: Swarm_9
+  - first:
+      213: 3252470531997524013
+    second: Swarm_10
+  - first:
+      213: -2871556274909982192
+    second: Swarm_11
+  - first:
+      213: -7624539835386027127
+    second: Swarm_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ScarabShell
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 641
+        width: 369
+        height: 355
+      alignment: 9
+      pivot: {x: 0.501355, y: 0.43661973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471297cde3bdd24449d0a76899129c92
+      internalID: -26617257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScarabHead
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 680
+        width: 312
+        height: 277
+      alignment: 9
+      pivot: {x: 0.32051283, y: 0.37184116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6680c6e09a2d6fa41873aba8d2ccc17a
+      internalID: -1462353857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 675
+        width: 292
+        height: 288
+      alignment: 9
+      pivot: {x: 0.29109588, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a446488a6dc9a4f9f2b18166c2a7c6
+      internalID: 1499016878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScarabLeg
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 738
+        width: 127
+        height: 161
+      alignment: 9
+      pivot: {x: 0.63779527, y: 0.73913044}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b92ff4d2dd2c38248a0bea6077d73c47
+      internalID: -313780227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplitterBody
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 344
+        width: 356
+        height: 258
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39922482}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1d331c93cc253a49803e72a1805a103
+      internalID: 846193769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EyeCluster
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 337
+        width: 384
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2647059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 347155ee560918e43b054778b2314468
+      internalID: -1943714370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplitterLeg
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 407
+        width: 108
+        height: 133
+      alignment: 9
+      pivot: {x: 0.6388889, y: 0.7293233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 437c64bc57b34e24f92200149bc7c186
+      internalID: 1013398307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplitlingBody
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 378
+        width: 208
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5, y: 0.43157893}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e3952a465974c40b61e146fc27d1f9
+      internalID: -618152815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplitlingLeg
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 423
+        width: 90
+        height: 101
+      alignment: 9
+      pivot: {x: 0.6111111, y: 0.7029703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d62a72eb2816d5439b30d43e5a8ff27
+      internalID: -1797870802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LarvaBody
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 38
+        width: 408
+        height: 256
+      alignment: 9
+      pivot: {x: 0.52205884, y: 0.44921875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19b4eec1edd821f41adc2921509735b8
+      internalID: -2106484405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LarvaHead
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 27
+        width: 343
+        height: 277
+      alignment: 9
+      pivot: {x: 0.3586006, y: 0.37184116}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2aad80b476ac634485f8f6cf9ff3a8b
+      internalID: 1574198848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LarvaLeg
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 111
+        width: 99
+        height: 109
+      alignment: 9
+      pivot: {x: 0.6363636, y: 0.70642203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a5dc9180805e2418877c4b2c9e515f
+      internalID: -266244086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LarvaTailTip
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 99
+        width: 138
+        height: 133
+      alignment: 9
+      pivot: {x: 0.6884058, y: 0.6165413}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a12db5998e24a95409934d5199a4092a
+      internalID: 399301091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ebf2c9486e3267f4f94ddea1fe3eb458
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EyeCluster: -1943714370
+      LarvaBody: -2106484405
+      LarvaHead: 1574198848
+      LarvaLeg: -266244086
+      LarvaTailTip: 399301091
+      ScarabHead: -1462353857
+      ScarabLeg: -313780227
+      ScarabShell: -26617257
+      Shield: 1499016878
+      SplitlingBody: -618152815
+      SplitlingLeg: -1797870802
+      SplitterBody: 846193769
+      SplitterLeg: 1013398307
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

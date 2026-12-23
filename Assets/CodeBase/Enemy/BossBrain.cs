@@ -34,7 +34,7 @@ namespace CodeBase.Enemy
             PhaseShift,
         }
 
-        private enum AttackKind
+        public enum AttackKind
         {
             Spit,
             Brood,
@@ -47,12 +47,17 @@ namespace CodeBase.Enemy
             public float Timer;
             public bool Hatches;
             public GroundTelegraph Warning;
+            public FallingEggVisual Visual;
         }
+
+        private const float FacingDeadzone = 0.5f;
 
         private static readonly AttackKind[] AttackRotation = { AttackKind.Spit, AttackKind.Brood, AttackKind.Eggs };
 
         [Tooltip("Префаб кола-попередження для яєць (пул Projectile).")]
         [SerializeField] private GroundTelegraph _eggWarningPrefab;
+        [Tooltip("Falling egg shown above the warning (Projectile pool).")]
+        [SerializeField] private FallingEggVisual _eggPrefab;
 
         private BossStaticData _data;
         private Transform _player;
@@ -67,6 +72,7 @@ namespace CodeBase.Enemy
         private EnemyHitFeedback _hitFeedback;
         private IAstarAI _ai;
         private Monster _monster;
+        private EnemyGFX _gfx;
         private ProjectileLauncher _launcher;
 
         private readonly List<EnemyHealth> _minions = new List<EnemyHealth>();
@@ -80,6 +86,23 @@ namespace CodeBase.Enemy
         private Color _baseTint = Color.white;
 
         public BossStaticData Data => _data;
+
+        // Read by the boss puppet.
+        public bool IsTelegraphing => !_isDead && _phase == Phase.Telegraph;
+        public bool IsRecovering => !_isDead && _phase == Phase.Recover;
+        public bool IsRoaring => !_isDead && _phase == Phase.PhaseShift;
+
+        /// <summary>Атаки йдуть по колу; коли міньйонів уже забагато, замість виводку — плювок.</summary>
+        public AttackKind NextAttack
+        {
+            get
+            {
+                AttackKind attack = AttackRotation[_rotationIndex];
+                return attack == AttackKind.Brood && _data != null && _minions.Count >= _data.maxAliveMinions
+                    ? AttackKind.Spit
+                    : attack;
+            }
+        }
 
         public void Construct(BossStaticData data, Transform player)
         {
@@ -97,6 +120,7 @@ namespace CodeBase.Enemy
             _ai = GetComponent<IAstarAI>();
             _launcher = GetComponent<ProjectileLauncher>();
             _monster = GetComponentInChildren<Monster>();
+            _gfx = GetComponentInChildren<EnemyGFX>(true);
             _gameFactory = AllServices.Container.Single<IGameFactory>();
             _vfx = AllServices.Container.Single<IVfxService>();
             _hitFeel = AllServices.Container.Single<IHitFeelService>();
@@ -127,6 +151,8 @@ namespace CodeBase.Enemy
             _minions.Clear();
             _isDead = true;
             _health.IsInvulnerable = false;
+            if (_gfx != null)
+                _gfx.SetFacingOverride(0);
         }
 
         private void ResetState()
@@ -150,6 +176,7 @@ namespace CodeBase.Enemy
         {
             if (_isDead || _data == null || _player == null) return;
 
+            FacePlayer();
             PruneMinions();
             UpdateEggs();
             _timer -= Time.deltaTime;
@@ -180,6 +207,14 @@ namespace CodeBase.Enemy
                     }
                     break;
             }
+        }
+
+        // Під час атаки агент гальмує, і знак його швидкості випадковий: бос плювався б спиною до гравця.
+        private void FacePlayer()
+        {
+            float x = _player.position.x - transform.position.x;
+            if (_gfx != null && Mathf.Abs(x) > FacingDeadzone)
+                _gfx.SetFacingOverride(x > 0f ? 1 : -1);
         }
 
         private float Tempo(float seconds) => _isEnraged ? seconds * _data.phase2TempoMultiplier : seconds;
@@ -230,14 +265,10 @@ namespace CodeBase.Enemy
             _timer = Tempo(_data.recoverDuration);
         }
 
-        // Атаки йдуть по колу; коли міньйонів уже забагато, замість виводку — плювок.
         private AttackKind PickAttack()
         {
-            AttackKind attack = AttackRotation[_rotationIndex];
+            AttackKind attack = NextAttack;
             _rotationIndex = (_rotationIndex + 1) % AttackRotation.Length;
-
-            if (attack == AttackKind.Brood && _minions.Count >= _data.maxAliveMinions)
-                return AttackKind.Spit;
             return attack;
         }
 
@@ -319,12 +350,21 @@ namespace CodeBase.Enemy
                     warningCircle.Show(_data.eggImpactRadius, warning, _data.eggWarningColor);
                 }
 
+                FallingEggVisual visual = null;
+                if (_eggPrefab != null)
+                {
+                    visual = ObjectPoolManager.SpawnObject(_eggPrefab, position, Quaternion.identity,
+                        ObjectPoolManager.PoolType.Projectile);
+                    visual.Drop(warning);
+                }
+
                 _eggs.Add(new FallingEgg
                 {
                     Position = position,
                     Timer = warning,
                     Hatches = i < _data.eggsThatHatch,
                     Warning = warningCircle,
+                    Visual = visual,
                 });
             }
         }
@@ -363,8 +403,12 @@ namespace CodeBase.Enemy
         private void ClearEggs()
         {
             foreach (FallingEgg egg in _eggs)
+            {
                 if (egg.Warning != null)
                     egg.Warning.Hide();
+                if (egg.Visual != null)
+                    egg.Visual.Hide();
+            }
             _eggs.Clear();
         }
 

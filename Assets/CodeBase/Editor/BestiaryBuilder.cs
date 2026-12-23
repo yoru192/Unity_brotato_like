@@ -12,14 +12,14 @@ namespace Duskward.Editor
 {
     public static class BestiaryBuilder
     {
-        private const string Dir = "Assets/DuskwardArt/Bestiary/";
+        internal const string Dir = "Assets/DuskwardArt/Bestiary/";
 
-        private static SpriteRect Part(string name, int x, int y, int w, int h, int px, int py) =>
+        internal static SpriteRect Part(string name, int x, int y, int w, int h, int px, int py) =>
             new SpriteRect { name = name, rect = new Rect(x,1024-y-h,w,h),
                 alignment = SpriteAlignment.Custom, pivot = new Vector2((px-x)/(float)w,1-(py-y)/(float)h),
                 spriteID = GUID.Generate() };
 
-        private static Dictionary<string,Sprite> Slice(string sheet, params SpriteRect[] parts)
+        internal static Dictionary<string,Sprite> Slice(string sheet, params SpriteRect[] parts)
         {
             string path = Dir + sheet + ".png";
             var imp = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -159,7 +159,7 @@ namespace Duskward.Editor
                 r.prop.gameObject.SetActive(false);
                 Save(r);
 
-                style.enemies = rigs.ToArray();
+                style.enemies = rigs.Concat(style.enemies.Where(old => old && rigs.All(r => r.kind != old.kind))).ToArray();
                 EditorUtility.SetDirty(style);
                 AssetDatabase.SaveAssets();
             }

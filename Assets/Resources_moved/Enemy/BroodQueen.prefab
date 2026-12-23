@@ -383,6 +383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.Enemy.BossBrain
   _eggWarningPrefab: {fileID: 4142222509606728597, guid: c5c8a501035057d47bd4d610e374f624, type: 3}
+  _eggPrefab: {fileID: 2057683147444814427, guid: 1e0683840b5c0494a90eddc534a14895, type: 3}
 --- !u!114 &8894924013016324415
 MonoBehaviour:
   m_ObjectHideFlags: 0
