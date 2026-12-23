@@ -106,8 +106,8 @@ Companion to the first-minute entry in gameplay-backlog.md. Extend the existing 
 
 ### Observed in two runs
 
-- [ ] High. Map showed 10 starting gold, arena showed 0 while IBalanceService returned 10. The display changed after loot. Check initial HudUI binding plus later balance events on every arena entry.
-- [ ] High. After Play Again, selecting Talon showed the knight with sword on the arena despite archer health and active ArrowAttack. Check fresh and repeat runs. Preview, equipped weapon and stance should match the chosen class even with shared skins.
+- [x] Starting gold showed as 0 in the arena HUD until the first pickup. Fixed 2026-12-23: `HudUI.Construct` never refreshed the balance.
+- [x] Talon looked like the knight with a sword. Not a Play Again bug: every hero shared the look of the player prefab. Fixed 2026-12-23 with `HeroStaticData.look` + `HeroAppearance` (HeroEditor parts). Still open: a Duskward-style Talon and a bow shot animation (the animator stays in the Melee1H stance, because sword damage comes from the Slash clip).
 - [ ] Medium. Solid blue appeared between loadout and map, also during restart. Check without MCP. Keep a themed loading cover visible until the next screen is ready.
 - [ ] Medium. The right stats list overlaps enemies. Extend the planned split pause screen below.
 - [ ] Medium. Reconcile map, hero select and result screens with the same type scale, button states, frames and icon language.

@@ -23,6 +23,10 @@ namespace CodeBase.StaticData.Hero
         public float moveSpeed;
         public List<WeaponTypeId> startWeapons = new() { WeaponTypeId.Melee };
 
+        [Header("In-game look")]
+        [Tooltip("Empty armor = the default knight of the player prefab.")]
+        public HeroLook look;
+
         [Header("Meta")]
         [Tooltip("Ціна відкриття героя в есенції. 0 — герой доступний із самого початку.")]
         [Min(0)] public int unlockCost;

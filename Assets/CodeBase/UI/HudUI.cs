@@ -108,6 +108,7 @@ namespace CodeBase.UI
                 _staminaNormalColor = _staminaBarFill.color;
             
             Subscribe();
+            UpdateBalanceAmount();
             UpdateLevel();
             UpdateXpBar();
             UpdateStamina();
