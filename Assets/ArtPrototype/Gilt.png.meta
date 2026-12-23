@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 7255877fbf133c74ca42135ac8097921
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4506281562317423522
+    second: Gilt_0
+  - first:
+      213: 544275454080952510
+    second: Gilt_1
+  - first:
+      213: 7849864070592244141
+    second: Gilt_2
+  - first:
+      213: -911178348038132672
+    second: Gilt_3
+  - first:
+      213: 5210728517627754038
+    second: Gilt_4
+  - first:
+      213: 6454483076323485262
+    second: Gilt_5
+  - first:
+      213: 3741301946613741090
+    second: Gilt_6
+  - first:
+      213: 6269668903094003514
+    second: Gilt_7
+  - first:
+      213: 6024727830130713055
+    second: Gilt_8
+  - first:
+      213: -7871871057501266713
+    second: Gilt_9
+  - first:
+      213: -1520193432663253974
+    second: Gilt_10
+  - first:
+      213: -548208283296777549
+    second: Gilt_11
+  - first:
+      213: 6098728141535528608
+    second: Gilt_12
+  - first:
+      213: -6580037233329216487
+    second: Gilt_13
+  - first:
+      213: 2721757527684474699
+    second: Gilt_14
+  - first:
+      213: -8472957845154758815
+    second: Gilt_15
+  - first:
+      213: -3472026998976558423
+    second: Gilt_16
+  - first:
+      213: -6215224941575824145
+    second: Gilt_17
+  - first:
+      213: -7294171950309985609
+    second: Gilt_18
+  - first:
+      213: -2167133257104921760
+    second: Gilt_19
+  - first:
+      213: 4787357922442691597
+    second: Gilt_20
+  - first:
+      213: -6124848775253657713
+    second: Gilt_21
+  - first:
+      213: 3810227887069122276
+    second: Gilt_22
+  - first:
+      213: 4588691812287006737
+    second: Gilt_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gilt_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 527
+        width: 923
+        height: 1009
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a382d3a437898e30800000000000000
+      internalID: 4506281562317423522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_1
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1456
+        width: 438
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8a57c44a7ad8700800000000000000
+      internalID: 544275454080952510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_2
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 1455
+        width: 71
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9a0c628c150fc60800000000000000
+      internalID: 7849864070592244141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_3
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 1471
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ce82ebe18da53f0800000000000000
+      internalID: -911178348038132672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_4
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 1453
+        width: 76
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636333aaaf9305840800000000000000
+      internalID: 5210728517627754038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_5
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1368
+        width: 438
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46280d192ee29950800000000000000
+      internalID: 6454483076323485262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_6
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1280
+        width: 438
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226b3655c46cbe330800000000000000
+      internalID: 3741301946613741090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_7
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 1185
+        width: 71
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a372b3436a6520750800000000000000
+      internalID: 6269668903094003514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_8
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 1180
+        width: 47
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1e9578a022c9350800000000000000
+      internalID: 6024727830130713055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_9
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1183
+        width: 57
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec55fbeafe71c290800000000000000
+      internalID: -7871871057501266713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_10
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 1184
+        width: 43
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c9938902037eae0800000000000000
+      internalID: -1520193432663253974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_11
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1186
+        width: 51
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba3b2b887f5468f0800000000000000
+      internalID: -548208283296777549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_12
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1134
+        width: 563
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a647e9aee803a450800000000000000
+      internalID: 6098728141535528608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_13
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1099
+        width: 561
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9146192bff20fa4a0800000000000000
+      internalID: -6580037233329216487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_14
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1063
+        width: 561
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47e06a0d00a5c520800000000000000
+      internalID: 2721757527684474699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_15
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1027
+        width: 561
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ff0b24bb10a6a80800000000000000
+      internalID: -8472957845154758815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_16
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 948
+        width: 785
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aacf6b07d1e0dfc0800000000000000
+      internalID: -3472026998976558423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_17
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 926
+        width: 628
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec993668d51fb9a0800000000000000
+      internalID: -6215224941575824145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_18
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 802
+        width: 101
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2b723e145e5ca90800000000000000
+      internalID: -7294171950309985609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_19
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 802
+        width: 101
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b635dd8cbcce1e0800000000000000
+      internalID: -2167133257104921760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_20
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 633
+        width: 505
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0449db7aac107240800000000000000
+      internalID: 4787357922442691597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_21
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 647
+        width: 133
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87f4006d7a200ba0800000000000000
+      internalID: -6124848775253657713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 484
+        width: 689
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eeca0a6316a0e430800000000000000
+      internalID: 3810227887069122276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gilt_23
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 484
+        width: 392
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1184c1f24ee4eaf30800000000000000
+      internalID: 4588691812287006737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gilt_0: 4506281562317423522
+      Gilt_1: 544275454080952510
+      Gilt_10: -1520193432663253974
+      Gilt_11: -548208283296777549
+      Gilt_12: 6098728141535528608
+      Gilt_13: -6580037233329216487
+      Gilt_14: 2721757527684474699
+      Gilt_15: -8472957845154758815
+      Gilt_16: -3472026998976558423
+      Gilt_17: -6215224941575824145
+      Gilt_18: -7294171950309985609
+      Gilt_19: -2167133257104921760
+      Gilt_2: 7849864070592244141
+      Gilt_20: 4787357922442691597
+      Gilt_21: -6124848775253657713
+      Gilt_22: 3810227887069122276
+      Gilt_23: 4588691812287006737
+      Gilt_3: -911178348038132672
+      Gilt_4: 5210728517627754038
+      Gilt_5: 6454483076323485262
+      Gilt_6: 3741301946613741090
+      Gilt_7: 6269668903094003514
+      Gilt_8: 6024727830130713055
+      Gilt_9: -7871871057501266713
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
