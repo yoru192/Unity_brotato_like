@@ -1,0 +1,91 @@
+using CodeBase.Common;
+using CodeBase.Logic;
+using CodeBase.StaticData.Arena;
+using Duskward;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace CodeBase.Editor.Tests
+{
+    public class DuskwardStyleTests
+    {
+        private DuskwardStyle _style;
+
+        [SetUp]
+        public void LoadStyle()
+        {
+            _style = Resources.Load<DuskwardStyle>("StaticData/DuskwardStyle");
+            Assert.IsNotNull(_style);
+        }
+
+        [Test]
+        public void FirstBiomeUsesTheForestSheetAndBossKeepsItsLayout()
+        {
+            var library = Resources.Load<ArenaBiomeLibrary>("StaticData/Arena/ArenaBiomeLibrary");
+            Assert.IsNotNull(_style.forest);
+            Assert.AreSame(_style.forest, library.ForNode(0, 10, false));
+            Assert.AreNotSame(_style.forest, library.ForNode(9, 10, true));
+            Assert.AreNotSame(_style.forest, library.ForNode(6, 10, false));
+            Assert.IsNotNull(_style.forest.dressing);
+            Assert.IsNotNull(_style.shadow);
+            Assert.IsNotNull(_style.arc);
+            Assert.IsNotNull(_style.soil);
+            Assert.AreEqual(1254, _style.landmarks.width);
+            Assert.AreEqual(1254, _style.landmarks.height);
+        }
+
+        [Test]
+        public void ArenaBoundsAreOnTheWallsLayer()
+        {
+            // The forest border is only decoration, so enemy wall checks rely on these colliders.
+            var arena = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources_moved/Arena/Arena_Default.prefab");
+            Assert.IsNotNull(arena);
+            var bounds = arena.GetComponentInChildren<ArenaBounds>(true);
+            Assert.IsNotNull(bounds);
+            Assert.AreEqual(PhysicsLayers.Walls, bounds.gameObject.layer);
+        }
+
+        [TestCase("Tank")]
+        [TestCase("Kamikadze")]
+        [TestCase("Ranger")]
+        [TestCase("Charger")]
+        [TestCase("Healer")]
+        [TestCase("Caster")]
+        public void ForestPuppetIsUniqueAndVisualOnly(string kind)
+        {
+            var matches = System.Array.FindAll(_style.enemies, r => r && r.kind.ToString() == kind);
+            Assert.AreEqual(1, matches.Length);
+            var rig = matches[0];
+            Assert.IsNotNull(rig.GetComponent<SortingGroup>());
+            Assert.IsEmpty(rig.GetComponentsInChildren<Collider2D>(true));
+            Assert.IsNotNull(rig.body);
+            Assert.IsNotNull(rig.left);
+            Assert.IsNotNull(rig.right);
+            Assert.IsNotNull(rig.prop);
+            if (kind == "Kamikadze") Assert.IsNotNull(rig.extra);
+            else Assert.IsNotNull(rig.head);
+            if (kind == "Tank" || kind == "Charger")
+            {
+                Assert.IsNotNull(rig.rearLeft);
+                Assert.IsNotNull(rig.rearRight);
+            }
+            foreach (var part in rig.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsNotNull(part.sprite, part.name);
+        }
+
+        [TestCase(true, "Bite")]
+        [TestCase(false, "Slash")]
+        public void VisualRigHasNoGameplayCollidersAndDefinesCombatClips(bool mouse, string attack)
+        {
+            var rig = mouse ? _style.mouse : _style.abrams;
+            Assert.IsNotNull(rig);
+            Assert.IsNotNull(rig.GetComponent<SortingGroup>());
+            Assert.IsEmpty(rig.GetComponentsInChildren<Collider2D>(true));
+            var clips = rig.runtimeAnimatorController.animationClips;
+            foreach (var name in new[] { "Idle", "Run", attack })
+                Assert.IsTrue(System.Array.Exists(clips, c => c.name == name), name);
+        }
+    }
+}

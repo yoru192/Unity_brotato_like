@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.Logic.Arena.ArenaLayout
   size: {x: 324, y: 180}
+  shape: 0
   heroSpawn: {fileID: 5765823944662122863}
   ground: {fileID: 3406611768952779376}
   dressing: {fileID: 11400000, guid: 5d95b7d49fa7099479706581c2717e7f, type: 2}
@@ -234,7 +235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2116127482694387304}
   - component: {fileID: 4908415326471090586}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Bounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
