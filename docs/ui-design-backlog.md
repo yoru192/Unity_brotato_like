@@ -33,13 +33,14 @@ UI kit: `Assets/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/` (sprites under `Spr
 
 ### Style reference (dark purple + gold)
 
-Used by Pause/Settings and the HUD — reuse for other screens.
+Frames come from Astra's sheet `Assets/DuskwardArt/UI/Frames.png` (since 2026-12-24, drawn at 2x, 200 pixels per unit). Every frame is one piece with its own fill: white Image colour, no separate `Bg` / `Border` pair (the old kit children are disabled). Kit sprites remain only in the loading curtain, the Win / Game Over title banners, the map highlight and the icons.
 
 | Role | Value |
 |---|---|
-| Card (Upgrade / Shop / Campfire) | child `Bg` = `Frame/CardFrame_01_Bg` `(0.16, 0.13, 0.19)` inset 8 → `Frame/CardFrame_01_BorderGray` (perks: `BorderPurple` + `DecoLeft` mirrored) → icon slot `Frame/ItemFrame_01_Bg` `(0.36, 0.30, 0.42)` + `ItemFrame_01_Border_Yellow`; button `Button/Button_Rectangle_01_Convex_Yellow` with brown text `(0.592, 0.208, 0.016)` |
-| Plate | outer `UI_Etc/Switch_Bg_White_Border` tinted frame `(0.432, 0.347, 0.462)`, inner child `Bg` = `UI_Etc/Switch_Bg_White_Bg` `(0.09, 0.071, 0.094, 0.9)` inset 2px (the border sprite is solid, so it must be the bottom layer). Below 60px height set `pixelsPerUnitMultiplier` 1.6 |
-| Bar | `Slider/Slider_Handle_Bg` dark → `Slider_Handle_Fill` (Sliced, inset 4px) → `Slider_Handle_Border` frame colour on top |
+| Card (Upgrade / Shop / Campfire) | `CardStat` or `CardPerk` with a `Moon` child (64 px, centre 14 px above the top edge) → `IconSlot` (144-150) with a 104-110 icon → `ButtonGold` 228x62, text 26, brown `(0.592, 0.208, 0.016)`. Disabled gold buttons: `disabledColor` `(0.74, 0.70, 0.74, 1)`. Back of the card: `CardBack` |
+| Plate / panel | `Plate` up to 100 px high, `Panel` above that. Dark secondary button: `ButtonDark`; round buttons, slider and switch handles: `ButtonRound` |
+| Bar | `BarFrame` (includes the dark inside, so it goes UNDER the fill) → `BarFill` (white, tinted; Sliced, inset 4px) |
+| Map node / divider | `NodeRing` tinted by state over `NodeFill` tinted by type (`NodeFill` was made white on import, Astra drew it plum); `Divider` under section titles |
 | Accent / headings | gold `(0.965, 0.882, 0.612)`, orange-gold fill `(0.98, 0.69, 0.216)`, panel `(0.224, 0.204, 0.255)` |
 | Gotchas (editor scripting) | Setting `TMP_Text.font` on an object in an open **scene** from editor code may not persist — set `m_fontAsset` / `m_sharedMaterial` through `SerializedObject` and re-check after reopening the scene. Prefab contents (`LoadPrefabContents`) were not affected |
 | Gotchas | Kit frame/border sprites (`Switch_Bg_White_Border`, `Listframe_01~02_Border`, `SlotFrame_Circle_White_Border`) are **solid shapes**, not rings: put the border underneath and the dark fill on top, inset 2px. The project renders UI in linear colour space, so a "nearly opaque" dim (alpha 0.95) still visibly leaks bright text — use alpha 1 when the screen behind must disappear |

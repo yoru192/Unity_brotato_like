@@ -19,7 +19,7 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 
 ### In progress: UI redraw by Astra
 - Brief: `docs/ui-art-brief.md` (4 stages). Concept done, the user picked **variant A "Lantern"** (2026-12-24). Stage 4 (backgrounds) is in the game: `Assets/DuskwardArt/UI/Backgrounds`, used by Shop, Campfire and Heroes.
-- Now with Astra: stage 2 (frames), with the crescent as a separate part `Moon`. Then stage 3 (icons).
+- Stage 2 (frames) is in the game: `Assets/DuskwardArt/UI/Frames.png`, on every screen (see "Style reference" in `ui-design-backlog.md`). Next: stage 3 (icons).
 
 ### Next steps
 1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
