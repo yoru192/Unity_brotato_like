@@ -18,7 +18,7 @@ MonoBehaviour:
   upgradeName: Second Chance
   description: 'Start every run with Second Chance: a lethal hit leaves you at 30%
     health once'
-  icon: {fileID: 21300000, guid: dcbab3cdf8811456ba472698be675f80, type: 3}
+  icon: {fileID: 1537635188, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   valuePerLevel: 30
   costs: c8000000
   requiredBranchLevels: 5

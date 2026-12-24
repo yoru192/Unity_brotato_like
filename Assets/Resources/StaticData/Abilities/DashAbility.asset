@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DashAbility
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Ability.DashAbilityData
   abilityTypeId: 0
-  abilityIcon: {fileID: 2576758498083056221, guid: 3bdec3bc81e76704b972af217442771e, type: 3}
+  abilityIcon: {fileID: -1112562658, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
   abilityCooldown: 4
   menuName: Dash
   dashDistance: 23
@@ -60,3 +60,4 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  dashDamageRadius: 0.5

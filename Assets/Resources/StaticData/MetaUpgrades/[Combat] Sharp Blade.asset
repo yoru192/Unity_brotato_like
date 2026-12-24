@@ -17,7 +17,7 @@ MonoBehaviour:
   order: 2
   upgradeName: Sharp Blade
   description: +1 damage for every weapon
-  icon: {fileID: 21300000, guid: 6369955c1a43f406eb4d345fbbf87f8d, type: 3}
+  icon: {fileID: 8245165, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   valuePerLevel: 1
   costs: c8000000
   requiredBranchLevels: 5

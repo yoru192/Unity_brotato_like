@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: +100 max stamina
   description: '+100 max stamina, refilled right away: sprint for longer'
-  icon: {fileID: -979368755, guid: fc7d4998a6f3ce54a94e94a270800592, type: 3}
+  icon: {fileID: 629780833, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 6
   value: 100

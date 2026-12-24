@@ -17,7 +17,7 @@ MonoBehaviour:
   order: 0
   upgradeName: Toughness
   description: +4% max health per level
-  icon: {fileID: 21300000, guid: 9bf2a25defba8417baf7208f5013181c, type: 3}
+  icon: {fileID: -1336782344, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   valuePerLevel: 4
   costs: 0a000000140000001e0000002d0000003c000000
   requiredBranchLevels: 0

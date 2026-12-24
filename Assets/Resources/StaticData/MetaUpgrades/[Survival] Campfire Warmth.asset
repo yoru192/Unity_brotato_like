@@ -17,7 +17,7 @@ MonoBehaviour:
   order: 1
   upgradeName: Campfire Warmth
   description: Resting at a campfire heals +5% max health per level
-  icon: {fileID: 21300000, guid: 21fddd5b723ec46fa9d7037fa637fab5, type: 3}
+  icon: {fileID: -651141488, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   valuePerLevel: 5
   costs: 190000002d00000046000000
   requiredBranchLevels: 0

@@ -17,9 +17,11 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Weapons are no longer sold** (user's decision): the Sword and Bow shop items are deleted, the multi-weapon code stays. Only 3 shop items are left while `ShopState` asks for 4, so every shop offers the same three until the rework.
 - **Enemies faced away from the player**: the rat, tank, bomb and bat prefabs turn the old art by Y 180 and the puppets inherited it; `ForestEnemyRig` / `DuskwardActor` now cancel it. Standing enemies turn to their target (`EnemyGFX`), the caster always looks at the player.
 
-### In progress: UI redraw by Astra
+### UI redraw by Astra (all 4 stages are in the game)
 - Brief: `docs/ui-art-brief.md` (4 stages). Concept done, the user picked **variant A "Lantern"** (2026-12-24). Stage 4 (backgrounds) is in the game: `Assets/DuskwardArt/UI/Backgrounds`, used by Shop, Campfire and Heroes.
-- Stage 2 (frames) is in the game: `Assets/DuskwardArt/UI/Frames.png`, on every screen (see "Style reference" in `ui-design-backlog.md`). Next: stage 3 (icons).
+- Stage 2 (frames) is in the game: `Assets/DuskwardArt/UI/Frames.png`, on every screen (see "Style reference" in `ui-design-backlog.md`).
+- Stage 3 (icons) is in the game: `Assets/DuskwardArt/UI/IconsUI.png`, `IconsMap.png`, `IconsUpgrades.png`.
+- Still in the old style: icons of the weapon transformations (Fire Dragon, Ricochet), the menu background, the loading screen, the Win / Game Over banners, the map background.
 
 ### Next steps
 1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.

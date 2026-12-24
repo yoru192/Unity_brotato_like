@@ -17,7 +17,7 @@ MonoBehaviour:
   order: 1
   upgradeName: Essence Greed
   description: +5% essence from every run per level
-  icon: {fileID: 21300000, guid: 977c4096baf39402ba9189c178750b19, type: 3}
+  icon: {fileID: 1638177233, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
   valuePerLevel: 5
   costs: 190000002d00000046000000
   requiredBranchLevels: 0

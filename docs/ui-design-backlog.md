@@ -33,7 +33,7 @@ UI kit: `Assets/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/` (sprites under `Spr
 
 ### Style reference (dark purple + gold)
 
-Frames come from Astra's sheet `Assets/DuskwardArt/UI/Frames.png` (since 2026-12-24, drawn at 2x, 200 pixels per unit). Every frame is one piece with its own fill: white Image colour, no separate `Bg` / `Border` pair (the old kit children are disabled). Kit sprites remain only in the loading curtain, the Win / Game Over title banners, the map highlight and the icons.
+Frames come from Astra's sheet `Assets/DuskwardArt/UI/Frames.png` (since 2026-12-24, drawn at 2x, 200 pixels per unit). Every frame is one piece with its own fill: white Image colour, no separate `Bg` / `Border` pair (the old kit children are disabled). Kit sprites remain only in the loading curtain, the Win / Game Over title banners, and the map highlight.
 
 | Role | Value |
 |---|---|
@@ -41,6 +41,7 @@ Frames come from Astra's sheet `Assets/DuskwardArt/UI/Frames.png` (since 2026-12
 | Plate / panel | `Plate` up to 100 px high, `Panel` above that. Dark secondary button: `ButtonDark`; round buttons, slider and switch handles: `ButtonRound` |
 | Bar | `BarFrame` (includes the dark inside, so it goes UNDER the fill) → `BarFill` (white, tinted; Sliced, inset 4px) |
 | Map node / divider | `NodeRing` tinted by state over `NodeFill` tinted by type (`NodeFill` was made white on import, Astra drew it plum); `Divider` under section titles |
+| Icons | `Assets/DuskwardArt/UI/Icons*.png` (208 px cells, mipmaps on). Coloured: keep the Image white and `preserveAspect` on; only `IconsMap` is white and tinted by state. On a gold button an amber icon gets lost: tint it brown. Hero stat rows use the icon colours (health red, stamina green, speed gold) |
 | Accent / headings | gold `(0.965, 0.882, 0.612)`, orange-gold fill `(0.98, 0.69, 0.216)`, panel `(0.224, 0.204, 0.255)` |
 | Gotchas (editor scripting) | Setting `TMP_Text.font` on an object in an open **scene** from editor code may not persist — set `m_fontAsset` / `m_sharedMaterial` through `SerializedObject` and re-check after reopening the scene. Prefab contents (`LoadPrefabContents`) were not affected |
 | Gotchas | Kit frame/border sprites (`Switch_Bg_White_Border`, `Listframe_01~02_Border`, `SlotFrame_Circle_White_Border`) are **solid shapes**, not rings: put the border underneath and the dark fill on top, inset 2px. The project renders UI in linear colour space, so a "nearly opaque" dim (alpha 0.95) still visibly leaks bright text — use alpha 1 when the screen behind must disappear |

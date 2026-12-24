@@ -17,7 +17,7 @@ MonoBehaviour:
   order: 2
   upgradeName: Free Reroll
   description: The first reroll on every upgrade screen is free
-  icon: {fileID: 21300000, guid: 97c063c374b604c7db37e9f59358f7bb, type: 3}
+  icon: {fileID: 919976209, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
   valuePerLevel: 1
   costs: c8000000
   requiredBranchLevels: 5

@@ -17,7 +17,7 @@ MonoBehaviour:
   order: 0
   upgradeName: Quick Hands
   description: -0.02s weapon cooldown per level
-  icon: {fileID: 21300000, guid: 9ff449747e7044703afd29e074486bda, type: 3}
+  icon: {fileID: -2039101252, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   valuePerLevel: 0.02
   costs: 0a000000140000001e0000002d0000003c000000
   requiredBranchLevels: 0
