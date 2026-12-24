@@ -271,6 +271,33 @@ namespace CodeBase.Editor.Tests
         private static readonly Rect BossBounds = new Rect(-60f, -38f, 120f, 76f);
 
         [Test]
+        public void Landmark_KeepsObstaclesAndDecorAway()
+        {
+            AddDecor();
+            var nest = new ArenaDressingStaticData.LandmarkEntry
+                { position = new Vector2(0f, 24f), footprint = new Rect(-11f, 0f, 22f, 10f) };
+            _config.heroClearRadius = 4f;
+            for (int seed = 0; seed < 10; seed++)
+            {
+                _config.landmarks.Clear();
+                _config.landmarks.Add(nest);
+                List<ObstaclePlacement> obstacles =
+                    ArenaDressingGenerator.Generate(_config, BossBounds, HeroStart, seed, ArenaShape.Ellipse);
+                List<ObstaclePlacement> decor = ArenaDressingGenerator.GenerateDecor(_config, BossBounds, HeroStart,
+                    seed, obstacles, ArenaShape.Ellipse);
+
+                Assert.Greater(obstacles.Count, 0);
+                Assert.Greater(decor.Count, 0);
+                foreach (ObstaclePlacement obstacle in obstacles)
+                    Assert.GreaterOrEqual(nest.Distance(BossBounds.center, obstacle.Position),
+                        obstacle.Radius + _config.minPassage - 0.001f, $"seed {seed}: obstacle too close");
+                foreach (ObstaclePlacement prop in decor)
+                    Assert.GreaterOrEqual(nest.Distance(BossBounds.center, prop.Position), prop.Radius - 0.001f,
+                        $"seed {seed}: decor on the landmark");
+            }
+        }
+
+        [Test]
         public void Ellipse_ObstaclesAndDecorStayInsideTheEllipse()
         {
             AddDecor();

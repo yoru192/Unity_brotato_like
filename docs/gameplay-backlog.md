@@ -23,10 +23,15 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - Stage 3 (icons) is in the game: `Assets/DuskwardArt/UI/IconsUI.png`, `IconsMap.png`, `IconsUpgrades.png`.
 - Stage 5 is in the game: menu, loading and map backgrounds (`Assets/DuskwardArt/UI/Backgrounds`), `Banners.png` (Win / Game Over), `LoadingMoon.png` (rotated by `UISpin`), `IconsWeapons.png` (weapon transformations).
 
+### Brood Queen's lair (in the game, 2026-12-24)
+- Art: `Assets/DuskwardArt/Lair` (brief: `docs/lair-art-brief.md`). Prefabs `Resources_moved/Arena/Props/Lair_*` (Addressables `Arena_Lair_*`), used by `ArenaDressing_BossLair`. The hive biome keeps the old `Hive_*` props.
+- The ground is overridden in `Arena_Boss` (Patches layer off, no tints). Lair ground and props are unlit like the forest, so `ambientColor` only affects orbs and projectiles.
+- **Landmarks:** `ArenaDressingStaticData.landmarks` places a big prop at a fixed spot (the nest at the top wall). Obstacles keep `minPassage` from its `footprint`, decor stays off it. The footprint must match the prefab collider and reach the wall, so nothing gets stuck behind it.
+- Checked: 40 seeds without closed pockets, spit / larvae / egg circles readable. The fight was not played to the end.
+
 ### Next steps
-1. Brood Queen's lair (boss arena) in the Duskward style: the brief for Astra is `docs/lair-art-brief.md` (concept first, the user approves it, then the rest).
-2. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
-3. Other biomes in the Duskward style.
+1. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
+2. Other biomes in the Duskward style.
 
 ### Not checked yet
 - Hero dash next to the forest mini-locations; XP orbs visibility under foliage.
@@ -199,7 +204,6 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
 - **Arena ideas** (from 2026-11-25, not started):
   - own ground textures for swamp/hive;
   - a pool of arena layouts;
-  - a centre piece for the boss lair;
   - regenerate the pale mushrooms / glowing spore pods and the mangrove roots on a green background.
 - **The automated map-flow smoke test** (2026-11-25) is still not done. It needs Unity in the foreground or `Interaction Mode = No Throttling`.
 

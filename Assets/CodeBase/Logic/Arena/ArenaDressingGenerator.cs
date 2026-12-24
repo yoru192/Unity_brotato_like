@@ -14,6 +14,7 @@ namespace CodeBase.Logic.Arena
     /// Spacing rule for any two obstacles: they overlap (same formation only) or keep
     /// <c>minPassage</c> edge to edge. So passages are never narrower than that; formations are
     /// solid blobs of overlapping rocks and do not enclose walkable pockets.
+    /// Fixed landmarks of the config count as obstacles that are already placed.
     /// Everything stays inside the bounds minus <c>edgeInset</c> and outside <c>heroClearRadius</c>.
     /// </summary>
     public class ArenaDressingGenerator
@@ -281,6 +282,9 @@ namespace CodeBase.Logic.Arena
             if (Vector2.Distance(position, _heroStart) < _config.heroClearRadius * 0.5f + radius)
                 return false;
 
+            if (!ClearOfLandmarks(position, radius))
+                return false;
+
             foreach (ObstaclePlacement other in obstacles)
                 if (Vector2.Distance(position, other.Position) < radius + other.Radius)
                     return false;
@@ -405,6 +409,9 @@ namespace CodeBase.Logic.Arena
             if (Vector2.Distance(position, _heroStart) < _config.heroClearRadius + radius)
                 return false;
 
+            if (!ClearOfLandmarks(position, radius + _config.minPassage))
+                return false;
+
             foreach (ObstaclePlacement other in _placements)
             {
                 float distance = Vector2.Distance(position, other.Position);
@@ -418,6 +425,16 @@ namespace CodeBase.Logic.Arena
                     return false;
             }
 
+            return true;
+        }
+
+        private bool ClearOfLandmarks(Vector2 position, float distance)
+        {
+            if (_config.landmarks == null)
+                return true;
+            foreach (ArenaDressingStaticData.LandmarkEntry landmark in _config.landmarks)
+                if (landmark != null && landmark.Distance(_bounds.center, position) < distance)
+                    return false;
             return true;
         }
 

@@ -14,9 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Arena.ArenaBiomeStaticData
   layoutAddress: Arena_Boss
   dressing: {fileID: 11400000, guid: b387074e8103b404a88351f038de8b21, type: 2}
-  groundTints:
-  - {r: 0.84, g: 0.7, b: 0.78, a: 1}
-  - {r: 0.88, g: 0.62, b: 0.52, a: 1}
+  groundTints: []
   ambientColor: {r: 0.95, g: 0.76, b: 0.86, a: 1}
   ambientIntensity: 0.74
   ambientEffects:

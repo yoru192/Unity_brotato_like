@@ -1,6 +1,6 @@
 # Brood Queen's lair art brief (for Astra)
 
-Boss arena in the Duskward style. Written 2026-12-24, not drawn yet. The block below is copied to Astra as is.
+Boss arena in the Duskward style. Done and in the game (2026-12-24). The block below was copied to Astra as is.
 
 - **Order:** the concept first → the user approves it → the other files.
 - **What it replaces:** the `Arena_Boss` ground tint and the props of `ArenaDressing_BossLair` (`Hive_*`, `Egg_Clutch`, `Chitin_Spikes`, `Amber_Pillar`, `Acid_Pool`, `Bone_Pile` and the hive decor). Layout rules stay: 120x76 ellipse, open centre, packed wall.

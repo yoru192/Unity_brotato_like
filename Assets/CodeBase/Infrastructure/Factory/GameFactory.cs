@@ -173,7 +173,20 @@ namespace CodeBase.Infrastructure.Factory
             await SpawnDressing(obstacles, obstacleRefs, arena.ObstaclesRoot);
             await SpawnDressing(border, borderRefs, arena.ObstaclesRoot);
             await SpawnDressing(decor, decorRefs, arena.ObstaclesRoot);
+            await PlaceLandmarks(dressing, arena);
             await PlaceEdgeFog(arena, border, seed);
+        }
+
+        private async Task PlaceLandmarks(ArenaDressingStaticData dressing, ArenaLayout arena)
+        {
+            foreach (ArenaDressingStaticData.LandmarkEntry landmark in dressing.landmarks)
+            {
+                GameObject prefab = await _assets.Load<GameObject>(landmark.prefab);
+                if (arena == null)
+                    return;
+                Object.Instantiate(prefab, arena.Bounds.center + landmark.position, Quaternion.identity,
+                    arena.ObstaclesRoot);
+            }
         }
 
         /// <summary>Soft clouds over the border wall, every edgeFogSpacing units along it (only the pieces at the

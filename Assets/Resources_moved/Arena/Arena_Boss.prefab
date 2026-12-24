@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1045472555896802497, guid: 01a6de41ccc2a42439019ed60a1f4f02, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b43f7b447abb37e43a28b80ef8a077c7, type: 3}
+    - target: {fileID: 1045472555896802497, guid: 01a6de41ccc2a42439019ed60a1f4f02, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 1129971206351538961, guid: 01a6de41ccc2a42439019ed60a1f4f02, type: 3}
       propertyPath: shape
       value: 1
@@ -71,6 +79,10 @@ PrefabInstance:
     - target: {fileID: 4908415326471090586, guid: 01a6de41ccc2a42439019ed60a1f4f02, type: 3}
       propertyPath: size.y
       value: 76
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196060683352387531, guid: 01a6de41ccc2a42439019ed60a1f4f02, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -55,6 +55,10 @@ namespace CodeBase.StaticData.Arena
         [Tooltip("Chance that a decor prop is placed near a cluster instead of anywhere.")]
         [Range(0f, 1f)] public float decorNearClusterChance = 0.5f;
 
+        [Header("Landmarks")]
+        [Tooltip("Big props with a fixed place (the Brood Queen's nest). Obstacles keep minPassage from them, decor stays off them.")]
+        public List<LandmarkEntry> landmarks = new List<LandmarkEntry>();
+
         [Header("Scatter")]
         [Tooltip("Chance that a loose obstacle is placed near a cluster instead of anywhere.")]
         [Range(0f, 1f)] public float scatterNearClusterChance = 0.6f;
@@ -88,6 +92,27 @@ namespace CodeBase.StaticData.Arena
 
             [Tooltip("Relative chance to be picked for the next piece of the wall.")]
             [Min(0f)] public float weight = 1f;
+        }
+
+        [Serializable]
+        public class LandmarkEntry
+        {
+            public AssetReferenceGameObject prefab;
+
+            [Tooltip("Where the prefab goes, from the centre of the arena.")]
+            public Vector2 position;
+
+            [Tooltip("Solid area from the prefab's origin (match the prefab's collider).")]
+            public Rect footprint;
+
+            /// <summary>Distance from a point to the solid area (0 inside).</summary>
+            public float Distance(Vector2 arenaCentre, Vector2 point)
+            {
+                Vector2 local = point - arenaCentre - position;
+                float x = Mathf.Max(footprint.xMin - local.x, 0f, local.x - footprint.xMax);
+                float y = Mathf.Max(footprint.yMin - local.y, 0f, local.y - footprint.yMax);
+                return Mathf.Sqrt(x * x + y * y);
+            }
         }
 
         [Serializable]

@@ -120,6 +120,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2fc290061e5fbf8428095381112d3cb0
+    m_Address: Arena_Lair_Mound
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 307a9da3c013eaf45bf54e898f6f0e10
     m_Address: Arena_EdgeFog
     m_ReadOnly: 0
@@ -130,8 +135,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3679221b2dce03d4da3855bc3d2acfd5
+    m_Address: Arena_Lair_EggsBroken
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 370bb7ec524b1794aadcc50a5c420f38
+    m_Address: Arena_Lair_Cells
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 38cfa5876ceef4c4088400cbab3a1fc4
     m_Address: Arena_Border_Hedge
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3986facf934e9014da7a84f1b5139424
+    m_Address: Arena_Lair_Bones
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -140,8 +160,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4901ff922d68b494a968177ab681a28b
+    m_Address: Arena_Lair_Shards
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 49d54827c5f9c1b4c9f275be7fc85323
     m_Address: RangedWeapon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b3261c9bd4a1284a9a09418871ed0bf
+    m_Address: Arena_Lair_Slime
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c08cb7f2109e0147996d0aa574915fa
+    m_Address: Arena_Lair_Shell
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -200,8 +235,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 711ef688c12ee1344b8766116cc03386
+    m_Address: Arena_Lair_Resin
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 71ba307bd4be84e4f8a7ad654ca07c63
+    m_Address: Arena_Lair_SmallBones
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 72069f20982562643bace61dcafe6d2b
     m_Address: Arena_Border_Roots
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74c79139c7cca2748b1b69064d90a604
+    m_Address: Arena_Lair_Amber
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -227,6 +277,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 889e4e022233f1143bfde7db2751f52a
     m_Address: Arena_Rock_Stack
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88ea6363c74273242be1b7734bbbe409
+    m_Address: Arena_Lair_Web
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -280,6 +335,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3390750fb86e514d89ae8c88976010e
+    m_Address: Arena_Lair_Acid
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5548d0e9fa2ab8469b9f5addc7f0580
+    m_Address: Arena_Lair_Wax
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b8860762d89e3f74dbbdfbcc4ce270a7
     m_Address: Arena_Rock_Formation
     m_ReadOnly: 0
@@ -297,6 +362,26 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bf7809b6677c24947849f155b4778dcf
     m_Address: Arena_Reeds_Tall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bfef9998d2fee6d409a5ebf0aa8d236f
+    m_Address: Arena_Lair_Nest
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c11e4f3bacfd8b94daf506fe3038078e
+    m_Address: Arena_Lair_Cocoon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c37c2b8c2b66336428f74e1969ec5f7c
+    m_Address: Arena_Lair_Roots
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c601698eac60aae4fa4e303d9cf26e46
+    m_Address: Arena_Lair_SpikesLow
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -365,6 +450,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb63937bb8f8103438dc4cc5ce6c8dd4
+    m_Address: Arena_Lair_Eggs
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f115e121165d7784f9b8f4e8abe2228e
     m_Address: Arena_Ambient_Fireflies
     m_ReadOnly: 0
@@ -397,6 +487,21 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7e20ac861190cc448a32a5ea665f61d
     m_Address: Arena_Log_Long
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f97a66586d163e44f8008a3ef2d1dbf2
+    m_Address: Arena_Lair_MoundTall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa0f2c4eb31ac9441b96ff1afaa3df17
+    m_Address: Arena_Lair_Spikes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fbcda0f5e0a45c241ae83f1824727d0b
+    m_Address: Arena_Lair_Mushrooms
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
