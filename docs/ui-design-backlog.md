@@ -90,6 +90,10 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
 - ~~**Damage numbers:** rotating colours on plain hits~~ (done 2026-11-30, user request): plain hits are white, crits stay red and big, Miss/Block grey; colour only for elements (fire orange, frost light blue, poison purple) and heals (green "+N"). Colours are inspector fields on the `DamageNumber` prefab; the kind comes from `DamageNumberKind`.
 - **Slowed hero:** shown only by the `Chilled` particles around the hero (Caster trap, 2026-11-30). No HUD icon: the user decided the particles are enough (2026-12-24).
 
+- [ ] **Own icons** (2026-12-24), same style and cell size as `IconsUpgrades.png` / `IconsWeapons.png`. Borrowed for now:
+  - transformations: Whirlwind (uses Wide Swing), Arrow Rain (uses Multishot);
+  - deals: Glass King, Gambler, Greed (use upgrade icons and the coin).
+
 ## Other notes
 
 - Feel gotcha (cause of the old "cards don't flip" bug): an `MMF_Player` with `AutoChangeDirectionOnEnd` keeps its current `Direction` in the prefab. If it gets saved as `BottomToTop`, the autoplay runs the sequence backwards. Keep `Direction = TopToBottom` in prefabs.

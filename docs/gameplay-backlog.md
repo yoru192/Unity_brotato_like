@@ -4,7 +4,12 @@ Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or dele
 
 ## Session handoff (2026-12-24) — start here
 
-Everything is committed locally on `main`; **nothing from these sessions is pushed** (push only when the user asks). `art-drafts/` is untracked on purpose: Astra's (Codex/GPT) drafts, art only.
+All work up to Whirlwind and Arrow Rain (`a5d2cf35`) is on GitHub, branch `main` (pushed 2026-12-24). Later pushes only when the user asks.
+
+Left uncommitted in the working tree:
+- `art-drafts/`: untracked on purpose, Astra's (Codex/GPT) drafts, art only. They exist only on the user's computer, no backup.
+- `PlayerProjectile.prefab`, `EnemyRangerProjectile.prefab`: Unity wrote the default of the Ricochet field `_bounceArcFactor` (0.35) into them. Harmless, can be committed.
+- JMO Cartoon FX prefabs and the ProBuilder `Settings.json`: re-saved by Unity, never commit.
 
 ### Done 2026-12-24
 - **Talon in the Duskward style** (variant 2, confirmed by the user): `Assets/DuskwardArt/Talon` (sheet cut by `parts.md`, prefab, Idle / Run / Slash clips, portrait on the hero select screen).
@@ -49,9 +54,16 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 
 ### Next steps
 1. Other biomes in the Duskward style.
+2. Own icons for Whirlwind, Arrow Rain and the three deals (list in `ui-design-backlog.md`).
+3. Own sounds for the transformations. Astra's synthesized sounds were rejected, so another source is needed.
+4. Shop ideas for later: swap a perk, paid reroll (see "Shop: built").
 
 ### Not checked yet
 - Hero dash next to the forest mini-locations; XP orbs visibility under foliage.
+- **A full run by hand** with the new shop, deals and transformations.
+- **The elite reward after a real elite victory**: the screen was only opened by a script that ended the run.
+- Whirlwind and Arrow Rain together with Ignite, Frost and Vampirism, on a moving hero, against the Brood Queen, and the frame time with a full horde. Only short fights with a standing hero were played (both steps, plus Multishot and Wide Swing).
+- **Readability:** awakened forms hit many enemies several times a second, so damage numbers pile up over the group (seen on screenshots). Decide after a real run whether to merge or thin them out.
 
 ### Postponed by the user
 - **Balance and first-minute pacing**: the user will do it personally, do not touch.
@@ -114,7 +126,7 @@ Two forms per weapon are in the game: Fire Dragon and Whirlwind (sword), Ricoche
 - **Data:** `WeaponMutationStaticData` in `Resources/StaticData/WeaponMutations`, all numbers per level. First-guess numbers, not balanced.
 - **Run state:** `State.weaponMutations`, only through `IWeaponMutationService` (`TryGet`, `GetOffers`, `NextLevel`, `Take`).
 - **Sources:** every shop sells it (two forms to choose from, then the awakening; one step per visit), and a beaten elite gives one step for free with the chance `MapStaticData.eliteMutationChance` (0.5): `GameLoopState` → `EliteRewardState` → `MutationRewardScreen`. It takes effect in the next arena.
-- **Why:** measured on 5000 maps, a random route has no shop in 49% of cases and three shops on one route are possible on 8% of maps, so three levels from shops only were out of reach. The user does not want more shops on the map.
+- **Why:** measured on 5000 maps, a random route has no shop in 49% of cases and three shops on one route are possible on 8% of maps, so three levels from shops only were out of reach. The user does not want more shops on the map. Only a campfire is guaranteed before the boss, not a shop.
 - **Whirlwind** (`WhirlwindMutation`): `MeleeWeapon.SetFullCircle` turns the sector into a circle centred on the hero, the pause is longer (`CooldownFactor`). Wide Swing would be useless on a full circle, so there its degrees add reach (`FullCircleRadius`, +360 = double). Awakening: a storm keeps ticking around the moving hero after a swing; ticks are normal hits, Vampirism only from the blade.
 - **Arrow Rain** (`ArrowRainMutation`, an `ArrowShotHandler`: it replaces the flying arrows through `ArrowAttack.ShotHandler`): the shot falls on the densest group within `rainRange` after `rainDelay`, leading walking enemies. It cannot miss; the distance miss chance (reduced by Accuracy) becomes scatter. Each Multishot arrow is one more rain on a group not covered yet. Awakening: wider, three waves on the same spot.
 - **Icons of these two are borrowed** (Wide Swing, Multishot); own icons are art work.
@@ -123,6 +135,7 @@ Two forms per weapon are in the game: Fire Dragon and Whirlwind (sword), Ricoche
 - **Look:** flat shaders in `Art/Weapons/<form>` (`Game/Weapon/FireWave`, `FireTrail`, `Whirlwind`, `RainMark`), no textures. The hero's ground mark is cream: red and blue belong to enemy warnings.
 - **New one:** value at the END of `WeaponMutationId`, a component, a case in `AttachMutation`, the asset with 2 levels (`WeaponMutationTests` checks it).
 - **Gotcha:** the hero's pivot is at the feet, an enemy's is in the middle of the body, and enemies gather around the hero's pivot. Measure directions pivot to pivot.
+- **Testing:** `OwnedWeapons` is filled when the hero is created in an arena, so a shop opened by a script before any arena offers no transformations. Enter an arena first.
 - **Open:** no own sounds.
 
 ## Shop: built (2026-12-24)
@@ -137,7 +150,7 @@ Two forms per weapon are in the game: Fire Dragon and Whirlwind (sword), Ricoche
 
 ## Weapon transformations, shop rework, elite chest (idea, 2026-12-14)
 
-Discussed with the user. Transformations are started (see above), the elite chest is not. Decisions are the user's; numbers are balance work.
+Discussed with the user. Transformations are built (see above), the elite chest is not. Decisions are the user's; numbers are balance work.
 
 ### Weapon transformations
 
@@ -148,7 +161,7 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
 - (replaced 2026-12-24: always in the shop, plus elites) **Source: the shop.** With ~40% chance per shop visit one slot is a transformation (a separate roll, not a `weight`; keep the chance in static data). Before one is taken the slot offers a transformation for the current weapon; afterwards it offers only the next level of the owned one. Price grows with the level (exact numbers are balance). The elite chest (below) can also drop one, rarely.
 - **Existing perks**: a transformation inherits the weapon's perks (`Ignite`, `Frost`, `Vampirism`, …), but no fixed global rule: balance it with conditions on the perk side, the transformation side or both (e.g. a perk works only on direct hits, or a transformation lists which perks it passes on and at what strength). Decide per case while balancing.
 - **Stat upgrades** apply to transformations unchanged. All stat upgrades will probably need a general nerf once transformations exist (balance work).
-- Example ideas. Sword: Fire Dragon (every Nth swing a fire wave), Whirlwind (360° swing, slower), Frost Blade (slowing ice trail), Blade Throw (boomerang). Bow: Ricochet, Arrow Rain (AoE with telegraph instead of a shot), Explosive Tip, Charged Shot (hold to charge a piercing arrow).
+- Example ideas (Fire Dragon, Whirlwind, Ricochet and Arrow Rain are built). Sword: Fire Dragon (every Nth swing a fire wave), Whirlwind (360° swing, slower), Frost Blade (slowing ice trail), Blade Throw (boomerang). Bow: Ricochet, Arrow Rain (AoE with telegraph instead of a shot), Explosive Tip, Charged Shot (hold to charge a piercing arrow).
 - **Architecture sketch**: the perk rule "no per-perk classes" doesn't fit, since this is new behaviour. Weapons expose hooks (`OnSwing`, `OnHit`, `OnProjectileFired`, …); a transformation is an `IWeaponMutation` component the factory attaches to the weapon and that subscribes to the hooks; it may also override the attack entirely (Arrow Rain). Data: `WeaponMutationStaticData` (`weaponTypeId`, mutation id, per-level numbers, VFX); the run state stores the taken mutation and its level. New ids go to the END of their enum. VFX through `IVfxService`.
 
 ### Shop rework
@@ -342,10 +355,10 @@ Extend the 2026-12-14 proposal above. Keep its shop, tier and perk rules. Protot
 
 ### Optional cursed upgrades
 
-- [ ] Glass King gives +150% damage and -70% maximum HP.
+- [x] (built 2026-12-24 as a shop deal, numbers are in its asset) Glass King gives +150% damage and -70% maximum HP.
 - [ ] Blood Debt heals on every tenth kill and disables natural regeneration. Verify that the drawback affects the current build.
 - [ ] Overpopulation doubles enemy count and grants +75% XP. Stress test pools and frame time.
-- [ ] Gambler rolls 20-250% damage per hit. Check expected damage alongside crits.
+- [x] (built 2026-12-24 as a shop deal, numbers are in its asset) Gambler rolls 20-250% damage per hit. Check expected damage alongside crits.
 - [ ] Last Breath increases attack speed as HP falls. Cap the bonus and test healing interactions.
 
 ### World map and sound
