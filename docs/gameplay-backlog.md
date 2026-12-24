@@ -39,7 +39,7 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Result screens:** `RunStats` (in `PlayerProgress`, filled by `WaveController` and `PlayerHealth`) → `RunReport` → `RunReportView`: kills and fight time, after a death also the wave, its progress and "Slain by". Damage from an enemy must go through `PlayerHealth.TakeDamage(damage, attackerType)`; projectiles carry `Attacker`. New enemy: fill `EnemyStaticData.displayName` (`RunReportTests` fails without it).
 - **Shop:** a heal shows what it restores now and cannot be bought at full health (`IShopService.TryGetHeal` / `IsUseful`).
 - **Pause:** stats only for owned weapons, plus transformations and perks with pick counts (`BuildEntry.Collect`).
-- **Waiting for the user (balance):** first level at 15 XP instead of 50, 0.2 s of protection between projectile hits, at most one health card per level-up, heal price 30 → 15.
+- **Balance ideas from the review (the user will balance the game personally, do not change numbers):** first level at 15 XP instead of 50, 0.2 s of protection between projectile hits, at most one health card per level-up, heal price 30 → 15.
 
 ### HUD polish (2026-12-24)
 - The HUD is in the Duskward style. Boss bar has a frame and a crimson fill; the dash cooldown stays inside its button; below 30% health the HP bar and heart pulse (`HudUI._lowHealthFraction`).
@@ -54,7 +54,7 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - Hero dash next to the forest mini-locations; XP orbs visibility under foliage.
 
 ### Postponed by the user
-- **Balance and first-minute pacing**: do not touch until the user says so.
+- **Balance and first-minute pacing**: the user will do it personally, do not touch.
 
 ### Done 2026-12-23
 - Bow shot: `BowPose` (visual only) reads `ArrowAttack.DrawProgress` / `AimDirection` / `Shot`; the draw happens at the end of the cooldown, so the fire rate is unchanged (1.50 s measured). The body turns to a target behind only when there is no sword in hand.
