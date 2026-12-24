@@ -194,3 +194,4 @@ MonoBehaviour:
   _missOffsetMin: 0.6
   _missOffsetMax: 2.2
   _missOffsetJitter: 0.15
+  _bounceArcFactor: 0.35

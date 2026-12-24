@@ -18,7 +18,8 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Enemies faced away from the player**: the rat, tank, bomb and bat prefabs turn the old art by Y 180 and the puppets inherited it; `ForestEnemyRig` / `DuskwardActor` now cancel it. Standing enemies turn to their target (`EnemyGFX`), the caster always looks at the player.
 
 ### In progress: UI redraw by Astra
-- Brief: `docs/ui-art-brief.md` (4 stages). Stage 1 (concept, three variants) and stage 4 (backgrounds) can go to Astra now; the user picks a variant before stage 2.
+- Brief: `docs/ui-art-brief.md` (4 stages). Concept done, the user picked **variant A "Lantern"** (2026-12-24). Stage 4 (backgrounds) is in the game: `Assets/DuskwardArt/UI/Backgrounds`, used by Shop, Campfire and Heroes.
+- Now with Astra: stage 2 (frames), with the crescent as a separate part `Moon`. Then stage 3 (icons).
 
 ### Next steps
 1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
