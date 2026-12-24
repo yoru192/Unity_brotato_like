@@ -17,6 +17,7 @@ namespace CodeBase.Infrastructure.Services.Settings
         bool VSync { get; set; }
 
         bool DamageNumbers { get; set; }
+        bool CooldownIndicators { get; set; }
 
         /// <summary>Унікальні роздільності (без дублікатів за частотою оновлення).</summary>
         IReadOnlyList<Vector2Int> GetAvailableResolutions();

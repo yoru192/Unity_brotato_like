@@ -41,9 +41,14 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Pause:** stats only for owned weapons, plus transformations and perks with pick counts (`BuildEntry.Collect`).
 - **Waiting for the user (balance):** first level at 15 XP instead of 50, 0.2 s of protection between projectile hits, at most one health card per level-up, heal price 30 → 15.
 
+### HUD polish (2026-12-24)
+- The HUD is in the Duskward style. Boss bar has a frame and a crimson fill; the dash cooldown stays inside its button; below 30% health the HP bar and heart pulse (`HudUI._lowHealthFraction`).
+- Enemy HP bars show only on wounded enemies (`HpBar.IsVisible`). It toggles the images, not the object: the Brood Queen's prefab keeps its world bar object switched off.
+- The circle above enemies (`CooldownIndicator`, attack ready) is for the developer: Settings → "Attack Indicators" (`SettingsData.cooldownIndicators`, on by default). The user will remove it later.
+- Decided: no HUD icon for the hero's slow, the particles are enough.
+
 ### Next steps
-1. HUD in the Duskward style.
-2. Other biomes in the Duskward style.
+1. Other biomes in the Duskward style.
 
 ### Not checked yet
 - Hero dash next to the forest mini-locations; XP orbs visibility under foliage.

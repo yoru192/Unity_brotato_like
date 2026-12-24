@@ -20,5 +20,8 @@ namespace CodeBase.Data
         public bool vSync = true;
 
         public bool damageNumbers = true;
+
+        /// <summary>The circle above an enemy that shows whether its attack is ready.</summary>
+        public bool cooldownIndicators = true;
     }
 }

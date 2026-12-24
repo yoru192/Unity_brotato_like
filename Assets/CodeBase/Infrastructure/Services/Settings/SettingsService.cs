@@ -99,6 +99,16 @@ namespace CodeBase.Infrastructure.Services.Settings
             }
         }
 
+        public bool CooldownIndicators
+        {
+            get => _data.cooldownIndicators;
+            set
+            {
+                _data.cooldownIndicators = value;
+                Changed?.Invoke();
+            }
+        }
+
         public void Load()
         {
             _mixer = Resources.Load<AudioMixer>(MixerPath);

@@ -20,6 +20,14 @@ namespace CodeBase.UI
         [Header("HP")]
         [SerializeField] private Image _hpBarFill;
         [SerializeField] private TextMeshProUGUI _hpAmount;
+        [Tooltip("Heart icon: beats while health is low.")]
+        [SerializeField] private RectTransform _hpIcon;
+        [Tooltip("Below this share of max health the HP bar pulses.")]
+        [Range(0f, 1f)] [SerializeField] private float _lowHealthFraction = 0.3f;
+        [SerializeField] private Color _lowHealthColor = new Color(1f, 0.72f, 0.66f, 1f);
+        [Tooltip("Pulses per second.")]
+        [SerializeField] private float _lowHealthPulseRate = 1.6f;
+        [SerializeField] private float _lowHealthIconScale = 1.25f;
         [Header("XP")]
         [SerializeField] private TextMeshProUGUI _levelText;
         [SerializeField] private Slider _xpBar;
@@ -60,6 +68,8 @@ namespace CodeBase.UI
         private IAbility _currentAbility;
         private Canvas _canvas;
         private Color _staminaNormalColor;
+        private Color _hpNormalColor;
+        private bool _isHealthLow;
 
         public void Construct( IBalanceService balanceService, IProgressService progressService, 
             IPersistentProgressService persistentProgressService, 
@@ -80,6 +90,8 @@ namespace CodeBase.UI
             _buffService = buffService;
             _abilityController = abilityController;
             
+            if (_hpBarFill != null)
+                _hpNormalColor = _hpBarFill.color;
             if (_staminaBarFill != null)
                 _staminaNormalColor = _staminaBarFill.color;
             
@@ -105,7 +117,20 @@ namespace CodeBase.UI
         private void Update()
         {
             UpdateAbilityUI();
+            if (_isHealthLow)
+                PulseHealth((1f - Mathf.Cos(Time.time * _lowHealthPulseRate * 2f * Mathf.PI)) * 0.5f);
         }
+
+        /// <param name="amount">0 = normal look, 1 = peak of the pulse.</param>
+        private void PulseHealth(float amount)
+        {
+            _hpBarFill.color = Color.Lerp(_hpNormalColor, _lowHealthColor, amount);
+            if (_hpIcon != null)
+                _hpIcon.localScale = Vector3.one * Mathf.Lerp(1f, _lowHealthIconScale, amount);
+        }
+
+        public static bool IsHealthLow(float current, float max, float lowFraction) =>
+            current > 0f && max > 0f && current / max < lowFraction;
 
         private void UpdateAbilityUI()
         {
@@ -194,6 +219,12 @@ namespace CodeBase.UI
             if (_health != null && _hpBarFill != null)
             {
                 SetFill(_hpBarFill, _health.Current / _health.Max);
+
+                bool isLow = IsHealthLow(_health.Current, _health.Max, _lowHealthFraction);
+                if (_isHealthLow && !isLow)
+                    PulseHealth(0f);
+                _isHealthLow = isLow;
+
                 if (_hpAmount != null)
                 {
                     _hpAmount.text = $"{Mathf.CeilToInt(_health.Current)}/{_health.Max}";

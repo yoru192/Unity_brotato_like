@@ -29,6 +29,7 @@ namespace CodeBase.UI.Screens
 
         [Header("Gameplay")]
         [SerializeField] private SettingsSwitch damageNumbersSwitch;
+        [SerializeField] private SettingsSwitch cooldownIndicatorsSwitch;
 
         [Header("Navigation")]
         [SerializeField] private Button backButton;
@@ -109,6 +110,7 @@ namespace CodeBase.UI.Screens
             fullscreenSwitch.SetIsOnWithoutNotify(_settings.Fullscreen);
             vSyncSwitch.SetIsOnWithoutNotify(_settings.VSync);
             damageNumbersSwitch.SetIsOnWithoutNotify(_settings.DamageNumbers);
+            cooldownIndicatorsSwitch.SetIsOnWithoutNotify(_settings.CooldownIndicators);
 
             int index = IndexOfResolution(_settings.Resolution);
             resolutionDropdown.SetValueWithoutNotify(index);
@@ -138,6 +140,7 @@ namespace CodeBase.UI.Screens
             resolutionDropdown.onValueChanged.AddListener(OnResolutionChanged);
             vSyncSwitch.Changed += OnVSyncChanged;
             damageNumbersSwitch.Changed += OnDamageNumbersChanged;
+            cooldownIndicatorsSwitch.Changed += OnCooldownIndicatorsChanged;
             backButton.onClick.AddListener(Close);
         }
 
@@ -153,6 +156,7 @@ namespace CodeBase.UI.Screens
             resolutionDropdown.onValueChanged.RemoveListener(OnResolutionChanged);
             vSyncSwitch.Changed -= OnVSyncChanged;
             damageNumbersSwitch.Changed -= OnDamageNumbersChanged;
+            cooldownIndicatorsSwitch.Changed -= OnCooldownIndicatorsChanged;
             backButton.onClick.RemoveListener(Close);
         }
 
@@ -188,6 +192,9 @@ namespace CodeBase.UI.Screens
 
         private void OnDamageNumbersChanged(bool value) =>
             _settings.DamageNumbers = value;
+
+        private void OnCooldownIndicatorsChanged(bool value) =>
+            _settings.CooldownIndicators = value;
 
         private static void UpdateLabel(TMP_Text label, float value)
         {
