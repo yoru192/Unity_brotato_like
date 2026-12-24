@@ -17,6 +17,9 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Weapons are no longer sold** (user's decision): the Sword and Bow shop items are deleted, the multi-weapon code stays. Only 3 shop items are left while `ShopState` asks for 4, so every shop offers the same three until the rework.
 - **Enemies faced away from the player**: the rat, tank, bomb and bat prefabs turn the old art by Y 180 and the puppets inherited it; `ForestEnemyRig` / `DuskwardActor` now cancel it. Standing enemies turn to their target (`EnemyGFX`), the caster always looks at the player.
 
+### In progress: UI redraw by Astra
+- Brief: `docs/ui-art-brief.md` (4 stages). Stage 1 (concept, three variants) and stage 4 (backgrounds) can go to Astra now; the user picks a variant before stage 2.
+
 ### Next steps
 1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
 2. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
