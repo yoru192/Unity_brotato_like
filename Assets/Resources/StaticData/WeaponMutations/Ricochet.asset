@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 2
   weaponTypeId: 1
   displayName: Ricochet
-  icon: {fileID: 21300000, guid: 54d2a43caa5691c40b3c7ae3ad3d605c, type: 3}
+  icon: {fileID: 603221866, guid: 30cbeee7f2d6ec84190de73cbf4aa49c, type: 3}
   effectPrefab: {fileID: 0}
   levels:
   - price: 60

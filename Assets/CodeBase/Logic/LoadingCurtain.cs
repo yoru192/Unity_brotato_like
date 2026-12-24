@@ -33,7 +33,7 @@ namespace CodeBase.Logic
                 _targetProgress,
                 Time.deltaTime * _progressSmoothing
             );
-            _progressBarText.text =$"Loading... {((int)_progressBarSlider.value * 100).ToString()}%";
+            _progressBarText.text = $"Loading... {Mathf.RoundToInt(_progressBarSlider.value * 100f)}%";
         }
 
         public void Show()

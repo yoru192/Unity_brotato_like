@@ -33,7 +33,7 @@ UI kit: `Assets/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/` (sprites under `Spr
 
 ### Style reference (dark purple + gold)
 
-Frames come from Astra's sheet `Assets/DuskwardArt/UI/Frames.png` (since 2026-12-24, drawn at 2x, 200 pixels per unit). Every frame is one piece with its own fill: white Image colour, no separate `Bg` / `Border` pair (the old kit children are disabled). Kit sprites remain only in the loading curtain, the Win / Game Over title banners, and the map highlight.
+Frames come from Astra's sheet `Assets/DuskwardArt/UI/Frames.png` (since 2026-12-24, drawn at 2x, 200 pixels per unit). Every frame is one piece with its own fill: white Image colour, no separate `Bg` / `Border` pair (the old kit children are disabled). Kit sprites remain only in the settings background, the map highlight and top fade, and the hero stat bars.
 
 | Role | Value |
 |---|---|

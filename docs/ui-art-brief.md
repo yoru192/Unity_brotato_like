@@ -1,6 +1,6 @@
 # UI art brief (for Astra)
 
-Redraw the UI kit in the Duskward style. Stages 1-4 are done and in the game (2026-12-24); stage 5 covers what is still in the old style. Each block is copied to Astra as is.
+Redraw the UI kit in the Duskward style. All five stages are done and in the game (2026-12-24). Each block is copied to Astra as is.
 
 - **Order:** 1 (concept) → the user picks a variant → 2 (frames) → 3 (icons). Stage 4 (backgrounds) does not depend on the variant and can run while the user is choosing.
 - **References:** current screens at 1920x1080 in `art-drafts/ui/reference/` (untracked, captured 2026-12-24).

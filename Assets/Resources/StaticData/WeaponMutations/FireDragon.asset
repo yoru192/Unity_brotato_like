@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 1
   weaponTypeId: 0
   displayName: Fire Dragon
-  icon: {fileID: 21300000, guid: 68703c8b6c24ca0448d6df3e5e171649, type: 3}
+  icon: {fileID: 1040108358, guid: 30cbeee7f2d6ec84190de73cbf4aa49c, type: 3}
   effectPrefab: {fileID: 2491599004542696034, guid: d6c67b4a7887c6b4cb09b39d176b534d, type: 3}
   levels:
   - price: 60
