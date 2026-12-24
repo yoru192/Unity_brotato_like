@@ -2,25 +2,24 @@
 
 Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or delete them as they are done.
 
-## Session handoff (2026-12-23) — start here
+## Session handoff (2026-12-24) — start here
 
 Everything is committed locally on `main`; **nothing from these sessions is pushed** (push only when the user asks). `art-drafts/` is untracked on purpose: Astra's (Codex/GPT) drafts, art only.
 
-### Waiting on the user
-- **Talon's look.** `art-drafts/talon/concept.png` has three variants. Claude recommends variant 2 (cream brow band, gold bow); the user has not confirmed yet. After the "ok", Astra draws the parts: brief in `docs/talon-art-brief.md`.
+### Done 2026-12-24
+- **Talon in the Duskward style** (variant 2, confirmed by the user): `Assets/DuskwardArt/Talon` (sheet cut by `parts.md`, prefab, Idle / Run / Slash clips, portrait on the hero select screen).
+  - `DuskwardActor.Attach` takes a `DuskwardSkin`; `ArcherRig` on the prefab fills the `BowRig` for `BowPose`. Pull length, string and arrow settings are now part of `BowRig`.
+  - Arrows leave from the string (`ProjectileLauncher.Muzzle`), because the old hidden hand is behind the new art. `PlayerProjectile` uses Talon's arrow.
+  - A sword from the shop is not carried: it appears in the drawing hand only for the swing (Abrams' blade).
+  - `HeroAppearance` / `HeroLook` (HeroEditor look) are now only a fallback for a missing `DuskwardStyle`; can be deleted if the user agrees.
+  - Checked in the arena: four directions, target behind, shooting while running, 0.3 s cooldown with MultiShot, sword swing.
 
 ### Next steps
-1. **Integrate Talon** once `Talon.png`, `Portrait.png`, `assembled.png` and `parts.md` are in `art-drafts/talon/`:
-   - slice and build a prefab like `Assets/DuskwardArt/Abrams` (idle and run clips);
-   - `DuskwardActor` is attached only for `HeroTypeId.Melee` in `GameFactory.CreatePlayer` and expects a sword (`WeaponAnimator.SwingStarted`), so the archer needs his own path;
-   - reuse `BowPose`: fill a `BowRig` with the new parts (string ends come from `parts.md`). `HeroAppearance.AnimateBow` shows how it is filled for the current look. The bow must shoot along its local +X; note that `DuskwardActor` mirrors the skin (negative x scale);
-   - replace `HeroImage` / `Icon` in `Heroes/Archer.asset` (now UI kit samples); decide how a sword bought in the shop looks on him.
-2. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
-3. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
-4. Other biomes in the Duskward style.
+1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
+2. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
+3. Other biomes in the Duskward style.
 
 ### Not checked yet
-- Bow shot while running, and with a fast fire rate or MultiShot (checked: standing hero, four directions, target behind, with a sword).
 - Hero dash next to the forest mini-locations; XP orbs visibility under foliage.
 
 ### Postponed by the user

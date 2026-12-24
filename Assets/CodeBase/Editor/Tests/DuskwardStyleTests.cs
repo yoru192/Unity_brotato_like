@@ -1,5 +1,6 @@
 using CodeBase.Common;
 using CodeBase.Logic;
+using CodeBase.Player;
 using CodeBase.StaticData.Arena;
 using Duskward;
 using NUnit.Framework;
@@ -99,11 +100,25 @@ namespace CodeBase.Editor.Tests
                 Assert.IsNotNull(part.sprite, part.name);
         }
 
-        [TestCase(true, "Bite")]
-        [TestCase(false, "Slash")]
-        public void VisualRigHasNoGameplayCollidersAndDefinesCombatClips(bool mouse, string attack)
+        [Test]
+        public void TalonHasEveryPartTheBowPoseMoves()
         {
-            var rig = mouse ? _style.mouse : _style.abrams;
+            var rig = _style.talon.GetComponent<ArcherRig>();
+            Assert.IsNotNull(rig);
+            var property = new SerializedObject(rig).GetIterator();
+            while (property.NextVisible(true))
+                if (property.propertyType == SerializedPropertyType.ObjectReference)
+                    Assert.IsTrue(property.objectReferenceValue, property.name);
+            foreach (var part in rig.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsNotNull(part.sprite, part.name);
+        }
+
+        [TestCase(DuskwardSkin.Mouse, "Bite")]
+        [TestCase(DuskwardSkin.Abrams, "Slash")]
+        [TestCase(DuskwardSkin.Talon, "Slash")]
+        public void VisualRigHasNoGameplayCollidersAndDefinesCombatClips(DuskwardSkin skin, string attack)
+        {
+            var rig = _style.SkinPrefab(skin);
             Assert.IsNotNull(rig);
             Assert.IsNotNull(rig.GetComponent<SortingGroup>());
             Assert.IsEmpty(rig.GetComponentsInChildren<Collider2D>(true));

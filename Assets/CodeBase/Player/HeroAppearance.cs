@@ -77,6 +77,12 @@ namespace CodeBase.Player
                 LineMaterial = riser.sharedMaterial,
                 Arrow = attack.ArrowSprite,
                 StringOrder = riser.sortingOrder + 1,
+                ArrowOrder = riser.sortingOrder + 2,
+                StringWidth = 0.035f,
+                StringColor = new Color(0.96f, 0.89f, 0.81f),
+                PullLength = 0.45f,
+                ArrowLength = 2.1f,
+                LimbBend = 10f,
                 BowSprites = bow.parent.GetComponentsInChildren<SpriteRenderer>(true),
                 FrontOrderShift = BowFrontShift,
             });

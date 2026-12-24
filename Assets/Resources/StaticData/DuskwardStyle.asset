@@ -18,6 +18,7 @@ MonoBehaviour:
   shadow: {fileID: 21300000, guid: 4e6af8013252c084cbf381dc35d0b9c3, type: 3}
   arc: {fileID: 21300000, guid: 6319a0031cb78eb42b979548eb9348b7, type: 3}
   abrams: {fileID: 8152836623532502004, guid: 0fed4e7bc0143634f9b466ec09d8b1bf, type: 3}
+  talon: {fileID: 8031299897800859365, guid: 2e331e55da213d14bb3cecb3c844e238, type: 3}
   mouse: {fileID: 1992624338458231868, guid: f6d76753eee30664ebb3b0ac5ccf4d52, type: 3}
   enemies:
   - {fileID: 5912073400896834721, guid: 50e0c743db14cae4c93c06cdff9d8ea3, type: 3}

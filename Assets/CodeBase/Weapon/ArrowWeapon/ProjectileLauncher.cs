@@ -10,6 +10,11 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>For the arrow shown on the bow string before the shot.</summary>
         public Sprite ProjectileSprite => _projectilePrefab.GetComponentInChildren<SpriteRenderer>(true).sprite;
 
+        /// <summary>Where projectiles appear. Not set = the launcher itself.</summary>
+        public Transform Muzzle { get; set; }
+
+        private Vector3 SpawnPoint => Muzzle != null ? Muzzle.position : transform.position;
+
         [Header("Arc")]
         [Tooltip("Висота дуги снаряда у world units.")]
         [SerializeField] private float _arcHeight = 2f;
@@ -23,7 +28,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         public void Launch(Transform target, float speed, float damage, bool isMiss = false, float missSeverity = 0f,
             bool isCritical = false)
         {
-            var go = ObjectPoolManager.SpawnObject(_projectilePrefab, transform.position, Quaternion.identity, ObjectPoolManager.PoolType.Projectile);
+            var go = ObjectPoolManager.SpawnObject(_projectilePrefab, SpawnPoint, Quaternion.identity, ObjectPoolManager.PoolType.Projectile);
             var projectile = go.GetComponent<Projectile>();
             projectile.InitializeProjectile(target, speed, _arcHeight, damage, isMiss, missSeverity, isCritical);
             if (_speedCurve != null && _speedCurve.keys.Length > 0)
@@ -34,7 +39,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>Постріл у точку цілі + aimOffset (для віяла). Влучає, лише якщо ціль там опиниться.</summary>
         public void LaunchWithOffset(Transform target, float speed, float damage, Vector3 aimOffset)
         {
-            var go = ObjectPoolManager.SpawnObject(_projectilePrefab, transform.position, Quaternion.identity, ObjectPoolManager.PoolType.Projectile);
+            var go = ObjectPoolManager.SpawnObject(_projectilePrefab, SpawnPoint, Quaternion.identity, ObjectPoolManager.PoolType.Projectile);
             var projectile = go.GetComponent<Projectile>();
             projectile.InitializeProjectile(target, speed, _arcHeight, damage);
             projectile.SetAimOffset(aimOffset);

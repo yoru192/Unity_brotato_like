@@ -240,7 +240,8 @@ namespace CodeBase.Infrastructure.Factory
             if (!PlayerGameObject.TryGetComponent<PlayerHitFeedback>(out _))
                 PlayerGameObject.AddComponent<PlayerHitFeedback>();
 
-            if (heroData.look != null && heroData.look.IsSet)
+            // Only without the Duskward art, which brings its own Talon.
+            if (!_style && heroData.look != null && heroData.look.IsSet)
                 PlayerGameObject.AddComponent<HeroAppearance>().Apply(heroData.look);
 
             WeaponHolder weaponHolder = PlayerGameObject.GetComponentInChildren<WeaponHolder>();
@@ -254,8 +255,9 @@ namespace CodeBase.Infrastructure.Factory
                 await CreateAndEquipWeapon(weaponHolder, weaponId);
 
             if (_forest) _forest.Follow(PlayerGameObject.transform);
-            if (_style && heroType == HeroTypeId.Melee)
-                PlayerGameObject.AddComponent<DuskwardActor>().Attach(_style, false);
+            if (_style)
+                PlayerGameObject.AddComponent<DuskwardActor>()
+                    .Attach(_style, heroType == HeroTypeId.Archer ? DuskwardSkin.Talon : DuskwardSkin.Abrams);
 
             AbilityController abilityController = PlayerGameObject.AddComponent<AbilityController>();
             PlayerAbilityInput abilityInput = PlayerGameObject.AddComponent<PlayerAbilityInput>();
@@ -476,7 +478,7 @@ namespace CodeBase.Infrastructure.Factory
             enemy.GetComponentInChildren<EnemyGFX>().Construct(enemyData.spriteScale);
 
             if (_style && enemyData.enemyTypeId == EnemyTypeId.Base && !enemy.TryGetComponent<DuskwardActor>(out _))
-                enemy.AddComponent<DuskwardActor>().Attach(_style, true, enemyData.spriteScale.y);
+                enemy.AddComponent<DuskwardActor>().Attach(_style, DuskwardSkin.Mouse, enemyData.spriteScale.y);
             else if (_style && _style.enemies != null && !enemy.GetComponentInChildren<ForestEnemyRig>())
             {
                 foreach (var rig in _style.enemies)

@@ -14,7 +14,14 @@ namespace CodeBase.Player
         public Transform Body;
         public Material LineMaterial;
         public Sprite Arrow;
-        public int StringOrder;
+        public int StringOrder, ArrowOrder;
+        /// <summary>In world units.</summary>
+        public float StringWidth;
+        public Color StringColor;
+        /// <summary>In the bow's local units.</summary>
+        public float PullLength, ArrowLength;
+        /// <summary>Degrees the limbs bend at full draw. 0 for a bow drawn as a single sprite.</summary>
+        public float LimbBend;
         /// <summary>The bow and the hand on it: drawn in front of the body while shooting.</summary>
         public SpriteRenderer[] BowSprites;
         public int FrontOrderShift;

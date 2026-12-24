@@ -1,11 +1,15 @@
 using CodeBase.Enemy;
 using CodeBase.Logic;
+using CodeBase.Player;
 using CodeBase.Weapon;
+using CodeBase.Weapon.ArrowWeapon;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace Duskward
 {
+    public enum DuskwardSkin { Abrams, Talon, Mouse }
+
     // The original rigs still emit combat events and drive weapon anchors and colliders.
     // Only their renderers are replaced. Never hide VFX or a weapon acquired later.
     public sealed class DuskwardActor : MonoBehaviour
@@ -18,12 +22,14 @@ namespace Duskward
         private WeaponAnimator _sword;
         private IHealth _health;
         private SpriteRenderer _arc;
+        private ArcherRig _archer;
         private Vector3 _previous, _size;
         private float _flash, _fall;
         private bool _attacking, _dead;
 
-        public void Attach(DuskwardStyle style, bool mouse, float spriteScale = 1f)
+        public void Attach(DuskwardStyle style, DuskwardSkin skin, float spriteScale = 1f)
         {
+            bool mouse = skin == DuskwardSkin.Mouse;
             var parent = mouse ? GetComponentInChildren<EnemyGFX>().transform : transform;
             foreach (var part in parent.GetComponentsInChildren<SpriteRenderer>(true))
                 part.forceRenderingOff = true;
@@ -31,10 +37,11 @@ namespace Duskward
                 legacy.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
             _health = GetComponent<IHealth>();
-            _skin = Instantiate(mouse ? style.mouse : style.abrams, parent);
+            _skin = Instantiate(style.SkinPrefab(skin), parent);
             _skin.transform.localPosition = Vector3.zero;
             float scale = mouse ? style.mouseScale : style.heroScale;
-            _size = new Vector3(-scale,scale,1);
+            // Talon is drawn facing right, the other two facing left.
+            _size = new Vector3(skin == DuskwardSkin.Talon ? scale : -scale,scale,1);
             _skin.transform.localScale = _size;
             _skin.GetComponent<SortingGroup>().sortingOrder = mouse ? 0 : 100;
             _previous = transform.position;
@@ -56,6 +63,8 @@ namespace Duskward
             }
             else
             {
+                _archer = _skin.GetComponent<ArcherRig>();
+                if (_archer) _archer.AnimateBow(gameObject, GetComponentInChildren<ArrowAttack>());
                 _sword = GetComponentInChildren<WeaponAnimator>();
                 _sword.SwingStarted += Swing;
                 _sword.AnimationEvents.OnCustomEvent += SwordEvent;
@@ -90,7 +99,11 @@ namespace Duskward
         }
 
         private void Fall() => _dead = true;
-        private void Swing() => _skin.SetTrigger(Attack);
+        private void Swing()
+        {
+            _skin.SetTrigger(Attack);
+            if (_archer) _archer.OnSwing();
+        }
 
         private void SwordEvent(string value)
         {

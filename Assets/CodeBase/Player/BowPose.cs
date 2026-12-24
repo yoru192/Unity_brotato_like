@@ -13,9 +13,6 @@ namespace CodeBase.Player
     {
         private const float BlendSpeed = 9f;
         private const float HoldAfterShot = 0.22f;
-        private const float PullLength = 0.45f;
-        private const float LimbBend = 10f;
-        private const float ArrowLength = 2.1f;
         private const float TurnDeadzone = 0.15f;
 
         /// <summary>
@@ -131,8 +128,8 @@ namespace CodeBase.Player
 
             float pull = PullAmount(draw, _sinceShot);
             // The string pulls the limb tips back, toward the hero.
-            _upperLimb.Blend(LimbBend * pull, _weight);
-            _lowerLimb.Blend(-LimbBend * pull, _weight);
+            _upperLimb.Blend(_rig.LimbBend * pull, _weight);
+            _lowerLimb.Blend(-_rig.LimbBend * pull, _weight);
             SetInFront(_weight > 0f);
             DrawString(pull, draw);
         }
@@ -168,13 +165,13 @@ namespace CodeBase.Player
         {
             Vector3 upper = _rig.UpperLimb.TransformPoint(_rig.UpperTip);
             Vector3 lower = _rig.LowerLimb.TransformPoint(_rig.LowerTip);
-            Vector3 nock = (upper + lower) * 0.5f - _rig.Bow.TransformVector(new Vector3(PullLength * pull, 0f));
+            Vector3 nock = (upper + lower) * 0.5f - _rig.Bow.TransformVector(new Vector3(_rig.PullLength * pull, 0f));
 
             if (DrawHandFree && _weight > 0f)
             {
                 // After the release the hand stays back for a moment instead of following the string.
                 float reach = Mathf.Max(pull, _sinceShot < HoldAfterShot ? 1.15f : 0f);
-                ReachWithDrawHand((upper + lower) * 0.5f - _rig.Bow.TransformVector(new Vector3(PullLength * reach, 0f)));
+                ReachWithDrawHand((upper + lower) * 0.5f - _rig.Bow.TransformVector(new Vector3(_rig.PullLength * reach, 0f)));
             }
 
             _string.SetPosition(0, upper);
@@ -242,8 +239,8 @@ namespace CodeBase.Player
             _string.sharedMaterial = _rig.LineMaterial;
             _string.useWorldSpace = true;
             _string.positionCount = 3;
-            _string.startWidth = _string.endWidth = 0.035f;
-            _string.startColor = _string.endColor = new Color(0.96f, 0.89f, 0.81f);
+            _string.startWidth = _string.endWidth = _rig.StringWidth;
+            _string.startColor = _string.endColor = _rig.StringColor;
             _string.sortingOrder = _rig.StringOrder;
         }
 
@@ -252,11 +249,11 @@ namespace CodeBase.Player
             _arrow = new GameObject("NockedArrow").AddComponent<SpriteRenderer>();
             _arrow.sprite = _rig.Arrow;
             _arrow.sharedMaterial = _rig.LineMaterial;
-            _arrow.sortingOrder = _rig.StringOrder + 1;
+            _arrow.sortingOrder = _rig.ArrowOrder;
             _arrow.enabled = false;
             _arrow.transform.SetParent(_rig.Bow, false);
             if (_rig.Arrow != null)
-                _arrow.transform.localScale = Vector3.one * (ArrowLength / _rig.Arrow.bounds.size.x);
+                _arrow.transform.localScale = Vector3.one * (_rig.ArrowLength / _rig.Arrow.bounds.size.x);
         }
     }
 }
