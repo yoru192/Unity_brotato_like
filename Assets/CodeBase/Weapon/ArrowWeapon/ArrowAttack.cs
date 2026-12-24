@@ -5,8 +5,10 @@ using CodeBase.Enemy;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Logic;
+using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using UnityEngine;
@@ -43,6 +45,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         private ContactFilter2D _targetFilter;
         private IPerkService _perkService;
+        private IHeroGrowthService _heroGrowth;
         private IHealth _ownerHealth;
         private IAudioService _audioService;
         private State _state;
@@ -110,6 +113,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         {
             _audioService = AllServices.Container.Single<IAudioService>();
             _perkService = AllServices.Container.Single<IPerkService>();
+            _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             _ownerHealth = GetComponentInParent<IHealth>();
             _launcher = GetComponent<ProjectileLauncher>();
             _hittableLayer = PhysicsLayers.HittableMask;
@@ -225,7 +229,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         private bool RollMiss(float t)
         {
-            float missChance = t * _maxMissChance;
+            float missChance = t * _maxMissChance * (1f - _heroGrowth.GetValue(HeroGrowthStat.Accuracy) / 100f);
             if (missChance <= 0f)
                 return false;
 

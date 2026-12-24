@@ -7,6 +7,7 @@ using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Weapon;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CodeBase.UI
 {
@@ -19,6 +20,12 @@ namespace CodeBase.UI
         [SerializeField] private TextMeshProUGUI _rangedCooldown;
         [SerializeField] private TextMeshProUGUI _staminaRegen;
         [SerializeField] private TextMeshProUGUI _moveSpeed;
+
+        [Header("Level growth")]
+        [SerializeField] private GameObject _growthRow;
+        [SerializeField] private Image _growthIcon;
+        [SerializeField] private TextMeshProUGUI _growthLabel;
+        [SerializeField] private TextMeshProUGUI _growthValue;
 
         private void Awake()
         {
@@ -35,6 +42,17 @@ namespace CodeBase.UI
             _rangedCooldown.text = Format(state.ArrowWeaponState.weaponCooldown, ranged.cooldown) + " s";
             _staminaRegen.text = Format(state.regenRateStamina, hero.regenRateStamina);
             _moveSpeed.text = Format(state.moveSpeed, hero.moveSpeed);
+            ShowGrowth(hero.growth, state.currentLevel);
+        }
+
+        private void ShowGrowth(HeroGrowth growth, int level)
+        {
+            _growthRow.SetActive(growth.Exists);
+            if (!growth.Exists) return;
+
+            _growthIcon.sprite = growth.icon;
+            _growthLabel.text = growth.displayName;
+            _growthValue.text = growth.ValueAt(level).ToString("0.#", CultureInfo.InvariantCulture) + "%";
         }
 
         /// <summary>A stat that is still 0 was not seeded for this run yet, so its base value applies.</summary>

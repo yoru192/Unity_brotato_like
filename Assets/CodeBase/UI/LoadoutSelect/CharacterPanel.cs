@@ -22,6 +22,12 @@ namespace CodeBase.UI.LoadoutSelect
         [SerializeField] private StatBar staminaRegenBar;
         [SerializeField] private StatBar moveSpeedBar;
         
+        [Header("Level Growth")]
+        [SerializeField] private GameObject growthRow;
+        [SerializeField] private UnityEngine.UI.Image growthIcon;
+        [SerializeField] private TMPro.TMP_Text growthLabel;
+        [SerializeField] private TMPro.TMP_Text growthValue;
+
         [Header("Bar Max References")]
         [SerializeField] private float maxHealthRef       = 200f;
         [SerializeField] private float maxDamageRef       = 100f;
@@ -53,6 +59,18 @@ namespace CodeBase.UI.LoadoutSelect
 
             // --- Дамаг зброї ---
             SetBar(damageBar, GetTotalWeaponDamage(heroData), maxDamageRef);
+
+            ShowGrowth(heroData.growth);
+        }
+
+        private void ShowGrowth(HeroGrowth growth)
+        {
+            growthRow.SetActive(growth.Exists);
+            if (!growth.Exists) return;
+
+            growthIcon.sprite = growth.icon;
+            growthLabel.text = growth.displayName;
+            growthValue.text = $"+{growth.perLevel:0.#}% per level";
         }
 
         private static void SetBar(StatBar bar, float value, float reference)

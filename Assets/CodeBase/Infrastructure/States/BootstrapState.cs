@@ -12,6 +12,7 @@ using CodeBase.Infrastructure.Services.Inputs;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.Music;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
@@ -82,6 +83,9 @@ namespace CodeBase.Infrastructure.States
             // Прогрес між забігами: читаємо з диска один раз на старті гри.
             // Перки реєструються раніше, бо дерево мета-апгрейдів видає стартові перки.
             _services.RegisterSingle<IPerkService>(new PerkService(_services.Single<IPersistentProgressService>()));
+            _services.RegisterSingle<IHeroGrowthService>(new HeroGrowthService(
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IStaticDataService>()));
             IMetaProgressService metaProgress = new MetaProgressService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>(),

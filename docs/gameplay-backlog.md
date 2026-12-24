@@ -29,6 +29,11 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Landmarks:** `ArenaDressingStaticData.landmarks` places a big prop at a fixed spot (the nest at the top wall). Obstacles keep `minPassage` from its `footprint`, decor stays off it. The footprint must match the prefab collider and reach the wall, so nothing gets stuck behind it.
 - Checked: 40 seeds without closed pockets, spit / larvae / egg circles readable. The fight was not played to the end.
 
+### Hero level growth (2026-12-24)
+- Every hero has one own stat that improves with each level, on top of the upgrade card: Talon **Accuracy** (miss chance cut), Abrams **Armor** (less damage taken). Data: `HeroStaticData.growth` (`stat`, `displayName`, `icon`, `perLevel`, `max`, in percent). First numbers, not balanced yet.
+- `IHeroGrowthService.GetValue(HeroGrowthStat)` derives the value from the level; it is read in `ArrowAttack.RollMiss` and `PlayerHealth.TakeDamage`. Shown on hero select, the level-up screen and the pause panel.
+- **New hero:** fill `growth` in its asset (`HeroGrowthTests` fails without it). A new kind of stat: add a value to the END of `HeroGrowthStat` and read it where the behaviour happens.
+
 ### Next steps
 1. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
 2. Other biomes in the Duskward style.
@@ -86,12 +91,6 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 - ~~**More enemy types.**~~ Shielded, Splitter, Healer, Caster and the Champion modifier are done (2026-11-30 … 12-04). New types go to the END of `EnemyTypeId`.
 - **Champions** (done 2026-12-04): a modifier on any normal enemy, not a type. `ChampionStaticData` (`Resources/StaticData/Champion/Champion.asset`): HP ×4, sprite ×1.6 (`EnemyGFX.ScaleMultiplier`), XP and gold ×5 (`EnemyDeath.RewardMultiplier`), excluded types Larva and Splitling (bosses never). `GameFactory.MakeChampion` adds `ChampionAura` with a random `ChampionAuraKind`: **Haste** (yellow, allies ×1.3 `maxSpeed`), **Armor** (blue, allies take −40% hit damage via `EnemyHealth.DamageTakenMultiplier`; status damage ignores it so `KillAll` still kills), **Fury** (red, allies' attack cooldowns tick ×1.5 via `EnemyAuraBuffs.AttackSpeed`; Kamikaze has no cooldown). Radius 5; the champion itself and bosses are not buffed. Every 0.2 s the aura refreshes `EnemyAuraBuffs` (added by the factory to every enemy) on allies in range; buffs linger 0.5 s. Speed buffs are relative multipliers, and so is the Frost perk slow now (it used to save and restore an absolute speed). Look: a ring + faint disc at the aura radius and a bright flattened ring at the feet (`Sprite-Unlit-Default` LineRenderers). Waves: `WaveControllerStaticData.guaranteedChampions` (spread over waves, middle of the wave), `championChance` per spawn, `maxChampionsAlive` (random ones only). `Wave_Elite`: 2 guaranteed; `Wave_Combat_Hard`: 5% chance, max 1. Covered by `ChampionTests`.
 
-### Heroes → classes + skin
-
-- **Remove hero selection and turn it into class selection.** A class keeps the current stats and the starting weapon, it is just presented as a class (Warrior / Archer / …).
-- **Add player skin customization.** The player is a HeroEditor `Character`, so its parts (head, hair, armour, colours) can be swapped. Keep the skin separate from the class.
-- Data impact: `HeroStaticData` / `HeroTypeId`, `HeroStaticData.unlockCost`, unlocked heroes in `MetaProgress`. Renaming or re-meaning them can break existing `MetaProgress` saves. Saving the skin choice needs a new field (in `MetaProgress` or `SettingsData`).
-
 ### HUD / Pause
 
 - **Show what items and upgrades the player has.** Preferred: in the Pause (Esc) screen, the menu on the left and the build on the right (stat upgrades with totals, perks with pick counts, shop items). Maybe a compact perk strip in the HUD as well.
@@ -128,7 +127,7 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
 
 ### Shop rework
 
-- (done 2026-12-24) **Remove weapons from the shop** (`ShopItemCategory.Weapon`): heroes are becoming classes, and two weapons at once is not balanced. Leave the multi-weapon code (`OwnedWeapons`, `ApplyRunBonuses` seeding both weapons) in place for now. "Merging two classes" as a rare reward is a possible future idea, undecided.
+- (done 2026-12-24) **Remove weapons from the shop** (`ShopItemCategory.Weapon`): two weapons at once is not balanced. Leave the multi-weapon code (`OwnedWeapons`, `ApplyRunBonuses` seeding both weapons) in place for now.
 - Add a transformation category (see above). Perks are not sold in the shop today (they come from level-up) and stay out of it, or at most very rare.
 
 ### Elite chest
@@ -184,7 +183,6 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
   2. Balance after that round: hero damage vs. the horde, kills per wave, XP/gold per fight (rewards were roughly halved), alive caps vs. FPS. Possibly cut `_runCompletedDelay` (15 s on the Spawner prefab; the arena is empty after the last wave now).
   3. Performance if needed: animator culling off-screen, enemy health bars only after the first hit (ask first).
   4. The player's build in the Pause screen.
-  5. Classes instead of heroes + skin customization.
   - Ideas for later wave objectives: survive N seconds, kill the champion, protect/collect something.
 - **Test rounds for the user** (used for Shielded and Splitter): enter Play Mode from `Initial`, select the Melee hero + `ApplyRunBonuses`, enter `LoadLevelState("Arena")`, and from an `EditorApplication.update` callback (after `GameLoopState`) disable `WaveController`, deactivate the existing enemies, spawn the type with `IGameFactory.CreateEnemy` and register it with `IGameFactory.EnemySpawner.Track`, then top it up (e.g. 2 more when fewer than 3 alive, with a cap on the total). For an Elite fight instead: `ISelectedLevelService.Select(new MapNode(1, 0) { Type = NodeType.Elite }, Resources.Load<WaveControllerStaticData>("StaticData/Waves/Wave_Elite"))` before `LoadLevelState`. Back up `MetaProgress` / `Settings` PlayerPrefs before and restore them after the user stops Play Mode.
 - **To check by hand next time:**

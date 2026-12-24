@@ -24,4 +24,10 @@ MonoBehaviour:
   maxHealth: 100
   moveSpeed: 7
   startWeapons: 00000000
+  growth:
+    stat: 2
+    displayName: Armor
+    icon: {fileID: -1529140917, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+    perLevel: 4
+    max: 40
   unlockCost: 0

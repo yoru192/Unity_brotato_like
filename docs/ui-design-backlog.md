@@ -86,7 +86,6 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
     - the glow slightly overlaps the neighbour card;
     - the Feel `Horizontal Position Swap` shifts a flipping card ~150 px onto its neighbour (pre-existing; offered to reduce or remove it).
 - **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
-- **Loadout:** "Heroes" becomes **class selection** plus a **skin customization** panel.
 - **HUD:** ~~stamina "exhausted" state~~ (done 2026-11-29: the fill turns `_staminaExhaustedColor`); maybe a compact perk strip.
 - ~~**Damage numbers:** rotating colours on plain hits~~ (done 2026-11-30, user request): plain hits are white, crits stay red and big, Miss/Block grey; colour only for elements (fire orange, frost light blue, poison purple) and heals (green "+N"). Colours are inspector fields on the `DamageNumber` prefab; the kind comes from `DamageNumberKind`.
 - **Slowed hero:** shown only by the `Chilled` particles around the hero (Caster trap, 2026-11-30). A HUD status icon could make it clearer; not requested yet.
@@ -104,7 +103,7 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
 
 ## Visual direction and playtest follow-up (2026-12-19, design only)
 
-Companion to the first-minute entry in gameplay-backlog.md. Extend the existing Pause / HUD / class proposals. All future screens are illustrative. No runtime changes, prefab replacement or new game logic in the design pass.
+Companion to the first-minute entry in gameplay-backlog.md. Extend the existing Pause / HUD proposals. All future screens are illustrative. No runtime changes, prefab replacement or new game logic in the design pass.
 
 ### Observed in two runs
 
@@ -118,9 +117,9 @@ Companion to the first-minute entry in gameplay-backlog.md. Extend the existing 
 
 - Use the world map as the anchor. Ink silhouettes, layered violet fog, warm lanterns and a crescent or compass rose. Preserve the cartoon hero silhouettes. Keep decorative lines at panel edges and out of combat.
 - Keep Cinzel headings and Alata text. Start with deep plum #241C30, ivory #F5EBD2, gold #F6E19C and amber #FAB037 for the primary action. Reserve red for danger/health, mint for stamina and cyan for essence. Pair colour with symbols and labels.
-- [ ] Start with a standalone 1920x1080 pause concept. Left side holds Continue, Settings, Restart and Give Up. Right side holds class, gold, HP, stamina, relevant damage/cooldown, movement, stat upgrades, perk pick counts and items. Mock empty, stacked and overflow states. Sample values only.
+- [ ] Start with a standalone 1920x1080 pause concept. Left side holds Continue, Settings, Restart and Give Up. Right side holds hero, gold, HP, stamina, relevant damage/cooldown, movement, stat upgrades, perk pick counts and items. Mock empty, stacked and overflow states. Sample values only.
 - [ ] Pair with an unobstructed combat mockup. Keep HP/stamina top left, wave/kills/XP top centre, gold top right, ability cooldowns bottom right. Move detailed stats into Esc in the mockup. Include a thin hero outline, subtle light at the feet and dash direction cue. Test against a dense pack and hazard circles.
 - [ ] Show sword trails, clearer arrow impacts, distinct critical hits and a multi-kill accent as separate effect studies. Keep hit flashes short and preserve enemy tells. Draw a recognisable silhouette and projectile or trail for each of the six proposed weapon forms.
 - [ ] Mock results with kills, damage dealt, survival time and cause of death alongside nodes and essence. Include a zero-reward first death. Mark unavailable metrics as future data.
-- [ ] Apply the same style to class selection, map events, upgrades and curses, shop, campfire, meta tree, settings, loading and victory/defeat. Include locked, hovered, focused, disabled and unaffordable states.
+- [ ] Apply the same style to hero selection, map events, upgrades and curses, shop, campfire, meta tree, settings, loading and victory/defeat. Include locked, hovered, focused, disabled and unaffordable states.
 - [ ] Assemble standalone previews with dummy data outside Assets. Review at 16:9, 16:10, 4:3 and ultrawide, including small text and long labels. Hand off icons, sliced frames, spacing and interaction notes separately. Integration requires a separate task.

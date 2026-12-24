@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Hero;
 using CodeBase.UI.Elements;
 using MoreMountains.Feedbacks;
 using TMPro;
@@ -22,6 +23,9 @@ namespace CodeBase.UI.Screens
 
         [Tooltip("Delay between the cards' deal-in animations, left to right.")]
         [SerializeField] private float dealStagger = 0.05f;
+
+        [Tooltip("What the hero's own stat gained with this level.")]
+        [SerializeField] private TextMeshProUGUI growthText;
 
         [Header("Reroll")]
         [SerializeField] private Button rerollButton;
@@ -56,6 +60,15 @@ namespace CodeBase.UI.Screens
             _onUpgradeSelected = onUpgradeSelected;
             _onReroll = onReroll;
             ShowOptions(upgrades);
+        }
+
+        /// <summary>Shows what the new level gave the hero's own stat; hidden when there was nothing to gain.</summary>
+        public void ShowGrowth(HeroGrowth growth, int level)
+        {
+            float gained = growth != null ? growth.ValueAt(level) - growth.ValueAt(level - 1) : 0f;
+            growthText.gameObject.SetActive(gained > 0f);
+            if (gained > 0f)
+                growthText.text = $"Level {level}:  {growth.displayName} +{gained:0.#}%  ({growth.ValueAt(level):0.#}% now)";
         }
 
         /// <summary>Rebuilds the option buttons. Called on first show and after every reroll.</summary>

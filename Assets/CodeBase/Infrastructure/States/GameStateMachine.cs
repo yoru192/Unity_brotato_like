@@ -5,6 +5,7 @@ using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Map;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.Music;
 using CodeBase.Infrastructure.Services.PersistentProgress;
@@ -57,7 +58,8 @@ namespace CodeBase.Infrastructure.States
                     services.Single<IGameFactory>(),
                     services.Single<IUpgradeService>(),
                     services.Single<IBalanceService>(),
-                    services.Single<IMetaProgressService>()),
+                    services.Single<IMetaProgressService>(),
+                    services.Single<IHeroGrowthService>()),
                 [typeof(CampfireState)] = new CampfireState(this,
                     services.Single<IGameFactory>(),
                     services.Single<IMapService>(),

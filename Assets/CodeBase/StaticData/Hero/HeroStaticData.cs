@@ -23,6 +23,10 @@ namespace CodeBase.StaticData.Hero
         public float moveSpeed;
         public List<WeaponTypeId> startWeapons = new() { WeaponTypeId.Melee };
 
+        [Header("Level growth")]
+        [Tooltip("The hero's own stat that improves with every level. Every playable hero needs one.")]
+        public HeroGrowth growth = new HeroGrowth();
+
         [Header("Meta")]
         [Tooltip("Ціна відкриття героя в есенції. 0 — герой доступний із самого початку.")]
         [Min(0)] public int unlockCost;

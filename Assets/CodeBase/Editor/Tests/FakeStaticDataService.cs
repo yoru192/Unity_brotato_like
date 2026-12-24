@@ -18,6 +18,7 @@ namespace CodeBase.Editor.Tests
         public readonly Dictionary<WeaponTypeId, WeaponStaticData> Weapons = new Dictionary<WeaponTypeId, WeaponStaticData>();
         public readonly List<MetaUpgradeStaticData> MetaUpgrades = new List<MetaUpgradeStaticData>();
         public readonly List<WeaponMutationStaticData> WeaponMutations = new List<WeaponMutationStaticData>();
+        public readonly Dictionary<HeroTypeId, HeroStaticData> Heroes = new Dictionary<HeroTypeId, HeroStaticData>();
         public MapStaticData MapSettings;
 
         public void Load()
@@ -50,7 +51,8 @@ namespace CodeBase.Editor.Tests
         public AbilityStaticData ForAbility(AbilityTypeId abilityId) => null;
         public WaveControllerStaticData GetWaveController() => null;
         public List<ShopItemStaticData> GetAllShopItems() => new List<ShopItemStaticData>();
-        public HeroStaticData ForHero(HeroTypeId heroId) => null;
+        public HeroStaticData ForHero(HeroTypeId heroId) =>
+            Heroes.TryGetValue(heroId, out HeroStaticData data) ? data : null;
         public MapLevelLibrary GetMapLevelLibrary() => null;
         public CodeBase.StaticData.Arena.ArenaBiomeLibrary GetArenaBiomes() => null;
         public AudioStaticData GetAudio() => null;

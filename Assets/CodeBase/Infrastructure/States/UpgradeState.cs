@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Balance;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
@@ -25,6 +26,7 @@ namespace CodeBase.Infrastructure.States
         private readonly IUpgradeService _upgradeService;
         private readonly IBalanceService _balanceService;
         private readonly IMetaProgressService _metaProgress;
+        private readonly IHeroGrowthService _heroGrowth;
 
         private GameObject _upgradeUI;
         private UpgradeScreen _upgradeScreen;
@@ -36,8 +38,10 @@ namespace CodeBase.Infrastructure.States
             IGameFactory gameFactory,
             IUpgradeService upgradeService,
             IBalanceService balanceService,
-            IMetaProgressService metaProgress)
+            IMetaProgressService metaProgress,
+            IHeroGrowthService heroGrowth)
         {
+            _heroGrowth = heroGrowth;
             _metaProgress = metaProgress;
             _stateMachine = stateMachine;
             _gameFactory = gameFactory;
@@ -83,6 +87,7 @@ namespace CodeBase.Infrastructure.States
             if (_upgradeScreen != null)
             {
                 _upgradeScreen.Construct(options, OnUpgradeSelected, OnRerollRequested);
+                _upgradeScreen.ShowGrowth(_heroGrowth.Current, _heroGrowth.Level);
                 UpdateRerollUI();
             }
             else
