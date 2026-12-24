@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Kamikadze
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 2
+  displayName: Spore Bomb
   health: 4
   damage: 4
   moveSpeed: 3.5

@@ -19,6 +19,8 @@ namespace CodeBase.Editor.Tests
         public readonly List<MetaUpgradeStaticData> MetaUpgrades = new List<MetaUpgradeStaticData>();
         public readonly List<WeaponMutationStaticData> WeaponMutations = new List<WeaponMutationStaticData>();
         public readonly Dictionary<HeroTypeId, HeroStaticData> Heroes = new Dictionary<HeroTypeId, HeroStaticData>();
+        public readonly Dictionary<EnemyTypeId, EnemyStaticData> Enemies = new Dictionary<EnemyTypeId, EnemyStaticData>();
+        public readonly List<UpgradeStaticData> Upgrades = new List<UpgradeStaticData>();
         public MapStaticData MapSettings;
 
         public void Load()
@@ -45,9 +47,10 @@ namespace CodeBase.Editor.Tests
 
         public List<WeaponMutationStaticData> GetAllWeaponMutations() => WeaponMutations;
 
-        public EnemyStaticData ForEnemy(EnemyTypeId enemyId) => null;
+        public EnemyStaticData ForEnemy(EnemyTypeId enemyId) =>
+            Enemies.TryGetValue(enemyId, out EnemyStaticData data) ? data : null;
         public BossStaticData ForBoss(EnemyTypeId enemyId) => null;
-        public List<UpgradeStaticData> GetAllUpgrades() => new List<UpgradeStaticData>();
+        public List<UpgradeStaticData> GetAllUpgrades() => Upgrades;
         public AbilityStaticData ForAbility(AbilityTypeId abilityId) => null;
         public WaveControllerStaticData GetWaveController() => null;
         public List<ShopItemStaticData> GetAllShopItems() => new List<ShopItemStaticData>();

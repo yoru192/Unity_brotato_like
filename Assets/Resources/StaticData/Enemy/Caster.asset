@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Caster
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 11
+  displayName: Frost Witch
   health: 6
   damage: 1
   moveSpeed: 2.5

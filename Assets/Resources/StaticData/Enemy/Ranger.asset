@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ranger
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Enemy.EnemyStaticData
   enemyTypeId: 3
+  displayName: Bat
   health: 4
   damage: 2
   moveSpeed: 2.5

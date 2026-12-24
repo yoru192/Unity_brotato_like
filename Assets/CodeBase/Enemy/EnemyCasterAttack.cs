@@ -39,6 +39,7 @@ namespace CodeBase.Enemy
         private PlayerHealth _playerHealth;
         private PlayerMovement _playerMovement;
         private int _damage;
+        private EnemyTypeId _typeId;
         private float _cooldownDuration;
         private float _castRange;
         private float _windup;
@@ -75,6 +76,7 @@ namespace CodeBase.Enemy
             _playerHealth = player != null ? player.GetComponent<PlayerHealth>() : null;
             _playerMovement = player != null ? player.GetComponent<PlayerMovement>() : null;
             _damage = data.damage;
+            _typeId = data.enemyTypeId;
             _cooldownDuration = data.cooldown;
             _castRange = data.radius;
             _windup = data.castWindup;
@@ -227,7 +229,7 @@ namespace CodeBase.Enemy
             if (!IsInsideTrap(_playerHealth.transform.position, point, _trapRadius + PlayerBodyRadius))
                 return;
 
-            _playerHealth.TakeDamage(_damage);
+            _playerHealth.TakeDamage(_damage, _typeId);
             if (_playerMovement != null)
                 _playerMovement.ApplySlow(_slowFraction, _slowDuration);
         }

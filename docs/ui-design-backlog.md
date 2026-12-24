@@ -85,7 +85,7 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
     - press is untested (it needs a real mouse);
     - the glow slightly overlaps the neighbour card;
     - the Feel `Horizontal Position Swap` shifts a flipping card ~150 px onto its neighbour (pre-existing; offered to reduce or remove it).
-- **Pause:** split the screen: menu on the left, the player's build on the right (stat upgrades, perks with pick counts, shop items).
+- **Pause:** split the screen: menu on the left, the player's build on the right (done 2026-12-24: perks with pick counts and transformations; still open: totals of stat upgrades and shop items).
 - **HUD:** ~~stamina "exhausted" state~~ (done 2026-11-29: the fill turns `_staminaExhaustedColor`); maybe a compact perk strip.
 - ~~**Damage numbers:** rotating colours on plain hits~~ (done 2026-11-30, user request): plain hits are white, crits stay red and big, Miss/Block grey; colour only for elements (fire orange, frost light blue, poison purple) and heals (green "+N"). Colours are inspector fields on the `DamageNumber` prefab; the kind comes from `DamageNumberKind`.
 - **Slowed hero:** shown only by the `Chilled` particles around the hero (Caster trap, 2026-11-30). A HUD status icon could make it clearer; not requested yet.
@@ -110,7 +110,7 @@ Companion to the first-minute entry in gameplay-backlog.md. Extend the existing 
 - [x] Starting gold showed as 0 in the arena HUD until the first pickup. Fixed 2026-12-23: `HudUI.Construct` never refreshed the balance.
 - [x] Talon looked like the knight with a sword. Not a Play Again bug: every hero shared the look of the player prefab. Fixed 2026-12-23 with `HeroStaticData.look` + `HeroAppearance` (HeroEditor parts). Still open: a Duskward-style Talon and a bow shot animation (the animator stays in the Melee1H stance, because sword damage comes from the Slash clip). Update 2026-12-23: concept drawn, see "Session handoff (2026-12-23)" in `gameplay-backlog.md`.
 - [x] Solid blue between screens. Fixed 2026-12-23: it was the default camera colour of the empty `Initial` scene, seen for ~0.6 s on restart. All cameras now clear to deep plum #241C30 (covered by `SceneAndPauseTests`).
-- [x] The right stats list overlapped enemies. Moved to the pause screen 2026-12-23 (`PauseStatsPanel`, menu left, stats right). The Stats switch in Settings and `SettingsData.stats` are gone (old saves still load). Still open: perks, upgrades and items on the same panel.
+- [x] The right stats list overlapped enemies. Moved to the pause screen 2026-12-23 (`PauseStatsPanel`, menu left, stats right). The Stats switch in Settings and `SettingsData.stats` are gone (old saves still load). Perks and transformations added 2026-12-24.
 - [ ] Medium. Reconcile map, hero select and result screens with the same type scale, button states, frames and icon language.
 
 ### Duskward art direction
@@ -120,6 +120,6 @@ Companion to the first-minute entry in gameplay-backlog.md. Extend the existing 
 - [ ] Start with a standalone 1920x1080 pause concept. Left side holds Continue, Settings, Restart and Give Up. Right side holds hero, gold, HP, stamina, relevant damage/cooldown, movement, stat upgrades, perk pick counts and items. Mock empty, stacked and overflow states. Sample values only.
 - [ ] Pair with an unobstructed combat mockup. Keep HP/stamina top left, wave/kills/XP top centre, gold top right, ability cooldowns bottom right. Move detailed stats into Esc in the mockup. Include a thin hero outline, subtle light at the feet and dash direction cue. Test against a dense pack and hazard circles.
 - [ ] Show sword trails, clearer arrow impacts, distinct critical hits and a multi-kill accent as separate effect studies. Keep hit flashes short and preserve enemy tells. Draw a recognisable silhouette and projectile or trail for each of the six proposed weapon forms.
-- [ ] Mock results with kills, damage dealt, survival time and cause of death alongside nodes and essence. Include a zero-reward first death. Mark unavailable metrics as future data.
+- [ ] (Kills, fight time, wave and killer are in the game since 2026-12-24; damage dealt is not.) Mock results with kills, damage dealt, survival time and cause of death alongside nodes and essence. Include a zero-reward first death. Mark unavailable metrics as future data.
 - [ ] Apply the same style to hero selection, map events, upgrades and curses, shop, campfire, meta tree, settings, loading and victory/defeat. Include locked, hovered, focused, disabled and unaffordable states.
 - [ ] Assemble standalone previews with dummy data outside Assets. Review at 16:9, 16:10, 4:3 and ultrawide, including small text and long labels. Hand off icons, sliced frames, spacing and interaction notes separately. Integration requires a separate task.

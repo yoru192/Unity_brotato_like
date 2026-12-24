@@ -475,10 +475,11 @@ namespace CodeBase.Infrastructure.Factory
 
             if (enemy.TryGetComponent<EnemyKamikadzeAttack>(out var kamikadze))
                 kamikadze.Construct(PlayerGameObject.transform, enemyData.damage, enemyData.radius,
-                    enemyData.fuseTriggerRange, enemyData.fuseDuration, enemyData.fuseColor);
+                    enemyData.fuseTriggerRange, enemyData.fuseDuration, enemyData.fuseColor, enemyData.enemyTypeId);
 
             if (enemy.TryGetComponent<EnemyAttack>(out var attack))
-                attack.Construct(PlayerGameObject.transform, enemyData.cooldown, enemyData.radius, enemyData.damage);
+                attack.Construct(PlayerGameObject.transform, enemyData.cooldown, enemyData.radius, enemyData.damage,
+                    enemyData.enemyTypeId);
 
             if (enemy.TryGetComponent<EnemyChargerAttack>(out var charger))
                 charger.Construct(PlayerGameObject.transform, enemyData);
@@ -496,7 +497,8 @@ namespace CodeBase.Infrastructure.Factory
                 caster.Construct(PlayerGameObject.transform, enemyData);
 
             if (enemy.TryGetComponent<EnemyRangerAttack>(out var ranger))
-                ranger.Construct(enemyData.damage, enemyData.cooldown, enemyData.projectileSpeed, enemyData.radius);
+                ranger.Construct(enemyData.damage, enemyData.cooldown, enemyData.projectileSpeed, enemyData.radius,
+                    enemyData.enemyTypeId);
 
             if (enemy.TryGetComponent<BossBrain>(out var boss))
                 boss.Construct(_staticData.ForBoss(enemyData.enemyTypeId), PlayerGameObject.transform);
@@ -533,7 +535,7 @@ namespace CodeBase.Infrastructure.Factory
             // config when launched outside the map flow (e.g. direct play in the editor).
             WaveControllerStaticData waveConfig = _selectedLevel.SelectedWaveConfig ?? _staticData.GetWaveController();
             MapDifficulty difficulty = CurrentDifficulty();
-            WaveController.Construct(waveConfig, difficulty.WaveBudget);
+            WaveController.Construct(waveConfig, difficulty.WaveBudget, _persistentProgress.Progress.runStats);
             if (PlayerGameObject != null && PlayerGameObject.TryGetComponent(out PlayerHealth playerHealth))
                 playerHealth.IncomingDamageMultiplier = difficulty.EnemyDamage;
 

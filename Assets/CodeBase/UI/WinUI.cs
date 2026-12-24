@@ -11,10 +11,11 @@ namespace CodeBase.UI
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _menuButton;
         [SerializeField] private RunSummaryView _runSummary;
+        [SerializeField] private RunReportView _runReport;
 
         private WinState _winState;
 
-        public void Construct(WinState winState, RunSummary summary)
+        public void Construct(WinState winState, RunSummary summary, RunReport report)
         {
             _winState = winState;
 
@@ -23,6 +24,8 @@ namespace CodeBase.UI
 
             if (_runSummary != null)
                 _runSummary.Show(summary);
+            if (_runReport != null)
+                _runReport.Show(report);
         }
 
         private void OnRestartClick()

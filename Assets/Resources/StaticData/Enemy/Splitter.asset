@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Splitter
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 8
+  displayName: Parasite
   health: 10
   damage: 2
   moveSpeed: 2.5

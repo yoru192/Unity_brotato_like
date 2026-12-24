@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Base
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 0
+  displayName: Hooded Mouse
   health: 5
   damage: 1
   moveSpeed: 2.5

@@ -1,3 +1,4 @@
+using CodeBase.StaticData.Enemy;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Vfx;
@@ -48,6 +49,7 @@ namespace CodeBase.Enemy
         private IVfxService _vfx;
         private IHitFeelService _hitFeel;
 
+        private EnemyTypeId _typeId;
         private bool _isFusing;
         public float FuseProgress => _isFusing && _fuseDuration > 0 ? 1 - Mathf.Clamp01(_fuseTimer / _fuseDuration) : 0;
         private bool _isDone;
@@ -57,11 +59,12 @@ namespace CodeBase.Enemy
         private GroundTelegraph _warning;
 
         public void Construct(Transform playerTransform, int damage, float explosionRadius, float triggerRange,
-            float fuseDuration, Color fuseColor)
+            float fuseDuration, Color fuseColor, EnemyTypeId typeId)
         {
             _playerTransform = playerTransform;
             _playerHealth = playerTransform != null ? playerTransform.GetComponent<PlayerHealth>() : null;
             _explosionDamage = damage;
+            _typeId = typeId;
             _explosionRadius = explosionRadius;
             _triggerRange = triggerRange;
             _fuseDuration = fuseDuration;
@@ -163,7 +166,7 @@ namespace CodeBase.Enemy
 
             if (_playerHealth != null &&
                 ((Vector2)(_playerTransform.position - position)).sqrMagnitude <= _explosionRadius * _explosionRadius)
-                _playerHealth.TakeDamage(_explosionDamage);
+                _playerHealth.TakeDamage(_explosionDamage, _typeId);
 
             ObjectPoolManager.ReturnObjectToPool(gameObject, ObjectPoolManager.PoolType.Enemy);
         }

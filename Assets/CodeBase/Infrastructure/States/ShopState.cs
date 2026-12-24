@@ -73,7 +73,7 @@ namespace CodeBase.Infrastructure.States
             ShopScreen shopScreen = _shopUI.GetComponentInChildren<ShopScreen>();
             if (shopScreen != null)
             {
-                shopScreen.Construct(options, TryPurchase, _balanceService, CloseToMap);
+                shopScreen.Construct(options, TryPurchase, _balanceService, _shopService, CloseToMap);
             }
             else
             {
@@ -87,6 +87,9 @@ namespace CodeBase.Infrastructure.States
         /// </summary>
         private bool TryPurchase(ShopItemStaticData selectedItem)
         {
+            if (!_shopService.IsUseful(selectedItem))
+                return false;
+
             if (!_balanceService.TryRemoveBalance(selectedItem.itemPrice))
                 return false;
 

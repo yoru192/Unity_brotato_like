@@ -14,6 +14,7 @@ namespace CodeBase.Data
         // JsonUtility не серіалізує Dictionary, тому у збереження він потрапляє через appliedUpgradeEntries.
         public Dictionary<StatModifierType, float> AppliedUpgrades;
         public MapProgress mapProgress;
+        public RunStats runStats;
 
         [SerializeField] private List<AppliedUpgradeEntry> appliedUpgradeEntries = new List<AppliedUpgradeEntry>();
 
@@ -23,6 +24,7 @@ namespace CodeBase.Data
             playerState = new State();
             AppliedUpgrades = new Dictionary<StatModifierType, float>();
             mapProgress = new MapProgress();
+            runStats = new RunStats();
         }
 
         public void OnBeforeSerialize()

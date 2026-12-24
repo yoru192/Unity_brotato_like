@@ -8,6 +8,7 @@ using CodeBase.StaticData.Vfx;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Logic;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Hero;
 using UnityEngine;
@@ -81,6 +82,14 @@ namespace CodeBase.Player
         /// (<see cref="Infrastructure.Map.MapDifficulty"/>), set by the factory when the level's spawner is created.
         /// </summary>
         public float IncomingDamageMultiplier { get; set; } = 1f;
+
+        /// <summary>A hit from a known enemy: the Game Over screen names the last one.</summary>
+        public void TakeDamage(float damage, EnemyTypeId attacker)
+        {
+            if (Current > 0)
+                _persistentProgressService.Progress.runStats.RecordAttacker(attacker);
+            TakeDamage(damage);
+        }
 
         public void TakeDamage(float damage)
         {

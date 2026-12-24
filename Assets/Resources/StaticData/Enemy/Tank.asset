@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Tank
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 1
+  displayName: Ogre
   health: 6
   damage: 3
   moveSpeed: 1.2

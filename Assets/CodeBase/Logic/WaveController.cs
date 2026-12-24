@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using CodeBase.Data;
 using CodeBase.Enemy;
 using CodeBase.Logic.Waves;
 using CodeBase.StaticData;
@@ -38,6 +39,7 @@ namespace CodeBase.Logic
         private bool _isSpawning;
         private bool _isFinished;
         private IWaveObjective _objective;
+        private RunStats _stats = new RunStats();
 
         private readonly List<ChampionAura> _champions = new List<ChampionAura>();
         // Kill counts (within the current wave) at which the wave's guaranteed champions are due.
@@ -68,9 +70,11 @@ namespace CodeBase.Logic
         public event Action<GameObject> OnBossSpawned;
 
         /// <param name="objectiveMultiplier">Bigger objectives on deeper map rows (see MapDifficulty).</param>
-        public void Construct(WaveControllerStaticData data, float objectiveMultiplier = 1f)
+        /// <param name="stats">Kills and fight time of the run are added here.</param>
+        public void Construct(WaveControllerStaticData data, float objectiveMultiplier = 1f, RunStats stats = null)
         {
             _data = data;
+            _stats = stats ?? new RunStats();
             _objectiveMultiplier = objectiveMultiplier;
             _maxWaves = Mathf.Max(1, data.maxWaves);
             _initialTimer = data.initialSpawnTimer;
@@ -109,6 +113,8 @@ namespace CodeBase.Logic
         private void FixedUpdate()
         {
             if (_data == null || _isFinished) return;
+
+            _stats.fightSeconds += Time.fixedDeltaTime;
 
             if (_isBossFight)
             {
@@ -191,7 +197,11 @@ namespace CodeBase.Logic
 
         private void OnEnemyKilled()
         {
-            if (_objective == null || _isFinished) return;
+            // Leftovers cleared at the end of a fight are not the player's kills.
+            if (_isFinished) return;
+
+            _stats.kills++;
+            if (_objective == null) return;
 
             _objective.OnEnemyKilled();
             OnObjectiveProgress?.Invoke();
@@ -353,6 +363,7 @@ namespace CodeBase.Logic
             _bossDeath.OnDying -= OnBossDying;
             _bossDeath = null;
             _bossDefeated = true;
+            _stats.kills++;
             _isFinished = true;
 
             _spawner.KillAll();

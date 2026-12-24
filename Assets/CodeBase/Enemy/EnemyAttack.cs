@@ -7,6 +7,7 @@ using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
 using CodeBase.Logic;
 using CodeBase.Player;
+using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.Perk;
 using UnityEngine;
 
@@ -25,6 +26,7 @@ namespace CodeBase.Enemy
         private float _attackCooldown;
         private float _radius;
         private int _damage;
+        private EnemyTypeId _typeId;
         private Transform _playerTransform;
         private float _currentAttackCooldown;
         private bool _isAttacking;
@@ -43,7 +45,7 @@ namespace CodeBase.Enemy
         private EnemyAuraBuffs _buffs;
 
         public void Construct(Transform playerTransform, float attackCooldown,
-            float radius, int damage)
+            float radius, int damage, EnemyTypeId typeId)
         {
             _buffs = GetComponent<EnemyAuraBuffs>();
             _playerTransform = playerTransform;
@@ -51,6 +53,7 @@ namespace CodeBase.Enemy
             _attackCooldown = attackCooldown;
             _radius = radius;
             _damage = damage;
+            _typeId = typeId;
             _currentAttackCooldown = attackCooldown;
         }
 
@@ -120,7 +123,7 @@ namespace CodeBase.Enemy
         {
             if (Hit(out Collider2D hit))
             {
-                hit.GetComponentInParent<PlayerHealth>().TakeDamage(_damage);
+                hit.GetComponentInParent<PlayerHealth>().TakeDamage(_damage, _typeId);
                 ApplyThorns();
             }
         }

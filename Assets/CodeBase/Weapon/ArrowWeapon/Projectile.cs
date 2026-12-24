@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using CodeBase.Enemy;
 using CodeBase.Logic;
+using CodeBase.Player;
+using CodeBase.StaticData.Enemy;
 using UnityEngine;
 
 namespace CodeBase.Weapon.ArrowWeapon
@@ -88,6 +90,9 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         /// <summary>Set after InitializeProjectile, which clears it.</summary>
         public ProjectileHitHandler HitHandler { get; set; }
+
+        /// <summary>The enemy that fired it; null for the hero's arrows. Set after InitializeProjectile, which clears it.</summary>
+        public EnemyTypeId? Attacker { get; set; }
 
         public void Launch() => Launch(_arcHeight, clearTrails: true);
 
@@ -220,7 +225,10 @@ namespace CodeBase.Weapon.ArrowWeapon
 
             // A target that died on the way does not count as a hit, so the arrow does not bounce off a corpse.
             bool wasAlive = health.Current > 0f;
-            health.TakeDamage(_damage, _isCritical);
+            if (Attacker.HasValue && health is PlayerHealth player)
+                player.TakeDamage(_damage, Attacker.Value);
+            else
+                health.TakeDamage(_damage, _isCritical);
             if (!wasAlive || HitHandler == null) return false;
 
             _hitTargets.Add(health);
@@ -253,6 +261,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         {
             _hitTargets.Clear();
             HitHandler = null;
+            Attacker = null;
             _isCritical = isCritical && !isMiss;
             _target = target;
             _maxSpeed = maxSpeed;

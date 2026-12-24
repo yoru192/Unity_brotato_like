@@ -7,6 +7,8 @@ namespace CodeBase.StaticData.Enemy
     public class EnemyStaticData : ScriptableObject
     {
         public EnemyTypeId enemyTypeId;
+        [Tooltip("Name on the Game Over screen (\"Slain by ...\").")]
+        public string displayName;
         [Range(1, 500)]
         public int health;
         [Range(0,10)]

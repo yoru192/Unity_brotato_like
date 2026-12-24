@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Upgrade;
@@ -129,6 +130,21 @@ namespace CodeBase.Infrastructure.Services.ShopService
             };
             return _mutationItem;
         }
+
+        public bool TryGetHeal(ShopItemStaticData shopItem, out float restored)
+        {
+            restored = 0f;
+            if (shopItem.effect.category != ShopItemCategory.Upgrade ||
+                shopItem.effect.upgradeType != StatModifierType.CurrentHealth)
+                return false;
+
+            State state = _persistentProgress.Progress.playerState;
+            restored = Mathf.Clamp(state.maxHealth - state.currentHealth, 0f, shopItem.effect.value);
+            return true;
+        }
+
+        public bool IsUseful(ShopItemStaticData shopItem) =>
+            !TryGetHeal(shopItem, out float restored) || restored > 0f;
 
         public void ApplyShopItem(ShopItemStaticData shopItem)
         {

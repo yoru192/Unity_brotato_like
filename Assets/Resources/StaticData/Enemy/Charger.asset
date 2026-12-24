@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Charger
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 6
+  displayName: Boar
   health: 9
   damage: 3
   moveSpeed: 4

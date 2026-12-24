@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Splitling
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 9
+  displayName: Parasite Spawn
   health: 2
   damage: 1
   moveSpeed: 2.5

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Larva
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Enemy.EnemyStaticData
   enemyTypeId: 5
+  displayName: Larva
   health: 2
   damage: 1
   moveSpeed: 4

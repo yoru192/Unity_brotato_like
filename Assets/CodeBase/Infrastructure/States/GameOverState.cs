@@ -2,7 +2,9 @@
 using System.Threading.Tasks;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.MetaProgress;
+using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ShopService;
+using CodeBase.StaticData;
 using CodeBase.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,14 +19,18 @@ namespace CodeBase.Infrastructure.States
         private readonly IGameFactory _gameFactory;
         private readonly IShopService _shopService;
         private readonly IMetaProgressService _metaProgress;
+        private readonly IPersistentProgressService _persistentProgress;
+        private readonly IStaticDataService _staticData;
 
         public GameOverState(IGameStateMachine stateMachine, IGameFactory gameFactory, IShopService shopService,
-            IMetaProgressService metaProgress)
+            IMetaProgressService metaProgress, IPersistentProgressService persistentProgress, IStaticDataService staticData)
         {
             _stateMachine = stateMachine;
             _gameFactory = gameFactory;
             _shopService = shopService;
             _metaProgress = metaProgress;
+            _persistentProgress = persistentProgress;
+            _staticData = staticData;
         }
 
         public void Enter()
@@ -32,7 +38,8 @@ namespace CodeBase.Infrastructure.States
             Time.timeScale = 0f;
             SetHudVisible(false);
             RunSummary summary = _metaProgress.CompleteRun(won: false);
-            _ = ShowGameOverUI(summary);
+            RunReport report = RunReport.Create(_persistentProgress.Progress.runStats, _gameFactory.WaveController, _staticData);
+            _ = ShowGameOverUI(summary, report);
         }
 
         public void Exit()
@@ -42,12 +49,12 @@ namespace CodeBase.Infrastructure.States
             _shopService.StopShopTimer();
         }
 
-        private async Task ShowGameOverUI(RunSummary summary)
+        private async Task ShowGameOverUI(RunSummary summary, RunReport report)
         {
             try
             {
                 GameObject gameOverScreen = await _gameFactory.CreateGameOverScreen();
-                gameOverScreen.GetComponent<GameOverUI>().Construct(this, summary);
+                gameOverScreen.GetComponent<GameOverUI>().Construct(this, summary, report);
             }
             catch (Exception e)
             {

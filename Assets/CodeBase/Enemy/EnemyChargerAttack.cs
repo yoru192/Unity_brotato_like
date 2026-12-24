@@ -52,6 +52,7 @@ namespace CodeBase.Enemy
         private Transform _playerTransform;
         private PlayerHealth _playerHealth;
         private int _damage;
+        private EnemyTypeId _typeId;
         private float _cooldown;
         private float _triggerRange;
         private float _windup;
@@ -97,6 +98,7 @@ namespace CodeBase.Enemy
             _playerTransform = playerTransform;
             _playerHealth = playerTransform != null ? playerTransform.GetComponent<PlayerHealth>() : null;
             _damage = data.damage;
+            _typeId = data.enemyTypeId;
             _cooldown = data.cooldown;
             _triggerRange = data.radius;
             _windup = data.chargeWindup;
@@ -240,7 +242,7 @@ namespace CodeBase.Enemy
                 ((Vector2)_playerTransform.position - Position).sqrMagnitude <= _hitRadius * _hitRadius)
             {
                 _hasHit = true;
-                _playerHealth.TakeDamage(_damage);
+                _playerHealth.TakeDamage(_damage, _typeId);
                 if (_hitFeel != null)
                     _hitFeel.Shake(HitShakeAmplitude, HitShakeDuration);
             }

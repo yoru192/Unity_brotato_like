@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Shielded
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.EnemyStaticData
   enemyTypeId: 7
+  displayName: Scarab
   health: 8
   damage: 2
   moveSpeed: 1.8

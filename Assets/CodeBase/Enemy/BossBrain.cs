@@ -314,7 +314,7 @@ namespace CodeBase.Enemy
                 float t = count == 1 ? 0.5f : i / (float)(count - 1);
                 float angle = Mathf.Lerp(-_data.spitSpreadAngle, _data.spitSpreadAngle, t) * 0.5f;
                 Vector3 aimOffset = Quaternion.Euler(0f, 0f, angle) * toPlayer - toPlayer;
-                _launcher.LaunchWithOffset(_player, _data.spitProjectileSpeed, _data.spitDamage, aimOffset);
+                _launcher.LaunchWithOffset(_player, _data.spitProjectileSpeed, _data.spitDamage, aimOffset, _data.enemyTypeId);
             }
         }
 
@@ -394,7 +394,7 @@ namespace CodeBase.Enemy
 
             float radius = _data.eggImpactRadius;
             if (_playerHealth != null && ((Vector2)_player.position - egg.Position).sqrMagnitude <= radius * radius)
-                _playerHealth.TakeDamage(_data.eggDamage);
+                _playerHealth.TakeDamage(_data.eggDamage, _data.enemyTypeId);
 
             if (egg.Hatches && _minions.Count < _data.maxAliveMinions)
                 _ = SummonMinion(egg.Position);
