@@ -23,5 +23,5 @@ namespace CodeBase.StaticData
 
 }
 
-    public enum ShopItemCategory { Buff, Upgrade, Weapon }
+    public enum ShopItemCategory { Buff, Upgrade, Weapon, Mutation }
     public enum BuffType { MaxHealth, MoveSpeed, Damage, }

@@ -5,8 +5,12 @@ using System.Linq;
 using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Upgrade;
+using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Map;
+using CodeBase.StaticData.Weapon;
 using UnityEngine;
+using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
 namespace CodeBase.Infrastructure.Services.ShopService
@@ -23,14 +27,19 @@ namespace CodeBase.Infrastructure.Services.ShopService
         private readonly IBuffService _buffService;
         private readonly IPersistentProgressService _persistentProgress;
 
+        private readonly IWeaponMutationService _weaponMutations;
+
         private Coroutine _shopTimerCoroutine;
+        private ShopItemStaticData _mutationItem;
 
         public ShopService(IStaticDataService staticDataService,
             IUpgradeService upgradeService,
             ICoroutineRunner coroutineRunner,
             IBuffService buffService,
-            IPersistentProgressService persistentProgress)
+            IPersistentProgressService persistentProgress,
+            IWeaponMutationService weaponMutations)
         {
+            _weaponMutations = weaponMutations;
             _staticData = staticDataService;
             _upgradeService = upgradeService;
             _coroutineRunner = coroutineRunner;
@@ -70,6 +79,10 @@ namespace CodeBase.Infrastructure.Services.ShopService
                                || !ownedWeapons.Contains(item.effect.weaponTypeId))
                 .ToList();
 
+            ShopItemStaticData mutation = RollMutation();
+            if (mutation != null)
+                count--;
+
             // Distinct items only — the shop now lets the player buy every offered item, so a
             // duplicate would let the same effect be purchased (and applied) twice.
             List<ShopItemStaticData> selected = new List<ShopItemStaticData>();
@@ -80,7 +93,41 @@ namespace CodeBase.Infrastructure.Services.ShopService
                 allShopItems.Remove(item);
             }
 
+            if (mutation != null)
+                selected.Add(mutation);
+
             return selected;
+        }
+
+        private ShopItemStaticData RollMutation()
+        {
+            MapStaticData settings = _staticData.GetMapSettings();
+            if (settings == null || Random.value >= settings.weaponMutationChance) return null;
+
+            List<WeaponMutationStaticData> offers = _weaponMutations.GetOffers();
+            return offers.Count > 0 ? CreateMutationItem(offers[Random.Range(0, offers.Count)]) : null;
+        }
+
+        /// <summary>The card depends on the level on offer, so it is built at runtime instead of being an asset.</summary>
+        private ShopItemStaticData CreateMutationItem(WeaponMutationStaticData mutation)
+        {
+            if (_mutationItem != null)
+                Object.Destroy(_mutationItem);
+
+            int level = _weaponMutations.NextLevel(mutation);
+            WeaponMutationLevel numbers = mutation.ForLevel(level);
+
+            _mutationItem = ScriptableObject.CreateInstance<ShopItemStaticData>();
+            _mutationItem.itemName = $"{mutation.displayName} Lv {level}";
+            _mutationItem.itemDescription = numbers.description;
+            _mutationItem.itemIcon = mutation.icon;
+            _mutationItem.itemPrice = numbers.price;
+            _mutationItem.effect = new ShopItemEffect
+            {
+                category = ShopItemCategory.Mutation,
+                mutationId = mutation.id
+            };
+            return _mutationItem;
         }
 
         public void ApplyShopItem(ShopItemStaticData shopItem)
@@ -95,6 +142,9 @@ namespace CodeBase.Infrastructure.Services.ShopService
                     break;
                 case ShopItemCategory.Weapon:
                     _persistentProgress.Progress.playerState.OwnedWeapons.Add(shopItem.effect.weaponTypeId);
+                    break;
+                case ShopItemCategory.Mutation:
+                    _weaponMutations.Take(shopItem.effect.mutationId);
                     break;
             }
         }

@@ -1,4 +1,6 @@
-﻿using CodeBase.Logic;
+﻿using System.Collections.Generic;
+using CodeBase.Enemy;
+using CodeBase.Logic;
 using UnityEngine;
 
 namespace CodeBase.Weapon.ArrowWeapon
@@ -54,6 +56,12 @@ namespace CodeBase.Weapon.ArrowWeapon
         [Range(0f, 0.5f)]
         [SerializeField] private float _missOffsetJitter = 0.15f;
         
+        [Header("Bounce")]
+        [Tooltip("Arc of a redirected projectile as a share of the shot's arc: bounces are short.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float _bounceArcFactor = 0.35f;
+
+        private readonly List<IHealth> _hitTargets = new List<IHealth>();
         private Transform _target;
         private float _damage;
         private float _maxSpeed;
@@ -73,7 +81,27 @@ namespace CodeBase.Weapon.ArrowWeapon
         
         private Vector3 _targetVelocityAtShot;
         
-        public void Launch()
+        /// <summary>How many enemies this projectile has already hit.</summary>
+        public int HitCount => _hitTargets.Count;
+
+        public bool HasHit(IHealth target) => _hitTargets.Contains(target);
+
+        /// <summary>Set after InitializeProjectile, which clears it.</summary>
+        public ProjectileHitHandler HitHandler { get; set; }
+
+        public void Launch() => Launch(_arcHeight, clearTrails: true);
+
+        /// <summary>Sends the projectile on from where it is. A redirected projectile never misses.</summary>
+        public void Redirect(Transform target, float damageFactor)
+        {
+            _target = target;
+            _damage = EnemyShield.RoundDamage(_damage * damageFactor);
+            _missOffset = Vector3.zero;
+            _targetVelocityAtShot = VelocityOf(target);
+            Launch(_arcHeight * _bounceArcFactor, clearTrails: false);
+        }
+
+        private void Launch(float arcHeight, bool clearTrails)
         {
             _t = 0f;
             _startPoint = transform.position;
@@ -96,7 +124,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             }
 
             RecalculateFlightDuration();
-            _projectileVisual.Initialize(_arcHeight, _fixedTargetPosition - _startPoint);
+            _projectileVisual.Initialize(arcHeight, _fixedTargetPosition - _startPoint, clearTrails);
         }
 
         private void Update()
@@ -164,7 +192,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             if (_t >= 1f ||
                 Vector3.Distance(transform.position, _fixedTargetPosition) < _hitRadius)
             {
-                ResolveImpact();
+                if (ResolveImpact()) return;
                 ObjectPoolManager.ReturnObjectToPool(gameObject, ObjectPoolManager.PoolType.Projectile);
             }
         }
@@ -173,22 +201,30 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// Наносить урон або, якщо цей постріл був промахом, показує "Miss!" без зміни HP.
         /// Для промаху дистанцію до реальної позиції цілі не перевіряємо — снаряд летів у зміщену
         /// точку саме для того, щоб не влучити, тож така перевірка тут недоречна.
+        /// Повертає true, якщо снаряд полетів далі (HitHandler його перенаправив).
         /// </summary>
-        private void ResolveImpact()
+        private bool ResolveImpact()
         {
-            if (_target == null) return;
+            if (_target == null) return false;
 
             IHealth health = _target.GetComponentInParent<IHealth>();
-            if (health == null) return;
+            if (health == null) return false;
 
             if (_isMiss)
             {
                 health.Miss();
-                return;
+                return false;
             }
 
-            if (Vector3.Distance(transform.position, _target.position) < _hitRadius * 2f)
-                health.TakeDamage(_damage, _isCritical);
+            if (Vector3.Distance(transform.position, _target.position) >= _hitRadius * 2f) return false;
+
+            // A target that died on the way does not count as a hit, so the arrow does not bounce off a corpse.
+            bool wasAlive = health.Current > 0f;
+            health.TakeDamage(_damage, _isCritical);
+            if (!wasAlive || HitHandler == null) return false;
+
+            _hitTargets.Add(health);
+            return HitHandler.OnHit(this, health);
         }
         
         private void RecalculateFlightDuration()
@@ -215,6 +251,8 @@ namespace CodeBase.Weapon.ArrowWeapon
         public void InitializeProjectile(Transform target, float maxSpeed, float arcHeight, float damage,
             bool isMiss = false, float missSeverity = 0f, bool isCritical = false)
         {
+            _hitTargets.Clear();
+            HitHandler = null;
             _isCritical = isCritical && !isMiss;
             _target = target;
             _maxSpeed = maxSpeed;
@@ -225,15 +263,13 @@ namespace CodeBase.Weapon.ArrowWeapon
             _fixedTargetPosition = target.position + _missOffset;
             _speedCurve = null;
             
-            var rb = target.GetComponentInParent<Rigidbody2D>();
-            if (rb != null)
-            {
-                _targetVelocityAtShot = rb.linearVelocity;
-            }
-            else
-            {
-                _targetVelocityAtShot = Vector3.zero;
-            }
+            _targetVelocityAtShot = VelocityOf(target);
+        }
+
+        private static Vector3 VelocityOf(Transform target)
+        {
+            Rigidbody2D body = target.GetComponentInParent<Rigidbody2D>();
+            return body != null ? (Vector3)body.linearVelocity : Vector3.zero;
         }
 
         /// <summary>

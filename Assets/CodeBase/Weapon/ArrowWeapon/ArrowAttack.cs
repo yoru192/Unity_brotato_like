@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using CodeBase.Common;
 using CodeBase.Data;
+using CodeBase.Enemy;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
@@ -66,6 +67,12 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>0 = the bow is not being drawn, 1 = the shot is about to go.</summary>
         public float DrawProgress { get; private set; }
         public Vector2 AimDirection { get; private set; } = Vector2.right;
+
+        /// <summary>Multiplier on the arrow's damage (a transformation's trade-off).</summary>
+        public float DirectDamageFactor { get; set; } = 1f;
+
+        /// <summary>What the arrows do after a hit. Null = nothing special.</summary>
+        public ProjectileHitHandler HitHandler { get; set; }
 
         public int Damage
         {
@@ -237,11 +244,13 @@ namespace CodeBase.Weapon.ArrowWeapon
             // і відхилить точку прильоту (тим сильніше, чим більша missSeverity), замість накладання
             // нульового урону.
             float damage = isMiss ? 0f : ApplyCritDamage();
+            if (DirectDamageFactor != 1f)
+                damage = EnemyShield.RoundDamage(damage * DirectDamageFactor);
 
             // Крит кидається тут, а влучання станеться пізніше — тому ознаку криту везе сама стріла.
             bool isCritical = !isMiss && _critDamageService.LastHitWasCritical;
 
-            _launcher.Launch(target, _projectileMaxMoveSpeed, damage, isMiss, missSeverity, isCritical);
+            _launcher.Launch(target, _projectileMaxMoveSpeed, damage, isMiss, missSeverity, isCritical, HitHandler);
         }
 
         /// <summary>

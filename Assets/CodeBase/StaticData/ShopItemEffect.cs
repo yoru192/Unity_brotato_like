@@ -12,5 +12,6 @@ namespace CodeBase.StaticData
         public BuffType buffType;
         public StatModifierType upgradeType;
         public WeaponTypeId weaponTypeId;
+        public WeaponMutationId mutationId;
     }
 }

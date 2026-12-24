@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+using CodeBase.Data;
+using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.WeaponMutation;
+using CodeBase.StaticData.Weapon;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace CodeBase.Editor.Tests
+{
+    public class WeaponMutationTests
+    {
+        private readonly List<Object> _created = new List<Object>();
+        private WeaponMutationService _service;
+        private State _state;
+        private WeaponMutationStaticData _fireDragon;
+        private WeaponMutationStaticData _ricochet;
+        private WeaponMutationStaticData _otherSword;
+
+        [SetUp]
+        public void SetUp()
+        {
+            // A second sword transformation does not exist yet, so an unused id stands in for it.
+            _fireDragon = Create(WeaponMutationId.FireDragon, WeaponTypeId.Melee);
+            _otherSword = Create((WeaponMutationId)99, WeaponTypeId.Melee);
+            _ricochet = Create(WeaponMutationId.Ricochet, WeaponTypeId.Arrow);
+
+            var staticData = new FakeStaticDataService();
+            staticData.WeaponMutations.AddRange(new[] { _fireDragon, _otherSword, _ricochet });
+            var progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
+            _state = progress.Progress.playerState;
+            _service = new WeaponMutationService(staticData, progress);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            foreach (Object asset in _created)
+                Object.DestroyImmediate(asset);
+            _created.Clear();
+        }
+
+        [Test]
+        public void Offers_OnlyForOwnedWeapons()
+        {
+            CollectionAssert.IsEmpty(_service.GetOffers());
+
+            _state.OwnedWeapons.Add(WeaponTypeId.Melee);
+            CollectionAssert.AreEquivalent(new[] { _fireDragon, _otherSword }, _service.GetOffers());
+        }
+
+        [Test]
+        public void TakenMutation_ClosesTheOthersOfThatWeapon()
+        {
+            _state.OwnedWeapons.Add(WeaponTypeId.Melee);
+            _state.OwnedWeapons.Add(WeaponTypeId.Arrow);
+            _service.Take(WeaponMutationId.FireDragon);
+
+            CollectionAssert.AreEquivalent(new[] { _fireDragon, _ricochet }, _service.GetOffers());
+            Assert.AreEqual(2, _service.NextLevel(_fireDragon));
+
+            _service.Take((WeaponMutationId)99);
+            Assert.AreEqual(1, _state.weaponMutations.Count);
+        }
+
+        [Test]
+        public void MaxLevel_IsNotOfferedAnyMore()
+        {
+            _state.OwnedWeapons.Add(WeaponTypeId.Arrow);
+            for (int i = 0; i < 5; i++)
+                _service.Take(WeaponMutationId.Ricochet);
+
+            Assert.IsTrue(_service.TryGet(WeaponTypeId.Arrow, out WeaponMutationStaticData taken, out int level));
+            Assert.AreSame(_ricochet, taken);
+            Assert.AreEqual(3, level);
+            CollectionAssert.IsEmpty(_service.GetOffers());
+        }
+
+        [Test]
+        public void Assets_AreComplete()
+        {
+            WeaponMutationStaticData[] assets =
+                Resources.LoadAll<WeaponMutationStaticData>("StaticData/WeaponMutations");
+            var ids = new HashSet<WeaponMutationId>();
+
+            Assert.GreaterOrEqual(assets.Length, 2);
+            foreach (WeaponMutationStaticData asset in assets)
+            {
+                Assert.IsTrue(ids.Add(asset.id), $"{asset.name}: duplicate id");
+                Assert.AreEqual(3, asset.MaxLevel, asset.name);
+                Assert.IsTrue(asset.icon, asset.name);
+                Assert.IsNotEmpty(asset.displayName, asset.name);
+                foreach (WeaponMutationLevel level in asset.levels)
+                {
+                    Assert.IsNotEmpty(level.description, asset.name);
+                    Assert.Greater(level.price, 0, asset.name);
+                }
+            }
+
+            WeaponMutationStaticData dragon = System.Array.Find(assets, a => a.id == WeaponMutationId.FireDragon);
+            Assert.IsTrue(dragon.effectPrefab && dragon.effectPrefab.GetComponent<CodeBase.Weapon.Mutation.FireWave>());
+        }
+
+        private WeaponMutationStaticData Create(WeaponMutationId id, WeaponTypeId weapon)
+        {
+            var data = ScriptableObject.CreateInstance<WeaponMutationStaticData>();
+            data.id = id;
+            data.weaponTypeId = weapon;
+            for (int i = 0; i < 3; i++)
+                data.levels.Add(new WeaponMutationLevel());
+            _created.Add(data);
+            return data;
+        }
+    }
+}

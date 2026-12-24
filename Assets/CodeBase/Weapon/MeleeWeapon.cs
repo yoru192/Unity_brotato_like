@@ -2,6 +2,7 @@
 using System.Linq;
 using CodeBase.Common;
 using CodeBase.Data;
+using CodeBase.Enemy;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
@@ -17,6 +18,9 @@ namespace CodeBase.Weapon
 {
     public class MeleeWeapon : WeaponBase, IAttackColliderHandler, ISavedProgress
     {
+        // Height above the hero's feet at which a swing's effect starts.
+        private const float SwingHeight = 0.5f;
+
         private IAudioService _audioService;
         private IPerkService _perkService;
         private IHealth _ownerHealth;
@@ -37,6 +41,14 @@ namespace CodeBase.Weapon
         private ICritDamageService _critDamageService;
         private int _critChance;
         private float _critRate;
+
+        /// <summary>
+        /// Raised at the moment of the hit, before the damage: where the swing is and the direction to the nearest target.
+        /// </summary>
+        public event System.Action<Vector2, Vector2> Swung;
+
+        /// <summary>Multiplier on the blade's own hit (a transformation's trade-off).</summary>
+        public float DirectDamageFactor { get; set; } = 1f;
 
         public int Damage
         {
@@ -128,12 +140,53 @@ namespace CodeBase.Weapon
             _critDamageService.GetCritDamage(
                 PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth), _critChance, _critRate);
 
+        /// <summary>Damage of one hit with perks and a crit roll, without DirectDamageFactor.</summary>
+        public float RollDamage(out bool isCritical)
+        {
+            float damage = ApllyCritDamage();
+            isCritical = _critDamageService.LastHitWasCritical;
+            return damage;
+        }
+
+        private float RollDirectDamage()
+        {
+            float damage = ApllyCritDamage();
+            return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
+        }
+
+        // Call while _hitBuffer is filled.
+        private void RaiseSwung()
+        {
+            if (Swung == null) return;
+
+            // Enemies gather around the hero's pivot (the feet), so the direction is measured from there. From the
+            // middle of the body every close enemy would be "below".
+            Vector2 pivot = transform.root.position;
+            Vector2 direction = _attackOrigin.right;
+            float nearest = float.MaxValue;
+            foreach (Collider2D target in _hitBuffer)
+            {
+                if (target == null) continue;
+
+                Vector2 toTarget = (Vector2)target.bounds.center - pivot;
+                float distance = toTarget.sqrMagnitude;
+                if (distance >= nearest || distance < 0.0001f) continue;
+
+                nearest = distance;
+                direction = toTarget;
+            }
+
+            Swung.Invoke(pivot + Vector2.up * SwingHeight, direction.normalized);
+        }
+
         private void OnAttackHit()
         {
             if (!_isAttacking) return;
             // Копія в багаторазовий буфер: смерть цілі під час удару змінює _triggeredTargets.
             _hitBuffer.Clear();
             _hitBuffer.AddRange(_triggeredTargets);
+
+            RaiseSwung();
 
             bool hitAnyone = false;
 
@@ -144,7 +197,7 @@ namespace CodeBase.Weapon
                 IHealth health = target.GetComponentInParent<IHealth>();
                 if (health == null || health.Current <= 0) continue;
 
-                health.TakeDamage(ApllyCritDamage());
+                health.TakeDamage(RollDirectDamage());
                 hitAnyone = true;
             }
 

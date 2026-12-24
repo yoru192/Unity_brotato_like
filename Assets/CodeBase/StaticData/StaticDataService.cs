@@ -12,6 +12,7 @@ namespace CodeBase.StaticData
     public class StaticDataService : IStaticDataService
     {
         private Dictionary<WeaponTypeId, WeaponStaticData> _weapons;
+        private List<WeaponMutationStaticData> _weaponMutations;
         private Dictionary<EnemyTypeId, EnemyStaticData> _enemies;
         private Dictionary<EnemyTypeId, BossStaticData> _bosses;
         private Dictionary<AbilityTypeId, AbilityStaticData> _abilities;
@@ -34,6 +35,8 @@ namespace CodeBase.StaticData
         {
             _weapons = Resources.LoadAll<WeaponStaticData>("StaticData/Weapons")
                 .ToDictionary(x => x.weaponTypeId,  x => x);
+            _weaponMutations = Resources.LoadAll<WeaponMutationStaticData>("StaticData/WeaponMutations")
+                .ToList();
             _enemies = Resources.LoadAll<EnemyStaticData>("StaticData/Enemy")
                 .ToDictionary(x => x.enemyTypeId,  x => x);
             _bosses = Resources.LoadAll<BossStaticData>("StaticData/Bosses")
@@ -76,6 +79,7 @@ namespace CodeBase.StaticData
             _weapons.TryGetValue(weaponId, out WeaponStaticData staticData)
                 ? staticData
                 : null;
+        public List<WeaponMutationStaticData> GetAllWeaponMutations() => _weaponMutations;
         public EnemyStaticData ForEnemy(EnemyTypeId enemyId) =>
             _enemies.TryGetValue(enemyId, out EnemyStaticData staticData)
                 ? staticData

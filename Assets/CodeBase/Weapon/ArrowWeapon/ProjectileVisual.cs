@@ -17,14 +17,17 @@ namespace CodeBase.Weapon.ArrowWeapon
         private TrailRenderer[] _trails;
         private float _arcHeight;
         private Vector3 _lastRealPosition;
-        public void Initialize(float arcHeight, Vector3 flightDirection)
+        public void Initialize(float arcHeight, Vector3 flightDirection, bool clearTrails = true)
         {
             _arcHeight = arcHeight;
             _lastRealPosition = transform.position;
             // Снаряд із пулу: інакше слід тягнеться від місця, де він влучив минулого разу.
             _trails ??= GetComponentsInChildren<TrailRenderer>(true);
-            foreach (TrailRenderer trail in _trails)
-                trail.Clear();
+            if (clearTrails)
+            {
+                foreach (TrailRenderer trail in _trails)
+                    trail.Clear();
+            }
 
             // Перший кадр малюється ще до UpdateArc: без цього стріла на мить дивиться праворуч.
             Face(flightDirection);

@@ -35,6 +35,10 @@ namespace CodeBase.StaticData.Map
         [Tooltip("Wave objective (kills needed) grows by this share per map row.")]
         [Min(0f)] public float waveBudgetPerRow = 0.05f;
 
+        [Header("Shop")]
+        [Tooltip("Chance per shop visit that one slot is a weapon transformation.")]
+        [Range(0f, 1f)] public float weaponMutationChance = 0.4f;
+
         [Header("Meta Rewards (есенція між забігами)")]
         [Tooltip("Скільки есенції дається за кожен пройдений вузол карти наприкінці забігу.")]
         [Min(0)] public int essencePerCompletedNode = 5;

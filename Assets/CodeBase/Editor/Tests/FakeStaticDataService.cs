@@ -17,6 +17,7 @@ namespace CodeBase.Editor.Tests
     {
         public readonly Dictionary<WeaponTypeId, WeaponStaticData> Weapons = new Dictionary<WeaponTypeId, WeaponStaticData>();
         public readonly List<MetaUpgradeStaticData> MetaUpgrades = new List<MetaUpgradeStaticData>();
+        public readonly List<WeaponMutationStaticData> WeaponMutations = new List<WeaponMutationStaticData>();
         public MapStaticData MapSettings;
 
         public void Load()
@@ -40,6 +41,8 @@ namespace CodeBase.Editor.Tests
 
             return null;
         }
+
+        public List<WeaponMutationStaticData> GetAllWeaponMutations() => WeaponMutations;
 
         public EnemyStaticData ForEnemy(EnemyTypeId enemyId) => null;
         public BossStaticData ForBoss(EnemyTypeId enemyId) => null;

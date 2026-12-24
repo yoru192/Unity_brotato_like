@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 237576916c353854e95d871738eee7b6, type: 3}
+  m_Name: FireDragon
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Weapon.WeaponMutationStaticData
+  id: 1
+  weaponTypeId: 0
+  displayName: Fire Dragon
+  icon: {fileID: 21300000, guid: 68703c8b6c24ca0448d6df3e5e171649, type: 3}
+  effectPrefab: {fileID: 2491599004542696034, guid: d6c67b4a7887c6b4cb09b39d176b534d, type: 3}
+  levels:
+  - price: 60
+    description: Every 3rd swing sends a wave of fire. The blade itself hits 20%
+      weaker
+    directDamageFactor: 0.8
+    swingsPerWave: 3
+    waveDamageFactor: 1.5
+    waveRange: 9
+    waveSpeed: 14
+    waveWidth: 3
+    trailDuration: 0
+    trailDamageFactor: 0
+    bounces: 1
+    bounceRadius: 7
+    bounceDamageFactor: 0.7
+  - price: 90
+    description: The wave is wider, flies further and hits harder
+    directDamageFactor: 0.8
+    swingsPerWave: 3
+    waveDamageFactor: 2
+    waveRange: 11
+    waveSpeed: 14
+    waveWidth: 3.8
+    trailDuration: 0
+    trailDamageFactor: 0
+    bounces: 1
+    bounceRadius: 7
+    bounceDamageFactor: 0.7
+  - price: 130
+    description: 'Awakening: a wave every 2nd swing that leaves burning ground'
+    directDamageFactor: 0.8
+    swingsPerWave: 2
+    waveDamageFactor: 2
+    waveRange: 12
+    waveSpeed: 14
+    waveWidth: 3.8
+    trailDuration: 2.5
+    trailDamageFactor: 0.5
+    bounces: 1
+    bounceRadius: 7
+    bounceDamageFactor: 0.7

@@ -88,9 +88,23 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 - **Show what items and upgrades the player has.** Preferred: in the Pause (Esc) screen, the menu on the left and the build on the right (stat upgrades with totals, perks with pick counts, shop items). Maybe a compact perk strip in the HUD as well.
 
+## Weapon transformations: built (2026-12-24)
+
+Fire Dragon (sword) and Ricochet (bow) are in the game, three levels each. The design rules are in the next section.
+
+- **Data:** `WeaponMutationStaticData` in `Resources/StaticData/WeaponMutations`, all numbers per level. First-guess numbers, not balanced. The shop chance is `MapStaticData.weaponMutationChance` (0.4).
+- **Run state:** `State.weaponMutations`, only through `IWeaponMutationService` (`TryGet`, `GetOffers`, `NextLevel`, `Take`).
+- **Shop:** `ShopService` builds the card at runtime (`ShopItemCategory.Mutation`), because its text and price depend on the level. It takes effect in the next arena.
+- **Behaviour:** `GameFactory.AttachMutation` adds a component to the weapon. Hooks: `MeleeWeapon.Swung` and `RollDamage`, `ArrowAttack.HitHandler` (`ProjectileHitHandler`), `DirectDamageFactor` on both for the trade-off.
+- **Perks:** wave and bounces are normal hits, so Ignite and Frost work on them. Vampirism heals only from the blade. The burning trail is status damage and triggers nothing.
+- **Look:** flat shaders `Game/Weapon/FireWave` and `FireTrail` in `Art/Weapons/FireDragon`, no textures.
+- **New one:** value at the END of `WeaponMutationId`, a component, a case in `AttachMutation`, the asset with 3 levels (`WeaponMutationTests` checks it).
+- **Gotcha:** the hero's pivot is at the feet, an enemy's is in the middle of the body, and enemies gather around the hero's pivot. Measure directions pivot to pivot.
+- **Open:** the pause screen does not show the taken transformation; no own sounds; the elite chest could drop them.
+
 ## Weapon transformations, shop rework, elite chest (idea, 2026-12-14)
 
-Discussed with the user, nothing started. Decisions are the user's; numbers are balance work.
+Discussed with the user. Transformations are started (see above), the elite chest is not. Decisions are the user's; numbers are balance work.
 
 ### Weapon transformations
 

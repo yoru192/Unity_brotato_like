@@ -13,6 +13,7 @@ namespace CodeBase.StaticData
     {
         void Load();
         WeaponStaticData ForWeapon(WeaponTypeId weaponId);
+        List<WeaponMutationStaticData> GetAllWeaponMutations();
         EnemyStaticData ForEnemy(EnemyTypeId enemyId);
 
         /// <summary>Атаки боса (Resources/StaticData/Bosses). null, якщо цей ворог не бос.</summary>

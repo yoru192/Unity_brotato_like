@@ -18,6 +18,7 @@ using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.Infrastructure.Services.Vfx;
+using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.Logic;
 using CodeBase.Logic.Arena;
 using CodeBase.Player;
@@ -32,6 +33,7 @@ using CodeBase.UI;
 using CodeBase.UI.Elements;
 using CodeBase.Weapon;
 using CodeBase.Weapon.ArrowWeapon;
+using CodeBase.Weapon.Mutation;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -65,6 +67,7 @@ namespace CodeBase.Infrastructure.Factory
         private readonly IAudioService _audioService;
         private readonly IPerkService _perkService;
         private readonly IVfxService _vfxService;
+        private readonly IWeaponMutationService _weaponMutations;
 
         public GameFactory(IAssets assets,
             IStaticDataService staticData,
@@ -78,8 +81,10 @@ namespace CodeBase.Infrastructure.Factory
             ICritDamageService critDamageService,
             IAudioService audioService,
             IPerkService perkService,
-            IVfxService vfxService)
+            IVfxService vfxService,
+            IWeaponMutationService weaponMutations)
         {
+            _weaponMutations = weaponMutations;
             _perkService = perkService;
             _vfxService = vfxService;
             _assets = assets;
@@ -304,11 +309,29 @@ namespace CodeBase.Infrastructure.Factory
             foreach (ISavedProgressReader reader in weaponGo.GetComponentsInChildren<ISavedProgressReader>())
                 reader.LoadProgress(_persistentProgress.Progress);
 
+            AttachMutation(weaponId, weaponGo);
+
             holder.AddWeapon(weaponId, weaponGo.GetComponent<WeaponBase>());
 
             var ownedWeapons = _persistentProgress.Progress.playerState.OwnedWeapons;
             if (!ownedWeapons.Contains(weaponId))
                 ownedWeapons.Add(weaponId);
+        }
+
+        private void AttachMutation(WeaponTypeId weaponId, GameObject weapon)
+        {
+            if (!_weaponMutations.TryGet(weaponId, out WeaponMutationStaticData mutation, out int level)) return;
+
+            WeaponMutationLevel numbers = mutation.ForLevel(level);
+            switch (mutation.id)
+            {
+                case WeaponMutationId.FireDragon:
+                    weapon.AddComponent<FireDragonMutation>().Construct(numbers, mutation.effectPrefab);
+                    break;
+                case WeaponMutationId.Ricochet:
+                    weapon.AddComponent<RicochetMutation>().Construct(numbers);
+                    break;
+            }
         }
 
         public async Task EquipWeapon(WeaponTypeId weaponId)

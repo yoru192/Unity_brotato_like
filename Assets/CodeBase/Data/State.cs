@@ -15,6 +15,9 @@ namespace CodeBase.Data
 
         /// <summary>Перки, отримані в цьому забігу. Працювати з ними через IPerkService.</summary>
         public List<PerkEntry> perks = new List<PerkEntry>();
+
+        /// <summary>Weapon transformations of this run. Work with them through IWeaponMutationService.</summary>
+        public List<WeaponMutationEntry> weaponMutations = new List<WeaponMutationEntry>();
         public float currentStamina;
         public float maxStamina;
         public float regenRateStamina;
@@ -56,6 +59,15 @@ namespace CodeBase.Data
 
         /// <summary>Скільки разів перк було взято.</summary>
         public int picks;
+    }
+
+    [Serializable]
+    public struct WeaponMutationEntry
+    {
+        public WeaponMutationId id;
+
+        /// <summary>1-based.</summary>
+        public int level;
     }
 
     // [Serializable] обов'язковий: без нього JsonUtility мовчки пропускає ці поля у збереженні.

@@ -21,6 +21,7 @@ using CodeBase.Infrastructure.Services.Settings;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.Infrastructure.Services.Vfx;
+using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.Player;
 using CodeBase.StaticData;
 using UnityEngine;
@@ -96,12 +97,16 @@ namespace CodeBase.Infrastructure.States
             _services.RegisterSingle<IBuffService>(new BuffService(
                 _coroutineRunner,
                 _services.Single<IPersistentProgressService>()));
+            _services.RegisterSingle<IWeaponMutationService>(new WeaponMutationService(
+                _services.Single<IStaticDataService>(),
+                _services.Single<IPersistentProgressService>()));
             _services.RegisterSingle<IShopService>(new ShopService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IUpgradeService>(),
                 _coroutineRunner,
                 _services.Single<IBuffService>(),
-                _services.Single<IPersistentProgressService>()));
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IWeaponMutationService>()));
             _services.RegisterSingle<ISelectedLevelService>(new SelectedLevelService());
             _services.RegisterSingle<IMapService>(new MapService(
                 _services.Single<IStaticDataService>(),
@@ -124,7 +129,8 @@ namespace CodeBase.Infrastructure.States
                 _services.Single<ICritDamageService>(),
                 _services.Single<IAudioService>(),
                 _services.Single<IPerkService>(),
-                _services.Single<IVfxService>()));
+                _services.Single<IVfxService>(),
+                _services.Single<IWeaponMutationService>()));
             _services.RegisterSingle<ISaveLoadService>( new SaveLoadService(
                 _services.Single<IPersistentProgressService>(),
                 _services.Single<IGameFactory>()));
