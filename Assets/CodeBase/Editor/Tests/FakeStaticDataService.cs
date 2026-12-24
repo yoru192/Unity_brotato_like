@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Ability;
+using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Map;
@@ -18,6 +19,8 @@ namespace CodeBase.Editor.Tests
         public readonly Dictionary<WeaponTypeId, WeaponStaticData> Weapons = new Dictionary<WeaponTypeId, WeaponStaticData>();
         public readonly List<MetaUpgradeStaticData> MetaUpgrades = new List<MetaUpgradeStaticData>();
         public readonly List<WeaponMutationStaticData> WeaponMutations = new List<WeaponMutationStaticData>();
+        public readonly List<DealStaticData> Deals = new List<DealStaticData>();
+        public readonly List<ShopItemStaticData> ShopItems = new List<ShopItemStaticData>();
         public readonly Dictionary<HeroTypeId, HeroStaticData> Heroes = new Dictionary<HeroTypeId, HeroStaticData>();
         public readonly Dictionary<EnemyTypeId, EnemyStaticData> Enemies = new Dictionary<EnemyTypeId, EnemyStaticData>();
         public readonly List<UpgradeStaticData> Upgrades = new List<UpgradeStaticData>();
@@ -46,6 +49,7 @@ namespace CodeBase.Editor.Tests
         }
 
         public List<WeaponMutationStaticData> GetAllWeaponMutations() => WeaponMutations;
+        public List<DealStaticData> GetAllDeals() => Deals;
 
         public EnemyStaticData ForEnemy(EnemyTypeId enemyId) =>
             Enemies.TryGetValue(enemyId, out EnemyStaticData data) ? data : null;
@@ -53,7 +57,7 @@ namespace CodeBase.Editor.Tests
         public List<UpgradeStaticData> GetAllUpgrades() => Upgrades;
         public AbilityStaticData ForAbility(AbilityTypeId abilityId) => null;
         public WaveControllerStaticData GetWaveController() => null;
-        public List<ShopItemStaticData> GetAllShopItems() => new List<ShopItemStaticData>();
+        public List<ShopItemStaticData> GetAllShopItems() => ShopItems;
         public HeroStaticData ForHero(HeroTypeId heroId) =>
             Heroes.TryGetValue(heroId, out HeroStaticData data) ? data : null;
         public MapLevelLibrary GetMapLevelLibrary() => null;

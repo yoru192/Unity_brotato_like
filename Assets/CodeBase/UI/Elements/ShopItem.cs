@@ -73,22 +73,35 @@ namespace CodeBase.UI.Elements
                 button.interactable = affordable && !_useless;
         }
 
+        /// <summary>The item cannot be bought any more; the note says why.</summary>
+        public void ShowUnavailable(string note, int currentBalance)
+        {
+            if (_sold) return;
+
+            _useless = true;
+            ShowNote(note, unaffordableColor);
+            UpdateAffordability(currentBalance);
+        }
+
         /// <summary>A heal shows what it really restores now; at full health it cannot be bought.</summary>
         public void ShowHeal(float restored, int currentBalance)
         {
             if (_sold) return;
 
             _useless = restored <= 0f;
-            if (descriptionText != null)
-            {
-                string note = _useless
-                    ? "Health is already full"
-                    : $"Now: +{restored.ToString("0.#", CultureInfo.InvariantCulture)} HP";
-                string color = ColorUtility.ToHtmlStringRGB(_useless ? unaffordableColor : affordableColor);
-                descriptionText.text = $"{_itemData.itemDescription}\n<color=#{color}>{note}</color>";
-            }
+            if (_useless)
+                ShowNote("Health is already full", unaffordableColor);
+            else
+                ShowNote($"Now: +{restored.ToString("0.#", CultureInfo.InvariantCulture)} HP", affordableColor);
 
             UpdateAffordability(currentBalance);
+        }
+
+        private void ShowNote(string note, Color color)
+        {
+            if (descriptionText != null)
+                descriptionText.text =
+                    $"{_itemData.itemDescription}\n<color=#{ColorUtility.ToHtmlStringRGB(color)}>{note}</color>";
         }
 
         /// <summary>Marks the item as bought: disables the button and shows it as sold.</summary>

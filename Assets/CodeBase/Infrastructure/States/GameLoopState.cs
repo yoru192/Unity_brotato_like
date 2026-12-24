@@ -5,6 +5,9 @@ using CodeBase.Infrastructure.Services.Music;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
 using CodeBase.Infrastructure.Services.SelectedLevel;
+using CodeBase.Infrastructure.Services.WeaponMutation;
+using CodeBase.Infrastructure.Map;
+using CodeBase.StaticData.Weapon;
 using CodeBase.Player.Movement;
 
 namespace CodeBase.Infrastructure.States
@@ -21,11 +24,14 @@ namespace CodeBase.Infrastructure.States
         private readonly IPersistentProgressService _persistentProgress;
         private readonly IAudioService _audioService;
         private readonly IMusicService _music;
+        private readonly IWeaponMutationService _weaponMutations;
 
         public GameLoopState(IGameStateMachine stateMachine, IProgressService progressService,
             IGameFactory gameFactory, IMapService mapService, ISelectedLevelService selectedLevel,
-            IPersistentProgressService persistentProgress, IAudioService audioService, IMusicService musicService)
+            IPersistentProgressService persistentProgress, IAudioService audioService, IMusicService musicService,
+            IWeaponMutationService weaponMutations)
         {
+            _weaponMutations = weaponMutations;
             _stateMachine = stateMachine;
             _progressService = progressService;
             _gameFactory = gameFactory;
@@ -90,14 +96,23 @@ namespace CodeBase.Infrastructure.States
                 return;
             }
 
+            // Completing the node clears the selection.
             bool wasBoss = _selectedLevel.SelectedNode.IsBoss;
+            bool wasElite = _selectedLevel.SelectedNode.Type == NodeType.Elite;
             
             _persistentProgress.Progress.playerState.Heal(HealAfterRun);
 
             _mapService.CompleteSelectedNode();
 
             if (wasBoss || _mapService.IsMapCompleted)
+            {
                 _stateMachine.Enter<WinState>();
+                return;
+            }
+
+            WeaponMutationStaticData reward = wasElite ? _weaponMutations.RollEliteReward() : null;
+            if (reward != null)
+                _stateMachine.Enter<EliteRewardState, WeaponMutationStaticData>(reward);
             else
                 _stateMachine.Enter<LevelMapState>();
         }

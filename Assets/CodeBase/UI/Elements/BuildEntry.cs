@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
 
 namespace CodeBase.UI.Elements
 {
-    /// <summary>Something the player took this run: a weapon transformation or a perk.</summary>
+    /// <summary>Something the player took this run: a weapon transformation, a shop deal or a perk.</summary>
     public readonly struct BuildEntry
     {
         public readonly Sprite Icon;
@@ -22,7 +23,7 @@ namespace CodeBase.UI.Elements
             Count = count;
         }
 
-        /// <summary>Transformations first, then perks in the order they were taken.</summary>
+        /// <summary>Transformations first, then deals, then perks in the order they were taken.</summary>
         public static List<BuildEntry> Collect(State state, IStaticDataService staticData)
         {
             var entries = new List<BuildEntry>();
@@ -32,6 +33,13 @@ namespace CodeBase.UI.Elements
                 WeaponMutationStaticData mutation = staticData.GetAllWeaponMutations().Find(data => data.id == taken.id);
                 if (mutation != null)
                     entries.Add(new BuildEntry(mutation.icon, mutation.displayName, $"Lv {taken.level}"));
+            }
+
+            foreach (DealId taken in state.deals)
+            {
+                DealStaticData deal = staticData.GetAllDeals().Find(data => data.id == taken);
+                if (deal != null)
+                    entries.Add(new BuildEntry(deal.icon, deal.displayName, string.Empty));
             }
 
             List<UpgradeStaticData> upgrades = staticData.GetAllUpgrades();

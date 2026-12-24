@@ -129,7 +129,7 @@ namespace CodeBase.Editor.Tests
             Assert.AreEqual("Frost x2", $"{build[2].Name} {build[2].Count}");
         }
 
-        private ShopService Shop() => new ShopService(_staticData, null, null, null, _progress, null);
+        private ShopService Shop() => new ShopService(_staticData, null, null, null, _progress, null, null);
 
         private ShopItemStaticData ShopItem(StatModifierType type, float value)
         {

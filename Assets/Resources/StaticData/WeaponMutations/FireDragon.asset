@@ -32,21 +32,8 @@ MonoBehaviour:
     bounces: 1
     bounceRadius: 7
     bounceDamageFactor: 0.7
-  - price: 90
-    description: The wave is wider, flies further and hits harder
-    directDamageFactor: 0.8
-    swingsPerWave: 3
-    waveDamageFactor: 2
-    waveRange: 11
-    waveSpeed: 14
-    waveWidth: 3.8
-    trailDuration: 0
-    trailDamageFactor: 0
-    bounces: 1
-    bounceRadius: 7
-    bounceDamageFactor: 0.7
   - price: 130
-    description: 'Awakening: a wave every 2nd swing that leaves burning ground'
+    description: A wave every 2nd swing that leaves burning ground
     directDamageFactor: 0.8
     swingsPerWave: 2
     waveDamageFactor: 2

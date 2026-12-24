@@ -1,4 +1,6 @@
 using CodeBase.Enemy;
+using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Logic;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
@@ -13,8 +15,13 @@ namespace CodeBase.Weapon.Mutation
         private WeaponMutationLevel _level;
         private GameObject _wavePrefab;
         private int _swings;
+        private IDealService _deals;
 
-        private void Awake() => _sword = GetComponent<MeleeWeapon>();
+        private void Awake()
+        {
+            _sword = GetComponent<MeleeWeapon>();
+            _deals = AllServices.Container.Single<IDealService>();
+        }
 
         private void OnEnable() => _sword.Swung += OnSwung;
 
@@ -37,7 +44,8 @@ namespace CodeBase.Weapon.Mutation
             GameObject wave = ObjectPoolManager.SpawnObject(_wavePrefab, origin, Quaternion.identity,
                 ObjectPoolManager.PoolType.Projectile);
             wave.GetComponent<FireWave>()
-                .Launch(origin, direction, _level, damage, isCritical, _sword.Damage * _level.trailDamageFactor);
+                .Launch(origin, direction, _level, damage, isCritical,
+                    _sword.Damage * _deals.DamageFactor * _level.trailDamageFactor);
         }
     }
 }

@@ -388,6 +388,11 @@ namespace CodeBase.Infrastructure.Factory
             return await InstantiateRegistered(AssetsAddress.ShopScreenPath);
         }
 
+        public async Task<GameObject> CreateMutationRewardScreen()
+        {
+            return await InstantiateRegistered(AssetsAddress.MutationRewardScreenPath);
+        }
+
         public async Task<GameObject> CreateCampfireScreen()
         {
             return await InstantiateRegistered(AssetsAddress.CampfireScreenPath);

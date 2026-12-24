@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace CodeBase.Data
 
         /// <summary>Weapon transformations of this run. Work with them through IWeaponMutationService.</summary>
         public List<WeaponMutationEntry> weaponMutations = new List<WeaponMutationEntry>();
+
+        /// <summary>Shop deals of this run. Work with them through IDealService.</summary>
+        public List<DealId> deals = new List<DealId>();
         public float currentStamina;
         public float maxStamina;
         public float regenRateStamina;

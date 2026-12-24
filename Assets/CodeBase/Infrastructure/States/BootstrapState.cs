@@ -7,6 +7,7 @@ using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.CritDamage;
+using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Inputs;
 using CodeBase.Infrastructure.Services.Map;
@@ -104,13 +105,17 @@ namespace CodeBase.Infrastructure.States
             _services.RegisterSingle<IWeaponMutationService>(new WeaponMutationService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>()));
+            _services.RegisterSingle<IDealService>(new DealService(
+                _services.Single<IStaticDataService>(),
+                _services.Single<IPersistentProgressService>()));
             _services.RegisterSingle<IShopService>(new ShopService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IUpgradeService>(),
                 _coroutineRunner,
                 _services.Single<IBuffService>(),
                 _services.Single<IPersistentProgressService>(),
-                _services.Single<IWeaponMutationService>()));
+                _services.Single<IWeaponMutationService>(),
+                _services.Single<IDealService>()));
             _services.RegisterSingle<ISelectedLevelService>(new SelectedLevelService());
             _services.RegisterSingle<IMapService>(new MapService(
                 _services.Single<IStaticDataService>(),

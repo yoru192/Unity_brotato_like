@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4d54afe2b5a9e845a1fff638e727c54, type: 3}
+  m_Name: Greed
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Deal.DealStaticData
+  id: 3
+  displayName: Greed
+  icon: {fileID: -1807788362, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
+  price: 40
+  benefit: +50% gold from enemies
+  drawback: Enemies hit 25% harder
+  damageFactor: 1
+  damageRoll: {x: 1, y: 1}
+  maxHealthFactor: 1
+  incomingDamageFactor: 1.25
+  goldFactor: 1.5

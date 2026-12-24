@@ -42,7 +42,7 @@ namespace CodeBase.UI.Screens
                 ShopItem shopItem = Instantiate(shopItemPrefab, shopItemsContainer);
                 shopItem.Initialize(item, OnItemClicked, _balanceService.CurrentBalance);
                 _activeShopItems.Add(shopItem);
-                RefreshHeal(shopItem);
+                RefreshUsefulness(shopItem);
             }
 
             UpdateBalanceLabel();
@@ -81,11 +81,14 @@ namespace CodeBase.UI.Screens
 
             // The balance event fires before the item is applied, so the health is up to date only here.
             foreach (ShopItem item in _activeShopItems)
-                RefreshHeal(item);
+                RefreshUsefulness(item);
         }
 
-        private void RefreshHeal(ShopItem item)
+        private void RefreshUsefulness(ShopItem item)
         {
+            if (item.Data.effect.category == ShopItemCategory.Mutation && !_shopService.IsUseful(item.Data))
+                item.ShowUnavailable("Another transformation is taken", _balanceService.CurrentBalance);
+
             if (_shopService.TryGetHeal(item.Data, out float restored))
                 item.ShowHeal(restored, _balanceService.CurrentBalance);
         }

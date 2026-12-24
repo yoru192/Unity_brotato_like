@@ -1,6 +1,7 @@
 ﻿using System;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.Vfx;
@@ -22,11 +23,13 @@ namespace CodeBase.Player
         private IPersistentProgressService _persistentProgressService;
         private IPerkService _perkService;
         private IHeroGrowthService _heroGrowth;
+        private IDealService _deals;
 
         private void Awake()
         {
             _perkService = AllServices.Container.Single<IPerkService>();
             _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
+            _deals = AllServices.Container.Single<IDealService>();
         }
 
         public float Current
@@ -96,7 +99,7 @@ namespace CodeBase.Player
             if(Current <= 0)
                 return;
 
-            damage *= IncomingDamageMultiplier * (1f - _heroGrowth.GetValue(HeroGrowthStat.Armor) / 100f);
+            damage *= IncomingDamageMultiplier * _deals.IncomingDamageFactor * (1f - _heroGrowth.GetValue(HeroGrowthStat.Armor) / 100f);
 
             if (Current - damage <= 0 && TryUseSecondChance())
                 return;

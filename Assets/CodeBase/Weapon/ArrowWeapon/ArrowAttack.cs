@@ -6,6 +6,7 @@ using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.HeroGrowth;
+using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Logic;
 using CodeBase.StaticData.Hero;
@@ -45,6 +46,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         private ContactFilter2D _targetFilter;
         private IPerkService _perkService;
+        private IDealService _deals;
         private IHeroGrowthService _heroGrowth;
         private IHealth _ownerHealth;
         private IAudioService _audioService;
@@ -113,6 +115,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         {
             _audioService = AllServices.Container.Single<IAudioService>();
             _perkService = AllServices.Container.Single<IPerkService>();
+            _deals = AllServices.Container.Single<IDealService>();
             _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             _ownerHealth = GetComponentInParent<IHealth>();
             _launcher = GetComponent<ProjectileLauncher>();
@@ -240,7 +243,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         private float ApplyCritDamage() =>
             _critDamageService.GetCritDamage(
-                PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth), _critChance, _critRate);
+                _deals.RollDamage(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth)), _critChance, _critRate);
 
         private void SpawnProjectile(Transform target, bool isMiss, float missSeverity)
         {

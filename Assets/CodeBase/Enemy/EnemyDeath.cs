@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Assets.FantasyMonsters.Common.Scripts;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Balance;
+using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.ProgressService;
@@ -47,6 +48,7 @@ namespace CodeBase.Enemy
         private static readonly ContactFilter2D ExplosionFilter = new ContactFilter2D { useTriggers = false };
 
         private IPerkService _perkService;
+        private IDealService _deals;
         private IHitFeelService _hitFeel;
         private IVfxService _vfx;
 
@@ -64,6 +66,7 @@ namespace CodeBase.Enemy
         private void Awake()
         {
             _perkService = AllServices.Container.Single<IPerkService>();
+            _deals = AllServices.Container.Single<IDealService>();
             _hitFeel = AllServices.Container.Single<IHitFeelService>();
             _vfx = AllServices.Container.Single<IVfxService>();
         }
@@ -110,7 +113,7 @@ namespace CodeBase.Enemy
             OnDying?.Invoke();
 
             SpawnXpOrbs();
-            _balanceService.AddBalance(Mathf.RoundToInt(_enemyData.balanceReward * RewardMultiplier));
+            _balanceService.AddBalance(Mathf.RoundToInt(_enemyData.balanceReward * RewardMultiplier * _deals.GoldFactor));
 
             if (TryGetComponent<IAstarAI>(out var ai)) ai.isStopped = true;
             if (TryGetComponent<EnemyAttack>(out var attack)) attack.enabled = false;

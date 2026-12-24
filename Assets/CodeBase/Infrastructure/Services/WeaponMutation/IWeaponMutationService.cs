@@ -3,7 +3,7 @@ using CodeBase.StaticData.Weapon;
 
 namespace CodeBase.Infrastructure.Services.WeaponMutation
 {
-    /// <summary>Weapon transformations of the current run: one per weapon, bought level by level.</summary>
+    /// <summary>Weapon transformations of the current run: one per weapon, in two steps (the form, then its awakening).</summary>
     public interface IWeaponMutationService : IService
     {
         /// <summary>The transformation taken for this weapon and its level (1-based). False if there is none.</summary>
@@ -14,6 +14,9 @@ namespace CodeBase.Infrastructure.Services.WeaponMutation
         /// level of the taken one.
         /// </summary>
         List<WeaponMutationStaticData> GetOffers();
+
+        /// <summary>What a beaten elite gives: a random offer with the chance from the map settings, otherwise null.</summary>
+        WeaponMutationStaticData RollEliteReward();
 
         /// <summary>The level the next <see cref="Take"/> gives (1-based).</summary>
         int NextLevel(WeaponMutationStaticData mutation);

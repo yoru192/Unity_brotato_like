@@ -32,22 +32,8 @@ MonoBehaviour:
     bounces: 1
     bounceRadius: 7
     bounceDamageFactor: 0.7
-  - price: 90
-    description: 2 bounces, each for 80% of the previous hit
-    directDamageFactor: 0.85
-    swingsPerWave: 3
-    waveDamageFactor: 1.5
-    waveRange: 9
-    waveSpeed: 14
-    waveWidth: 3
-    trailDuration: 0
-    trailDamageFactor: 0
-    bounces: 2
-    bounceRadius: 7
-    bounceDamageFactor: 0.8
   - price: 130
-    description: 'Awakening: 4 bounces, and every bounce hits 15% harder than the
-      last'
+    description: 4 bounces, and every bounce hits 15% harder than the last
     directDamageFactor: 0.85
     swingsPerWave: 3
     waveDamageFactor: 1.5

@@ -57,7 +57,7 @@ namespace CodeBase.Infrastructure.States
         {
             try
             {
-                List<ShopItemStaticData> options = _shopService.GenerateShopItemOptions(4);
+                List<ShopItemStaticData> options = _shopService.GenerateShopItemOptions();
                 await CreateShopUI(options);
             }
             catch (Exception e)

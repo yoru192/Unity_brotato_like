@@ -1,4 +1,5 @@
 ﻿using System;
+using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Weapon;
 
 namespace CodeBase.StaticData
@@ -13,5 +14,6 @@ namespace CodeBase.StaticData
         public StatModifierType upgradeType;
         public WeaponTypeId weaponTypeId;
         public WeaponMutationId mutationId;
+        public DealId dealId;
     }
 }

@@ -14,7 +14,7 @@ Everything is committed locally on `main`; **nothing from these sessions is push
   - The old HeroEditor look (`HeroAppearance`, `HeroLook`, `HeroStaticData.look`) is deleted.
   - Checked in the arena: four directions, target behind, shooting while running, 0.3 s cooldown with MultiShot, sword swing.
 
-- **Weapons are no longer sold** (user's decision): the Sword and Bow shop items are deleted, the multi-weapon code stays. Only 3 shop items are left while `ShopState` asks for 4, so every shop offers the same three until the rework.
+- **Weapons are no longer sold** (user's decision): the Sword and Bow shop items are deleted, the multi-weapon code stays.
 - **Enemies faced away from the player**: the rat, tank, bomb and bat prefabs turn the old art by Y 180 and the puppets inherited it; `ForestEnemyRig` / `DuskwardActor` now cancel it. Standing enemies turn to their target (`EnemyGFX`), the caster always looks at the player.
 
 ### UI redraw by Astra (all 5 stages are in the game)
@@ -109,17 +109,29 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 ## Weapon transformations: built (2026-12-24)
 
-Fire Dragon (sword) and Ricochet (bow) are in the game, three levels each. The design rules are in the next section.
+Fire Dragon (sword) and Ricochet (bow) are in the game. Two steps each (user's decision): the form, then its **Awakening**. The old middle level is gone.
 
-- **Data:** `WeaponMutationStaticData` in `Resources/StaticData/WeaponMutations`, all numbers per level. First-guess numbers, not balanced. The shop chance is `MapStaticData.weaponMutationChance` (0.4).
+- **Data:** `WeaponMutationStaticData` in `Resources/StaticData/WeaponMutations`, all numbers per level. First-guess numbers, not balanced.
 - **Run state:** `State.weaponMutations`, only through `IWeaponMutationService` (`TryGet`, `GetOffers`, `NextLevel`, `Take`).
-- **Shop:** `ShopService` builds the card at runtime (`ShopItemCategory.Mutation`), because its text and price depend on the level. It takes effect in the next arena.
+- **Sources:** every shop sells it (two forms to choose from, then the awakening; one step per visit), and a beaten elite gives one step for free with the chance `MapStaticData.eliteMutationChance` (0.5): `GameLoopState` → `EliteRewardState` → `MutationRewardScreen`. It takes effect in the next arena.
+- **Why:** measured on 5000 maps, a random route has no shop in 49% of cases and three shops on one route are possible on 8% of maps, so three levels from shops only were out of reach. The user does not want more shops on the map.
+- **Only one form per weapon exists**, so the shop shows one transformation for now. A second one fills the free slot by itself; its "Another transformation is taken" card is covered by a unit test only.
 - **Behaviour:** `GameFactory.AttachMutation` adds a component to the weapon. Hooks: `MeleeWeapon.Swung` and `RollDamage`, `ArrowAttack.HitHandler` (`ProjectileHitHandler`), `DirectDamageFactor` on both for the trade-off.
 - **Perks:** wave and bounces are normal hits, so Ignite and Frost work on them. Vampirism heals only from the blade. The burning trail is status damage and triggers nothing.
 - **Look:** flat shaders `Game/Weapon/FireWave` and `FireTrail` in `Art/Weapons/FireDragon`, no textures.
-- **New one:** value at the END of `WeaponMutationId`, a component, a case in `AttachMutation`, the asset with 3 levels (`WeaponMutationTests` checks it).
+- **New one:** value at the END of `WeaponMutationId`, a component, a case in `AttachMutation`, the asset with 2 levels (`WeaponMutationTests` checks it).
 - **Gotcha:** the hero's pivot is at the feet, an enemy's is in the middle of the body, and enemies gather around the hero's pivot. Measure directions pivot to pivot.
-- **Open:** the pause screen does not show the taken transformation; no own sounds; the elite chest could drop them.
+- **Open:** no own sounds.
+
+## Shop: built (2026-12-24)
+
+- The shelf (`ShopService.GenerateShopItemOptions`): transformations, one **deal**, then every asset from `StaticData/ShopItems` (only the heal now). Plain +damage and +max HP are no longer sold: level-up cards give them.
+- **Deals** (`DealStaticData` in `Resources/StaticData/Deals`): a strong effect with a drawback until the end of the run, each once. Glass King, Gambler, Greed. First-guess numbers, not balanced.
+  - Run state: `State.deals`, only through `IDealService`. Read at the point of use: both weapons (`RollDamage`), the Fire Dragon's trail (`DamageFactor`), `PlayerHealth`, `EnemyDeath` (gold). Max HP changes once, when the deal is taken.
+  - **New one:** value at the END of `DealId` and an asset. Code is needed only for a new kind of effect.
+  - Icons are borrowed from the upgrades and the coin; own icons are art work.
+- The pause screen lists transformations, deals and perks under "Build". The damage shown there is without deals.
+- **Next ideas (agreed as later):** swap a perk for one of three others, paid reroll of the shelf.
 
 ## Weapon transformations, shop rework, elite chest (idea, 2026-12-14)
 
@@ -130,8 +142,8 @@ Discussed with the user. Transformations are started (see above), the elite ches
 A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** sends a fire wave. Several per weapon, designed so each is a side-grade with a trade-off, not a pure upgrade.
 
 - **One transformation per weapon per run.** Once taken, the others for that weapon are no longer offered.
-- **Levels 1–3**: lvl 1 = the new behaviour; lvl 2 = bigger numbers (damage, radius, rate); lvl 3 = an "awakening" feature unique to that transformation (e.g. Fire Dragon leaves a burning trail, Ricochet gets +2 bounces with rising damage).
-- **Source: the shop.** With ~40% chance per shop visit one slot is a transformation (a separate roll, not a `weight`; keep the chance in static data). Before one is taken the slot offers a transformation for the current weapon; afterwards it offers only the next level of the owned one. Price grows with the level (exact numbers are balance). The elite chest (below) can also drop one, rarely.
+- (replaced 2026-12-24 by two steps) **Levels 1–3**: lvl 1 = the new behaviour; lvl 2 = bigger numbers (damage, radius, rate); lvl 3 = an "awakening" feature unique to that transformation (e.g. Fire Dragon leaves a burning trail, Ricochet gets +2 bounces with rising damage).
+- (replaced 2026-12-24: always in the shop, plus elites) **Source: the shop.** With ~40% chance per shop visit one slot is a transformation (a separate roll, not a `weight`; keep the chance in static data). Before one is taken the slot offers a transformation for the current weapon; afterwards it offers only the next level of the owned one. Price grows with the level (exact numbers are balance). The elite chest (below) can also drop one, rarely.
 - **Existing perks**: a transformation inherits the weapon's perks (`Ignite`, `Frost`, `Vampirism`, …), but no fixed global rule: balance it with conditions on the perk side, the transformation side or both (e.g. a perk works only on direct hits, or a transformation lists which perks it passes on and at what strength). Decide per case while balancing.
 - **Stat upgrades** apply to transformations unchanged. All stat upgrades will probably need a general nerf once transformations exist (balance work).
 - Example ideas. Sword: Fire Dragon (every Nth swing a fire wave), Whirlwind (360° swing, slower), Frost Blade (slowing ice trail), Blade Throw (boomerang). Bow: Ricochet, Arrow Rain (AoE with telegraph instead of a shot), Explosive Tip, Charged Shot (hold to charge a piercing arrow).
@@ -144,7 +156,7 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
 
 ### Elite chest
 
-- An Elite node drops a chest with some chance (in static data). Opening it gives **one** reward, rolled from a weighted pool.
+- (partly done 2026-12-24: a transformation step on a simple screen, no chest) An Elite node drops a chest with some chance (in static data). Opening it gives **one** reward, rolled from a weighted pool.
 - Pool as its own ScriptableObject (`LootTableStaticData`: entries of reward type + weight), so other chests (boss, gold) can use different tables later. Candidates: gold, essence, heal, a perk, a stat upgrade, rarely a transformation or its next level.
 - Presentation: the chest drops on the arena, the player opens it, a short reveal (could reuse the upgrade card animation).
 

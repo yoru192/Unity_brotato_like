@@ -36,6 +36,9 @@ namespace CodeBase.Editor
                 case ShopItemCategory.Mutation:
                     EditorGUI.PropertyField(r, prop.FindPropertyRelative("mutationId"));
                     break;
+                case ShopItemCategory.Deal:
+                    EditorGUI.PropertyField(r, prop.FindPropertyRelative("dealId"));
+                    break;
             }
 
             EditorGUI.EndProperty();

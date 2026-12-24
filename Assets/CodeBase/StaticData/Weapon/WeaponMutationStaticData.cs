@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CodeBase.StaticData.Weapon
 {
-    /// <summary>A weapon transformation (Resources/StaticData/WeaponMutations). Sold level by level in the shop.</summary>
+    /// <summary>A weapon transformation (Resources/StaticData/WeaponMutations). Comes from the shop or an elite.</summary>
     [CreateAssetMenu(fileName = "WeaponMutation", menuName = "StaticData/Weapon Mutation")]
     public class WeaponMutationStaticData : ScriptableObject
     {
@@ -16,10 +16,13 @@ namespace CodeBase.StaticData.Weapon
         [Tooltip("Pooled prefab the transformation spawns (the Fire Dragon's wave). Empty if it needs none.")]
         public GameObject effectPrefab;
 
-        [Tooltip("Element 0 = level 1.")]
+        [Tooltip("Element 0 = the transformation, element 1 = its awakening.")]
         public List<WeaponMutationLevel> levels = new List<WeaponMutationLevel>();
 
         public int MaxLevel => levels.Count;
+
+        /// <summary>Name of the step on a card: the transformation itself or its awakening.</summary>
+        public string TitleFor(int level) => level > 1 ? $"{displayName}: Awakening" : displayName;
 
         /// <param name="level">1-based.</param>
         public WeaponMutationLevel ForLevel(int level) => levels[Mathf.Clamp(level, 1, levels.Count) - 1];

@@ -6,6 +6,7 @@ using CodeBase.Enemy;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
+using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
@@ -23,6 +24,7 @@ namespace CodeBase.Weapon
 
         private IAudioService _audioService;
         private IPerkService _perkService;
+        private IDealService _deals;
         private IHealth _ownerHealth;
         private MeleeWeaponState _state;
         private Transform _attackOrigin;
@@ -90,6 +92,7 @@ namespace CodeBase.Weapon
         {
             _audioService = AllServices.Container.Single<IAudioService>();
             _perkService = AllServices.Container.Single<IPerkService>();
+            _deals = AllServices.Container.Single<IDealService>();
             if (_perkService != null)
                 _perkService.Changed += GenerateSectorCollider;
             _ownerHealth = GetComponentInParent<IHealth>();
@@ -138,7 +141,7 @@ namespace CodeBase.Weapon
 
         private float ApllyCritDamage() =>
             _critDamageService.GetCritDamage(
-                PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth), _critChance, _critRate);
+                _deals.RollDamage(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth)), _critChance, _critRate);
 
         /// <summary>Damage of one hit with perks and a crit roll, without DirectDamageFactor.</summary>
         public float RollDamage(out bool isCritical)
