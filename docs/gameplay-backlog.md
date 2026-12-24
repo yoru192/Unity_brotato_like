@@ -21,7 +21,7 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - Brief: `docs/ui-art-brief.md` (4 stages). Concept done, the user picked **variant A "Lantern"** (2026-12-24). Stage 4 (backgrounds) is in the game: `Assets/DuskwardArt/UI/Backgrounds`, used by Shop, Campfire and Heroes.
 - Stage 2 (frames) is in the game: `Assets/DuskwardArt/UI/Frames.png`, on every screen (see "Style reference" in `ui-design-backlog.md`).
 - Stage 3 (icons) is in the game: `Assets/DuskwardArt/UI/IconsUI.png`, `IconsMap.png`, `IconsUpgrades.png`.
-- Still in the old style: icons of the weapon transformations (Fire Dragon, Ricochet), the menu background, the loading screen, the Win / Game Over banners, the map background.
+- Still in the old style: icons of the weapon transformations (Fire Dragon, Ricochet), the menu background, the loading screen, the Win / Game Over banners, the map background. Brief for them: "Stage 5" in `docs/ui-art-brief.md`, with Astra.
 
 ### Next steps
 1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
