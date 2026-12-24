@@ -45,8 +45,8 @@ namespace CodeBase.Player
                 DrawArm = _drawArm,
                 DrawForearm = _drawForearm,
                 DrawHand = _drawHand,
-                UpperLimb = _upperTip,
-                LowerLimb = _lowerTip,
+                UpperTip = _upperTip,
+                LowerTip = _lowerTip,
                 LineMaterial = _bow.GetComponent<SpriteRenderer>().sharedMaterial,
                 Arrow = _arrow,
                 ArrowLength = _arrow.bounds.size.x,
@@ -55,7 +55,6 @@ namespace CodeBase.Player
                 ArrowOrder = _arrowOrder,
                 StringWidth = _stringWidth,
                 StringColor = _stringColor,
-                BowSprites = System.Array.Empty<SpriteRenderer>(),
             });
         }
 

@@ -240,10 +240,6 @@ namespace CodeBase.Infrastructure.Factory
             if (!PlayerGameObject.TryGetComponent<PlayerHitFeedback>(out _))
                 PlayerGameObject.AddComponent<PlayerHitFeedback>();
 
-            // Only without the Duskward art, which brings its own Talon.
-            if (!_style && heroData.look != null && heroData.look.IsSet)
-                PlayerGameObject.AddComponent<HeroAppearance>().Apply(heroData.look);
-
             WeaponHolder weaponHolder = PlayerGameObject.GetComponentInChildren<WeaponHolder>();
             // First run uses the hero's starter weapons; later runs re-equip everything owned
             // (starters + anything bought at a shop node), which CreateAndEquipWeapon persists.
@@ -297,15 +293,11 @@ namespace CodeBase.Infrastructure.Factory
                 case WeaponTypeId.Melee:
                     weaponGo.GetComponent<MeleeWeapon>()
                         .Construct(data.damage, data.cooldown, data.radius, data.attackAngle, data.critChance, data.critRate, _critDamageService);
-                    if (PlayerGameObject.TryGetComponent(out HeroAppearance appearance))
-                        appearance.SetSwordVisible(true);
                     break;
 
                 case WeaponTypeId.Arrow:
                     ArrowAttack arrowAttack = weaponGo.GetComponent<ArrowAttack>();
                     arrowAttack.Construct(data.damage, data.shootRate, data.projectileSpeed, data.radius, data.critChance, data.critRate, _critDamageService);
-                    if (PlayerGameObject.TryGetComponent(out HeroAppearance archer))
-                        archer.AnimateBow(arrowAttack);
                     break;
             }
 

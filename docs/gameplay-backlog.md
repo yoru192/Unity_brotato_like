@@ -10,9 +10,12 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Talon in the Duskward style** (variant 2, confirmed by the user): `Assets/DuskwardArt/Talon` (sheet cut by `parts.md`, prefab, Idle / Run / Slash clips, portrait on the hero select screen).
   - `DuskwardActor.Attach` takes a `DuskwardSkin`; `ArcherRig` on the prefab fills the `BowRig` for `BowPose`. Pull length, string and arrow settings are now part of `BowRig`.
   - Arrows leave from the string (`ProjectileLauncher.Muzzle`), because the old hidden hand is behind the new art. `PlayerProjectile` uses Talon's arrow.
-  - A sword from the shop is not carried: it appears in the drawing hand only for the swing (Abrams' blade).
-  - `HeroAppearance` / `HeroLook` (HeroEditor look) are now only a fallback for a missing `DuskwardStyle`; can be deleted if the user agrees.
+  - If he ever gets a sword (weapons are no longer sold), it appears in the drawing hand only for the swing (Abrams' blade).
+  - The old HeroEditor look (`HeroAppearance`, `HeroLook`, `HeroStaticData.look`) is deleted.
   - Checked in the arena: four directions, target behind, shooting while running, 0.3 s cooldown with MultiShot, sword swing.
+
+- **Weapons are no longer sold** (user's decision): the Sword and Bow shop items are deleted, the multi-weapon code stays. Only 3 shop items are left while `ShopState` asks for 4, so every shop offers the same three until the rework.
+- **Enemies faced away from the player**: the rat, tank, bomb and bat prefabs turn the old art by Y 180 and the puppets inherited it; `ForestEnemyRig` / `DuskwardActor` now cancel it. Standing enemies turn to their target (`EnemyGFX`), the caster always looks at the player.
 
 ### Next steps
 1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
@@ -100,7 +103,7 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
 
 ### Shop rework
 
-- **Remove weapons from the shop** (`ShopItemCategory.Weapon`): heroes are becoming classes, and two weapons at once is not balanced. Leave the multi-weapon code (`OwnedWeapons`, `ApplyRunBonuses` seeding both weapons) in place for now. "Merging two classes" as a rare reward is a possible future idea, undecided.
+- (done 2026-12-24) **Remove weapons from the shop** (`ShopItemCategory.Weapon`): heroes are becoming classes, and two weapons at once is not balanced. Leave the multi-weapon code (`OwnedWeapons`, `ApplyRunBonuses` seeding both weapons) in place for now. "Merging two classes" as a rare reward is a possible future idea, undecided.
 - Add a transformation category (see above). Perks are not sold in the shop today (they come from level-up) and stay out of it, or at most very rare.
 
 ### Elite chest

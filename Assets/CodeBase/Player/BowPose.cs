@@ -50,14 +50,13 @@ namespace CodeBase.Player
         private BowRig _rig;
         private ArrowAttack _attack;
         private IHealth _health;
-        private Bone _bowArm, _bowForearm, _bow, _drawArm, _drawForearm, _upperLimb, _lowerLimb;
+        private Bone _bowArm, _bowForearm, _bow, _drawArm, _drawForearm;
         private LineRenderer _string;
         private SpriteRenderer _arrow;
         private Vector2 _aim = Vector2.right;
         private float _weight;
         private float _sinceShot = float.MaxValue;
         private Vector3 _bodyScale;
-        private bool _inFront;
 
         /// <summary>False when the drawing hand holds a sword: moving it would move the sword's hit area.</summary>
         public bool DrawHandFree { get; set; } = true;
@@ -75,8 +74,6 @@ namespace CodeBase.Player
             _bow = new Bone(rig.Bow);
             _drawArm = new Bone(rig.DrawArm);
             _drawForearm = new Bone(rig.DrawForearm);
-            _upperLimb = new Bone(rig.UpperLimb);
-            _lowerLimb = new Bone(rig.LowerLimb);
 
             CreateString();
             CreateArrow();
@@ -119,18 +116,12 @@ namespace CodeBase.Player
                 _drawArm.Sample();
                 _drawForearm.Sample();
             }
-            _upperLimb.Sample();
-            _lowerLimb.Sample();
 
             TurnBody(active);
             if (_weight > 0f)
                 AimBow();
 
             float pull = PullAmount(draw, _sinceShot);
-            // The string pulls the limb tips back, toward the hero.
-            _upperLimb.Blend(_rig.LimbBend * pull, _weight);
-            _lowerLimb.Blend(-_rig.LimbBend * pull, _weight);
-            SetInFront(_weight > 0f);
             DrawString(pull, draw);
         }
 
@@ -143,17 +134,6 @@ namespace CodeBase.Player
             _rig.Body.localScale = behind ? new Vector3(-_bodyScale.x, _bodyScale.y, _bodyScale.z) : _bodyScale;
         }
 
-        private void SetInFront(bool inFront)
-        {
-            if (_inFront == inFront) return;
-            _inFront = inFront;
-            int shift = inFront ? _rig.FrontOrderShift : -_rig.FrontOrderShift;
-            foreach (SpriteRenderer part in _rig.BowSprites)
-                part.sortingOrder += shift;
-            _string.sortingOrder += shift;
-            _arrow.sortingOrder += shift;
-        }
-
         private void AimBow()
         {
             _bowArm.Blend(AngleTo(_rig.BowArm.parent, _aim) - Angle(_rig.BowForearm.localPosition), _weight);
@@ -163,8 +143,8 @@ namespace CodeBase.Player
 
         private void DrawString(float pull, float draw)
         {
-            Vector3 upper = _rig.UpperLimb.TransformPoint(_rig.UpperTip);
-            Vector3 lower = _rig.LowerLimb.TransformPoint(_rig.LowerTip);
+            Vector3 upper = _rig.UpperTip.position;
+            Vector3 lower = _rig.LowerTip.position;
             Vector3 nock = (upper + lower) * 0.5f - _rig.Bow.TransformVector(new Vector3(_rig.PullLength * pull, 0f));
 
             if (DrawHandFree && _weight > 0f)

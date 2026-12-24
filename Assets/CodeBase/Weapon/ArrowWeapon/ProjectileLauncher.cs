@@ -7,9 +7,6 @@ namespace CodeBase.Weapon.ArrowWeapon
     {
         [SerializeField] private GameObject _projectilePrefab;
 
-        /// <summary>For the arrow shown on the bow string before the shot.</summary>
-        public Sprite ProjectileSprite => _projectilePrefab.GetComponentInChildren<SpriteRenderer>(true).sprite;
-
         /// <summary>Where projectiles appear. Not set = the launcher itself.</summary>
         public Transform Muzzle { get; set; }
 

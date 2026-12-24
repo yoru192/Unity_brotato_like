@@ -66,7 +66,6 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>0 = the bow is not being drawn, 1 = the shot is about to go.</summary>
         public float DrawProgress { get; private set; }
         public Vector2 AimDirection { get; private set; } = Vector2.right;
-        public Sprite ArrowSprite => _launcher.ProjectileSprite;
 
         public int Damage
         {
