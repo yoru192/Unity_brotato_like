@@ -24,7 +24,7 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - Stage 5 is in the game: menu, loading and map backgrounds (`Assets/DuskwardArt/UI/Backgrounds`), `Banners.png` (Win / Game Over), `LoadingMoon.png` (rotated by `UISpin`), `IconsWeapons.png` (weapon transformations).
 
 ### Next steps
-1. Prompt for Astra: the Brood Queen's lair (boss arena) in the Duskward style.
+1. Brood Queen's lair (boss arena) in the Duskward style: the brief for Astra is `docs/lair-art-brief.md` (concept first, the user approves it, then the rest).
 2. HUD in the Duskward style; perks, upgrades and items on the pause panel (see `ui-design-backlog.md`).
 3. Other biomes in the Duskward style.
 
