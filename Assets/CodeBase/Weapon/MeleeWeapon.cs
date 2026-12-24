@@ -30,6 +30,8 @@ namespace CodeBase.Weapon
         private Transform _attackOrigin;
         private float _attackAngle = 90f;
         private float _radius = 1.5f;
+        private bool _isFullCircle;
+        private float _circleRadiusFactor = 1f;
 
         private WeaponAnimator _animator;
         private float _cooldown;
@@ -48,6 +50,15 @@ namespace CodeBase.Weapon
         /// Raised at the moment of the hit, before the damage: where the swing is and the direction to the nearest target.
         /// </summary>
         public event System.Action<Vector2, Vector2> Swung;
+
+        /// <summary>Multiplier on the pause between swings (a transformation's trade-off).</summary>
+        public float CooldownFactor { get; set; } = 1f;
+
+        /// <summary>Middle of the full circle around the hero (see <see cref="SetFullCircle"/>).</summary>
+        public Vector2 CircleCenter => (Vector2)transform.root.position + Vector2.up * SwingHeight;
+
+        /// <summary>Radius of the full circle around the hero, with the Wide Swing perk.</summary>
+        public float CircleRadius => FullCircleRadius(_radius * _circleRadiusFactor, WideSwingBonus());
 
         /// <summary>Multiplier on the blade's own hit (a transformation's trade-off).</summary>
         public float DirectDamageFactor { get; set; } = 1f;
@@ -87,6 +98,18 @@ namespace CodeBase.Weapon
             // тому перебудовуємо сектор уже зі справжніми радіусом і кутом зброї.
             GenerateSectorCollider();
         }
+
+        /// <summary>Every swing hits all the way round the hero instead of a sector in front.</summary>
+        public void SetFullCircle(float radiusFactor)
+        {
+            _isFullCircle = true;
+            _circleRadiusFactor = radiusFactor;
+            GenerateSectorCollider();
+        }
+
+        /// <summary>A full circle cannot get wider, so there the Wide Swing degrees add reach: +360 would double it.</summary>
+        public static float FullCircleRadius(float radius, float wideSwingDegrees) =>
+            radius * (1f + wideSwingDegrees / 360f);
 
         private void Awake()
         {
@@ -228,13 +251,14 @@ namespace CodeBase.Weapon
         /// <summary>Кут атаки з урахуванням перку Wide Swing, не більше повного кола.</summary>
         private float EffectiveAttackAngle()
         {
-            float bonus = _perkService != null ? _perkService.GetValue(PerkId.WideSwing) : 0f;
-            return Mathf.Clamp(_attackAngle + bonus, 1f, 360f);
+            return _isFullCircle ? 360f : Mathf.Clamp(_attackAngle + WideSwingBonus(), 1f, 360f);
         }
+
+        private float WideSwingBonus() => _perkService != null ? _perkService.GetValue(PerkId.WideSwing) : 0f;
 
         private void OnAttackEnded()
         {
-            _currentCooldown = Cooldown;
+            _currentCooldown = Cooldown * CooldownFactor;
             _isAttacking = false;
         }
         
@@ -271,6 +295,12 @@ namespace CodeBase.Weapon
 
             float angle = EffectiveAttackAngle();
             bool fullCircle = angle >= 360f;
+            float radius = _isFullCircle ? CircleRadius : _radius;
+
+            // The attack origin stands in front of the hero; a transformation's circle goes around the hero.
+            _attackCollider.offset = _isFullCircle
+                ? (Vector2)_attackOrigin.InverseTransformPoint(CircleCenter)
+                : Vector2.zero;
 
             // Більший кут — більше сегментів, щоб дуга лишалась гладкою.
             int segments = Mathf.Max(16, Mathf.CeilToInt(angle / 360f * 32f));
@@ -288,8 +318,8 @@ namespace CodeBase.Weapon
             {
                 float currentAngle = (-halfAngle + angleStep * i) * Mathf.Deg2Rad;
                 points.Add(new Vector2(
-                    Mathf.Cos(currentAngle) * _radius,
-                    Mathf.Sin(currentAngle) * _radius
+                    Mathf.Cos(currentAngle) * radius,
+                    Mathf.Sin(currentAngle) * radius
                 ));
             }
 

@@ -13,7 +13,7 @@ namespace CodeBase.StaticData.Weapon
         public string displayName;
         public Sprite icon;
 
-        [Tooltip("Pooled prefab the transformation spawns (the Fire Dragon's wave). Empty if it needs none.")]
+        [Tooltip("Pooled prefab the transformation spawns (the Fire Dragon's wave, the falling arrows). Empty if it needs none.")]
         public GameObject effectPrefab;
 
         [Tooltip("Element 0 = the transformation, element 1 = its awakening.")]
@@ -36,6 +36,8 @@ namespace CodeBase.StaticData.Weapon
 
         [Tooltip("The trade-off: multiplier on the weapon's own hit.")]
         [Range(0.1f, 2f)] public float directDamageFactor = 1f;
+        [Tooltip("The trade-off: multiplier on the weapon's cooldown (above 1 = slower).")]
+        [Range(0.2f, 4f)] public float cooldownFactor = 1f;
 
         [Header("Only Fire Dragon")]
         [Tooltip("Every Nth swing sends a wave.")]
@@ -55,5 +57,25 @@ namespace CodeBase.StaticData.Weapon
         [Min(0f)] public float bounceRadius = 7f;
         [Tooltip("Damage multiplier of every bounce, applied again each time (above 1 = grows).")]
         [Min(0f)] public float bounceDamageFactor = 0.7f;
+
+        [Header("Only Whirlwind")]
+        [Tooltip("Radius of the full circle as a share of the sword's radius. The circle is centred on the hero, the usual sector is 1.1 units in front.")]
+        [Min(0.1f)] public float radiusFactor = 1.55f;
+        [Tooltip("How long the storm keeps spinning around the hero after a swing. 0 = no storm.")]
+        [Min(0f)] public float stormDuration;
+        [Min(0.05f)] public float stormTickInterval = 0.3f;
+        [Tooltip("Damage of one storm tick as a share of the sword's damage.")]
+        [Min(0f)] public float stormDamageFactor = 0.4f;
+
+        [Header("Only Arrow Rain")]
+        [Min(0.1f)] public float rainRadius = 2.2f;
+        [Tooltip("From the shot until the first arrows land.")]
+        [Min(0f)] public float rainDelay = 0.45f;
+        [Tooltip("The densest group is looked for within this distance; farther away the nearest enemy is the target.")]
+        [Min(0f)] public float rainRange = 12f;
+        [Tooltip("How far the rain can land from the aimed point at the bow's full miss chance.")]
+        [Min(0f)] public float rainScatter = 2.5f;
+        [Min(1)] public int rainWaves = 1;
+        [Min(0.05f)] public float rainWaveInterval = 0.35f;
     }
 }

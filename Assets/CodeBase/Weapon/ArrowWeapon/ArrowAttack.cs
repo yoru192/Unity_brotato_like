@@ -73,6 +73,12 @@ namespace CodeBase.Weapon.ArrowWeapon
         public float DrawProgress { get; private set; }
         public Vector2 AimDirection { get; private set; } = Vector2.right;
 
+        /// <summary>Multiplier on the pause between shots (a transformation's trade-off).</summary>
+        public float CooldownFactor { get; set; } = 1f;
+
+        /// <summary>Replaces the flying arrows. Null = the usual shot.</summary>
+        public ArrowShotHandler ShotHandler { get; set; }
+
         /// <summary>Multiplier on the arrow's damage (a transformation's trade-off).</summary>
         public float DirectDamageFactor { get; set; } = 1f;
 
@@ -154,12 +160,20 @@ namespace CodeBase.Weapon.ArrowWeapon
                 return;
             }
 
-            _shootTimer = Cooldown;
-            AimAt(TargetBuffer[0].transform);
+            _shootTimer = Cooldown * CooldownFactor;
 
-            // Якщо ворогів менше, ніж стріл, зайві стріли йдуть по колу в тих самих ворогів.
-            for (int i = 0; i < arrows; i++)
-                ShootAt(TargetBuffer[i % targetCount].transform);
+            if (ShotHandler != null)
+            {
+                AimAt(ShotHandler.Shoot(TargetBuffer, targetCount, arrows));
+            }
+            else
+            {
+                AimAt(TargetBuffer[0].transform.position);
+
+                // Якщо ворогів менше, ніж стріл, зайві стріли йдуть по колу в тих самих ворогів.
+                for (int i = 0; i < arrows; i++)
+                    ShootAt(TargetBuffer[i % targetCount].transform);
+            }
 
             TargetBuffer.Clear();
             _audioService?.PlaySfx(AudioClipId.ArrowShoot);
@@ -169,7 +183,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         // Лук натягується наприкінці перезарядки, якщо є в кого стріляти. Сам постріл обирає ціль заново.
         private void UpdateDraw()
         {
-            float duration = Mathf.Min(_drawDuration, Cooldown * _maxDrawFraction);
+            float duration = Mathf.Min(_drawDuration, Cooldown * CooldownFactor * _maxDrawFraction);
             if (_shootTimer >= duration)
             {
                 DrawProgress = 0f;
@@ -192,13 +206,13 @@ namespace CodeBase.Weapon.ArrowWeapon
                 return;
             }
 
-            AimAt(_aimTarget);
+            AimAt(_aimTarget.position);
             DrawProgress = Mathf.Clamp01(1f - _shootTimer / duration);
         }
 
-        private void AimAt(Transform target)
+        private void AimAt(Vector2 point)
         {
-            Vector2 direction = target.position - _aimOrigin.position;
+            Vector2 direction = point - (Vector2)_aimOrigin.position;
             if (direction.sqrMagnitude > 0.0001f)
                 AimDirection = direction.normalized;
         }
@@ -230,9 +244,25 @@ namespace CodeBase.Weapon.ArrowWeapon
             return Mathf.InverseLerp(_guaranteedHitRadius, _detectionRadius, distance);
         }
 
+        /// <param name="t">See <see cref="CalculateMissT"/>.</param>
+        private float MissChance(float t) =>
+            t * _maxMissChance * (1f - _heroGrowth.GetValue(HeroGrowthStat.Accuracy) / 100f);
+
+        /// <summary>Miss chance (0..1) of a shot at this point: what a transformation without misses turns into scatter.</summary>
+        public float MissShareAt(Vector2 point) =>
+            Mathf.Clamp01(MissChance(CalculateMissT(Vector2.Distance(transform.position, point))) / 100f);
+
+        /// <summary>Damage of one hit with perks, a crit roll and DirectDamageFactor.</summary>
+        public float RollDamage(out bool isCritical)
+        {
+            float damage = ApplyCritDamage();
+            isCritical = _critDamageService.LastHitWasCritical;
+            return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
+        }
+
         private bool RollMiss(float t)
         {
-            float missChance = t * _maxMissChance * (1f - _heroGrowth.GetValue(HeroGrowthStat.Accuracy) / 100f);
+            float missChance = MissChance(t);
             if (missChance <= 0f)
                 return false;
 

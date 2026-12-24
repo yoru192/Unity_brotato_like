@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Whirlwind
+  m_Shader: {fileID: 4800000, guid: 64c3cb21becb3524e91f4d13846dc069, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Speed: 1.8
+    - _Strength: 1
+    m_Colors:
+    - _Blade: {r: 0.87, g: 0.86, b: 0.95, a: 1}
+    - _Core: {r: 1, g: 0.95, b: 0.8, a: 1}
+    - _Outline: {r: 0.101999976, g: 0.049999982, b: 0.10999996, a: 1}
+    - _Shade: {r: 0.56, g: 0.5, b: 0.74, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

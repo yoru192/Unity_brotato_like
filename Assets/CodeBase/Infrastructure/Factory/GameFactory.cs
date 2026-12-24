@@ -344,6 +344,12 @@ namespace CodeBase.Infrastructure.Factory
                 case WeaponMutationId.Ricochet:
                     weapon.AddComponent<RicochetMutation>().Construct(numbers);
                     break;
+                case WeaponMutationId.Whirlwind:
+                    weapon.AddComponent<WhirlwindMutation>().Construct(numbers, mutation.effectPrefab);
+                    break;
+                case WeaponMutationId.ArrowRain:
+                    weapon.AddComponent<ArrowRainMutation>().Construct(numbers, mutation.effectPrefab);
+                    break;
             }
         }
 

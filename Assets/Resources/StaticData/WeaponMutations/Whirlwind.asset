@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 237576916c353854e95d871738eee7b6, type: 3}
+  m_Name: Whirlwind
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Weapon.WeaponMutationStaticData
+  id: 3
+  weaponTypeId: 0
+  displayName: Whirlwind
+  icon: {fileID: -137686375, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+  effectPrefab: {fileID: 4560867603268133703, guid: 4ba9b1af04451c245ac4b3716da5ba3c, type: 3}
+  levels:
+  - price: 60
+    description: Every swing hits all the way around you. The pause between swings is 40% longer
+    directDamageFactor: 1
+    cooldownFactor: 1.4
+    swingsPerWave: 3
+    waveDamageFactor: 1.5
+    waveRange: 9
+    waveSpeed: 14
+    waveWidth: 3
+    trailDuration: 0
+    trailDamageFactor: 0
+    bounces: 1
+    bounceRadius: 7
+    bounceDamageFactor: 0.7
+    radiusFactor: 1.55
+    stormDuration: 0
+    stormTickInterval: 0.3
+    stormDamageFactor: 0.4
+    rainRadius: 2.2
+    rainDelay: 0.45
+    rainRange: 12
+    rainScatter: 2.5
+    rainWaves: 1
+    rainWaveInterval: 0.35
+  - price: 130
+    description: Wider, and the storm keeps cutting around you after every swing
+    directDamageFactor: 1
+    cooldownFactor: 1.4
+    swingsPerWave: 3
+    waveDamageFactor: 1.5
+    waveRange: 9
+    waveSpeed: 14
+    waveWidth: 3
+    trailDuration: 0
+    trailDamageFactor: 0
+    bounces: 1
+    bounceRadius: 7
+    bounceDamageFactor: 0.7
+    radiusFactor: 1.8
+    stormDuration: 1
+    stormTickInterval: 0.3
+    stormDamageFactor: 0.4
+    rainRadius: 2.2
+    rainDelay: 0.45
+    rainRange: 12
+    rainScatter: 2.5
+    rainWaves: 1
+    rainWaveInterval: 0.35

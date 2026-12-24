@@ -10,5 +10,11 @@ namespace CodeBase.StaticData.Weapon
 
         /// <summary>Bow: arrows bounce to other enemies.</summary>
         Ricochet = 2,
+
+        /// <summary>Sword: every swing goes all the way round the hero.</summary>
+        Whirlwind = 3,
+
+        /// <summary>Bow: arrows fall from the sky on a group instead of flying at one enemy.</summary>
+        ArrowRain = 4,
     }
 }

@@ -109,16 +109,18 @@ From the user's first hand-played run on `feat/arena-layout`. None of it is star
 
 ## Weapon transformations: built (2026-12-24)
 
-Fire Dragon (sword) and Ricochet (bow) are in the game. Two steps each (user's decision): the form, then its **Awakening**. The old middle level is gone.
+Two forms per weapon are in the game: Fire Dragon and Whirlwind (sword), Ricochet and Arrow Rain (bow). Two steps each (user's decision): the form, then its **Awakening**. The old middle level is gone.
 
 - **Data:** `WeaponMutationStaticData` in `Resources/StaticData/WeaponMutations`, all numbers per level. First-guess numbers, not balanced.
 - **Run state:** `State.weaponMutations`, only through `IWeaponMutationService` (`TryGet`, `GetOffers`, `NextLevel`, `Take`).
 - **Sources:** every shop sells it (two forms to choose from, then the awakening; one step per visit), and a beaten elite gives one step for free with the chance `MapStaticData.eliteMutationChance` (0.5): `GameLoopState` → `EliteRewardState` → `MutationRewardScreen`. It takes effect in the next arena.
 - **Why:** measured on 5000 maps, a random route has no shop in 49% of cases and three shops on one route are possible on 8% of maps, so three levels from shops only were out of reach. The user does not want more shops on the map.
-- **Only one form per weapon exists**, so the shop shows one transformation for now. A second one fills the free slot by itself; its "Another transformation is taken" card is covered by a unit test only.
-- **Behaviour:** `GameFactory.AttachMutation` adds a component to the weapon. Hooks: `MeleeWeapon.Swung` and `RollDamage`, `ArrowAttack.HitHandler` (`ProjectileHitHandler`), `DirectDamageFactor` on both for the trade-off.
+- **Whirlwind** (`WhirlwindMutation`): `MeleeWeapon.SetFullCircle` turns the sector into a circle centred on the hero, the pause is longer (`CooldownFactor`). Wide Swing would be useless on a full circle, so there its degrees add reach (`FullCircleRadius`, +360 = double). Awakening: a storm keeps ticking around the moving hero after a swing; ticks are normal hits, Vampirism only from the blade.
+- **Arrow Rain** (`ArrowRainMutation`, an `ArrowShotHandler`: it replaces the flying arrows through `ArrowAttack.ShotHandler`): the shot falls on the densest group within `rainRange` after `rainDelay`, leading walking enemies. It cannot miss; the distance miss chance (reduced by Accuracy) becomes scatter. Each Multishot arrow is one more rain on a group not covered yet. Awakening: wider, three waves on the same spot.
+- **Icons of these two are borrowed** (Wide Swing, Multishot); own icons are art work.
+- **Behaviour:** `GameFactory.AttachMutation` adds a component to the weapon. Hooks: `MeleeWeapon.Swung` and `RollDamage`, `ArrowAttack.HitHandler` (`ProjectileHitHandler`) and `ShotHandler`, `DirectDamageFactor` and `CooldownFactor` on both for the trade-off.
 - **Perks:** wave and bounces are normal hits, so Ignite and Frost work on them. Vampirism heals only from the blade. The burning trail is status damage and triggers nothing.
-- **Look:** flat shaders `Game/Weapon/FireWave` and `FireTrail` in `Art/Weapons/FireDragon`, no textures.
+- **Look:** flat shaders in `Art/Weapons/<form>` (`Game/Weapon/FireWave`, `FireTrail`, `Whirlwind`, `RainMark`), no textures. The hero's ground mark is cream: red and blue belong to enemy warnings.
 - **New one:** value at the END of `WeaponMutationId`, a component, a case in `AttachMutation`, the asset with 2 levels (`WeaponMutationTests` checks it).
 - **Gotcha:** the hero's pivot is at the feet, an enemy's is in the middle of the body, and enemies gather around the hero's pivot. Measure directions pivot to pivot.
 - **Open:** no own sounds.

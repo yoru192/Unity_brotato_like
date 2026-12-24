@@ -22,9 +22,8 @@ namespace CodeBase.Editor.Tests
         [SetUp]
         public void SetUp()
         {
-            // A second sword transformation does not exist yet, so an unused id stands in for it.
             _fireDragon = Create(WeaponMutationId.FireDragon, WeaponTypeId.Melee);
-            _otherSword = Create((WeaponMutationId)99, WeaponTypeId.Melee);
+            _otherSword = Create(WeaponMutationId.Whirlwind, WeaponTypeId.Melee);
             _ricochet = Create(WeaponMutationId.Ricochet, WeaponTypeId.Arrow);
 
             _staticData = new FakeStaticDataService();
@@ -61,7 +60,7 @@ namespace CodeBase.Editor.Tests
             CollectionAssert.AreEquivalent(new[] { _fireDragon, _ricochet }, _service.GetOffers());
             Assert.AreEqual(2, _service.NextLevel(_fireDragon));
 
-            _service.Take((WeaponMutationId)99);
+            _service.Take(WeaponMutationId.Whirlwind);
             Assert.AreEqual(1, _state.weaponMutations.Count);
         }
 
@@ -107,7 +106,7 @@ namespace CodeBase.Editor.Tests
                 Resources.LoadAll<WeaponMutationStaticData>("StaticData/WeaponMutations");
             var ids = new HashSet<WeaponMutationId>();
 
-            Assert.GreaterOrEqual(assets.Length, 2);
+            Assert.GreaterOrEqual(assets.Length, 4);
             foreach (WeaponMutationStaticData asset in assets)
             {
                 Assert.IsTrue(ids.Add(asset.id), $"{asset.name}: duplicate id");
@@ -121,8 +120,19 @@ namespace CodeBase.Editor.Tests
                 }
             }
 
-            WeaponMutationStaticData dragon = System.Array.Find(assets, a => a.id == WeaponMutationId.FireDragon);
-            Assert.IsTrue(dragon.effectPrefab && dragon.effectPrefab.GetComponent<CodeBase.Weapon.Mutation.FireWave>());
+            AssertEffect<CodeBase.Weapon.Mutation.FireWave>(assets, WeaponMutationId.FireDragon);
+            AssertEffect<CodeBase.Weapon.Mutation.WhirlwindEffect>(assets, WeaponMutationId.Whirlwind);
+            AssertEffect<CodeBase.Weapon.Mutation.ArrowRain>(assets, WeaponMutationId.ArrowRain);
+
+            // The shop offers a choice of two for every weapon.
+            foreach (WeaponTypeId weapon in new[] { WeaponTypeId.Melee, WeaponTypeId.Arrow })
+                Assert.GreaterOrEqual(System.Array.FindAll(assets, a => a.weaponTypeId == weapon).Length, 2, weapon.ToString());
+        }
+
+        private static void AssertEffect<T>(WeaponMutationStaticData[] assets, WeaponMutationId id) where T : Component
+        {
+            WeaponMutationStaticData data = System.Array.Find(assets, a => a.id == id);
+            Assert.IsTrue(data && data.effectPrefab && data.effectPrefab.GetComponent<T>(), id.ToString());
         }
 
         private WeaponMutationStaticData Create(WeaponMutationId id, WeaponTypeId weapon)
