@@ -1,6 +1,6 @@
 # Sound brief (for Astra)
 
-First own sound effects for Duskward. Written 2026-12-24, not made yet. The block below is copied to Astra as is.
+**Rejected (2026-12-24):** the user did not like the synthesized test batch, nothing went into the game. Next time take ready-made sounds from free libraries; the lists of missing sounds and the integration notes below are still valid.
 
 - **Why:** the game has 8 sounds (sword swing, bow shot, dash, walk, run, shop, campfire x2). Hits, enemy deaths, hero damage, XP, level-up, buttons, explosions and the whole boss fight are silent.
 - **How:** Astra synthesizes WAV files with a Node script (no external samples, so no licence questions). Astra cannot record sound, so a small test batch comes first: the user listens and decides whether this approach is good enough.
