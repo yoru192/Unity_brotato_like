@@ -22,6 +22,7 @@ namespace Duskward
         private EnemyDeath _death;
         private Transform _owner;
         private Vector3 _last, _scale, _rest, _propRest, _propScale, _headScale, _extraScale;
+        private Quaternion _upright;
         private float _eggs;
         private BossBrain.AttackKind _attack;
         private float _time, _step, _move, _action, _shot, _fall;
@@ -44,6 +45,8 @@ namespace Duskward
         private void Bind(GameObject enemy, Vector3 scale)
         {
             _owner = enemy.transform;
+            // Some prefabs turn the old art around (Y 180), which would show the puppet from behind.
+            _upright = Quaternion.Inverse(transform.parent.localRotation);
             _scale = new Vector3(1 / scale.x, 1 / scale.y, 1);
             _rest = body.localPosition;
             if (prop) { _propRest = prop.localPosition; _propScale = prop.localScale; }
@@ -73,7 +76,7 @@ namespace Duskward
             _eggs = 1;
             _step = _time = Mathf.Abs(GetInstanceID() % 83) * .14f;
             transform.localScale = _scale;
-            transform.localRotation = Quaternion.identity;
+            transform.localRotation = _upright;
             Pose(0);
         }
 
@@ -94,7 +97,7 @@ namespace Duskward
             {
                 _fall = Mathf.Min(1, _fall + dt * 4);
                 transform.localScale = _scale * (1 - _fall * _fall);
-                Turn(transform, 75 * _fall);
+                transform.localRotation = _upright * Quaternion.Euler(0, 0, 75 * _fall);
                 return;
             }
             float speed = (_owner.position - _last).magnitude / dt;

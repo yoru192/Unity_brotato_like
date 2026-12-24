@@ -27,6 +27,7 @@ namespace CodeBase.Enemy
         private const float DistanceBand = 1.5f;
         private const float FleeStep = 4f;
         private const float PlayerBodyRadius = 0.3f;
+        private const float FacingDeadzoneX = 0.15f;
 
         [Tooltip("Pooled circle warning (EggWarning prefab) for the trap.")]
         [SerializeField] private GroundTelegraph _warningPrefab;
@@ -54,6 +55,7 @@ namespace CodeBase.Enemy
         private AIDestinationSetter _destinationSetter;
         private EnemyMover _mover;
         private Monster _monster;
+        private EnemyGFX _gfx;
         private EnemyHitFeedback _hitFeedback;
         private IVfxService _vfx;
 
@@ -93,6 +95,7 @@ namespace CodeBase.Enemy
             _destinationSetter = GetComponent<AIDestinationSetter>();
             _mover = GetComponent<EnemyMover>();
             _monster = GetComponentInChildren<Monster>();
+            _gfx = GetComponentInChildren<EnemyGFX>();
             _vfx = AllServices.Container.Single<IVfxService>();
         }
 
@@ -116,6 +119,7 @@ namespace CodeBase.Enemy
         {
             if (_player == null || _health.Current <= 0f) return;
 
+            FacePlayer();
             if (_isCasting)
             {
                 UpdateCast();
@@ -134,6 +138,14 @@ namespace CodeBase.Enemy
 
             if (((Vector2)(_player.position - transform.position)).sqrMagnitude <= _castRange * _castRange)
                 StartCast();
+        }
+
+        // Its destination is its own spot, not the player, so EnemyGFX cannot tell where to look.
+        private void FacePlayer()
+        {
+            float x = _player.position.x - transform.position.x;
+            if (_gfx != null && Mathf.Abs(x) > FacingDeadzoneX)
+                _gfx.SetFacingOverride(x > 0f ? 1 : -1);
         }
 
         // ---------- Movement ----------

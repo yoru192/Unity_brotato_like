@@ -24,6 +24,7 @@ namespace Duskward
         private SpriteRenderer _arc;
         private ArcherRig _archer;
         private Vector3 _previous, _size;
+        private Quaternion _upright;
         private float _flash, _fall;
         private bool _attacking, _dead;
 
@@ -39,6 +40,9 @@ namespace Duskward
             _health = GetComponent<IHealth>();
             _skin = Instantiate(style.SkinPrefab(skin), parent);
             _skin.transform.localPosition = Vector3.zero;
+            // The rat's prefab turns the old art around (Y 180), which would show the new one from behind.
+            _upright = mouse ? Quaternion.Inverse(parent.localRotation) : Quaternion.identity;
+            _skin.transform.localRotation = _upright;
             float scale = mouse ? style.mouseScale : style.heroScale;
             // Talon is drawn facing right, the other two facing left.
             _size = new Vector3(skin == DuskwardSkin.Talon ? scale : -scale,scale,1);
@@ -85,7 +89,7 @@ namespace Duskward
             _dead = _attacking = false;
             _fall = _flash = 0;
             _skin.transform.localScale = _size;
-            _skin.transform.localRotation = Quaternion.identity;
+            _skin.transform.localRotation = _upright;
             _skin.Play("Idle",0,0);
             _skin.ResetTrigger(Attack);
         }
@@ -117,7 +121,7 @@ namespace Duskward
             {
                 if (_arc) _arc.enabled = false;
                 _fall = Mathf.Min(1,_fall + Time.deltaTime * 4);
-                _skin.transform.localRotation = Quaternion.Euler(0,0,_fall*72);
+                _skin.transform.localRotation = _upright * Quaternion.Euler(0,0,_fall*72);
                 _skin.transform.localScale = _size * Mathf.Lerp(1,_bite ? 0 : .8f,_fall);
                 return;
             }

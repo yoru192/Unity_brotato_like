@@ -73,9 +73,13 @@ namespace CodeBase.Enemy
                 return;
             }
 
-            float velocityX = followerEntity.velocity.x;
-            if (Mathf.Abs(velocityX) > velocityThresholdX)
-                _facing = velocityX > 0f ? 1 : -1;
+            Vector3 velocity = followerEntity.velocity;
+            if (Mathf.Abs(velocity.x) > velocityThresholdX)
+                _facing = velocity.x > 0f ? 1 : -1;
+            // Стоїть на місці далеко від цілі (напр. стріляє): стежить за ціллю, а не застигає спиною до неї.
+            else if (hasTarget && ((Vector2)velocity).sqrMagnitude < velocityThresholdX * velocityThresholdX
+                               && Mathf.Abs(toTarget.x) > targetDeadzoneX)
+                _facing = toTarget.x > 0f ? 1 : -1;
         }
     }
 }
