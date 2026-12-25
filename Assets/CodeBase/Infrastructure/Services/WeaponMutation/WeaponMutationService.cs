@@ -2,9 +2,7 @@ using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.StaticData;
-using CodeBase.StaticData.Map;
 using CodeBase.StaticData.Weapon;
-using UnityEngine;
 
 namespace CodeBase.Infrastructure.Services.WeaponMutation
 {
@@ -59,15 +57,6 @@ namespace CodeBase.Infrastructure.Services.WeaponMutation
             }
 
             return offers;
-        }
-
-        public WeaponMutationStaticData RollEliteReward()
-        {
-            MapStaticData settings = _staticData.GetMapSettings();
-            if (settings == null || Random.value >= settings.eliteMutationChance) return null;
-
-            List<WeaponMutationStaticData> offers = GetOffers();
-            return offers.Count > 0 ? offers[Random.Range(0, offers.Count)] : null;
         }
 
         public int NextLevel(WeaponMutationStaticData mutation) =>

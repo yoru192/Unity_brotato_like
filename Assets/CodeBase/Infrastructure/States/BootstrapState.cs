@@ -8,6 +8,7 @@ using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Deal;
+using CodeBase.Infrastructure.Services.Loot;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Inputs;
 using CodeBase.Infrastructure.Services.Map;
@@ -116,6 +117,12 @@ namespace CodeBase.Infrastructure.States
                 _services.Single<IPersistentProgressService>(),
                 _services.Single<IWeaponMutationService>(),
                 _services.Single<IDealService>()));
+            _services.RegisterSingle<ILootService>(new LootService(
+                _services.Single<IStaticDataService>(),
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IBalanceService>(),
+                _services.Single<IUpgradeService>(),
+                _services.Single<IWeaponMutationService>()));
             _services.RegisterSingle<ISelectedLevelService>(new SelectedLevelService());
             _services.RegisterSingle<IMapService>(new MapService(
                 _services.Single<IStaticDataService>(),

@@ -36,6 +36,9 @@ namespace CodeBase.StaticData
         /// <summary>Champion modifier (Resources/StaticData/Champion). null if the asset is missing.</summary>
         ChampionStaticData GetChampion();
 
+        /// <summary>What a chest from a beaten elite can give (Resources/StaticData/Loot/EliteChest). null if missing.</summary>
+        Loot.LootTableStaticData GetEliteChestLoot();
+
         /// <summary>Усі мета-апгрейди, відсортовані за гілкою та порядком у гілці.</summary>
         List<MetaUpgrade.MetaUpgradeStaticData> GetAllMetaUpgrades();
         MetaUpgrade.MetaUpgradeStaticData ForMetaUpgrade(MetaUpgrade.MetaUpgradeId id);

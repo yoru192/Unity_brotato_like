@@ -1,5 +1,6 @@
 using CodeBase.Infrastructure.Map;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace CodeBase.StaticData.Map
 {
@@ -36,8 +37,10 @@ namespace CodeBase.StaticData.Map
         [Min(0f)] public float waveBudgetPerRow = 0.05f;
 
         [Header("Elite reward")]
-        [Tooltip("Chance that a beaten elite gives a weapon transformation, or awakens the one the hero has.")]
-        [Range(0f, 1f)] public float eliteMutationChance = 0.5f;
+        [Tooltip("Chance that a beaten elite drops a chest. The reward is rolled from " +
+                 "Resources/StaticData/Loot/EliteChest.")]
+        [FormerlySerializedAs("eliteMutationChance")]
+        [Range(0f, 1f)] public float eliteChestChance = 1f;
 
         [Header("Meta Rewards (есенція між забігами)")]
         [Tooltip("Скільки есенції дається за кожен пройдений вузол карти наприкінці забігу.")]

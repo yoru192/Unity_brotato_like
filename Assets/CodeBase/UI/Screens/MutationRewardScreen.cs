@@ -1,12 +1,14 @@
 using System;
-using CodeBase.StaticData.Weapon;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CodeBase.UI.Screens
 {
-    /// <summary>What a beaten elite gave: a weapon transformation or its awakening.</summary>
+    /// <summary>
+    /// What a beaten elite's chest gave: gold, a heal, a level-up card, or a weapon transformation or its awakening.
+    /// The name stays from when it showed only transformations, so the prefab keeps its script reference.
+    /// </summary>
     public class MutationRewardScreen : MonoBehaviour
     {
         [SerializeField] private Image icon;
@@ -16,12 +18,12 @@ namespace CodeBase.UI.Screens
 
         private Action _onContinue;
 
-        /// <param name="level">1-based level that was given.</param>
-        public void Construct(WeaponMutationStaticData mutation, int level, Action onContinue)
+        public void Construct(Sprite rewardIcon, string title, string description, Action onContinue)
         {
-            icon.sprite = mutation.icon;
-            nameText.text = mutation.TitleFor(level);
-            descriptionText.text = mutation.ForLevel(level).description;
+            icon.sprite = rewardIcon;
+            icon.enabled = rewardIcon != null;
+            nameText.text = title;
+            descriptionText.text = description;
             _onContinue = onContinue;
             continueButton.onClick.AddListener(OnContinueClicked);
         }

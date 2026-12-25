@@ -15,9 +15,6 @@ namespace CodeBase.Infrastructure.Services.WeaponMutation
         /// </summary>
         List<WeaponMutationStaticData> GetOffers();
 
-        /// <summary>What a beaten elite gives: a random offer with the chance from the map settings, otherwise null.</summary>
-        WeaponMutationStaticData RollEliteReward();
-
         /// <summary>The level the next <see cref="Take"/> gives (1-based).</summary>
         int NextLevel(WeaponMutationStaticData mutation);
 

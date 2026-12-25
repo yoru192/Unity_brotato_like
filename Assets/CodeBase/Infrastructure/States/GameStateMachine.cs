@@ -14,7 +14,7 @@ using CodeBase.Infrastructure.Services.SaveLoad;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.Infrastructure.Services.Upgrade;
-using CodeBase.Infrastructure.Services.WeaponMutation;
+using CodeBase.Infrastructure.Services.Loot;
 using CodeBase.Logic;
 using CodeBase.Player;
 using CodeBase.StaticData;
@@ -76,10 +76,10 @@ namespace CodeBase.Infrastructure.States
                     services.Single<IPersistentProgressService>(),
                     services.Single<IAudioService>(),
                     services.Single<IMusicService>(),
-                    services.Single<IWeaponMutationService>()),
+                    services.Single<ILootService>()),
                 [typeof(EliteRewardState)] = new EliteRewardState(this,
                     services.Single<IGameFactory>(),
-                    services.Single<IWeaponMutationService>()),
+                    services.Single<ILootService>()),
                 [typeof(GameOverState)] = new GameOverState(this,
                     services.Single<IGameFactory>(),
                     services.Single<IShopService>(),

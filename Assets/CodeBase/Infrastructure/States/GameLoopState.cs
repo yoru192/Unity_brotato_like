@@ -5,9 +5,8 @@ using CodeBase.Infrastructure.Services.Music;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
 using CodeBase.Infrastructure.Services.SelectedLevel;
-using CodeBase.Infrastructure.Services.WeaponMutation;
+using CodeBase.Infrastructure.Services.Loot;
 using CodeBase.Infrastructure.Map;
-using CodeBase.StaticData.Weapon;
 using CodeBase.Player.Movement;
 
 namespace CodeBase.Infrastructure.States
@@ -24,14 +23,14 @@ namespace CodeBase.Infrastructure.States
         private readonly IPersistentProgressService _persistentProgress;
         private readonly IAudioService _audioService;
         private readonly IMusicService _music;
-        private readonly IWeaponMutationService _weaponMutations;
+        private readonly ILootService _loot;
 
         public GameLoopState(IGameStateMachine stateMachine, IProgressService progressService,
             IGameFactory gameFactory, IMapService mapService, ISelectedLevelService selectedLevel,
             IPersistentProgressService persistentProgress, IAudioService audioService, IMusicService musicService,
-            IWeaponMutationService weaponMutations)
+            ILootService loot)
         {
-            _weaponMutations = weaponMutations;
+            _loot = loot;
             _stateMachine = stateMachine;
             _progressService = progressService;
             _gameFactory = gameFactory;
@@ -110,9 +109,9 @@ namespace CodeBase.Infrastructure.States
                 return;
             }
 
-            WeaponMutationStaticData reward = wasElite ? _weaponMutations.RollEliteReward() : null;
-            if (reward != null)
-                _stateMachine.Enter<EliteRewardState, WeaponMutationStaticData>(reward);
+            LootReward chest = wasElite ? _loot.RollEliteChest() : null;
+            if (chest != null)
+                _stateMachine.Enter<EliteRewardState, LootReward>(chest);
             else
                 _stateMachine.Enter<LevelMapState>();
         }

@@ -47,6 +47,13 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - The circle above enemies (`CooldownIndicator`, attack ready) is for the developer: Settings → "Attack Indicators" (`SettingsData.cooldownIndicators`, on by default). The user will remove it later.
 - Decided: no HUD icon for the hero's slow, the particles are enough.
 
+### Elite chest (2026-12-25, branch `feat/elite-chest`, not played yet)
+- A beaten elite drops a chest with the chance `MapStaticData.eliteChestChance` (renamed from `eliteMutationChance` with `FormerlySerializedAs`; set to 1, so every elite gives one). The reward is one entry of `Resources/StaticData/Loot/EliteChest` (`LootTableStaticData`), picked by weight.
+- Kinds (`LootRewardKind`, new ones at the END): **Mutation** (a transformation step, as before), **Upgrade** (one random level-up card through `IUpgradeService`, perk pick limits respected), **Gold** (`amount` coins), **Heal** (`amount` % of max HP, never more than is missing). An entry that cannot be given now drops out and its weight goes to the others: no heal at full health, no transformation when none is left.
+- First-guess weights, not balanced: Mutation 5, Upgrade 2, Gold 2 (40 coins), Heal 1 (30%). With chance 1, a transformation step comes from about half of the elites, like the old 50%.
+- Code: `ILootService` (`RollEliteChest`, `Roll`, `Grant`) → `GameLoopState` → `EliteRewardState` (payload `LootReward`) → `MutationRewardScreen` (now takes an icon, title and description; the class name stays for the prefab). `IWeaponMutationService.RollEliteReward` is gone. Covered by `EliteChestTests`.
+- Not done: the chest as an object on the arena with a reveal animation; other tables (boss, gold chest).
+
 ### Next steps
 1. Other biomes in the Duskward style.
 
@@ -158,7 +165,7 @@ A transformation reworks how a weapon attacks, e.g. the sword's **Fire Dragon** 
 
 ### Elite chest
 
-- (partly done 2026-12-24: a transformation step on a simple screen, no chest) An Elite node drops a chest with some chance (in static data). Opening it gives **one** reward, rolled from a weighted pool.
+- (done 2026-12-25 on the reward screen, see "Elite chest" in the handoff; the chest object on the arena is not done) An Elite node drops a chest with some chance (in static data). Opening it gives **one** reward, rolled from a weighted pool.
 - Pool as its own ScriptableObject (`LootTableStaticData`: entries of reward type + weight), so other chests (boss, gold) can use different tables later. Candidates: gold, essence, heal, a perk, a stat upgrade, rarely a transformation or its next level.
 - Presentation: the chest drops on the arena, the player opens it, a short reveal (could reuse the upgrade card animation).
 

@@ -24,6 +24,6 @@ MonoBehaviour:
   enemyHealthPerRow: 0.1
   enemyDamagePerRow: 0.05
   waveBudgetPerRow: 0.05
-  eliteMutationChance: 0.5
+  eliteChestChance: 1
   essencePerCompletedNode: 5
   essenceForWin: 50

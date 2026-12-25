@@ -25,6 +25,7 @@ namespace CodeBase.Editor.Tests
         public readonly Dictionary<EnemyTypeId, EnemyStaticData> Enemies = new Dictionary<EnemyTypeId, EnemyStaticData>();
         public readonly List<UpgradeStaticData> Upgrades = new List<UpgradeStaticData>();
         public MapStaticData MapSettings;
+        public CodeBase.StaticData.Loot.LootTableStaticData EliteChestLoot;
 
         public void Load()
         {
@@ -66,5 +67,6 @@ namespace CodeBase.Editor.Tests
         public MusicStaticData GetMusic() => null;
         public VfxStaticData GetVfx() => null;
         public ChampionStaticData GetChampion() => null;
+        public CodeBase.StaticData.Loot.LootTableStaticData GetEliteChestLoot() => EliteChestLoot;
     }
 }

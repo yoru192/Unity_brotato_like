@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.WeaponMutation;
-using CodeBase.StaticData.Map;
 using CodeBase.StaticData.Weapon;
 using NUnit.Framework;
 using UnityEngine;
@@ -75,28 +74,6 @@ namespace CodeBase.Editor.Tests
             Assert.AreSame(_ricochet, taken);
             Assert.AreEqual(2, level);
             CollectionAssert.IsEmpty(_service.GetOffers());
-        }
-
-        [Test]
-        public void EliteReward_FollowsTheChanceAndAwakensTheTakenForm()
-        {
-            _state.OwnedWeapons.Add(WeaponTypeId.Melee);
-            Assert.IsNull(_service.RollEliteReward(), "no map settings");
-
-            _staticData.MapSettings = ScriptableObject.CreateInstance<MapStaticData>();
-            _created.Add(_staticData.MapSettings);
-            _staticData.MapSettings.eliteMutationChance = 0f;
-            Assert.IsNull(_service.RollEliteReward());
-
-            // Random.value can be exactly 1.
-            _staticData.MapSettings.eliteMutationChance = 1.1f;
-            Assert.IsNotNull(_service.RollEliteReward());
-
-            _service.Take(WeaponMutationId.FireDragon);
-            Assert.AreSame(_fireDragon, _service.RollEliteReward());
-
-            _service.Take(WeaponMutationId.FireDragon);
-            Assert.IsNull(_service.RollEliteReward(), "already awakened");
         }
 
         [Test]
