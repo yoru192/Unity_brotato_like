@@ -14,6 +14,7 @@ using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.Infrastructure.Services.Upgrade;
@@ -295,6 +296,7 @@ namespace CodeBase.Infrastructure.Factory
             }
 
             abilityInput.Construct(abilityController);
+            PlayerGameObject.AddComponent<RunProbe>().Construct(RunLog.Current, this, abilityController);
             return PlayerGameObject;
         }
 

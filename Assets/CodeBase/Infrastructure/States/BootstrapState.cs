@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.ComponentModel;
+using CodeBase.Data;
 using CodeBase.Infrastructure.AssetManagement;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services;
@@ -17,6 +18,7 @@ using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SaveLoad;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.Settings;
@@ -140,11 +142,25 @@ namespace CodeBase.Infrastructure.States
                 _services.Single<IPerkService>(),
                 _services.Single<IVfxService>(),
                 _services.Single<IWeaponMutationService>()));
+            RegisterRunLog();
             _services.RegisterSingle<ISaveLoadService>( new SaveLoadService(
                 _services.Single<IPersistentProgressService>(),
                 _services.Single<IGameFactory>()));
         }
         
+        private void RegisterRunLog()
+        {
+            IRunLogService runLog = new RunLogService(
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IStaticDataService>(),
+                _services.Single<IMetaProgressService>(),
+                _services.Single<IProgressService>(),
+                _services.Single<ISelectedLevelService>(),
+                _services.Single<IGameFactory>());
+            _services.RegisterSingle(runLog);
+            Application.quitting += () => runLog.EndRun(RunOutcome.Quit);
+        }
+
         private static IEnumerator ApplyAudioSettingsNextFrame(ISettingsService settings)
         {
             yield return null;

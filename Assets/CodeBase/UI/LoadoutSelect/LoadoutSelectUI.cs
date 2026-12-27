@@ -1,6 +1,7 @@
 ﻿using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.States;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
@@ -115,6 +116,7 @@ namespace CodeBase.UI.LoadoutSelect
             _progressService.Progress.worldData.selectedHero = _selectedHero.heroTypeId;
             // Герой відомий лише тут, тому бонуси дерева мета-апгрейдів накладаємо саме зараз.
             _metaProgress.ApplyRunBonuses(_selectedHero);
+            RunLog.Current?.StartRun();
 
             // Hero chosen — head to the branching map; a node there launches the actual run.
             _stateMachine.Enter<LevelMapState>();

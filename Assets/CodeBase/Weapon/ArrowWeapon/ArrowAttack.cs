@@ -69,6 +69,9 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>Raised when the arrows leave the bow, with the direction to the nearest target.</summary>
         public event System.Action<Vector2> Shot;
 
+        /// <summary>Raised for every arrow of a usual shot; true = it will miss.</summary>
+        public event System.Action<bool> ArrowFired;
+
         /// <summary>0 = the bow is not being drawn, 1 = the shot is about to go.</summary>
         public float DrawProgress { get; private set; }
         public Vector2 AimDirection { get; private set; } = Vector2.right;
@@ -234,6 +237,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             bool isMiss = RollMiss(t);
 
             SpawnProjectile(target, isMiss, t);
+            ArrowFired?.Invoke(isMiss);
         }
 
         private float CalculateMissT(float distance)

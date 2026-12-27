@@ -19,6 +19,13 @@ namespace CodeBase.Player
     public class PlayerHealth : MonoBehaviour, ISavedProgress, IHealth
     {
         public event Action HealthChanged;
+
+        /// <summary>
+        /// An enemy hit the hero and takes this much HP. Raised before the health changes: a deadly hit ends the run
+        /// at once, and the run log would miss it.
+        /// </summary>
+        public event Action<EnemyTypeId, float> HitTaken;
+
         private HeroStaticData _playerData;
         private IPersistentProgressService _persistentProgressService;
         private IPerkService _perkService;
@@ -89,8 +96,11 @@ namespace CodeBase.Player
         /// <summary>A hit from a known enemy: the Game Over screen names the last one.</summary>
         public void TakeDamage(float damage, EnemyTypeId attacker)
         {
-            if (Current > 0)
-                _persistentProgressService.Progress.runStats.RecordAttacker(attacker);
+            if (Current <= 0)
+                return;
+
+            _persistentProgressService.Progress.runStats.RecordAttacker(attacker);
+            HitTaken?.Invoke(attacker, Mathf.Min(Current, Incoming(damage)));
             TakeDamage(damage);
         }
 
@@ -99,7 +109,7 @@ namespace CodeBase.Player
             if(Current <= 0)
                 return;
 
-            damage *= IncomingDamageMultiplier * _deals.IncomingDamageFactor * (1f - _heroGrowth.GetValue(HeroGrowthStat.Armor) / 100f);
+            damage = Incoming(damage);
 
             if (Current - damage <= 0 && TryUseSecondChance())
                 return;
@@ -107,6 +117,10 @@ namespace CodeBase.Player
             Current -= damage;
             HealthChanged?.Invoke();
         }
+
+        /// <summary>What is left of a hit after the map row, the deals and the hero's armour.</summary>
+        private float Incoming(float damage) =>
+            damage * IncomingDamageMultiplier * _deals.IncomingDamageFactor * (1f - _heroGrowth.GetValue(HeroGrowthStat.Armor) / 100f);
 
         /// <summary>
         /// Перк Second Chance: смертельний удар не вбиває, а лишає частину здоров'я. Перк при цьому витрачається.

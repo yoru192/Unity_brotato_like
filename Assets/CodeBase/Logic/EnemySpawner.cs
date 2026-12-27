@@ -38,6 +38,9 @@ namespace CodeBase.Logic
         private List<GameObject> _spawnedEnemies = new List<GameObject>();
         private List<Vector2> _spawnPositions;
 
+        /// <summary>Enemies of the fight that are alive now. The boss is not among them.</summary>
+        public IReadOnlyList<GameObject> Alive => _spawnedEnemies;
+
         private bool _spawnOffscreen;
         private Rect _arenaBounds;
         private ArenaShape _arenaShape;

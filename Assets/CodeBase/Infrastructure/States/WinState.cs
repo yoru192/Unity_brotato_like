@@ -1,8 +1,10 @@
 using System;
 using System.Threading.Tasks;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.StaticData;
 using CodeBase.UI;
@@ -36,6 +38,7 @@ namespace CodeBase.Infrastructure.States
         {
             Time.timeScale = 0f;
             SetHudVisible(false);
+            RunLog.Current?.EndRun(RunOutcome.Won);
             RunSummary summary = _metaProgress.CompleteRun(won: true);
             RunReport report = RunReport.Create(_persistentProgress.Progress.runStats, _gameFactory.WaveController, _staticData);
             _ = ShowWinUI(summary, report);

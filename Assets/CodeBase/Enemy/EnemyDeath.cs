@@ -8,6 +8,7 @@ using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
 using CodeBase.Logic;
@@ -110,6 +111,8 @@ namespace CodeBase.Enemy
         private void Die()
         {
             health.HealthChanged -= HealthChanged;
+            // Before OnDying: the last kill can finish the fight.
+            RunLog.Current?.EnemyKilled(_enemyData.enemyTypeId, XpReward());
             OnDying?.Invoke();
 
             SpawnXpOrbs();
@@ -189,9 +192,11 @@ namespace CodeBase.Enemy
             _colliderBuffer.Clear();
         }
 
+        private int XpReward() => Mathf.RoundToInt(_enemyData.xpReward * RewardMultiplier);
+
         private void SpawnXpOrbs()
         {
-            int remaining = Mathf.RoundToInt(_enemyData.xpReward * RewardMultiplier);
+            int remaining = XpReward();
 
             (int value, XpOrb prefab)[] denominations =
             {

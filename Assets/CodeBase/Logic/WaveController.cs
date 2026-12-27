@@ -57,6 +57,9 @@ namespace CodeBase.Logic
         /// <summary>Бій з босом: забіг закінчується смертю боса, а не лічильником хвиль.</summary>
         public bool IsBossFight => _isBossFight;
 
+        /// <summary>The fight is won: the leftovers are gone, the player collects the loot.</summary>
+        public bool IsFinished => _isFinished;
+
         /// <summary>The current wave's goal; null before the first wave and in boss fights.</summary>
         public IWaveObjective Objective => _objective;
 

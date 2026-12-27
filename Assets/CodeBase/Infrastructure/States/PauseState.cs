@@ -1,6 +1,8 @@
 using System;
 using System.Threading.Tasks;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.UI;
 using UnityEngine;
@@ -60,10 +62,15 @@ namespace CodeBase.Infrastructure.States
 
         public void Continue() => _stateMachine.Enter<GameLoopState>();
 
-        public void Restart() => _stateMachine.Enter<BootstrapState>();
+        public void Restart()
+        {
+            RunLog.Current?.EndRun(RunOutcome.Restarted);
+            _stateMachine.Enter<BootstrapState>();
+        }
 
         public void GiveUp()
         {
+            RunLog.Current?.EndRun(RunOutcome.GaveUp);
             _shopService.StopShopTimer();
             _stateMachine.Enter<MenuState>();
         }

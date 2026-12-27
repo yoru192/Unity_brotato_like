@@ -60,6 +60,9 @@ namespace CodeBase.Player.Movement
         /// </summary>
         public bool IsMovementOverridden { get; set; }
 
+        /// <summary>The player does not press movement and is not dashing.</summary>
+        public bool IsStandingStill => !IsMovementOverridden && _moveInput == Vector2.zero;
+
         private float BaseMoveSpeed => _state?.moveSpeed > 0 ? _state.moveSpeed : _heroData?.moveSpeed > 0 ? _heroData.moveSpeed : 1f;
 
 

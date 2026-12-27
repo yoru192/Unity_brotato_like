@@ -1,9 +1,11 @@
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.Music;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.Infrastructure.Map;
@@ -90,6 +92,9 @@ namespace CodeBase.Infrastructure.States
 
         private void OnRunCompleted()
         {
+            // First: healing and completing the node change what the log describes.
+            RunLog.Current?.FightEnded(RunOutcome.Won);
+
             if (_selectedLevel.SelectedNode == null)
             {
                 _stateMachine.Enter<WinState>();

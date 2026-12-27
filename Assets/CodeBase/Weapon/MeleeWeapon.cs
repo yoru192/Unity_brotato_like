@@ -51,6 +51,9 @@ namespace CodeBase.Weapon
         /// </summary>
         public event System.Action<Vector2, Vector2> Swung;
 
+        /// <summary>Raised after the blade's own hit, with the number of enemies it hit.</summary>
+        public event System.Action<int> SwingLanded;
+
         /// <summary>Multiplier on the pause between swings (a transformation's trade-off).</summary>
         public float CooldownFactor { get; set; } = 1f;
 
@@ -214,7 +217,7 @@ namespace CodeBase.Weapon
 
             RaiseSwung();
 
-            bool hitAnyone = false;
+            int targetsHit = 0;
 
             foreach (Collider2D target in _hitBuffer)
             {
@@ -224,13 +227,15 @@ namespace CodeBase.Weapon
                 if (health == null || health.Current <= 0) continue;
 
                 health.TakeDamage(RollDirectDamage());
-                hitAnyone = true;
+                targetsHit++;
             }
 
             _hitBuffer.Clear();
 
-            if (hitAnyone)
+            if (targetsHit > 0)
                 ApplyVampirism();
+
+            SwingLanded?.Invoke(targetsHit);
         }
 
         /// <summary>Перк Vampirism: замах, що влучив хоча б в одного ворога, лікує власника.</summary>

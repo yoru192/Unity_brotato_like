@@ -7,6 +7,7 @@ using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Map;
 using CodeBase.StaticData.Arena;
@@ -61,6 +62,7 @@ namespace CodeBase.Infrastructure.States
         {
             await InitGameWorld();
             InformProgressReaders();
+            RunLog.Current?.FightStarted();
             _stateMachine.Enter<GameLoopState>();
         }
         
