@@ -36,6 +36,9 @@ namespace CodeBase.UI.Screens
         private Action<UpgradeStaticData> _onUpgradeSelected;
         private Action _onReroll;
 
+        /// <summary>Seconds until the last card starts to turn over: before that the player cannot compare them.</summary>
+        public float RevealSeconds => firstFlipDelay + Mathf.Max(0, _activeButtons.Count - 1) * flipInterval;
+
         private void Awake()
         {
             foreach (MMF_Player player in GetComponentsInChildren<MMF_Player>(true))

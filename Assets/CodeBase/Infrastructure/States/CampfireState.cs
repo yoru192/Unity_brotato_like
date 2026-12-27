@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.MetaUpgrade;
@@ -75,9 +77,14 @@ namespace CodeBase.Infrastructure.States
 
                 CampfireScreen screen = _campfireUI.GetComponentInChildren<CampfireScreen>();
                 if (screen != null)
+                {
                     screen.Construct(OnChooseRest, TakeRandomUpgrade, CloseToMap, HealPercent());
+                    RunLog.Current?.ChoiceShown(ChoiceKind.Campfire, RunOptions.Campfire);
+                }
                 else
+                {
                     Debug.LogError("CampfireScreen component not found!");
+                }
             }
             catch (Exception e)
             {
@@ -88,6 +95,7 @@ namespace CodeBase.Infrastructure.States
         // Rest: heal 30% of max HP (plus the meta upgrade bonus), then leave.
         private void OnChooseRest()
         {
+            RunLog.Current?.ChoiceTaken(ChoiceKind.Campfire, RunOptions.CampfireRest);
             float healAmount = _persistentProgress.Progress.playerState.maxHealth * HealPercent();
             _persistentProgress.Progress.playerState.Heal(healAmount);
             CloseToMap();
@@ -99,6 +107,7 @@ namespace CodeBase.Infrastructure.States
 
         private UpgradeStaticData TakeRandomUpgrade()
         {
+            RunLog.Current?.ChoiceTaken(ChoiceKind.Campfire, RunOptions.CampfireUpgrade);
             List<UpgradeStaticData> options = _upgradeService.GenerateUpgradeOptions(1);
             UpgradeStaticData upgrade = options.Count > 0 ? options[0] : null;
 
@@ -110,6 +119,8 @@ namespace CodeBase.Infrastructure.States
 
         private void CloseToMap()
         {
+            // First: completing the node redraws the map, which opens the next choice. After a rest this runs twice.
+            RunLog.Current?.ChoiceClosed(ChoiceKind.Campfire);
             _mapService.CompleteSelectedNode();
             _stateMachine.Enter<LevelMapState>();
         }

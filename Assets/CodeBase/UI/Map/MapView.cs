@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.States;
 using TMPro;
 using UnityEngine;
@@ -115,6 +117,7 @@ namespace CodeBase.UI.Map
 
             DrawEdges(map, views);
             ScrollToCurrentRow(map);
+            RunLog.Current?.ChoiceShown(ChoiceKind.Map, () => RunOptions.Map(_mapService.AvailableNodes), row: CurrentRow(map));
         }
 
         // Glide the content so the lowest row the player can pick from sits in view,
@@ -219,6 +222,9 @@ namespace CodeBase.UI.Map
         {
             if (!_mapService.SelectNode(node))
                 return;
+
+            RunLog.Current?.ChoiceTaken(ChoiceKind.Map, RunOptions.IndexOf(_mapService.AvailableNodes, node));
+            RunLog.Current?.ChoiceClosed(ChoiceKind.Map);
 
             // Shop and Campfire nodes open an overlay right here; all other nodes launch a combat run.
             if (node.Type == NodeType.Shop)

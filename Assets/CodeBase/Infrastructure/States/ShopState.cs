@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Map;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.StaticData;
 using CodeBase.UI;
@@ -23,6 +25,7 @@ namespace CodeBase.Infrastructure.States
         private readonly IGameFactory _gameFactory;
 
         private GameObject _shopUI;
+        private List<ShopItemStaticData> _options;
         private readonly IGameStateMachine _gameStateMachine;
         private readonly IBalanceService _balanceService;
         private readonly IMapService _mapService;
@@ -74,6 +77,9 @@ namespace CodeBase.Infrastructure.States
             if (shopScreen != null)
             {
                 shopScreen.Construct(options, TryPurchase, _balanceService, _shopService, CloseToMap);
+                _options = options;
+                RunLog.Current?.ChoiceShown(ChoiceKind.Shop,
+                    () => RunOptions.Shop(options, _balanceService.CurrentBalance, _shopService.IsUseful));
             }
             else
             {
@@ -96,11 +102,14 @@ namespace CodeBase.Infrastructure.States
             // Records the purchase in progress (incl. weapons into OwnedWeapons). Weapons are
             // equipped lazily when the next combat level spawns the player — there is no player here.
             _shopService.ApplyShopItem(selectedItem);
+            RunLog.Current?.ChoiceTaken(ChoiceKind.Shop, _options.IndexOf(selectedItem), selectedItem.itemPrice);
             return true;
         }
 
         private void CloseToMap()
         {
+            // First: completing the node redraws the map, which opens the next choice.
+            RunLog.Current?.ChoiceClosed(ChoiceKind.Shop);
             _mapService.CompleteSelectedNode();
             _gameStateMachine.Enter<LevelMapState>();
         }

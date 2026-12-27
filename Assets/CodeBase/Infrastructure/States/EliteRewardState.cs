@@ -1,6 +1,8 @@
 using System;
 using System.Threading.Tasks;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.StaticData.Weapon;
 using CodeBase.UI.Screens;
@@ -33,6 +35,10 @@ namespace CodeBase.Infrastructure.States
 
             int level = _weaponMutations.NextLevel(mutation);
             _weaponMutations.Take(mutation.id);
+            // Nothing to choose here, but the log has to show what the elite gave.
+            RunLog.Current?.ChoiceShown(ChoiceKind.Chest, () => RunOptions.Chest(mutation.TitleFor(level)));
+            RunLog.Current?.ChoiceTaken(ChoiceKind.Chest, 0);
+            RunLog.Current?.ChoiceClosed(ChoiceKind.Chest);
             _ = ShowReward(mutation, level);
         }
 

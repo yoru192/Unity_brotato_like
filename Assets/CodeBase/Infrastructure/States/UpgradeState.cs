@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.MetaProgress;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.MetaUpgrade;
@@ -30,6 +32,7 @@ namespace CodeBase.Infrastructure.States
 
         private GameObject _upgradeUI;
         private UpgradeScreen _upgradeScreen;
+        private List<UpgradeStaticData> _options;
         private int _rerollCost;
         private int _freeRerolls;
 
@@ -89,6 +92,7 @@ namespace CodeBase.Infrastructure.States
                 _upgradeScreen.Construct(options, OnUpgradeSelected, OnRerollRequested);
                 _upgradeScreen.ShowGrowth(_heroGrowth.Current, _heroGrowth.Level);
                 UpdateRerollUI();
+                ReportOptions(options);
             }
             else
             {
@@ -100,6 +104,7 @@ namespace CodeBase.Infrastructure.States
         {
             // Free rerolls (Free Reroll meta upgrade) go first and do not escalate the price.
             // Paid reroll: charge first, then escalate the next price and re-roll the options.
+            int paid = 0;
             if (_freeRerolls > 0)
             {
                 _freeRerolls--;
@@ -109,12 +114,21 @@ namespace CodeBase.Infrastructure.States
                 if (!_balanceService.TryRemoveBalance(_rerollCost))
                     return;
 
+                paid = _rerollCost;
                 _rerollCost += RerollCostStep;
             }
 
+            RunLog.Current?.ChoiceRerolled(ChoiceKind.Card, paid);
             List<UpgradeStaticData> options = _upgradeService.GenerateUpgradeOptions(OptionsCount);
             _upgradeScreen.ShowOptions(options);
             UpdateRerollUI();
+            ReportOptions(options);
+        }
+
+        private void ReportOptions(List<UpgradeStaticData> options)
+        {
+            _options = options;
+            RunLog.Current?.ChoiceShown(ChoiceKind.Card, () => RunOptions.Cards(options), _upgradeScreen.RevealSeconds);
         }
 
         private void UpdateRerollUI()
@@ -125,6 +139,8 @@ namespace CodeBase.Infrastructure.States
 
         private void OnUpgradeSelected(UpgradeStaticData selectedUpgrade)
         {
+            RunLog.Current?.ChoiceTaken(ChoiceKind.Card, _options.IndexOf(selectedUpgrade));
+            RunLog.Current?.ChoiceClosed(ChoiceKind.Card);
             _upgradeService.ApplyUpgrade(selectedUpgrade);
             _stateMachine.Enter<GameLoopState>();
         }
