@@ -1,7 +1,11 @@
-﻿using CodeBase.Infrastructure.Services;
+﻿using System;
+using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Settings;
 using CodeBase.Infrastructure.States;
+using CodeBase.UI.Elements;
 using CodeBase.UI.Screens;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -17,6 +21,10 @@ namespace CodeBase.UI
         [SerializeField] private Button settingsButton;
         [Tooltip("Неактивний екземпляр префаба SettingsScreen у цій сцені.")]
         [SerializeField] private SettingsScreen settingsScreen;
+
+        [Header("Run logs (опційно)")]
+        [Tooltip("Відкриває теку зі звітами забігів. Якщо не призначити, кнопка з'явиться сама в лівому нижньому куті.")]
+        [SerializeField] private Button runLogsButton;
 
         private IGameStateMachine _stateMachine;
         private ISettingsService _settings;
@@ -34,6 +42,8 @@ namespace CodeBase.UI
 
             if (settingsButton != null)
                 settingsButton.onClick.AddListener(OnSettingsClicked);
+
+            SetUpRunLogs();
         }
 
         private void OnDestroy()
@@ -46,6 +56,38 @@ namespace CodeBase.UI
 
             if (settingsButton != null)
                 settingsButton.onClick.RemoveListener(OnSettingsClicked);
+
+            if (runLogsButton != null)
+                runLogsButton.onClick.RemoveListener(OnRunLogsClicked);
+        }
+
+        // The run log is for testers: whatever goes wrong here, the menu must stay usable.
+        private void SetUpRunLogs()
+        {
+            try
+            {
+                if (runLogsButton == null && quitGameButton != null)
+                    runLogsButton = RunLogsButton.Create(quitGameButton.transform.parent,
+                        startGameButton != null ? startGameButton.GetComponentInChildren<TextMeshProUGUI>(true) : null);
+                if (runLogsButton != null)
+                    runLogsButton.onClick.AddListener(OnRunLogsClicked);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Run log: no button in the menu. {e}");
+            }
+        }
+
+        private void OnRunLogsClicked()
+        {
+            try
+            {
+                RunLogFile.OpenFolder();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Run log: cannot open {RunLogFile.Folder}. {e}");
+            }
         }
 
         private void OnSettingsClicked()
