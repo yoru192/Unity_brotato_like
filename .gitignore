@@ -103,3 +103,6 @@ InitTestScene*.unity*
 
 # Claude Code project instructions (local only)
 CLAUDE.md
+
+# Run logs of testers: the repository is public, and these are other people's runs
+/[Pp]laytests/
