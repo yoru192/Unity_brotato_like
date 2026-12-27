@@ -1,0 +1,231 @@
+using System;
+using System.Collections.Generic;
+
+namespace CodeBase.Data
+{
+    /// <summary>
+    /// The log of one run, written as a JSON file on the player's computer (see RunLogService). The names of the fields
+    /// are a contract with the files already recorded: only add new ones, never rename.
+    /// </summary>
+    [Serializable]
+    public class RunLogData
+    {
+        /// <summary>+1 when the meaning of a field changes.</summary>
+        public int schema = 1;
+
+        /// <summary>"p-7f3a": random, only shows that several runs were played on the same computer.</summary>
+        public string playerId;
+
+        /// <summary>1 = this player's first logged run.</summary>
+        public int playerRun;
+        public string startedUtc;
+
+        /// <summary>"build" or "editor".</summary>
+        public string source;
+        public string gameVersion;
+
+        /// <summary>Set by hand: BalanceVersion.Label.</summary>
+        public string balanceLabel;
+
+        /// <summary>Computed from <see cref="balance"/>.</summary>
+        public string balanceHash;
+
+        /// <summary>"Melee" or "Archer".</summary>
+        public string hero;
+
+        /// <summary>Bought levels of the meta tree: "Toughness 2".</summary>
+        public List<string> metaUpgrades = new();
+
+        /// <summary>One of <see cref="RunOutcome"/>.</summary>
+        public string outcome = RunOutcome.Unfinished;
+
+        /// <summary>RunStats.kills at the end, the number on the result screen. Larvae of the boss are not in it.</summary>
+        public int runKills;
+
+        /// <summary>Share of fight frames longer than 1/30 s: a lagging run is not comparable.</summary>
+        public float slowFrameShare;
+
+        public List<FightLog> fights = new();
+        public List<ChoiceLog> choices = new();
+        public DeathLog death = new();
+
+        /// <summary>Every balance number of the game: "Enemy/Ranger.damage=2" (see BalanceFingerprint).</summary>
+        public List<string> balance = new();
+    }
+
+    [Serializable]
+    public class FightLog
+    {
+        /// <summary>Map row, 0 = the first one. -1 when the arena was launched without the map.</summary>
+        public int row;
+
+        /// <summary>"Combat", "Elite", "Boss".</summary>
+        public string node;
+
+        /// <summary>Name of the wave asset: "Wave_Combat_Easy".</summary>
+        public string waves;
+
+        /// <summary>"won", "died" or "left" (<see cref="RunOutcome"/>).</summary>
+        public string result = RunOutcome.Unfinished;
+        public int wavesCleared;
+        public int kills;
+
+        /// <summary>Active fight time: pauses, cards and the loot time after the last wave do not count.</summary>
+        public float seconds;
+
+        /// <summary>Fight seconds before the first level-up cards; -1 = there were none.</summary>
+        public float firstCardAt = -1f;
+
+        public float hpStart;
+        public float hpEnd;
+
+        /// <summary>0 in a won fight means that Second Chance saved the hero.</summary>
+        public float hpMin;
+        public float hpMax;
+        public int levelStart;
+        public int levelEnd;
+        public int goldStart;
+        public int goldEnd;
+        public int xpDropped;
+        public int xpCollected;
+
+        public float standSeconds;
+        public float walkSeconds;
+        public float sprintSeconds;
+        public float dashSeconds;
+        public int dashes;
+        public float hpLostStanding;
+        public float hpLostMoving;
+
+        // Bow.
+        public int shots;
+        public int shotsStanding;
+        public int shotsFullDraw;
+        public int arrows;
+        public int arrowsMissed;
+
+        // Sword.
+        public int swings;
+        public int swingHits;
+
+        /// <summary>Average number of enemies within 5 units.</summary>
+        public float nearAverage;
+
+        /// <summary>Times the hero got surrounded (see SurroundTracker) and how each of them ended.</summary>
+        public int surrounded;
+        public float surroundedSeconds;
+        public int exitsGap;
+        public int exitsThrough;
+        public int exitsCleared;
+        public int exitsDied;
+
+        public List<EnemyLog> enemies = new();
+
+        /// <summary>The entry of this enemy type, added when it is missing.</summary>
+        public EnemyLog ForEnemy(string type)
+        {
+            // A plain loop: a search with a lambda would allocate on every hit.
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                if (enemies[i].type == type)
+                    return enemies[i];
+            }
+
+            var enemy = new EnemyLog { type = type };
+            enemies.Add(enemy);
+            return enemy;
+        }
+    }
+
+    [Serializable]
+    public class EnemyLog
+    {
+        /// <summary>EnemyTypeId: "Ranger".</summary>
+        public string type;
+
+        /// <summary>Hits on the hero and the HP they took.</summary>
+        public int hits;
+        public float hpLost;
+
+        /// <summary>How many of them died.</summary>
+        public int kills;
+    }
+
+    [Serializable]
+    public class ChoiceLog
+    {
+        /// <summary>One of <see cref="ChoiceKind"/>.</summary>
+        public string kind;
+        public int row;
+
+        /// <summary>Seconds to decide. For cards: since the last one started to turn over.</summary>
+        public float seconds;
+
+        /// <summary>HP share and gold when the choice was shown.</summary>
+        public float hpShare;
+        public int gold;
+
+        /// <summary>This set of cards was replaced by another one.</summary>
+        public bool rerolled;
+
+        /// <summary>Gold spent here, rerolls included.</summary>
+        public int paid;
+        public List<OptionLog> options = new();
+    }
+
+    [Serializable]
+    public class OptionLog
+    {
+        /// <summary>Node type, card asset, deal id...</summary>
+        public string id;
+        public int price;
+
+        /// <summary>Could be taken when it was shown: enough gold and useful.</summary>
+        public bool available;
+
+        /// <summary>An offer to risk (see RunRisk).</summary>
+        public bool risky;
+        public bool taken;
+    }
+
+    [Serializable]
+    public class DeathLog
+    {
+        /// <summary>EnemyTypeId of the last attacker; empty = the hero did not die.</summary>
+        public string killer = "";
+        public int row;
+        public int wave;
+
+        /// <summary>The last 10 seconds of the fight.</summary>
+        public float hpShare10sBefore;
+        public float standShareLast10s;
+        public float staminaShare;
+        public bool dashReady;
+        public bool surrounded;
+
+        /// <summary>Who took HP in the last 10 seconds; the last entry is the one who hit last.</summary>
+        public List<EnemyLog> lastHits = new();
+    }
+
+    /// <summary>How a run or a fight ended.</summary>
+    public static class RunOutcome
+    {
+        /// <summary>Still going, or the game was killed.</summary>
+        public const string Unfinished = "unfinished";
+        public const string Won = "won";
+        public const string Died = "died";
+        public const string GaveUp = "gave_up";
+        public const string Restarted = "restarted";
+        public const string Quit = "quit";
+        public const string Left = "left";
+    }
+
+    public static class ChoiceKind
+    {
+        public const string Map = "map";
+        public const string Card = "card";
+        public const string Shop = "shop";
+        public const string Campfire = "campfire";
+        public const string Chest = "chest";
+    }
+}
