@@ -16,7 +16,9 @@ namespace CodeBase.Logic
     /// that grows over the waves; below <see cref="WaveControllerStaticData.minAlive"/> packs come faster. A wave ends
     /// when its objective (<see cref="IWaveObjective"/>, kill count for now) is met; enemies alive then stay. After the
     /// last wave the leftovers vanish without rewards and the run completes. In a boss fight there is no objective:
-    /// enemies are background and the boss's death ends the run.
+    /// enemies are background and the boss's death ends the run. A fight with a scenario
+    /// (<see cref="WaveControllerStaticData.stages"/>) has its own enemies and limits in every wave (see
+    /// <see cref="SpawnPlan"/>) and a rest between the waves.
     /// </summary>
     public class WaveController : MonoBehaviour
     {
@@ -36,6 +38,7 @@ namespace CodeBase.Logic
         private int _maxWaves;
         private float _initialTimer;
         private float _spawnTimer;
+        private float _restTimer;
         private bool _isSpawning;
         private bool _isFinished;
         private IWaveObjective _objective;
@@ -60,6 +63,9 @@ namespace CodeBase.Logic
         /// <summary>The fight is won: the leftovers are gone, the player collects the loot.</summary>
         public bool IsFinished => _isFinished;
 
+        /// <summary>The quiet seconds before a wave of a scenario: no new enemies yet.</summary>
+        public bool IsResting => _restTimer > 0f;
+
         /// <summary>The current wave's goal; null before the first wave and in boss fights.</summary>
         public IWaveObjective Objective => _objective;
 
@@ -79,11 +85,12 @@ namespace CodeBase.Logic
             _data = data;
             _stats = stats ?? new RunStats();
             _objectiveMultiplier = objectiveMultiplier;
-            _maxWaves = Mathf.Max(1, data.maxWaves);
+            _maxWaves = data.WaveCount;
             _initialTimer = data.initialSpawnTimer;
             _isBossFight = data.spawnBoss;
             _bossSpawnTimer = data.bossSpawnDelay;
             currentWave = 0;
+            _restTimer = 0f;
             _objective = null;
             _isFinished = false;
         }
@@ -148,20 +155,32 @@ namespace CodeBase.Logic
             }
 
             _spawner.CleanupDeadEnemies();
-            int alive = _spawner.GetAliveEnemiesCount();
-            _spawnTimer -= alive < _data.minAlive ? Time.fixedDeltaTime / RefillIntervalFactor : Time.fixedDeltaTime;
+            if (_restTimer > 0f)
+            {
+                _restTimer -= Time.fixedDeltaTime;
+                return;
+            }
 
-            if (!_isSpawning && _spawnTimer <= 0f && alive < AliveCap(currentWave))
+            WaveControllerStaticData.WaveStage stage = _data.StageFor(currentWave);
+            int alive = _spawner.GetAliveEnemiesCount();
+            int minAlive = stage != null ? stage.minAlive : _data.minAlive;
+            _spawnTimer -= alive < minAlive ? Time.fixedDeltaTime / RefillIntervalFactor : Time.fixedDeltaTime;
+
+            if (!_isSpawning && _spawnTimer <= 0f && (stage != null ? Room(stage) > 0 : alive < AliveCap(currentWave)))
                 SpawnPack();
         }
 
         // ---------- Waves ----------
 
-        /// <summary>Starts <paramref name="wave"/> (1-based): new objective, champions due in it.</summary>
+        /// <summary>
+        /// Starts <paramref name="wave"/> (1-based): new objective, champions due in it. In a scenario the enemies come
+        /// after a rest, but kills count at once.
+        /// </summary>
         public void StartWave(int wave)
         {
             currentWave = wave;
             _spawnTimer = 0f;
+            _restTimer = wave > 1 && _data.StageFor(wave) != null ? _data.restBetweenWaves : 0f;
             _objective = _isBossFight ? null : CreateObjective(wave);
             PlanChampions(wave);
             OnWaveCompleted?.Invoke();
@@ -217,23 +236,43 @@ namespace CodeBase.Logic
             return Mathf.Max(1, Mathf.RoundToInt(maxAlive * Mathf.Lerp(firstWaveShare, 1f, t)));
         }
 
-        private int AliveCap(int wave) => AliveCap(wave, _maxWaves, _data.maxAlive, _data.firstWaveAliveShare);
+        private int AliveCap(int wave)
+        {
+            WaveControllerStaticData.WaveStage stage = _data.StageFor(wave);
+            return stage != null
+                ? Mathf.Max(1, stage.maxAlive)
+                : AliveCap(wave, _maxWaves, _data.maxAlive, _data.firstWaveAliveShare);
+        }
+
+        /// <summary>Places free for new enemies in a wave of a scenario.</summary>
+        private int Room(WaveControllerStaticData.WaveStage stage)
+        {
+            int used = SpawnPlan.UsedSlots(stage, _spawner.GetAliveEnemiesCount(), _spawner.CountAlive);
+            bool isClearing = _data.clearBetweenWaves && _objective != null;
+            int killsLeft = isClearing ? _objective.Target - _objective.Progress : 0;
+            return SpawnPlan.Room(AliveCap(currentWave), used, killsLeft, isClearing);
+        }
 
         // ---------- Spawning ----------
 
         private async void SpawnPack()
         {
             _isSpawning = true;
-            _spawnTimer = _data.spawnInterval;
+            WaveControllerStaticData.WaveStage stage = _data.StageFor(currentWave);
+            _spawnTimer = stage != null ? stage.spawnInterval : _data.spawnInterval;
             try
             {
-                int packSize = PackSize();
+                int packSize = stage != null
+                    ? PackSize(stage.packSizeMin, stage.packSizeMax)
+                    : PackSize(_data.packSizeMin, _data.packSizeMax);
                 Vector2 packCenter = _spawner.PickSpawnPosition();
                 int cap = AliveCap(currentWave);
 
                 for (int i = 0; i < packSize; i++)
                 {
-                    EnemyTypeId enemyTypeId = PickEnemyType();
+                    if (!TryPickEnemyType(out EnemyTypeId enemyTypeId))
+                        break;
+
                     GameObject enemy = await _spawner.TrySpawnEnemyAt(enemyTypeId, cap, packCenter, _data.packScatter);
                     if (enemy == null || this == null || _isFinished)
                         break;
@@ -251,11 +290,31 @@ namespace CodeBase.Logic
             }
         }
 
-        private int PackSize()
+        private static int PackSize(int sizeMin, int sizeMax)
         {
-            int min = Mathf.Max(1, _data.packSizeMin);
-            int max = Mathf.Max(min, _data.packSizeMax);
+            int min = Mathf.Max(1, sizeMin);
+            int max = Mathf.Max(min, sizeMax);
             return Random.Range(min, max + 1);
+        }
+
+        /// <summary>
+        /// The next member of a pack. In a scenario the limits are checked anew for every member, because enemies load
+        /// asynchronously: some may have died and the wave may have ended meanwhile. False = the pack ends here.
+        /// </summary>
+        private bool TryPickEnemyType(out EnemyTypeId enemyTypeId)
+        {
+            WaveControllerStaticData.WaveStage stage = _data.StageFor(currentWave);
+            if (stage == null)
+            {
+                enemyTypeId = PickEnemyType();
+                return true;
+            }
+
+            WaveControllerStaticData.StageEnemy pick = IsResting
+                ? null
+                : SpawnPlan.Pick(stage, Room(stage), _spawner.CountAlive, Random.value);
+            enemyTypeId = pick != null ? pick.enemyTypeId : default;
+            return pick != null;
         }
 
         private EnemyTypeId PickEnemyType()

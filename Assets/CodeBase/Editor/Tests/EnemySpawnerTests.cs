@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using CodeBase.Enemy;
 using CodeBase.Logic;
+using CodeBase.StaticData.Enemy;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -36,7 +37,7 @@ namespace CodeBase.Editor.Tests
         public void DeadEnemy_IsOneKill()
         {
             GameObject enemy = Enemy();
-            _spawner.Track(enemy);
+            _spawner.Track(enemy, EnemyTypeId.Base);
             Die(enemy);
 
             Assert.AreEqual(1, _kills);
@@ -49,7 +50,7 @@ namespace CodeBase.Editor.Tests
             GameObject bomb = Enemy();
             for (int life = 0; life < 3; life++)
             {
-                _spawner.Track(bomb);
+                _spawner.Track(bomb, EnemyTypeId.Kamikadze);
                 // It blew itself up: back in the pool, nobody killed it.
                 bomb.SetActive(false);
                 _spawner.CleanupDeadEnemies();
@@ -57,10 +58,28 @@ namespace CodeBase.Editor.Tests
             }
             Assert.AreEqual(0, _kills);
 
-            _spawner.Track(bomb);
+            _spawner.Track(bomb, EnemyTypeId.Kamikadze);
             Die(bomb);
 
             Assert.AreEqual(1, _kills);
+        }
+
+        [Test]
+        public void CountAlive_FollowsTheTypeOfTheCurrentLife()
+        {
+            GameObject bomb = Enemy();
+            GameObject bat = Enemy();
+            _spawner.Track(bomb, EnemyTypeId.Kamikadze);
+            _spawner.Track(bat, EnemyTypeId.Ranger);
+            Assert.AreEqual(1, _spawner.CountAlive(EnemyTypeId.Kamikadze));
+
+            bomb.SetActive(false);
+            _spawner.CleanupDeadEnemies();
+            Assert.AreEqual(0, _spawner.CountAlive(EnemyTypeId.Kamikadze));
+            Assert.AreEqual(1, _spawner.CountAlive(EnemyTypeId.Ranger));
+
+            Die(bat);
+            Assert.AreEqual(0, _spawner.CountAlive(EnemyTypeId.Ranger));
         }
 
         private GameObject Enemy()
