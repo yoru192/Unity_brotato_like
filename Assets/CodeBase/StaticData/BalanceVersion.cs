@@ -6,6 +6,6 @@ namespace CodeBase.StaticData
     /// </summary>
     public static class BalanceVersion
     {
-        public const string Label = "v0 старі числа";
+        public const string Label = "v1 сценарій Easy";
     }
 }

@@ -107,6 +107,19 @@ namespace CodeBase.Editor.Tests
             Assert.IsEmpty(waves.stages);
         }
 
+        [Test]
+        public void EasyScenario_AddsOneThingAWave()
+        {
+            WaveControllerStaticData easy = Resources.Load<WaveControllerStaticData>(WavesFolder + "Wave_Combat_Easy");
+
+            CollectionAssert.AreEqual(new[] { 10, 13, 16 }, easy.stages.Select(stage => stage.maxAlive));
+            CollectionAssert.AreEqual(new[] { EnemyTypeId.Base }, easy.stages[0].enemies.Select(enemy => enemy.enemyTypeId));
+            CollectionAssert.AreEqual(new[] { EnemyTypeId.Base, EnemyTypeId.Ranger },
+                easy.stages[1].enemies.Select(enemy => enemy.enemyTypeId));
+            Assert.AreEqual(3, easy.stages[2].enemies.Single(enemy => enemy.enemyTypeId == EnemyTypeId.Splitter).slots);
+            Assert.AreEqual(0.55f, easy.heroDamageFactor, 0.001f);
+        }
+
         private static WaveControllerStaticData.WaveStage Stage() => new WaveControllerStaticData.WaveStage
         {
             enemies =

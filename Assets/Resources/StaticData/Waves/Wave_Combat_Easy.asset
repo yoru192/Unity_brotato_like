@@ -23,7 +23,7 @@ MonoBehaviour:
   minAlive: 8
   packSizeMin: 2
   packSizeMax: 4
-  packScatter: 2
+  packScatter: 3
   minMapRow: 0
   maxMapRow: 3
   spawnBoss: 0
@@ -45,3 +45,57 @@ MonoBehaviour:
     cost: 3
   - enemyTypeId: 1
     cost: 4
+  stages:
+  - maxAlive: 10
+    minAlive: 3
+    spawnInterval: 3
+    packSizeMin: 2
+    packSizeMax: 3
+    enemies:
+    - enemyTypeId: 0
+      weight: 1
+      maxAlive: 0
+      slots: 1
+  - maxAlive: 13
+    minAlive: 3
+    spawnInterval: 3
+    packSizeMin: 2
+    packSizeMax: 3
+    enemies:
+    - enemyTypeId: 0
+      weight: 1
+      maxAlive: 0
+      slots: 1
+    - enemyTypeId: 3
+      weight: 0.5
+      maxAlive: 3
+      slots: 1
+  - maxAlive: 16
+    minAlive: 3
+    spawnInterval: 3
+    packSizeMin: 2
+    packSizeMax: 3
+    enemies:
+    - enemyTypeId: 0
+      weight: 1
+      maxAlive: 0
+      slots: 1
+    - enemyTypeId: 3
+      weight: 0.5
+      maxAlive: 4
+      slots: 1
+    - enemyTypeId: 8
+      weight: 0.35
+      maxAlive: 1
+      slots: 3
+    - enemyTypeId: 1
+      weight: 0.35
+      maxAlive: 1
+      slots: 1
+    - enemyTypeId: 2
+      weight: 0.35
+      maxAlive: 1
+      slots: 1
+  restBetweenWaves: 4
+  clearBetweenWaves: 1
+  heroDamageFactor: 0.55
