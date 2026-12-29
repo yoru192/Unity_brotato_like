@@ -48,13 +48,14 @@ namespace CodeBase.UI
             WeaponStaticData melee = staticData.ForWeapon(WeaponTypeId.Melee);
             WeaponStaticData ranged = staticData.ForWeapon(WeaponTypeId.Arrow);
 
-            _meleeDamage.text = Format(state.MeleeWeaponState.weaponDamage, melee.damage);
+            float levelDamage = LevelDamage(hero.growths, state.currentLevel);
+            _meleeDamage.text = Format(state.MeleeWeaponState.weaponDamage, melee.damage, levelDamage);
             _meleeCooldown.text = Format(state.MeleeWeaponState.weaponCooldown, melee.cooldown) + " s";
-            _rangedDamage.text = Format(state.ArrowWeaponState.weaponDamage, ranged.damage);
+            _rangedDamage.text = Format(state.ArrowWeaponState.weaponDamage, ranged.damage, levelDamage);
             _rangedCooldown.text = Format(state.ArrowWeaponState.weaponCooldown, ranged.cooldown) + " s";
             _staminaRegen.text = Format(state.regenRateStamina, hero.regenRateStamina);
             _moveSpeed.text = Format(state.moveSpeed, hero.moveSpeed);
-            ShowGrowth(hero.growth, state.currentLevel);
+            ShowGrowth(hero.growths, state.currentLevel);
 
             SetRowsVisible(_meleeRows, state.OwnedWeapons.Contains(WeaponTypeId.Melee));
             SetRowsVisible(_rangedRows, state.OwnedWeapons.Contains(WeaponTypeId.Arrow));
@@ -78,18 +79,25 @@ namespace CodeBase.UI
             }
         }
 
-        private void ShowGrowth(HeroGrowth growth, int level)
+        // Damage from the level is already in the damage of the weapons.
+        private void ShowGrowth(List<HeroGrowth> growths, int level)
         {
-            _growthRow.SetActive(growth.Exists);
-            if (!growth.Exists) return;
+            var rows = new StatRows(_growthRow, _growthIcon, _growthLabel, _growthValue);
+            rows.Clear();
+            foreach (HeroGrowth growth in growths)
+                rows.Add(growth.icon, growth.isPercent ? growth.displayName : $"{growth.displayName} from level",
+                    (growth.isPercent ? string.Empty : "+") + growth.Format(growth.ValueAt(level)));
+        }
 
-            _growthIcon.sprite = growth.icon;
-            _growthLabel.text = growth.displayName;
-            _growthValue.text = growth.ValueAt(level).ToString("0.#", CultureInfo.InvariantCulture) + "%";
+        private static float LevelDamage(List<HeroGrowth> growths, int level)
+        {
+            HeroGrowth damage = growths.Find(growth => growth.stat == HeroGrowthStat.Damage);
+            return damage != null ? damage.ValueAt(level) : 0f;
         }
 
         /// <summary>A stat that is still 0 was not seeded for this run yet, so its base value applies.</summary>
-        public static string Format(float value, float baseValue) =>
-            (value == 0f ? baseValue : value).ToString("0.##", CultureInfo.InvariantCulture);
+        /// <param name="bonus">What the hero's level adds.</param>
+        public static string Format(float value, float baseValue, float bonus = 0f) =>
+            ((value == 0f ? baseValue : value) + bonus).ToString("0.##", CultureInfo.InvariantCulture);
     }
 }

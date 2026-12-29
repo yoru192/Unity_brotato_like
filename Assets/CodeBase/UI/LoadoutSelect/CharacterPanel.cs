@@ -1,7 +1,9 @@
-﻿using CodeBase.Infrastructure.Services;
+﻿using System.Collections.Generic;
+using CodeBase.Infrastructure.Services;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Weapon;
+using CodeBase.UI.Elements;
 using UnityEngine;
 
 namespace CodeBase.UI.LoadoutSelect
@@ -36,6 +38,7 @@ namespace CodeBase.UI.LoadoutSelect
         [SerializeField] private float maxSpeedRef        = 10f;
 
         private IStaticDataService _staticData;
+        private StatRows _growthRows;
 
         private void Awake()
         {
@@ -60,17 +63,16 @@ namespace CodeBase.UI.LoadoutSelect
             // --- Дамаг зброї ---
             SetBar(damageBar, GetTotalWeaponDamage(heroData), maxDamageRef);
 
-            ShowGrowth(heroData.growth);
+            ShowGrowth(heroData.growths);
         }
 
-        private void ShowGrowth(HeroGrowth growth)
+        private void ShowGrowth(List<HeroGrowth> growths)
         {
-            growthRow.SetActive(growth.Exists);
-            if (!growth.Exists) return;
-
-            growthIcon.sprite = growth.icon;
-            growthLabel.text = growth.displayName;
-            growthValue.text = $"+{growth.perLevel:0.#}% per level";
+            _growthRows ??= new StatRows(growthRow, growthIcon, growthLabel, growthValue);
+            _growthRows.Clear();
+            foreach (HeroGrowth growth in growths)
+                _growthRows.Add(growth.icon, growth.displayName, $"+{growth.Format(growth.perLevel)} per " +
+                    (growth.everyLevels > 1 ? $"{growth.everyLevels} levels" : "level"));
         }
 
         private static void SetBar(StatBar bar, float value, float reference)

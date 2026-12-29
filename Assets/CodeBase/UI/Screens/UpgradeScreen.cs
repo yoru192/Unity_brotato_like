@@ -12,6 +12,8 @@ namespace CodeBase.UI.Screens
 {
     public class UpgradeScreen : MonoBehaviour
     {
+        private const float GrowthWidth = 1500f;
+
         [SerializeField] private UpgradeButton upgradeButtonPrefab;
         [SerializeField] private Transform[] upgradesContainers;
 
@@ -24,7 +26,7 @@ namespace CodeBase.UI.Screens
         [Tooltip("Delay between the cards' deal-in animations, left to right.")]
         [SerializeField] private float dealStagger = 0.05f;
 
-        [Tooltip("What the hero's own stat gained with this level.")]
+        [Tooltip("What the hero's own stats gained with this level.")]
         [SerializeField] private TextMeshProUGUI growthText;
 
         [Header("Reroll")]
@@ -65,13 +67,32 @@ namespace CodeBase.UI.Screens
             ShowOptions(upgrades);
         }
 
-        /// <summary>Shows what the new level gave the hero's own stat; hidden when there was nothing to gain.</summary>
-        public void ShowGrowth(HeroGrowth growth, int level)
+        /// <summary>Shows what the new level gave the hero's own stats; hidden when there was nothing to gain.</summary>
+        /// <param name="damageNow">Damage of the hero's weapon now, the new level included.</param>
+        public void ShowGrowth(IReadOnlyList<HeroGrowth> growths, int level, int damageNow)
         {
-            float gained = growth != null ? growth.ValueAt(level) - growth.ValueAt(level - 1) : 0f;
-            growthText.gameObject.SetActive(gained > 0f);
-            if (gained > 0f)
-                growthText.text = $"Level {level}:  {growth.displayName} +{gained:0.#}%  ({growth.ValueAt(level):0.#}% now)";
+            string text = GrowthLine(growths, level, damageNow);
+            growthText.gameObject.SetActive(text.Length > 0);
+            growthText.text = text;
+            // Two stats are longer than the one the prefab was made for.
+            growthText.rectTransform.sizeDelta = new Vector2(GrowthWidth, growthText.rectTransform.sizeDelta.y);
+        }
+
+        /// <summary>"Level 2:  Armor +4% (4% now)    Damage +1 (4 now)"; empty when nothing has grown.</summary>
+        public static string GrowthLine(IReadOnlyList<HeroGrowth> growths, int level, int damageNow)
+        {
+            var gains = new List<string>();
+            foreach (HeroGrowth growth in growths)
+            {
+                float gained = growth.ValueAt(level) - growth.ValueAt(level - 1);
+                if (gained <= 0f) continue;
+
+                // The player knows the damage of the hits, not the part of it that the level gives.
+                float now = growth.stat == HeroGrowthStat.Damage ? damageNow : growth.ValueAt(level);
+                gains.Add($"{growth.displayName} +{growth.Format(gained)} ({growth.Format(now)} now)");
+            }
+
+            return gains.Count > 0 ? $"Level {level}:  {string.Join("    ", gains)}" : string.Empty;
         }
 
         /// <summary>Rebuilds the option buttons. Called on first show and after every reroll.</summary>

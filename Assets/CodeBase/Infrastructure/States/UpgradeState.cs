@@ -90,7 +90,7 @@ namespace CodeBase.Infrastructure.States
             if (_upgradeScreen != null)
             {
                 _upgradeScreen.Construct(options, OnUpgradeSelected, OnRerollRequested);
-                _upgradeScreen.ShowGrowth(_heroGrowth.Current, _heroGrowth.Level);
+                _upgradeScreen.ShowGrowth(_heroGrowth.Current, _heroGrowth.Level, _upgradeService.WeaponDamage);
                 UpdateRerollUI();
                 ReportOptions(options);
             }

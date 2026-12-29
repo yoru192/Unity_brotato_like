@@ -2,9 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using CodeBase.Data;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
@@ -21,19 +23,30 @@ namespace CodeBase.Infrastructure.Services.Upgrade
         private IStaticDataService _staticData;
         private readonly IPersistentProgressService _progressService;
         private readonly IPerkService _perkService;
+        private readonly IHeroGrowthService _heroGrowth;
 
         public UpgradeService(IStaticDataService staticDataService, IPersistentProgressService progressService,
-            IPerkService perkService)
+            IPerkService perkService, IHeroGrowthService heroGrowth)
         {
+            _heroGrowth = heroGrowth;
             _staticData =  staticDataService;
             _progressService = progressService;
             _perkService = perkService;
         }
         private PlayerProgress Progress => _progressService.Progress;
         private State PlayerState => Progress.playerState;
-        
-        
-        
+
+        public int WeaponDamage
+        {
+            get
+            {
+                WeaponState weapon = PlayerState.OwnedWeapons.Contains(WeaponTypeId.Melee)
+                    ? (WeaponState)PlayerState.MeleeWeaponState
+                    : PlayerState.ArrowWeaponState;
+                return (int)weapon.weaponDamage + Mathf.RoundToInt(_heroGrowth.GetValue(HeroGrowthStat.Damage));
+            }
+        }
+
         public List<UpgradeStaticData> GenerateUpgradeOptions(int count = 4)
         {
             // Лише ті апгрейди, що зараз мають сенс (напр. перк для лука не пропонуємо без лука).

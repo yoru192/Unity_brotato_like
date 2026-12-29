@@ -88,6 +88,10 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>What the arrows do after a hit. Null = nothing special.</summary>
         public ProjectileHitHandler HitHandler { get; set; }
 
+        /// <summary>Damage of this run's weapon plus what the hero's level gives. Every hit reads this one.</summary>
+        public int AttackDamage => Damage + Mathf.RoundToInt(_heroGrowth.GetValue(HeroGrowthStat.Damage));
+
+        /// <summary>Without the hero's level: this one is stored in the progress.</summary>
         public int Damage
         {
             get => (int)(_state?.ArrowWeaponState.weaponDamage ?? _damage);
@@ -277,7 +281,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         private float ApplyCritDamage() =>
             _critDamageService.GetCritDamage(
-                _deals.RollDamage(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth)), _critChance, _critRate);
+                _deals.RollDamage(PerkDamage.WithBerserk(AttackDamage, _perkService, _ownerHealth)), _critChance, _critRate);
 
         private void SpawnProjectile(Transform target, bool isMiss, float missSeverity)
         {

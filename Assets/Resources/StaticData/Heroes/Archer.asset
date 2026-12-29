@@ -25,10 +25,19 @@ MonoBehaviour:
   hpRegenPerMinute: 3
   moveSpeed: 5
   startWeapons: 01000000
-  growth:
-    stat: 1
+  growths:
+  - stat: 1
     displayName: Accuracy
     icon: {fileID: 888140650, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
     perLevel: 6
     max: 60
+    everyLevels: 1
+    isPercent: 1
+  - stat: 3
+    displayName: Damage
+    icon: {fileID: 8245165, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+    perLevel: 1
+    max: 6
+    everyLevels: 2
+    isPercent: 0
   unlockCost: 0

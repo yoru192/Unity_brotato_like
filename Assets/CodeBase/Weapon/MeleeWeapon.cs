@@ -7,11 +7,13 @@ using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Deal;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Logic;
+using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using UnityEngine;
 
@@ -25,6 +27,7 @@ namespace CodeBase.Weapon
         private IAudioService _audioService;
         private IPerkService _perkService;
         private IDealService _deals;
+        private IHeroGrowthService _heroGrowth;
         private IHealth _ownerHealth;
         private MeleeWeaponState _state;
         private Transform _attackOrigin;
@@ -66,6 +69,10 @@ namespace CodeBase.Weapon
         /// <summary>Multiplier on the blade's own hit (a transformation's trade-off).</summary>
         public float DirectDamageFactor { get; set; } = 1f;
 
+        /// <summary>Damage of this run's weapon plus what the hero's level gives. Every hit reads this one.</summary>
+        public int AttackDamage => Damage + Mathf.RoundToInt(_heroGrowth.GetValue(HeroGrowthStat.Damage));
+
+        /// <summary>Without the hero's level: this one is stored in the progress.</summary>
         public int Damage
         {
             get => (int)(_state?.weaponDamage ?? _damage);
@@ -119,6 +126,7 @@ namespace CodeBase.Weapon
             _audioService = AllServices.Container.Single<IAudioService>();
             _perkService = AllServices.Container.Single<IPerkService>();
             _deals = AllServices.Container.Single<IDealService>();
+            _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             if (_perkService != null)
                 _perkService.Changed += GenerateSectorCollider;
             _ownerHealth = GetComponentInParent<IHealth>();
@@ -167,7 +175,7 @@ namespace CodeBase.Weapon
 
         private float ApllyCritDamage() =>
             _critDamageService.GetCritDamage(
-                _deals.RollDamage(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth)), _critChance, _critRate);
+                _deals.RollDamage(PerkDamage.WithBerserk(AttackDamage, _perkService, _ownerHealth)), _critChance, _critRate);
 
         /// <summary>Damage of one hit with perks and a crit roll, without DirectDamageFactor.</summary>
         public float RollDamage(out bool isCritical)
