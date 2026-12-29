@@ -240,18 +240,17 @@ namespace CodeBase.Weapon
 
             _hitBuffer.Clear();
 
-            if (targetsHit > 0)
-                ApplyVampirism();
+            ApplyVampirism(targetsHit);
 
             SwingLanded?.Invoke(targetsHit);
         }
 
-        /// <summary>Перк Vampirism: замах, що влучив хоча б в одного ворога, лікує власника.</summary>
-        private void ApplyVampirism()
+        /// <summary>Перк Vampirism: замах, що влучив у двох або більше ворогів, лікує власника.</summary>
+        private void ApplyVampirism(int targetsHit)
         {
-            if (_perkService == null || _ownerHealth == null) return;
+            if (_ownerHealth == null) return;
 
-            float heal = _perkService.GetValue(PerkId.Vampirism);
+            float heal = PerkDamage.VampirismHeal(_perkService, targetsHit);
             if (heal <= 0f || _ownerHealth.Current <= 0f || _ownerHealth.Current >= _ownerHealth.Max) return;
 
             _ownerHealth.Current = Mathf.Min(_ownerHealth.Current + heal, _ownerHealth.Max);

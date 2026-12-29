@@ -108,6 +108,16 @@ namespace CodeBase.Editor.Tests
             Assert.AreEqual(0.6f, PerkDamage.ExtraArrowFactor(_perks), 0.001f);
         }
 
+        [TestCase(0, 0f)]
+        [TestCase(1, 0f)]
+        [TestCase(2, 0.6f)]
+        [TestCase(5, 0.6f)]
+        public void Vampirism_HealsOnceForASwingThroughTwoOrMore(int targetsHit, float healed)
+        {
+            _service.ApplyPerk(new PerkOffer(Perk(PerkId.Vampirism), PerkRarity.Common));
+            Assert.AreEqual(healed, PerkDamage.VampirismHeal(_perks, targetsHit), 0.001f);
+        }
+
         [Test]
         public void WithoutTheChances_CardsAreCommon()
         {

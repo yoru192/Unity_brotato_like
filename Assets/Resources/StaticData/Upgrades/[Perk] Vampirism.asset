@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: '[Perk] Vampirism'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: Vampirism
-  description: 'A sword swing that hits heals {0:0.#} HP'
+  description: 'A sword swing that hits 2 or more enemies heals {0:0.#} HP'
   icon: {fileID: -2031926840, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 0

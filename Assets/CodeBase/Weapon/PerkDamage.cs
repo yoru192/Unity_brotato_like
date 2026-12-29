@@ -6,9 +6,16 @@ using UnityEngine;
 
 namespace CodeBase.Weapon
 {
-    /// <summary>Модифікатори урону зброї від перків, спільні для всіх видів зброї.</summary>
+    /// <summary>Що перки роблять з ударом зброї, без самої зброї.</summary>
     public static class PerkDamage
     {
+        /// <summary>Enemies that one swing has to hit for Vampirism.</summary>
+        private const int VampirismTargets = 2;
+
+        /// <summary>HP that a swing gives back: once, however many enemies above two it hit. 0 = nothing.</summary>
+        public static float VampirismHeal(IPerkService perkService, int targetsHit) =>
+            perkService != null && targetsHit >= VampirismTargets ? perkService.GetValue(PerkId.Vampirism) : 0f;
+
         /// <summary>Damage of a Multishot arrow against the first one: the average of the cards that were taken.</summary>
         public static float ExtraArrowFactor(IPerkService perkService)
         {
