@@ -19,14 +19,14 @@ Windows builds are on the [Releases](../../releases/latest) page. The latest rel
 | ![Hero select](docs/screenshots/readme/heroes.jpg) | ![Level map](docs/screenshots/readme/level-map.jpg) |
 | **Heroes.** Abrams (sword and shield, melee) and Talon (bow). | **Map.** A seeded 10-row branching map of Combat, Elite, Shop, Campfire and Boss nodes. |
 | ![Upgrade cards](docs/screenshots/readme/upgrade-cards.jpg) | ![Brood Queen boss](docs/screenshots/readme/boss-brood-queen.jpg) |
-| **Level-ups.** Pick 1 of 4 cards: stat boosts or perks. Rerolls cost gold. | **Boss.** The Brood Queen spits acid, summons larvae and rains eggs, with a second phase. |
+| **Level-ups.** Pick 1 of 4 perk cards (Common, Rare or Epic), then a stat. Rerolls cost gold. | **Boss.** The Brood Queen spits acid, summons larvae and rains eggs, with a second phase. |
 
 ### A run
 
 1. **Pick a hero** and head to the map. Every node you clear gives essence, the currency that persists between runs.
 2. **Combat nodes** drop you onto an arena with rocks, decor and walls. Enemies come in packs from just off-screen, and a wave ends once you reach its kill goal. Further up the map, hordes get bigger and enemies hit harder.
-3. **Collect XP orbs** to level up. Each level-up shows 4 upgrade cards.
-4. **Shop** nodes sell stat items and a second weapon. **Campfires** heal you or give a free upgrade.
+3. **Collect XP orbs** to level up. Each level-up shows 4 perk cards, then 3 stats.
+4. **Shop** nodes sell stat items and a second weapon. **Campfires** heal you or give a free perk.
 5. **Elite** nodes add **champions**: bigger, tougher enemies with an aura (Haste, Armor or Fury) that buffs the allies around them.
 6. **Boss** node: beat the Brood Queen to finish the run.
 
@@ -53,7 +53,7 @@ Windows builds are on the [Releases](../../releases/latest) page. The latest rel
 
 ### Progression
 
-- **Perks** (in-run upgrade cards): Multishot, Wide Swing, Vampirism, Deadly Dash, Magnet, Ignite, Frost, Death Explosion, Thorns, Berserk, Second Chance.
+- **Perks** (in-run upgrade cards): Multishot, Wide Swing, Vampirism, Deadly Dash, Magnet, Ignite, Frost, Death Explosion, Thorns, Berserk, Second Chance, Vengeance, Point Blank. Each card is Common, Rare or Epic.
 - **Meta upgrade tree** (permanent, bought with essence): three branches, Survival, Combat and Cunning, each with a capstone that unlocks after 5 levels in its branch.
 
 ![Meta upgrade tree](docs/screenshots/readme/meta-upgrades.jpg)
@@ -83,7 +83,7 @@ Every scene change goes through a state (`IState` / `IPayloadedState<T>`), so `E
 | `IGameFactory` / `IAssets` | Spawning everything through Addressables, arena building, enemy setup |
 | `IStaticDataService` | Loading and caching ScriptableObject configs |
 | `IMapService` / `ISelectedLevelService` | Seeded map generation, node selection, wave config for the picked node |
-| `IUpgradeService` / `IPerkService` | Weighted upgrade rolls, availability rules, per-run perk stacks |
+| `IUpgradeService` / `IPerkService` | Weighted perk and stat rolls, perk rarity, availability rules, per-run perk stacks |
 | `IMetaProgressService` | Essence, unlocked heroes, meta upgrade tree, run bonuses (saved to `PlayerPrefs`) |
 | `IProgressService` / `IPersistentProgressService` | XP and levels, in-memory run state |
 | `IBalanceService` / `IShopService` | Gold, shop stock and purchases |

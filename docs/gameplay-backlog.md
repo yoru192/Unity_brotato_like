@@ -29,10 +29,10 @@ Everything is committed locally on `main`; **nothing from these sessions is push
 - **Landmarks:** `ArenaDressingStaticData.landmarks` places a big prop at a fixed spot (the nest at the top wall). Obstacles keep `minPassage` from its `footprint`, decor stays off it. The footprint must match the prefab collider and reach the wall, so nothing gets stuck behind it.
 - Checked: 40 seeds without closed pockets, spit / larvae / egg circles readable. The fight was not played to the end.
 
-### Hero level growth (2026-12-24)
-- Every hero has one own stat that improves with each level, on top of the upgrade card: Talon **Accuracy** (miss chance cut), Abrams **Armor** (less damage taken). Data: `HeroStaticData.growth` (`stat`, `displayName`, `icon`, `perLevel`, `max`, in percent). First numbers, not balanced yet.
-- `IHeroGrowthService.GetValue(HeroGrowthStat)` derives the value from the level; it is read in `ArrowAttack.RollMiss` and `PlayerHealth.TakeDamage`. Shown on hero select, the level-up screen and the pause panel.
-- **New hero:** fill `growth` in its asset (`HeroGrowthTests` fails without it). A new kind of stat: add a value to the END of `HeroGrowthStat` and read it where the behaviour happens.
+### Hero level growth (2026-12-24, extended 2026-12-29, not checked in Unity yet)
+- Every hero has two own stats that improve with the level, on top of the cards: Talon **Accuracy** (miss chance cut), Abrams **Armor** (less damage taken), both **Damage**. Data: `HeroStaticData.growths` (`stat`, `displayName`, `icon`, `perLevel`, `max`, `everyLevels`, `isPercent`). The rest of the level-up is in `game-context.md`, "Ріст героя".
+- `IHeroGrowthService.GetValue(HeroGrowthStat)` derives the value from the level; it is read in `ArrowAttack.MissChance`, `PlayerHealth.Incoming` and `AttackDamage` of the weapons. Shown on hero select, the level-up screen and the pause panel.
+- **New hero:** fill `growths` in its asset (`HeroGrowthTests` fails without it). A new kind of stat: add a value to the END of `HeroGrowthStat` and read it where the behaviour happens.
 
 ### After Astra's design review (2026-12-24)
 - Report: `art-drafts/review/report.md` (untracked). Done from it: the result screens, the shop heal, the pause panel.
