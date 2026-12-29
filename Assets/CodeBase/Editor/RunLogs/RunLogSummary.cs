@@ -207,13 +207,17 @@ namespace CodeBase.Editor.RunLogs
             text.AppendLine($"Наборів: {cards.Count}, замінено: {cards.Count(choice => choice.rerolled)}, " +
                             $"золота на заміни: {cards.Sum(choice => choice.paid)}, " +
                             $"секунд до рішення (медіана): {Number(Median(cards.Select(choice => choice.seconds)))}.").AppendLine();
-            Row(text, "Картка", "Показали", "Узяли", "Частка");
-            Line(text, 4);
-            foreach (var card in cards.SelectMany(choice => choice.options).GroupBy(option => option.id)
-                         .Select(group => (id: group.Key, shown: group.Count(), taken: group.Count(option => option.taken)))
-                         .OrderByDescending(card => (float)card.taken / card.shown).ThenByDescending(card => card.shown)
-                         .ThenBy(card => card.id, StringComparer.Ordinal))
-                Row(text, card.id, card.shown.ToString(), card.taken.ToString(), Percent((float)card.taken / card.shown));
+            OptionTable(text, "Картка", cards.SelectMany(choice => choice.options), option => option.id);
+
+            List<ChoiceLog> stats = Choices(runs, ChoiceKind.Stat);
+            // The first files have none.
+            if (stats.Count > 0)
+            {
+                text.AppendLine().AppendLine("## Стати після картки").AppendLine();
+                text.AppendLine($"Секунд до рішення (медіана): {Number(Median(stats.Select(choice => choice.seconds)))}.")
+                    .AppendLine();
+                OptionTable(text, "Стата", stats.SelectMany(choice => choice.options), option => option.id);
+            }
 
             text.AppendLine().AppendLine("## Полиця магазину").AppendLine();
             List<ChoiceLog> shops = Choices(runs, ChoiceKind.Shop);
@@ -227,6 +231,18 @@ namespace CodeBase.Editor.RunLogs
                 Row(text, item.Key.id, item.Key.price.ToString(), item.Count().ToString(),
                     item.Count(option => option.available).ToString(), item.Count(option => option.taken).ToString());
             text.AppendLine();
+        }
+
+        private static void OptionTable(StringBuilder text, string name, IEnumerable<OptionLog> options,
+            Func<OptionLog, string> key)
+        {
+            Row(text, name, "Показали", "Узяли", "Частка");
+            Line(text, 4);
+            foreach (var item in options.GroupBy(key)
+                         .Select(group => (id: group.Key, shown: group.Count(), taken: group.Count(option => option.taken)))
+                         .OrderByDescending(item => (float)item.taken / item.shown).ThenByDescending(item => item.shown)
+                         .ThenBy(item => item.id, StringComparer.Ordinal))
+                Row(text, item.id, item.shown.ToString(), item.taken.ToString(), Percent((float)item.taken / item.shown));
         }
 
         private static List<ChoiceLog> Choices(List<Entry> runs, string kind) =>

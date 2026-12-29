@@ -28,6 +28,9 @@ namespace CodeBase.UI
         [Tooltip("Pulses per second.")]
         [SerializeField] private float _lowHealthPulseRate = 1.6f;
         [SerializeField] private float _lowHealthIconScale = 1.25f;
+        [Tooltip("The heart beats once, weakly, for every HP regenerated.")]
+        [SerializeField] private float _regenIconScale = 1.12f;
+        [SerializeField] private float _regenBeatDuration = 0.45f;
         [Header("XP")]
         [SerializeField] private TextMeshProUGUI _levelText;
         [SerializeField] private Slider _xpBar;
@@ -70,6 +73,7 @@ namespace CodeBase.UI
         private Color _staminaNormalColor;
         private Color _hpNormalColor;
         private bool _isHealthLow;
+        private float _regenBeatLeft;
 
         public void Construct( IBalanceService balanceService, IProgressService progressService, 
             IPersistentProgressService persistentProgressService, 
@@ -119,6 +123,18 @@ namespace CodeBase.UI
             UpdateAbilityUI();
             if (_isHealthLow)
                 PulseHealth((1f - Mathf.Cos(Time.time * _lowHealthPulseRate * 2f * Mathf.PI)) * 0.5f);
+            else if (_regenBeatLeft > 0f)
+                BeatRegen();
+        }
+
+        private void OnHealed() => _regenBeatLeft = _regenBeatDuration;
+
+        private void BeatRegen()
+        {
+            _regenBeatLeft = Mathf.Max(0f, _regenBeatLeft - Time.deltaTime);
+            if (_hpIcon != null)
+                _hpIcon.localScale = Vector3.one *
+                    Mathf.Lerp(1f, _regenIconScale, Mathf.Sin(_regenBeatLeft / _regenBeatDuration * Mathf.PI));
         }
 
         /// <param name="amount">0 = normal look, 1 = peak of the pulse.</param>
@@ -199,6 +215,7 @@ namespace CodeBase.UI
             _progressService.OnXpGained += OnXpGained;
             _playerStamina.OnStaminaChanged += UpdateStamina;
             _health.HealthChanged += UpdateHpBar;
+            _health.Healed += OnHealed;
             _upgradeService.OnUpgradeHP += UpdateHpBar;
             _buffService.OnHealthBuffChanged += UpdateHpBar;
         }
@@ -210,6 +227,7 @@ namespace CodeBase.UI
             _progressService.OnXpGained -= OnXpGained;
             _playerStamina.OnStaminaChanged -= UpdateStamina;
             _health.HealthChanged -= UpdateHpBar;
+            _health.Healed -= OnHealed;
             _upgradeService.OnUpgradeHP -= UpdateHpBar;
             _buffService.OnHealthBuffChanged -= UpdateHpBar;
         }

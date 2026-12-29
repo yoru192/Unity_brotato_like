@@ -98,4 +98,4 @@ MonoBehaviour:
       slots: 1
   restBetweenWaves: 4
   clearBetweenWaves: 1
-  heroDamageFactor: 0.55
+  heroDamageFactor: 0.65

@@ -117,7 +117,7 @@ namespace CodeBase.Editor.Tests
             CollectionAssert.AreEqual(new[] { EnemyTypeId.Base, EnemyTypeId.Ranger },
                 easy.stages[1].enemies.Select(enemy => enemy.enemyTypeId));
             Assert.AreEqual(3, easy.stages[2].enemies.Single(enemy => enemy.enemyTypeId == EnemyTypeId.Splitter).slots);
-            Assert.AreEqual(0.55f, easy.heroDamageFactor, 0.001f);
+            Assert.AreEqual(0.65f, easy.heroDamageFactor, 0.001f);
         }
 
         private static WaveControllerStaticData.WaveStage Stage() => new WaveControllerStaticData.WaveStage

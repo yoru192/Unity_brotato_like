@@ -442,6 +442,28 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
+        public void EveryCardNeedsAStat()
+        {
+            PlayFightAndDie();
+            RunLogData run = Read();
+            run.fights[0].levelEnd = run.fights[0].levelStart + 2;
+            run.choices.Add(Taken(ChoiceKind.Card));
+            run.choices.Add(Taken(ChoiceKind.Card));
+            CollectionAssert.IsEmpty(RunLogChecks.Validate(run), "a file from before the stats");
+
+            // The hero died between the last card and its stat.
+            run.choices.Add(Taken(ChoiceKind.Stat));
+            CollectionAssert.IsEmpty(RunLogChecks.Validate(run));
+
+            run.fights[0].levelEnd++;
+            run.choices.Add(Taken(ChoiceKind.Card));
+            Assert.AreEqual(1, RunLogChecks.Validate(run).Count);
+        }
+
+        private static ChoiceLog Taken(string kind) =>
+            new ChoiceLog { kind = kind, options = { new OptionLog { id = "a", taken = true } } };
+
+        [Test]
         public void FileFromBeforeTheWavesIsStillRead()
         {
             PlayFightAndDie();

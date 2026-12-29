@@ -106,14 +106,23 @@ namespace CodeBase.Infrastructure.Services.RunLogging
         private static void CheckCards(RunLogData run, List<string> problems)
         {
             int levels = run.fights.Sum(fight => fight.levelEnd - fight.levelStart);
-            int cards = run.choices.Count(choice =>
-                choice.kind == ChoiceKind.Card && choice.options.Exists(option => option.taken));
+            int cards = Settled(run, ChoiceKind.Card);
             // The run can end before the last card is taken.
             bool isInterrupted = run.outcome != RunOutcome.Won && run.fights.Count > 0 &&
                                  run.fights[run.fights.Count - 1].result != RunOutcome.Won;
             if (levels != cards && !(isInterrupted && levels == cards + 1))
                 problems.Add($"рівнів {levels}, а карток узято {cards}: гра могла загубити вибір");
+
+            // The first files have no stats after the cards.
+            int stats = Settled(run, ChoiceKind.Stat);
+            if (run.choices.Exists(choice => choice.kind == ChoiceKind.Stat) && cards != stats &&
+                !(isInterrupted && cards == stats + 1))
+                problems.Add($"карток узято {cards}, а стат {stats}: гра могла загубити вибір");
         }
+
+        // With everything taken to the limit there is nothing to choose, and the game goes on.
+        private static int Settled(RunLogData run, string kind) => run.choices.Count(choice =>
+            choice.kind == kind && (choice.options.Count == 0 || choice.options.Exists(option => option.taken)));
 
         private static void CheckDeath(RunLogData run, List<string> problems)
         {

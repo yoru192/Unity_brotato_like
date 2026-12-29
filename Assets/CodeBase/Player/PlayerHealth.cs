@@ -26,6 +26,9 @@ namespace CodeBase.Player
         /// </summary>
         public event Action<EnemyTypeId, float> HitTaken;
 
+        /// <summary><see cref="Heal"/> restored something.</summary>
+        public event Action Healed;
+
         private HeroStaticData _playerData;
         private IPersistentProgressService _persistentProgressService;
         private IPerkService _perkService;
@@ -116,6 +119,22 @@ namespace CodeBase.Player
 
             Current -= damage;
             HealthChanged?.Invoke();
+        }
+
+        /// <summary>Healing in a fight. Never revives. Returns the HP really restored.</summary>
+        public float Heal(float amount)
+        {
+            State state = _persistentProgressService.Progress.playerState;
+            float before = state.currentHealth;
+            if (before <= 0f || amount <= 0f) return 0f;
+
+            state.Heal(amount);
+            float restored = state.currentHealth - before;
+            if (restored <= 0f) return 0f;
+
+            HealthChanged?.Invoke();
+            Healed?.Invoke();
+            return restored;
         }
 
         /// <summary>What is left of a hit after the map row, the deals and the hero's armour.</summary>

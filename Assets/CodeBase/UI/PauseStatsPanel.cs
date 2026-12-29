@@ -39,6 +39,8 @@ namespace CodeBase.UI
         [SerializeField] private TextMeshProUGUI _growthLabel;
         [SerializeField] private TextMeshProUGUI _growthValue;
 
+        private StatRows _rows;
+
         private void Awake()
         {
             var staticData = AllServices.Container.Single<IStaticDataService>();
@@ -56,6 +58,7 @@ namespace CodeBase.UI
             _staminaRegen.text = Format(state.regenRateStamina, hero.regenRateStamina);
             _moveSpeed.text = Format(state.moveSpeed, hero.moveSpeed);
             ShowGrowth(hero.growths, state.currentLevel);
+            ShowRegen(state.hpRegenPerMinute, staticData);
 
             SetRowsVisible(_meleeRows, state.OwnedWeapons.Contains(WeaponTypeId.Melee));
             SetRowsVisible(_rangedRows, state.OwnedWeapons.Contains(WeaponTypeId.Arrow));
@@ -82,11 +85,19 @@ namespace CodeBase.UI
         // Damage from the level is already in the damage of the weapons.
         private void ShowGrowth(List<HeroGrowth> growths, int level)
         {
-            var rows = new StatRows(_growthRow, _growthIcon, _growthLabel, _growthValue);
-            rows.Clear();
+            _rows = new StatRows(_growthRow, _growthIcon, _growthLabel, _growthValue);
+            _rows.Clear();
             foreach (HeroGrowth growth in growths)
-                rows.Add(growth.icon, growth.isPercent ? growth.displayName : $"{growth.displayName} from level",
+                _rows.Add(growth.icon, growth.isPercent ? growth.displayName : $"{growth.displayName} from level",
                     (growth.isPercent ? string.Empty : "+") + growth.Format(growth.ValueAt(level)));
+        }
+
+        private void ShowRegen(float perMinute, IStaticDataService staticData)
+        {
+            UpgradeStaticData stat = staticData.GetAllUpgrades().Find(upgrade =>
+                upgrade.kind == UpgradeKind.Stat && upgrade.modifierType == StatModifierType.HpRegen);
+            if (stat != null)
+                _rows.Add(stat.icon, stat.upgradeName, perMinute.ToString("0.#", CultureInfo.InvariantCulture) + " / min");
         }
 
         private static float LevelDamage(List<HeroGrowth> growths, int level)

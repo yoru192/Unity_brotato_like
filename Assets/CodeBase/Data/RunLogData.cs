@@ -85,6 +85,9 @@ namespace CodeBase.Data
         /// <summary>0 in a won fight means that Second Chance saved the hero.</summary>
         public float hpMin;
         public float hpMax;
+
+        /// <summary>HP that the regeneration really restored. 0 in files recorded before it.</summary>
+        public float hpRegenerated;
         public int levelStart;
         public int levelEnd;
         public int goldStart;
