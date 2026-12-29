@@ -426,6 +426,59 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
+        public void WavesMustAddUpToTheFight()
+        {
+            PlayFightAndDie();
+            RunLogData run = Read();
+            FightLog fight = run.fights[0];
+            fight.secondsBeforeWaves = 3f;
+            fight.waveLog.Add(new WaveLog { wave = 1, goal = 1, kills = 1, seconds = 5f });
+            fight.waveLog.Add(new WaveLog { wave = 2, goal = 30, seconds = 2f });
+            CollectionAssert.IsEmpty(RunLogChecks.Validate(run));
+
+            fight.waveLog[1].seconds = 4f;
+            fight.waveLog[1].kills = 2;
+            Assert.AreEqual(2, RunLogChecks.Validate(run).Count);
+        }
+
+        [Test]
+        public void FileFromBeforeTheWavesIsStillRead()
+        {
+            PlayFightAndDie();
+            // A reader that does not find a field keeps its default, and unknown names are skipped.
+            string old = File.ReadAllText(_file.Path).Replace("\"waveLog\"", "\"a\"")
+                .Replace("\"secondsBeforeWaves\"", "\"b\"");
+
+            RunLogData run = RunLogFile.FromJson(old);
+            Assert.IsNull(run.fights[0].CurrentWave);
+            var summary = new RunLogSummary();
+            summary.Add("old.json", run);
+
+            CollectionAssert.IsEmpty(RunLogChecks.Validate(run));
+            StringAssert.DoesNotContain("## Хвилі", summary.ToMarkdown());
+            Assert.AreEqual(1, summary.WavesCsv().Trim().Split('\n').Length);
+        }
+
+        [Test]
+        public void SummaryShowsTheWaves()
+        {
+            PlayFightAndDie();
+            RunLogData run = Read();
+            run.fights[0].waves = "Wave_Combat_Easy";
+            run.fights[0].waveLog.Add(new WaveLog { wave = 1, seconds = 40f, hpStart = 100f, hpEnd = 80f, longestNoHit = 9f });
+            run.fights[0].waveLog.Add(new WaveLog { wave = 2, seconds = 5f, hpStart = 80f, longestNoHit = 4f });
+            var summary = new RunLogSummary();
+            summary.Add("run.json", run);
+
+            string text = summary.ToMarkdown();
+
+            StringAssert.Contains("| Wave_Combat_Easy | 1 | 1 | 1 | 40 | 100 | 80 | 9 | 9 | 0 |", text);
+            // The hero died in it: its seconds are not the time of a finished wave.
+            StringAssert.Contains("| Wave_Combat_Easy | 2 | 1 | 0 | – | 80 | 0 | 4 | 4 | 0 |", text);
+            Assert.AreEqual(3, summary.WavesCsv().Trim().Split('\n').Length);
+        }
+
+        [Test]
         public void SummaryListsRunsAndRejectsBrokenFiles()
         {
             PlayFightAndDie();

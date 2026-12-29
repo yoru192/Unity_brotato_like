@@ -29,6 +29,9 @@ namespace CodeBase.Enemy
         /// <summary>Ворог отримав урон: (величина урону, чи був це крит).</summary>
         public event Action<float, bool> Damaged;
 
+        /// <summary>Some enemy lost health to a hit (not to burning).</summary>
+        public static event Action AnyHit;
+
         public float Current { get => current; set => current = value; }
         public float Max { get => max; set => max = value; }
 
@@ -76,6 +79,8 @@ namespace CodeBase.Enemy
             SpawnDamageNumber(damage, spawnPos, kind);
 
             Damaged?.Invoke(damage, isCritical);
+            if (damage > 0f)
+                AnyHit?.Invoke();
             HealthChanged?.Invoke();
         }
 
