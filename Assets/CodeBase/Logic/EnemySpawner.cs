@@ -166,8 +166,9 @@ namespace CodeBase.Logic
             {
                 void HandleDying()
                 {
-                    _spawnedEnemies.Remove(enemy);
                     death.OnDying -= HandleDying;
+                    // A handler left from an earlier life (a Spore Bomb that blew itself up) finds nothing to remove.
+                    if (!_spawnedEnemies.Remove(enemy)) return;
                     EnemyKilled?.Invoke();
                 }
                 death.OnDying += HandleDying;
