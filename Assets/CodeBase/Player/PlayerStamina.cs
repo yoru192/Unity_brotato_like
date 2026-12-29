@@ -134,9 +134,9 @@ namespace CodeBase.Player
             _currentStamina = progress.playerState.currentStamina;
             // A level that ended mid-exhaustion starts the next one still exhausted (stamina carries over).
             _isExhausted = _currentStamina <= 0f;
-            _staminaRegenRate =  progress.playerState.regenRateStamina == 0
-                ? _heroData.regenRateStamina
-                : progress.playerState.regenRateStamina;
+            if (progress.playerState.regenRateStamina == 0)
+                progress.playerState.regenRateStamina = _heroData.regenRateStamina;
+            _staminaRegenRate = progress.playerState.regenRateStamina;
             OnStaminaChanged?.Invoke();
         }
 

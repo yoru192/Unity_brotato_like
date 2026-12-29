@@ -31,6 +31,9 @@ namespace CodeBase.Data
         public float currentHealth;
         public float maxHealth;
         public float moveSpeed;
+
+        /// <summary>HP restored per minute of a fight. 0 = not seeded yet: HealthRegen takes the hero's own number.</summary>
+        public float hpRegenPerMinute;
         public int currentBalance = 0;
         
         public void ResetHealth() =>

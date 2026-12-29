@@ -166,6 +166,9 @@ namespace CodeBase.Infrastructure.Services.MetaProgress
             state.maxHealth = hero.maxHealth * (1f + GetUpgradeValue(MetaUpgradeId.Toughness) / 100f);
             state.currentHealth = state.maxHealth;
             state.moveSpeed = hero.moveSpeed + GetUpgradeValue(MetaUpgradeId.LightFeet);
+            // Level-up stats are added on top, so they must start from the hero's own number and not from 0.
+            state.regenRateStamina = hero.regenRateStamina;
+            state.hpRegenPerMinute = hero.hpRegenPerMinute;
 
             // Обидві зброї одразу, навіть якщо героя озброєно лише однією:
             // так зброя, куплена пізніше в магазині, теж отримає бонуси дерева.

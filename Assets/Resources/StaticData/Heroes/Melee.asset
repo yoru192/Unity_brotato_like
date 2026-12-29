@@ -22,6 +22,7 @@ MonoBehaviour:
   maxStamina: 100
   regenRateStamina: 10
   maxHealth: 100
+  hpRegenPerMinute: 6
   moveSpeed: 7
   startWeapons: 00000000
   growth:

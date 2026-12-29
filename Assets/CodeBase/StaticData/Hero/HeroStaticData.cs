@@ -20,6 +20,8 @@ namespace CodeBase.StaticData.Hero
         public float maxStamina;
         public float regenRateStamina;
         public float maxHealth;
+        [Tooltip("HP the hero restores per minute of a fight, all the time.")]
+        [Min(0f)] public float hpRegenPerMinute;
         public float moveSpeed;
         public List<WeaponTypeId> startWeapons = new() { WeaponTypeId.Melee };
 

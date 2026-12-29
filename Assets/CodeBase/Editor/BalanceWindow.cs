@@ -86,6 +86,7 @@ namespace CodeBase.Editor
             hero.maxStamina = EditorGUILayout.FloatField("Max Stamina", hero.maxStamina);
             hero.regenRateStamina = EditorGUILayout.FloatField("Stamina Regen", hero.regenRateStamina);
             hero.maxHealth = EditorGUILayout.FloatField("Max HP", hero.maxHealth);
+            hero.hpRegenPerMinute = EditorGUILayout.FloatField("HP Regen per minute", hero.hpRegenPerMinute);
             hero.moveSpeed = EditorGUILayout.FloatField("Move Speed", hero.moveSpeed);
             GUILayout.Space(5);
             GUILayout.Label("Start Weapons", EditorStyles.boldLabel);
