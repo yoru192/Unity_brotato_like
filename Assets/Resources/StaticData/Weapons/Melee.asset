@@ -27,3 +27,4 @@ MonoBehaviour:
   shootRate: 1
   attackAngle: 160
   cooldown: 0.8
+  minCooldown: 0.3

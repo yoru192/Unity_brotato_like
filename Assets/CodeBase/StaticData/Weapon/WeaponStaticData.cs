@@ -29,5 +29,8 @@ namespace CodeBase.StaticData.Weapon
         
         [ShowIf("weaponTypeId", WeaponTypeId.Melee)]
         public float cooldown;
+
+        [Tooltip("Level-up stats cannot bring the pause between attacks below this.")]
+        [Min(0.1f)] public float minCooldown = 0.1f;
     }
 }

@@ -20,6 +20,7 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             return options;
         }
 
+        /// <summary>Perk cards or the stats after them.</summary>
         public static List<OptionLog> Cards(List<UpgradeStaticData> upgrades)
         {
             var options = new List<OptionLog>();

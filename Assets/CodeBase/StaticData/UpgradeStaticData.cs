@@ -21,7 +21,7 @@ namespace CodeBase.StaticData
         [Header("Perk (лише коли kind = Perk; modifierType тоді ігнорується)")]
         public UpgradeKind kind = UpgradeKind.Stat;
         public PerkId perkId = PerkId.None;
-        [Tooltip("Скільки разів перк можна взяти за забіг. 0 — без обмеження.")]
+        [Tooltip("Скільки разів перк або стату можна взяти за забіг. 0 — без обмеження.")]
         [Min(0)] public int maxPicks;
 
         [Header("Optional")]
@@ -40,6 +40,7 @@ namespace CodeBase.StaticData
         Perk = 1,
     }
 
+    /// <summary>Serialized as int in the upgrades and the shop: add new values at the END.</summary>
     public enum StatModifierType
     {
         MaxHealth,
@@ -50,6 +51,9 @@ namespace CodeBase.StaticData
         Cooldown,
         MaxStamina,
         RegenRateStamina,
+
+        /// <summary>HP per minute; the value is a percent of the hero's starting max HP, so it means the same for every hero.</summary>
+        HpRegen,
     }
 
 }

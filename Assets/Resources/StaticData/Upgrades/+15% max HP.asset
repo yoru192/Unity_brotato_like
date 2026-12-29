@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58427bc6f71a47e09b1593b961834d72, type: 3}
-  m_Name: +100 max stamina
+  m_Name: +15% max HP
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
-  upgradeName: +100 max stamina
-  description: '+100 max stamina, refilled right away: sprint for longer'
-  icon: {fileID: 629780833, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+  upgradeName: Max HP
+  description: +15% max health; current health grows by the same amount
+  icon: {fileID: 793346004, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
-  modifierType: 6
-  value: 100
+  modifierType: 2
+  value: 15
   kind: 0
   perkId: 0
-  maxPicks: 0
+  maxPicks: 3
   weight: 1

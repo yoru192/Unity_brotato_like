@@ -6,13 +6,20 @@ using CodeBase.UI.Elements;
 using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace CodeBase.UI.Screens
 {
+    /// <summary>A level-up: first a perk card, then, under the cards, a stat.</summary>
     public class UpgradeScreen : MonoBehaviour
     {
         private const float GrowthWidth = 1500f;
+
+        // Under the cards (450 high, in the middle of the screen), where the reroll button was.
+        private const float StatTitleY = -262f;
+        private const float StatRowY = -350f;
+        private const float StatGap = 28f;
 
         [SerializeField] private UpgradeButton upgradeButtonPrefab;
         [SerializeField] private Transform[] upgradesContainers;
@@ -37,6 +44,8 @@ namespace CodeBase.UI.Screens
         private readonly List<UpgradeCardAnimator> _activeCards = new List<UpgradeCardAnimator>();
         private Action<UpgradeStaticData> _onUpgradeSelected;
         private Action _onReroll;
+        private Action<int> _onStatSelected;
+        private int _statCount;
 
         /// <summary>Seconds until the last card starts to turn over: before that the player cannot compare them.</summary>
         public float RevealSeconds => firstFlipDelay + Mathf.Max(0, _activeButtons.Count - 1) * flipInterval;
@@ -119,6 +128,51 @@ namespace CodeBase.UI.Screens
                     OnCardHoverChanged);
                 _activeCards.Add(card);
             }
+        }
+
+        /// <summary>The second step: the taken card stays bright, the others fade, the stats appear under them.</summary>
+        /// <param name="takenCard">Index of the card, -1 when there was none to take.</param>
+        /// <param name="onStatSelected">Called once with the index of the stat.</param>
+        public void ShowStats(List<StatPreview> stats, int takenCard, Action<int> onStatSelected)
+        {
+            for (int i = 0; i < _activeCards.Count; i++)
+                _activeCards[i].Freeze(i == takenCard);
+            if (rerollButton != null)
+                rerollButton.gameObject.SetActive(false);
+
+            var middle = new Vector2(0.5f, 0.5f);
+            UiParts.Text(UiParts.Rect("StatTitle", transform, middle, new Vector2(0f, StatTitleY), new Vector2(700f, 40f)),
+                upgradeButtonPrefab.NameText, "Now pick a stat", 28f, UiParts.Pale, TextAlignmentOptions.Center);
+
+            float step = StatButton.Size.x + StatGap;
+            for (int i = 0; i < stats.Count; i++)
+            {
+                int index = i;
+                var position = new Vector2((i - (stats.Count - 1) * 0.5f) * step, StatRowY);
+                StatButton.Create(transform, position, stats[i], i + 1, upgradeButtonPrefab, () => SelectStat(index));
+            }
+
+            _statCount = stats.Count;
+            _onStatSelected = onStatSelected;
+        }
+
+        private void Update()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (_onStatSelected == null || keyboard == null) return;
+
+            if (keyboard.digit1Key.wasPressedThisFrame) SelectStat(0);
+            else if (keyboard.digit2Key.wasPressedThisFrame) SelectStat(1);
+            else if (keyboard.digit3Key.wasPressedThisFrame) SelectStat(2);
+        }
+
+        private void SelectStat(int index)
+        {
+            if (_onStatSelected == null || index >= _statCount) return;
+
+            Action<int> onSelected = _onStatSelected;
+            _onStatSelected = null;
+            onSelected(index);
         }
 
         /// <summary>Updates the reroll button label with the current cost and disables it when unaffordable.</summary>

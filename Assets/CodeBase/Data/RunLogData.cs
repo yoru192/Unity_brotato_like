@@ -262,6 +262,9 @@ namespace CodeBase.Data
     {
         public const string Map = "map";
         public const string Card = "card";
+
+        /// <summary>The stat after the card, on the same screen.</summary>
+        public const string Stat = "stat";
         public const string Shop = "shop";
         public const string Campfire = "campfire";
         public const string Chest = "chest";

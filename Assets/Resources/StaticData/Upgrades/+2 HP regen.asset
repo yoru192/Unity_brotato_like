@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58427bc6f71a47e09b1593b961834d72, type: 3}
-  m_Name: +5% HP
+  m_Name: +2 HP regen
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
-  upgradeName: +5% HP
-  description: +5% max health; you are healed by the same amount
-  icon: {fileID: 793346004, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+  upgradeName: HP regen
+  description: Restores 2% of the starting max health more every minute
+  icon: {fileID: -651141488, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
-  modifierType: 2
-  value: 5
+  modifierType: 8
+  value: 2
   kind: 0
   perkId: 0
-  maxPicks: 0
+  maxPicks: 3
   weight: 1

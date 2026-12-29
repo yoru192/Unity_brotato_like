@@ -25,6 +25,11 @@ namespace CodeBase.UI.Elements
         private Action<UpgradeStaticData> _onClick;
         private MMF_Player _flipPlayer;
 
+        /// <summary>The look of a card, for parts of the screen that are built from code.</summary>
+        public Image BackImage => background;
+        public Image FrameImage => statFrame.GetComponent<Image>();
+        public TMP_Text NameText => nameText;
+
         private void Awake()
         {
             _flipPlayer = GetComponent<MMF_Player>();

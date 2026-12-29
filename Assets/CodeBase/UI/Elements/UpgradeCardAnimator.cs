@@ -54,6 +54,7 @@ namespace CodeBase.UI.Elements
         private float _clock;
         private float _revealTime = -1f;
 
+        private bool _isFrozen;
         private bool _hovered;
         private bool _dimmed;
         private float _hover;
@@ -83,6 +84,16 @@ namespace CodeBase.UI.Elements
 
         public void SetDimmed(bool dimmed) => _dimmed = dimmed;
 
+        /// <summary>The choice is made: the card stays on the screen but does not react any more.</summary>
+        public void Freeze(bool isTaken)
+        {
+            _isFrozen = true;
+            _hovered = false;
+            _dimmed = !isTaken;
+            _group.interactable = false;
+            _group.blocksRaycasts = false;
+        }
+
         private void OnDestroy()
         {
             if (_sides != null)
@@ -95,7 +106,7 @@ namespace CodeBase.UI.Elements
 
         private void SetHovered(bool hovered)
         {
-            if (_hovered == hovered)
+            if (_isFrozen || _hovered == hovered)
                 return;
             _hovered = hovered;
             _hoverChanged?.Invoke(this, hovered);

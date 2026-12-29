@@ -105,6 +105,9 @@ namespace CodeBase.UI.Screens
             if (choiceRoot != null)
                 choiceRoot.SetActive(false);
 
+            if (upgrade == null && upgradeName != null)
+                upgradeName.text = "You have every perk already";
+
             if (upgrade != null)
             {
                 if (upgradeIcon != null && upgrade.icon != null)

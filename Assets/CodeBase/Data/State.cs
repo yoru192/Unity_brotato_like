@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CodeBase.StaticData;
 using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Weapon;
@@ -16,6 +17,9 @@ namespace CodeBase.Data
 
         /// <summary>Перки, отримані в цьому забігу. Працювати з ними через IPerkService.</summary>
         public List<PerkEntry> perks = new List<PerkEntry>();
+
+        /// <summary>How many times each stat was chosen on level-up. Work with it through IUpgradeService.</summary>
+        public List<StatPickEntry> statPicks = new List<StatPickEntry>();
 
         /// <summary>Weapon transformations of this run. Work with them through IWeaponMutationService.</summary>
         public List<WeaponMutationEntry> weaponMutations = new List<WeaponMutationEntry>();
@@ -65,6 +69,13 @@ namespace CodeBase.Data
         public float value;
 
         /// <summary>Скільки разів перк було взято.</summary>
+        public int picks;
+    }
+
+    [Serializable]
+    public struct StatPickEntry
+    {
+        public StatModifierType stat;
         public int picks;
     }
 
