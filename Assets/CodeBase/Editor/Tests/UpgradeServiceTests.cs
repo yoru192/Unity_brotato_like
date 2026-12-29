@@ -52,6 +52,17 @@ namespace CodeBase.Editor.Tests
             }
         }
 
+        [TestCase(HeroTypeId.Melee, false)]
+        [TestCase(HeroTypeId.Archer, true)]
+        public void Cards_OfTheBowNeedABow(HeroTypeId hero, bool isOffered)
+        {
+            StartRun(hero);
+            List<PerkOffer> cards = _service.GenerateUpgradeOptions(100, PerkSource.LevelUp);
+
+            Assert.AreEqual(isOffered, cards.Exists(card => card.Perk.perkId == PerkId.PointBlank));
+            Assert.AreEqual(11, cards.Count);
+        }
+
         [Test]
         public void Cards_EndWhenEveryPerkIsTakenToTheLimit()
         {

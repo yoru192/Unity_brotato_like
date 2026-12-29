@@ -184,7 +184,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
                 // Якщо ворогів менше, ніж стріл, зайві стріли йдуть по колу в тих самих ворогів.
                 for (int i = 0; i < arrows; i++)
-                    ShootAt(TargetBuffer[i % targetCount].transform, ArrowFactor(i));
+                    ShootAt(TargetBuffer[i % targetCount].transform, i);
             }
 
             TargetBuffer.Clear();
@@ -236,13 +236,22 @@ namespace CodeBase.Weapon.ArrowWeapon
         }
 
         /// <summary>
-        /// Damage factor of an arrow of the current shot: 0 is the usual one, the others come from Multishot.
+        /// Damage factor of an arrow of the current shot at this target.
         /// Ask during the shot: a rain lands when the bow may already be on the next one.
         /// </summary>
-        public float ArrowFactor(int index) =>
-            index == 0 ? _shotFactor : _shotFactor * PerkDamage.ExtraArrowFactor(_perkService);
+        /// <param name="index">0 is the usual arrow, the others come from Multishot.</param>
+        public float ArrowFactor(int index, Vector2 target)
+        {
+            float factor = _shotFactor;
+            if (index > 0)
+                factor *= PerkDamage.ExtraArrowFactor(_perkService);
+            if (_perkService != null)
+                factor *= PointBlank.Factor(Vector2.Distance(transform.position, target),
+                    _perkService.GetValue(PerkId.PointBlank));
+            return factor;
+        }
 
-        private void ShootAt(Transform target, float damageFactor)
+        private void ShootAt(Transform target, int index)
         {
             float distance = Vector2.Distance(transform.position, target.position);
 
@@ -252,7 +261,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             float t = CalculateMissT(distance);
             bool isMiss = RollMiss(t);
 
-            SpawnProjectile(target, isMiss, t, damageFactor);
+            SpawnProjectile(target, isMiss, t, ArrowFactor(index, target.position));
             ArrowFired?.Invoke(isMiss);
         }
 

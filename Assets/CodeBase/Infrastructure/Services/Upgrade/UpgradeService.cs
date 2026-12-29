@@ -97,6 +97,7 @@ namespace CodeBase.Infrastructure.Services.Upgrade
             switch (upgrade.perkId)
             {
                 case PerkId.MultiShot:
+                case PerkId.PointBlank:
                     return PlayerState.OwnedWeapons.Contains(WeaponTypeId.Arrow);
                 case PerkId.WideSwing:
                 case PerkId.Vampirism:
