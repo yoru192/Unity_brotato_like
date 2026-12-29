@@ -10,6 +10,7 @@ using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.MetaUpgrade;
+using CodeBase.StaticData.Perk;
 using CodeBase.UI;
 using CodeBase.UI.Screens;
 using UnityEngine;
@@ -32,7 +33,7 @@ namespace CodeBase.Infrastructure.States
 
         private GameObject _upgradeUI;
         private UpgradeScreen _upgradeScreen;
-        private List<UpgradeStaticData> _options;
+        private List<PerkOffer> _options;
         private bool _perkTaken;
         private int _rerollCost;
         private int _freeRerolls;
@@ -74,7 +75,7 @@ namespace CodeBase.Infrastructure.States
         {
             try
             {
-                List<UpgradeStaticData> options = _upgradeService.GenerateUpgradeOptions(OptionsCount);
+                List<PerkOffer> options = _upgradeService.GenerateUpgradeOptions(OptionsCount, PerkSource.LevelUp);
                 await CreateUpgradeUI(options);
                 Time.timeScale = 0f;
                 // Every perk is taken to the limit: only the stat is left.
@@ -89,14 +90,14 @@ namespace CodeBase.Infrastructure.States
             }
         }
 
-        private async Task CreateUpgradeUI(List<UpgradeStaticData> options)
+        private async Task CreateUpgradeUI(List<PerkOffer> options)
         {
             _upgradeUI = await _gameFactory.CreateUpgradeScreen();
 
             _upgradeScreen = _upgradeUI.GetComponentInChildren<UpgradeScreen>();
             if (_upgradeScreen != null)
             {
-                _upgradeScreen.Construct(options, OnPerkSelected, OnRerollRequested);
+                _upgradeScreen.Construct(options, _upgradeService.GetPicks, OnPerkSelected, OnRerollRequested);
                 _upgradeScreen.ShowGrowth(_heroGrowth.Current, _heroGrowth.Level, _upgradeService.WeaponDamage);
                 UpdateRerollUI();
                 ReportOptions(options);
@@ -128,13 +129,13 @@ namespace CodeBase.Infrastructure.States
             }
 
             RunLog.Current?.ChoiceRerolled(ChoiceKind.Card, paid);
-            List<UpgradeStaticData> options = _upgradeService.GenerateUpgradeOptions(OptionsCount);
+            List<PerkOffer> options = _upgradeService.GenerateUpgradeOptions(OptionsCount, PerkSource.LevelUp);
             _upgradeScreen.ShowOptions(options);
             UpdateRerollUI();
             ReportOptions(options);
         }
 
-        private void ReportOptions(List<UpgradeStaticData> options)
+        private void ReportOptions(List<PerkOffer> options)
         {
             _options = options;
             RunLog.Current?.ChoiceShown(ChoiceKind.Card, () => RunOptions.Cards(options), _upgradeScreen.RevealSeconds);
@@ -146,7 +147,13 @@ namespace CodeBase.Infrastructure.States
             _upgradeScreen.SetRerollState(cost, _balanceService.CurrentBalance >= cost);
         }
 
-        private void OnPerkSelected(UpgradeStaticData perk) => TakePerk(_options.IndexOf(perk));
+        private void OnPerkSelected(PerkOffer perk)
+        {
+            // A card of the set before a reroll is on its way out and gives nothing.
+            int index = _options.IndexOf(perk);
+            if (index >= 0)
+                TakePerk(index);
+        }
 
         /// <param name="index">In the shown cards; -1 = there was nothing to take.</param>
         private void TakePerk(int index)
@@ -160,7 +167,7 @@ namespace CodeBase.Infrastructure.States
             try
             {
                 if (index >= 0)
-                    _upgradeService.ApplyUpgrade(_options[index]);
+                    _upgradeService.ApplyPerk(_options[index]);
                 ShowStatStep(index);
             }
             catch (Exception e)
@@ -174,7 +181,7 @@ namespace CodeBase.Infrastructure.States
         private void ShowStatStep(int takenCard)
         {
             List<UpgradeStaticData> stats = _upgradeService.GenerateStatOptions();
-            RunLog.Current?.ChoiceShown(ChoiceKind.Stat, () => RunOptions.Cards(stats));
+            RunLog.Current?.ChoiceShown(ChoiceKind.Stat, () => RunOptions.Stats(stats));
             if (stats.Count == 0)
             {
                 RunLog.Current?.ChoiceClosed(ChoiceKind.Stat);

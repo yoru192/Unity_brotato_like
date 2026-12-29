@@ -19,6 +19,7 @@ namespace CodeBase.StaticData
         private Dictionary<AbilityTypeId, AbilityStaticData> _abilities;
         private Dictionary<HeroTypeId, HeroStaticData> _heroes;
         private List<UpgradeStaticData> _upgrades;
+        private Perk.PerkRarityStaticData _perkRarity;
         private List<ShopItemStaticData> _shopItems;
         private WaveControllerStaticData _waveController;
         private MapStaticData _mapSettings;
@@ -50,6 +51,7 @@ namespace CodeBase.StaticData
                 .ToDictionary(x => x.heroTypeId,  x => x);
             _upgrades = Resources.LoadAll<UpgradeStaticData>("StaticData/Upgrades")
                 .ToList();
+            _perkRarity = Resources.Load<Perk.PerkRarityStaticData>("StaticData/Perks/PerkRarity");
             _shopItems = Resources.LoadAll<ShopItemStaticData>("StaticData/ShopItems")
                 .ToList();
             _waveController = Resources.Load<WaveControllerStaticData>("StaticData/Waves/WaveController");
@@ -102,6 +104,7 @@ namespace CodeBase.StaticData
                 ? staticData
                 : null;
         public List<UpgradeStaticData> GetAllUpgrades() => _upgrades;
+        public Perk.PerkRarityStaticData GetPerkRarity() => _perkRarity;
         public List<ShopItemStaticData> GetAllShopItems() => _shopItems;
         
         public WaveControllerStaticData GetWaveController() => _waveController;

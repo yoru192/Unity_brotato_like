@@ -48,8 +48,16 @@ namespace CodeBase.Infrastructure.Services.Upgrade
         }
 
         // Perks only: stats have their own step, and healing is not an upgrade.
-        public List<UpgradeStaticData> GenerateUpgradeOptions(int count = 4) =>
-            Pick(count, upgrade => upgrade.IsPerk && IsAvailable(upgrade));
+        public List<PerkOffer> GenerateUpgradeOptions(int count, PerkSource source)
+        {
+            PerkRarityStaticData rarity = _staticData.GetPerkRarity();
+            return Pick(count, upgrade => upgrade.IsPerk && IsAvailable(upgrade)).ConvertAll(perk =>
+                new PerkOffer(perk, rarity != null ? rarity.Pick(source, Random.value) : PerkRarity.Common));
+        }
+
+        public void ApplyPerk(PerkOffer offer) => _perkService.Add(offer.Perk.perkId, offer.Value);
+
+        public int GetPicks(UpgradeStaticData perk) => _perkService.GetPicks(perk.perkId);
 
         public List<UpgradeStaticData> GenerateStatOptions(int count = 3) =>
             Pick(count, upgrade => upgrade.kind == UpgradeKind.Stat && IsStatAvailable(upgrade));
@@ -102,7 +110,7 @@ namespace CodeBase.Infrastructure.Services.Upgrade
         {
             if (upgrade.IsPerk)
             {
-                _perkService.Add(upgrade.perkId, upgrade.value);
+                ApplyPerk(new PerkOffer(upgrade, PerkRarity.Common));
                 return;
             }
 

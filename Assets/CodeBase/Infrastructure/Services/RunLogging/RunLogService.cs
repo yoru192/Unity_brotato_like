@@ -11,6 +11,7 @@ using CodeBase.Logic;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.MetaUpgrade;
+using CodeBase.StaticData.Perk;
 using UnityEngine;
 
 namespace CodeBase.Infrastructure.Services.RunLogging
@@ -347,6 +348,14 @@ namespace CodeBase.Infrastructure.Services.RunLogging
 
             _choice.options[option].taken = true;
             _choice.paid += paid;
+        }
+
+        public void ChoiceRewarded(string kind, PerkOffer reward)
+        {
+            if (!IsOpen(kind) || reward == null) return;
+
+            _choice.reward = reward.Perk.name;
+            _choice.rewardRarity = RunOptions.RarityId(reward.Rarity);
         }
 
         public void ChoiceRerolled(string kind, int paid)

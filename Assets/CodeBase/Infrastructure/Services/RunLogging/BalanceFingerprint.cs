@@ -20,8 +20,8 @@ namespace CodeBase.Infrastructure.Services.RunLogging
 
         private static readonly string[] Folders =
         {
-            "Abilities", "Bosses", "Champion", "Deals", "Enemy", "Heroes", "Loot", "Map", "MetaUpgrades", "ShopItems",
-            "Upgrades", "Waves", "WeaponMutations", "Weapons",
+            "Abilities", "Bosses", "Champion", "Deals", "Enemy", "Heroes", "Loot", "Map", "MetaUpgrades", "Perks",
+            "ShopItems", "Upgrades", "Waves", "WeaponMutations", "Weapons",
         };
 
         public static List<string> ReadGame()

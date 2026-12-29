@@ -1,4 +1,5 @@
 using System;
+using CodeBase.StaticData.Perk;
 using MoreMountains.Tools;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,7 +11,7 @@ namespace CodeBase.UI.Elements
     /// <summary>
     /// Extra motion for an upgrade card, on a wrapper ("rig") around the card so it never fights the card's own
     /// Feel flip, which animates the card root. Deal-in (fade, scale pop, tilt), a wobble right before the flip,
-    /// a scale punch + glow burst when the face shows (stronger and purple for perks), hover lift / press squash.
+    /// a scale punch + glow burst when the face shows (stronger for a rarer perk), hover lift / press squash.
     /// Runs on unscaled time: the upgrade screen pauses the game.
     /// </summary>
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
@@ -25,14 +26,19 @@ namespace CodeBase.UI.Elements
         private const float WobbleFrequency = 3f;
 
         private const float PunchDuration = 0.35f;
-        private const float StatPunch = 0.1f;
-        private const float PerkPunch = 0.18f;
 
         private const float GlowSizeFactor = 1.6f;
-        private const float StatGlowDuration = 0.5f;
-        private const float PerkGlowDuration = 0.75f;
-        private static readonly Color StatGlowColor = new Color(1f, 0.92f, 0.65f, 0.75f);
-        private static readonly Color PerkGlowColor = new Color(0.78f, 0.45f, 1f, 1f);
+
+        // Common, Rare, Epic.
+        private static readonly float[] Punch = { 0.1f, 0.14f, 0.18f };
+        private static readonly float[] GlowScale = { 1.25f, 1.35f, 1.45f };
+        private static readonly float[] GlowDuration = { 0.5f, 0.62f, 0.75f };
+        private static readonly Color[] GlowColor =
+        {
+            new Color(1f, 0.92f, 0.65f, 0.75f),
+            new Color(0.4f, 0.68f, 1f, 0.9f),
+            new Color(0.78f, 0.45f, 1f, 1f),
+        };
 
         private const float HoverScale = 1.06f;
         private const float HoverLift = 14f;
@@ -50,7 +56,7 @@ namespace CodeBase.UI.Elements
 
         private float _dealDelay;
         private float _flipStart;
-        private bool _isPerk;
+        private int _rarity;
         private float _clock;
         private float _revealTime = -1f;
 
@@ -62,14 +68,14 @@ namespace CodeBase.UI.Elements
         private float _dim;
 
         /// <param name="flipStart">Seconds from now until the card's flip begins (wobble ends there).</param>
-        public void Construct(UpgradeButton card, float dealDelay, float flipStart, bool isPerk,
+        public void Construct(UpgradeButton card, float dealDelay, float flipStart, PerkRarity rarity,
             Action<UpgradeCardAnimator, bool> hoverChanged)
         {
             _rect = (RectTransform)transform;
             _group = GetComponent<CanvasGroup>();
             _dealDelay = dealDelay;
             _flipStart = flipStart;
-            _isPerk = isPerk;
+            _rarity = (int)rarity;
             _hoverChanged = hoverChanged;
 
             _rect.sizeDelta = ((RectTransform)card.transform).sizeDelta;
@@ -154,7 +160,7 @@ namespace CodeBase.UI.Elements
             if (_revealTime >= 0f)
             {
                 float p = Mathf.Clamp01((_clock - _revealTime) / PunchDuration);
-                punch += (_isPerk ? PerkPunch : StatPunch) * Mathf.Sin(p * Mathf.PI) * (1f - p * 0.5f);
+                punch += Punch[_rarity] * Mathf.Sin(p * Mathf.PI) * (1f - p * 0.5f);
                 UpdateGlow(_clock - _revealTime);
             }
 
@@ -170,12 +176,11 @@ namespace CodeBase.UI.Elements
             if (_glow == null)
                 return;
 
-            float duration = _isPerk ? PerkGlowDuration : StatGlowDuration;
-            float p = Mathf.Clamp01(time / duration);
-            float size = Mathf.Lerp(0.7f, _isPerk ? 1.45f : 1.25f, EaseOutCubic(p));
+            float p = Mathf.Clamp01(time / GlowDuration[_rarity]);
+            float size = Mathf.Lerp(0.7f, GlowScale[_rarity], EaseOutCubic(p));
             _glow.rectTransform.localScale = new Vector3(size, size, 1f);
 
-            Color color = _isPerk ? PerkGlowColor : StatGlowColor;
+            Color color = GlowColor[_rarity];
             color.a *= 1f - p;
             _glow.color = color;
             _glow.enabled = p < 1f;

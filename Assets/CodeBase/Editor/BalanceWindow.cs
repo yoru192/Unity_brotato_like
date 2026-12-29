@@ -234,6 +234,12 @@ namespace CodeBase.Editor
             upgrade.icon = EditorGUILayout.ObjectField("Icon", upgrade.icon, typeof(Sprite), false) as Sprite;
             upgrade.background = EditorGUILayout.ObjectField("Background", upgrade.background, typeof(Sprite), false) as Sprite;
             upgrade.value = EditorGUILayout.FloatField("Value", upgrade.value);
+            if (upgrade.kind == UpgradeKind.Perk)
+            {
+                upgrade.rareValue = EditorGUILayout.FloatField("Rare Value", upgrade.rareValue);
+                upgrade.epicValue = EditorGUILayout.FloatField("Epic Value", upgrade.epicValue);
+            }
+            upgrade.maxPicks = EditorGUILayout.IntField("Max Picks", upgrade.maxPicks);
             upgrade.weight = EditorGUILayout.IntField("Weight", upgrade.weight);
 
             if (EditorGUI.EndChangeCheck())

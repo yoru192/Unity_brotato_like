@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: '[Perk] Berserk'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: Berserk
-  description: Up to +25% weapon damage the lower your health
+  description: 'Up to +{0:0.#}% weapon damage the lower your health'
   icon: {fileID: 1389755314, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 0
-  value: 25
+  value: 20
+  rareValue: 30
+  epicValue: 40
   kind: 1
   perkId: 10
   maxPicks: 3

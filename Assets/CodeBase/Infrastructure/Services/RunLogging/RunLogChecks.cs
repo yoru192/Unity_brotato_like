@@ -113,9 +113,11 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             if (levels != cards && !(isInterrupted && levels == cards + 1))
                 problems.Add($"рівнів {levels}, а карток узято {cards}: гра могла загубити вибір");
 
-            // The first files have no stats after the cards.
+            // The first files have no stats after the cards; their cards have no rarity either.
+            bool hasStats = run.choices.Exists(choice => choice.kind == ChoiceKind.Stat ||
+                                                         choice.options.Exists(option => !string.IsNullOrEmpty(option.rarity)));
             int stats = Settled(run, ChoiceKind.Stat);
-            if (run.choices.Exists(choice => choice.kind == ChoiceKind.Stat) && cards != stats &&
+            if (hasStats && cards != stats &&
                 !(isInterrupted && cards == stats + 1))
                 problems.Add($"карток узято {cards}, а стат {stats}: гра могла загубити вибір");
         }

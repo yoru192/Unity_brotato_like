@@ -209,6 +209,15 @@ namespace CodeBase.Editor.RunLogs
                             $"секунд до рішення (медіана): {Number(Median(cards.Select(choice => choice.seconds)))}.").AppendLine();
             OptionTable(text, "Картка", cards.SelectMany(choice => choice.options), option => option.id);
 
+            // The first files have no rarity.
+            List<OptionLog> rarities = cards.SelectMany(choice => choice.options)
+                .Where(option => !string.IsNullOrEmpty(option.rarity)).ToList();
+            if (rarities.Count > 0)
+            {
+                text.AppendLine();
+                OptionTable(text, "Рідкість", rarities, option => option.rarity);
+            }
+
             List<ChoiceLog> stats = Choices(runs, ChoiceKind.Stat);
             // The first files have none.
             if (stats.Count > 0)
@@ -413,6 +422,7 @@ namespace CodeBase.Editor.RunLogs
             {
                 "file", "player", "playerRun", "hero", "balance", "hash", "source", "outcome", "choice", "kind", "row",
                 "seconds", "hpShare", "gold", "rerolled", "paid", "option", "price", "available", "risky", "taken",
+                "rarity", "reward", "rewardRarity",
             });
             foreach (Entry entry in _runs)
             {
@@ -424,6 +434,7 @@ namespace CodeBase.Editor.RunLogs
                         {
                             i + 1, choice.kind, choice.row, choice.seconds, choice.hpShare, choice.gold, choice.rerolled,
                             choice.paid, option.id, option.price, option.available, option.risky, option.taken,
+                            option.rarity, choice.reward, choice.rewardRarity,
                         }));
                 }
             }

@@ -115,7 +115,7 @@ namespace CodeBase.Editor.Tests
 
             State state = _progress.Progress.playerState;
             var perks = new PerkService(_progress);
-            perks.Add(PerkId.Magnet, 0.5f);
+            perks.Add(PerkId.Magnet, 40f);
             perks.Add(PerkId.Frost, 15f);
             perks.Add(PerkId.Frost, 15f);
             state.weaponMutations.Add(new WeaponMutationEntry { id = WeaponMutationId.Ricochet, level = 2 });

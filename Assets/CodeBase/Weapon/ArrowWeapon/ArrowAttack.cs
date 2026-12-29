@@ -179,7 +179,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
                 // Якщо ворогів менше, ніж стріл, зайві стріли йдуть по колу в тих самих ворогів.
                 for (int i = 0; i < arrows; i++)
-                    ShootAt(TargetBuffer[i % targetCount].transform);
+                    ShootAt(TargetBuffer[i % targetCount].transform, ArrowFactor(i));
             }
 
             TargetBuffer.Clear();
@@ -227,10 +227,13 @@ namespace CodeBase.Weapon.ArrowWeapon
         private int ExtraArrows()
         {
             if (_perkService == null) return 0;
-            return Mathf.Clamp(Mathf.RoundToInt(_perkService.GetValue(PerkId.MultiShot)), 0, MaxExtraArrows);
+            return Mathf.Clamp(_perkService.GetPicks(PerkId.MultiShot), 0, MaxExtraArrows);
         }
 
-        private void ShootAt(Transform target)
+        /// <summary>Damage factor of an arrow of the shot: 0 is the usual one, the others come from Multishot.</summary>
+        public float ArrowFactor(int index) => index == 0 ? 1f : PerkDamage.ExtraArrowFactor(_perkService);
+
+        private void ShootAt(Transform target, float damageFactor)
         {
             float distance = Vector2.Distance(transform.position, target.position);
 
@@ -240,7 +243,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             float t = CalculateMissT(distance);
             bool isMiss = RollMiss(t);
 
-            SpawnProjectile(target, isMiss, t);
+            SpawnProjectile(target, isMiss, t, damageFactor);
             ArrowFired?.Invoke(isMiss);
         }
 
@@ -261,11 +264,13 @@ namespace CodeBase.Weapon.ArrowWeapon
             Mathf.Clamp01(MissChance(CalculateMissT(Vector2.Distance(transform.position, point))) / 100f);
 
         /// <summary>Damage of one hit with perks, a crit roll and DirectDamageFactor.</summary>
-        public float RollDamage(out bool isCritical)
+        /// <param name="factor">What the shot itself adds (see <see cref="ArrowFactor"/>).</param>
+        public float RollDamage(out bool isCritical, float factor = 1f)
         {
             float damage = ApplyCritDamage();
             isCritical = _critDamageService.LastHitWasCritical;
-            return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
+            factor *= DirectDamageFactor;
+            return factor == 1f ? damage : EnemyShield.RoundDamage(damage * factor);
         }
 
         private bool RollMiss(float t)
@@ -283,17 +288,14 @@ namespace CodeBase.Weapon.ArrowWeapon
             _critDamageService.GetCritDamage(
                 _deals.RollDamage(PerkDamage.WithBerserk(AttackDamage, _perkService, _ownerHealth)), _critChance, _critRate);
 
-        private void SpawnProjectile(Transform target, bool isMiss, float missSeverity)
+        private void SpawnProjectile(Transform target, bool isMiss, float missSeverity, float damageFactor)
         {
             // При промаху урон не рахуємо взагалі — Projectile сам покаже "Miss!" через IHealth.Miss()
             // і відхилить точку прильоту (тим сильніше, чим більша missSeverity), замість накладання
             // нульового урону.
-            float damage = isMiss ? 0f : ApplyCritDamage();
-            if (DirectDamageFactor != 1f)
-                damage = EnemyShield.RoundDamage(damage * DirectDamageFactor);
-
             // Крит кидається тут, а влучання станеться пізніше — тому ознаку криту везе сама стріла.
-            bool isCritical = !isMiss && _critDamageService.LastHitWasCritical;
+            bool isCritical = false;
+            float damage = isMiss ? 0f : RollDamage(out isCritical, damageFactor);
 
             _launcher.Launch(target, _projectileMaxMoveSpeed, damage, isMiss, missSeverity, isCritical, HitHandler);
         }

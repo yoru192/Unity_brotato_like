@@ -34,11 +34,11 @@ namespace CodeBase.Loot
             _perkService = AllServices.Container.Single<IPerkService>();
         }
 
-        /// <summary>Радіус притягування з урахуванням перку Magnet (значення перку = частка до радіуса).</summary>
+        /// <summary>Радіус притягування з урахуванням перку Magnet (значення перку = відсоток до радіуса).</summary>
         private float EffectiveAttractRadius()
         {
             float bonus = _perkService != null ? _perkService.GetValue(PerkId.Magnet) : 0f;
-            return attractRadius * (1f + Mathf.Max(0f, bonus));
+            return attractRadius * (1f + Mathf.Max(0f, bonus) / 100f);
         }
 
         public void OnSpawn() { }

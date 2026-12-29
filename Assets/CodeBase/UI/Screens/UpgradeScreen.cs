@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
+using CodeBase.StaticData.Perk;
 using CodeBase.UI.Elements;
 using MoreMountains.Feedbacks;
 using TMPro;
@@ -42,7 +43,8 @@ namespace CodeBase.UI.Screens
 
         private List<UpgradeButton> _activeButtons = new List<UpgradeButton>();
         private readonly List<UpgradeCardAnimator> _activeCards = new List<UpgradeCardAnimator>();
-        private Action<UpgradeStaticData> _onUpgradeSelected;
+        private Func<UpgradeStaticData, int> _picksOf;
+        private Action<PerkOffer> _onPerkSelected;
         private Action _onReroll;
         private Action<int> _onStatSelected;
         private int _statCount;
@@ -68,12 +70,14 @@ namespace CodeBase.UI.Screens
                 rerollButton.onClick.RemoveListener(OnRerollClicked);
         }
 
-        public void Construct(List<UpgradeStaticData> upgrades, Action<UpgradeStaticData> onUpgradeSelected,
+        /// <param name="picksOf">How many cards of a perk are already taken.</param>
+        public void Construct(List<PerkOffer> perks, Func<UpgradeStaticData, int> picksOf, Action<PerkOffer> onPerkSelected,
             Action onReroll)
         {
-            _onUpgradeSelected = onUpgradeSelected;
+            _picksOf = picksOf;
+            _onPerkSelected = onPerkSelected;
             _onReroll = onReroll;
-            ShowOptions(upgrades);
+            ShowOptions(perks);
         }
 
         /// <summary>Shows what the new level gave the hero's own stats; hidden when there was nothing to gain.</summary>
@@ -105,11 +109,11 @@ namespace CodeBase.UI.Screens
         }
 
         /// <summary>Rebuilds the option buttons. Called on first show and after every reroll.</summary>
-        public void ShowOptions(List<UpgradeStaticData> upgrades)
+        public void ShowOptions(List<PerkOffer> perks)
         {
             ClearButtons();
 
-            int count = Mathf.Min(upgrades.Count, upgradesContainers.Length);
+            int count = Mathf.Min(perks.Count, upgradesContainers.Length);
             for (int i = 0; i < count; i++)
             {
                 // The card sits inside a rig: the card's Feel flip animates the card itself, the rig adds deal-in,
@@ -119,13 +123,12 @@ namespace CodeBase.UI.Screens
                 rig.transform.SetParent(upgradesContainers[i], false);
 
                 UpgradeButton button = Instantiate(upgradeButtonPrefab, rig.transform);
-                button.Initialize(upgrades[i], OnButtonClicked);
+                button.Initialize(perks[i], _picksOf(perks[i].Perk), OnButtonClicked);
                 button.DelayFlip(firstFlipDelay + i * flipInterval);
                 _activeButtons.Add(button);
 
                 var card = rig.GetComponent<UpgradeCardAnimator>();
-                card.Construct(button, i * dealStagger, button.FlipStartDelay, upgrades[i].kind == UpgradeKind.Perk,
-                    OnCardHoverChanged);
+                card.Construct(button, i * dealStagger, button.FlipStartDelay, perks[i].Rarity, OnCardHoverChanged);
                 _activeCards.Add(card);
             }
         }
@@ -185,9 +188,9 @@ namespace CodeBase.UI.Screens
                 rerollButton.interactable = affordable;
         }
 
-        private void OnButtonClicked(UpgradeStaticData upgrade)
+        private void OnButtonClicked(PerkOffer perk)
         {
-            _onUpgradeSelected?.Invoke(upgrade);
+            _onPerkSelected?.Invoke(perk);
         }
 
         private void OnRerollClicked()

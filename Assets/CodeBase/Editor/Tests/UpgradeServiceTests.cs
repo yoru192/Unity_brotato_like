@@ -9,6 +9,7 @@ using CodeBase.Infrastructure.Services.ShopService;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Weapon;
 using CodeBase.UI.Elements;
 using NUnit.Framework;
@@ -44,10 +45,10 @@ namespace CodeBase.Editor.Tests
             StartRun(hero);
             for (int i = 0; i < 50; i++)
             {
-                List<UpgradeStaticData> cards = _service.GenerateUpgradeOptions();
+                List<PerkOffer> cards = _service.GenerateUpgradeOptions(4, PerkSource.LevelUp);
                 Assert.AreEqual(4, cards.Count);
-                Assert.IsTrue(cards.All(card => card.IsPerk));
-                CollectionAssert.AllItemsAreUnique(cards);
+                Assert.IsTrue(cards.All(card => card.Perk.IsPerk));
+                CollectionAssert.AllItemsAreUnique(cards.Select(card => card.Perk));
             }
         }
 
@@ -57,11 +58,11 @@ namespace CodeBase.Editor.Tests
             StartRun(HeroTypeId.Melee);
             for (int i = 0; i < 200; i++)
             {
-                foreach (UpgradeStaticData card in _service.GenerateUpgradeOptions(1))
-                    _service.ApplyUpgrade(card);
+                foreach (PerkOffer card in _service.GenerateUpgradeOptions(1, PerkSource.LevelUp))
+                    _service.ApplyPerk(card);
             }
 
-            CollectionAssert.IsEmpty(_service.GenerateUpgradeOptions());
+            CollectionAssert.IsEmpty(_service.GenerateUpgradeOptions(4, PerkSource.LevelUp));
         }
 
         [Test]

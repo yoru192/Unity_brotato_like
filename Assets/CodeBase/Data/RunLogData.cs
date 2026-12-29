@@ -211,6 +211,10 @@ namespace CodeBase.Data
 
         /// <summary>Gold spent here, rerolls included.</summary>
         public int paid;
+
+        /// <summary>Campfire: the perk that came out of "Upgrade" and its rarity.</summary>
+        public string reward = "";
+        public string rewardRarity = "";
         public List<OptionLog> options = new();
     }
 
@@ -219,6 +223,9 @@ namespace CodeBase.Data
     {
         /// <summary>Node type, card asset, deal id...</summary>
         public string id;
+
+        /// <summary>Perk cards: "common", "rare" or "epic"; empty for everything else.</summary>
+        public string rarity = "";
         public int price;
 
         /// <summary>Could be taken when it was shown: enough gold and useful.</summary>

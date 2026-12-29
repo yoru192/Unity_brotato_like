@@ -451,6 +451,11 @@ namespace CodeBase.Editor.Tests
             run.choices.Add(Taken(ChoiceKind.Card));
             CollectionAssert.IsEmpty(RunLogChecks.Validate(run), "a file from before the stats");
 
+            // Cards have had a rarity as long as there are stats after them, so here the stats are lost.
+            run.choices[1].options[0].rarity = "common";
+            Assert.AreEqual(1, RunLogChecks.Validate(run).Count);
+            run.choices[1].options[0].rarity = "";
+
             // The hero died between the last card and its stat.
             run.choices.Add(Taken(ChoiceKind.Stat));
             CollectionAssert.IsEmpty(RunLogChecks.Validate(run));

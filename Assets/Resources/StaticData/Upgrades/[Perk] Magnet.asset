@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: '[Perk] Magnet'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: Magnet
-  description: XP orb pickup radius +50%
+  description: 'XP orb pickup radius +{0:0.#}%'
   icon: {fileID: 1802435825, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 0
-  value: 0.5
+  value: 40
+  rareValue: 60
+  epicValue: 80
   kind: 1
   perkId: 5
   maxPicks: 4
