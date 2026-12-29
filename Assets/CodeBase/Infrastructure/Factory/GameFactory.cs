@@ -259,6 +259,8 @@ namespace CodeBase.Infrastructure.Factory
             if (!PlayerGameObject.TryGetComponent<PlayerHitFeedback>(out _))
                 PlayerGameObject.AddComponent<PlayerHitFeedback>();
             PlayerGameObject.AddComponent<HealthRegen>().Construct(heroData, _persistentProgress);
+            // Before the weapons: they look for it when they are created.
+            PlayerGameObject.AddComponent<Vengeance>();
 
             WeaponHolder weaponHolder = PlayerGameObject.GetComponentInChildren<WeaponHolder>();
             // First run uses the hero's starter weapons; later runs re-equip everything owned

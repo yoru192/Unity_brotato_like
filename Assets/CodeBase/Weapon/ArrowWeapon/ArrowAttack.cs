@@ -9,6 +9,7 @@ using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Logic;
+using CodeBase.Player;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
@@ -49,6 +50,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         private IDealService _deals;
         private IHeroGrowthService _heroGrowth;
         private IHealth _ownerHealth;
+        private Vengeance _vengeance;
         private IAudioService _audioService;
         private State _state;
         private float _detectionRadius;
@@ -59,6 +61,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         private ProjectileLauncher _launcher;
         private Transform _aimOrigin;
         private float _shootTimer;
+        private float _shotFactor = 1f;
         private Transform _aimTarget;
         private float _aimSearchTimer;
         private int _hittableLayer;
@@ -131,6 +134,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             _deals = AllServices.Container.Single<IDealService>();
             _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             _ownerHealth = GetComponentInParent<IHealth>();
+            _vengeance = GetComponentInParent<Vengeance>();
             _launcher = GetComponent<ProjectileLauncher>();
             _hittableLayer = PhysicsLayers.HittableMask;
             _targetFilter = new ContactFilter2D
@@ -168,6 +172,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             }
 
             _shootTimer = Cooldown * CooldownFactor;
+            _shotFactor = _vengeance != null ? _vengeance.ConsumeFactor() : 1f;
 
             if (ShotHandler != null)
             {
@@ -230,8 +235,12 @@ namespace CodeBase.Weapon.ArrowWeapon
             return Mathf.Clamp(_perkService.GetPicks(PerkId.MultiShot), 0, MaxExtraArrows);
         }
 
-        /// <summary>Damage factor of an arrow of the shot: 0 is the usual one, the others come from Multishot.</summary>
-        public float ArrowFactor(int index) => index == 0 ? 1f : PerkDamage.ExtraArrowFactor(_perkService);
+        /// <summary>
+        /// Damage factor of an arrow of the current shot: 0 is the usual one, the others come from Multishot.
+        /// Ask during the shot: a rain lands when the bow may already be on the next one.
+        /// </summary>
+        public float ArrowFactor(int index) =>
+            index == 0 ? _shotFactor : _shotFactor * PerkDamage.ExtraArrowFactor(_perkService);
 
         private void ShootAt(Transform target, float damageFactor)
         {

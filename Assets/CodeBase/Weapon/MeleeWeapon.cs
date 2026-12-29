@@ -13,6 +13,7 @@ using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Logic;
+using CodeBase.Player;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace CodeBase.Weapon
         private IDealService _deals;
         private IHeroGrowthService _heroGrowth;
         private IHealth _ownerHealth;
+        private Vengeance _vengeance;
         private MeleeWeaponState _state;
         private Transform _attackOrigin;
         private float _attackAngle = 90f;
@@ -40,6 +42,7 @@ namespace CodeBase.Weapon
         private float _cooldown;
         private float _currentCooldown;
         private bool _isAttacking;
+        private float _swingFactor = 1f;
 
         private PolygonCollider2D _attackCollider;
         private readonly List<Collider2D> _triggeredTargets = new();
@@ -130,6 +133,7 @@ namespace CodeBase.Weapon
             if (_perkService != null)
                 _perkService.Changed += GenerateSectorCollider;
             _ownerHealth = GetComponentInParent<IHealth>();
+            _vengeance = GetComponentInParent<Vengeance>();
             _animator = GetComponentInParent<WeaponAnimator>();
             if (_animator?.AnimationEvents != null)
             {
@@ -171,25 +175,25 @@ namespace CodeBase.Weapon
             _audioService?.PlaySfx(AudioClipId.SwordSwing);
             _animator?.PlayAttack();
             _isAttacking = true;
+            _swingFactor = _vengeance != null ? _vengeance.ConsumeFactor() : 1f;
         }
 
         private float ApllyCritDamage() =>
             _critDamageService.GetCritDamage(
                 _deals.RollDamage(PerkDamage.WithBerserk(AttackDamage, _perkService, _ownerHealth)), _critChance, _critRate);
 
-        /// <summary>Damage of one hit with perks and a crit roll, without DirectDamageFactor.</summary>
+        /// <summary>Damage of one hit of the current swing with perks and a crit roll, without DirectDamageFactor.</summary>
         public float RollDamage(out bool isCritical)
         {
-            float damage = ApllyCritDamage();
+            float damage = Scaled(ApllyCritDamage(), _swingFactor);
             isCritical = _critDamageService.LastHitWasCritical;
             return damage;
         }
 
-        private float RollDirectDamage()
-        {
-            float damage = ApllyCritDamage();
-            return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
-        }
+        private float RollDirectDamage() => Scaled(ApllyCritDamage(), DirectDamageFactor * _swingFactor);
+
+        private static float Scaled(float damage, float factor) =>
+            factor == 1f ? damage : EnemyShield.RoundDamage(damage * factor);
 
         // Call while _hitBuffer is filled.
         private void RaiseSwung()
