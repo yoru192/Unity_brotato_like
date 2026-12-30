@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Duskward;
+using Duskward.Hero3D;
 using CodeBase.Ability;
 using CodeBase.Ability.Concrete;
 using CodeBase.Enemy;
@@ -270,8 +271,12 @@ namespace CodeBase.Infrastructure.Factory
 
             if (_forest) _forest.Follow(PlayerGameObject.transform);
             if (_style)
-                PlayerGameObject.AddComponent<DuskwardActor>()
-                    .Attach(_style, heroType == HeroTypeId.Archer ? DuskwardSkin.Talon : DuskwardSkin.Abrams);
+            {
+                DuskwardActor actor = PlayerGameObject.AddComponent<DuskwardActor>();
+                actor.Attach(_style, heroType == HeroTypeId.Archer ? DuskwardSkin.Talon : DuskwardSkin.Abrams);
+                // Experiment, off by default: Tools > Duskward > 3D hero preview.
+                Hero3DPreview.TryAttach(PlayerGameObject, actor, _style);
+            }
 
             AbilityController abilityController = PlayerGameObject.AddComponent<AbilityController>();
             PlayerAbilityInput abilityInput = PlayerGameObject.AddComponent<PlayerAbilityInput>();

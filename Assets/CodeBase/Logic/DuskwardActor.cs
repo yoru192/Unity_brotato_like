@@ -28,6 +28,8 @@ namespace Duskward
         private float _flash, _fall;
         private bool _attacking, _dead;
 
+        public Animator Skin => _skin;
+
         public void Attach(DuskwardStyle style, DuskwardSkin skin, float spriteScale = 1f)
         {
             bool mouse = skin == DuskwardSkin.Mouse;
