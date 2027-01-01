@@ -1,6 +1,6 @@
 # Plan: Slay the Spire 2 sized map and relics
 
-Written 2027-01-01. Status: **step 1 (map size and node counts) is built, the rest is a plan.** The user's request: a map as big as in Slay the Spire 2 (StS2) with the same node odds, and relics that come from the same sources as in StS2.
+Written 2027-01-01. Status: **the map, `?`, events, relic sources and 25 of 32 relics are built.** The user's request: a map as big as in Slay the Spire 2 (StS2) with the same node odds, and relics that come from the same sources as in StS2.
 
 ## State of the project on 2027-01-01
 
@@ -114,28 +114,30 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 - [ ] **Balance (user):** all event numbers are first guesses. With deals gone, the shop sells only transformations and one healing potion until relics arrive.
 - [ ] Art (Astra): a coloured chest and pictures for the events; they use upgrade icons for now.
 
-### 3. Relic core (built 2027-01-01, no relics in the game yet)
-- `RelicStaticData` in `Resources/StaticData/Relics` (the folder is still empty): name, description (`{value}` is replaced with the number), icon, rarity, hero limit, value, price. `RelicId` has only `None`: the list of relics is step 5.
+### 3. Relic core (built 2027-01-01)
+- `RelicStaticData` in `Resources/StaticData/Relics`: name, description (`{value}` and `{second}` are replaced with the numbers), icon, rarity, hero limit, value, price.
 - `IRelicService`: `Has`, `GetValue`, `Take`, `GetOffers(count)` (each rolls Common / Uncommon / Rare), `GetOffers(count, rarity)` for a source with its own rarity, `GetCounter` / `SetCounter` for relics that count something. Relics are in `State.relics`; nothing repeats within a run.
 - Rarity weights 50 / 33 / 17 in `MapStaticData`. An empty rarity gives the next one up, and the best one left when there is nothing above.
 - `RelicRow` (prefab) with tooltips and counters: on the map, in the HUD and on the pause screen. It is not in the Build list (`BuildEntry`): that panel is already tall.
 - `RewardScreen` replaced `MutationRewardScreen`: one to three cards, each with its Take button, and an optional Skip. The elite transformation uses it now.
 - Checked in Play Mode with 16 temporary relics that existed only in memory.
 
-### 4. Relic sources, as in StS2
-- [ ] Starter relic per hero (`HeroStaticData`, given when the hero is confirmed).
-- [ ] Elite: a choice of 1 of 3 different relics, always (`GameLoopState` → `EliteRewardState`). Each of the three rolls its rarity; the two not taken stay in the pool. Fewer than 3 left in the pool: show what is left. The 50% transformation roll stays and is shown as a second reward after the relic.
-- [ ] Treasure: one relic with a Skip button.
-- [ ] Shop: 3 relics, the third is always `Shop` rarity (`ShopService`).
-- [ ] Ancient: a node below row 1, 1 of 3 at the start of the run (`AncientState`).
-- [ ] Events: `Event` relics and random ones.
-- [ ] Campfire: the Dig option, only with our version of the Shovel.
-- [ ] Boss: none.
+### 4. Relic sources, as in StS2 (built 2027-01-01)
+- Starter relic: `Starter` rarity + `hero` in the relic asset, given by `IRelicService.TakeStarter` when the hero is confirmed.
+- Ancient: one node under the first row, always the first stop and not skippable, 1 of 3 (`AncientState`). It is not a completed node: no essence for it.
+- Elite: 1 of 3, no Skip; the two not taken stay in the pool. Then the transformation, if its 50% roll came up, as a second page (`EliteRewardState`).
+- Treasure: gold first, then one relic with Skip. Shop: two random relics and one of `Shop` rarity.
+- Events: Demon Contract can also give the Demon's Eye (20 HP on top of the deal); Abandoned Shrine sells a random relic for 70 gold.
+- Boss: none. Campfire Dig comes with the Gravedigger's Spade.
+- `RelicOffer` is the shared choice screen; it also writes the `relic` choice to the run log.
 
 ### 5. First set of relics
-- Draft of 32 relics: [relics-draft.md](relics-draft.md), not approved yet.
-- [ ] About 30: 2 starter, 8 common, 7 uncommon, 5 rare, 3 shop, 2 event, 3+ Ancient. Discuss the list with the user before coding. Effects must suit an arena: kills, dash, waves, crits, gold, campfires; StS2 card effects do not carry over.
-- [ ] Icons in the Duskward style, one sheet: relics, Treasure, `?`, Ancient.
+- The list of 32 was approved on 2027-01-01: [relics-draft.md](relics-draft.md). The 25 that need no new mechanics are built.
+- Formulas are in `RelicRules`; what happens on the hero in a fight (waves, dash, kills, hits, levels) is in `HeroRelics`.
+- Checked in Play Mode by scripts with both heroes: every source, and the fight effects against their expected numbers. Not played by hand.
+- [ ] The 7 relics with new mechanics (⚙ in the draft): Storm Bell, Twin Moon, Blood Chalice, Shadow Cloak, Grave Lantern, Gravedigger's Spade, Knight's Signet.
+- [ ] **Balance (user):** all relic numbers and prices (60 / 90 / 130, shop relics 80) are first guesses.
+- [ ] Art (Astra): relic icons in the Duskward style; they use icons of the UI kit for now.
 
 ### Every step
 - [ ] Run log: new node types, relics and events as choices (`RunOptions`), field names only added, never renamed.
