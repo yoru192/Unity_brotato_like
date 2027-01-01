@@ -92,7 +92,7 @@ namespace CodeBase.Editor.Tests
             {
                 foreach (MapNode node in map.AllNodes)
                 {
-                    Assert.IsTrue(node.Row == 0 || node.Incoming.Count > 0);
+                    Assert.IsTrue(node.Row <= 0 || node.Incoming.Count > 0);
                     Assert.IsTrue(node.IsBoss || node.Outgoing.Count > 0);
                     Assert.IsTrue(node.Outgoing.All(next => next.Row == node.Row + 1));
                 }
@@ -132,7 +132,8 @@ namespace CodeBase.Editor.Tests
                 if (node.Type == NodeType.Unknown)
                     node.Resolved = NodeType.Combat;
 
-                if (node.RoomType != NodeType.Shop && node.RoomType != NodeType.Campfire && node.RoomType != NodeType.Treasure)
+                if (node.RoomType != NodeType.Shop && node.RoomType != NodeType.Campfire &&
+                    node.RoomType != NodeType.Treasure && node.RoomType != NodeType.Ancient)
                     Assert.IsNotNull(library.WaveConfigFor(node, map.Seed), node.Type.ToString());
             }
         }

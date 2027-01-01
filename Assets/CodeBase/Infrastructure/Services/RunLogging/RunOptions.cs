@@ -5,6 +5,7 @@ using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services.Event;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Event;
+using CodeBase.StaticData.Relic;
 
 namespace CodeBase.Infrastructure.Services.RunLogging
 {
@@ -45,6 +46,15 @@ namespace CodeBase.Infrastructure.Services.RunLogging
         };
 
         public static List<OptionLog> Chest(string reward) => new List<OptionLog> { Option(reward, 0, true, false) };
+
+        /// <summary>The relics, then skipping them when it is allowed.</summary>
+        public static List<OptionLog> Relics(List<RelicStaticData> relics, bool canSkip)
+        {
+            List<OptionLog> options = relics.ConvertAll(relic => Option(relic.id.ToString(), 0, true, false));
+            if (canSkip)
+                options.Add(Option("Skip", 0, true, false));
+            return options;
+        }
 
         /// <summary>The options of the event, then leaving.</summary>
         public static List<OptionLog> Event(EventVisit visit, IEventService events)

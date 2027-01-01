@@ -13,7 +13,7 @@ namespace CodeBase.StaticData.Relic
     {
         public RelicId id;
         public string displayName;
-        [Tooltip("{value} is replaced with the number below.")]
+        [Tooltip("{value} and {second} are replaced with the numbers below.")]
         [TextArea] public string description;
         public Sprite icon;
         public RelicRarity rarity;
@@ -23,10 +23,16 @@ namespace CodeBase.StaticData.Relic
 
         [Tooltip("Strength of the effect.")]
         public float value;
+        [Tooltip("The other number of the effect, if it has one: a duration, a limit, the price of the gift.")]
+        public float secondValue;
         [Tooltip("Price in the shop.")]
         [Min(0)] public int price = 100;
+        [Tooltip("Never on the shelf: useless once the shop is open.")]
+        public bool notInShop;
 
         public string Description =>
-            description.Replace("{value}", value.ToString("0.##", CultureInfo.InvariantCulture));
+            description.Replace("{value}", Number(value)).Replace("{second}", Number(secondValue));
+
+        private static string Number(float number) => number.ToString("0.##", CultureInfo.InvariantCulture);
     }
 }

@@ -3,6 +3,8 @@ using System.Linq;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Relic;
+using CodeBase.Infrastructure.Services.Perk;
+using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Map;
 using CodeBase.StaticData.Relic;
@@ -26,7 +28,8 @@ namespace CodeBase.Editor.Tests
             _staticData = new FakeStaticDataService { MapSettings = Create<MapStaticData>() };
             _progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
             _progress.Progress.worldData.selectedHero = HeroTypeId.Melee;
-            _relics = new RelicService(_staticData, _progress);
+            _relics = new RelicService(_staticData, _progress,
+                new UpgradeService(_staticData, _progress, new PerkService(_progress)));
         }
 
         [TearDown]

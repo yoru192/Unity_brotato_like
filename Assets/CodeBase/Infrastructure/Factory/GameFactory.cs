@@ -14,6 +14,7 @@ using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.ShopService;
@@ -69,6 +70,7 @@ namespace CodeBase.Infrastructure.Factory
         private readonly IPerkService _perkService;
         private readonly IVfxService _vfxService;
         private readonly IWeaponMutationService _weaponMutations;
+        private readonly IRelicService _relics;
 
         public GameFactory(IAssets assets,
             IStaticDataService staticData,
@@ -83,8 +85,10 @@ namespace CodeBase.Infrastructure.Factory
             IAudioService audioService,
             IPerkService perkService,
             IVfxService vfxService,
-            IWeaponMutationService weaponMutations)
+            IWeaponMutationService weaponMutations,
+            IRelicService relics)
         {
+            _relics = relics;
             _weaponMutations = weaponMutations;
             _perkService = perkService;
             _vfxService = vfxService;
@@ -252,6 +256,9 @@ namespace CodeBase.Infrastructure.Factory
             PlayerGameObject = await InstantiateRegistered(AssetsAddress.PlayerPath, at);
             
             HeroStaticData   heroData   = _staticData.ForHero(heroType);
+            // Before the parts that ask it: health, movement, weapons.
+            HeroRelics relics = PlayerGameObject.AddComponent<HeroRelics>();
+            relics.Construct(this);
             PlayerGameObject.GetComponent<PlayerMovement>().Construct(heroData);
             PlayerGameObject.GetComponent<PlayerStamina>()
                 .Construct(_persistentProgress, _upgradeService, heroData);
@@ -293,6 +300,7 @@ namespace CodeBase.Infrastructure.Factory
                     _perkService,
                     _vfxService);
                 abilityController.AddAbility(dashAbility);
+                relics.Attach(dashAbility);
             }
 
             abilityInput.Construct(abilityController);
@@ -337,7 +345,7 @@ namespace CodeBase.Infrastructure.Factory
         {
             if (!_weaponMutations.TryGet(weaponId, out WeaponMutationStaticData mutation, out int level)) return;
 
-            WeaponMutationLevel numbers = mutation.ForLevel(level);
+            WeaponMutationLevel numbers = RelicRules.SoftenPenalty(mutation.ForLevel(level), _relics);
             switch (mutation.id)
             {
                 case WeaponMutationId.FireDragon:
@@ -448,6 +456,8 @@ namespace CodeBase.Infrastructure.Factory
             
             // Deeper map rows have tougher enemies; bosses are tuned by hand.
             float healthMultiplier = enemy.GetComponent<BossBrain>() != null ? 1f : CurrentDifficulty().EnemyHealth;
+            if (_selectedLevel.SelectedNode?.Type == NodeType.Elite)
+                healthMultiplier *= RelicRules.EliteHealth(_relics);
             IHealth health = enemy.GetComponent<IHealth>();
             health.Current = enemyData.health * healthMultiplier;
             health.Max = enemyData.health * healthMultiplier;

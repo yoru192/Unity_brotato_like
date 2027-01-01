@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77f8ff3e3854f37498ebd338d3249519, type: 3}
+  m_Name: CrackedHourglass
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Relic.RelicStaticData
+  id: 23
+  displayName: Cracked Hourglass
+  description: You attack {value}% faster. Enemies move {second}% faster.
+  icon: {fileID: 21300000, guid: 45bbed9462bbd469386d4ee442827db6, type: 3}
+  rarity: 6
+  hero: 0
+  value: 25
+  secondValue: 10
+  price: 100
+  notInShop: 0

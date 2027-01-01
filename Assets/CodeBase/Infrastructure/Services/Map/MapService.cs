@@ -13,7 +13,7 @@ namespace CodeBase.Infrastructure.Services.Map
 {
     public class MapService : IMapService
     {
-        private const int CurrentMapVersion = 3;
+        private const int CurrentMapVersion = 4;
 
         private readonly IStaticDataService _staticData;
         private readonly IPersistentProgressService _persistentProgress;
@@ -139,7 +139,7 @@ namespace CodeBase.Infrastructure.Services.Map
         /// <summary>
         /// Replays persisted completion onto the freshly generated graph: completed nodes are
         /// marked, and the reachable frontier (successors of the last completed node, or the
-        /// entrances if none) becomes Available. Everything else stays Locked.
+        /// Ancient if none) becomes Available. Everything else stays Locked.
         /// </summary>
         private void ApplyProgressToNodeStates()
         {
@@ -164,7 +164,7 @@ namespace CodeBase.Infrastructure.Services.Map
             IEnumerable<MapNode> frontier;
             if (completed.Count == 0)
             {
-                frontier = _currentMap.Entrances;
+                frontier = new[] { _currentMap.Ancient };
             }
             else
             {

@@ -2,24 +2,31 @@ using System;
 using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Map;
 using CodeBase.StaticData.Relic;
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace CodeBase.Infrastructure.Services.Relic
 {
     public class RelicService : IRelicService
     {
+        private const int RandomShopRelics = 2;
+
         private readonly IStaticDataService _staticData;
         private readonly IPersistentProgressService _progressService;
+        private readonly IUpgradeService _upgrades;
 
         public event Action Changed;
         public event Action<RelicId> CounterChanged;
 
-        public RelicService(IStaticDataService staticData, IPersistentProgressService progressService)
+        public RelicService(IStaticDataService staticData, IPersistentProgressService progressService,
+            IUpgradeService upgrades)
         {
+            _upgrades = upgrades;
             _staticData = staticData;
             _progressService = progressService;
         }
@@ -37,6 +44,14 @@ namespace CodeBase.Infrastructure.Services.Relic
             return relic != null ? relic.value : 0f;
         }
 
+        public float GetSecondValue(RelicId id)
+        {
+            if (!Has(id)) return 0f;
+
+            RelicStaticData relic = Find(id);
+            return relic != null ? relic.secondValue : 0f;
+        }
+
         public int GetCounter(RelicId id)
         {
             int index = IndexOf(id);
@@ -52,19 +67,55 @@ namespace CodeBase.Infrastructure.Services.Relic
             CounterChanged?.Invoke(id);
         }
 
-        public void Take(RelicId id)
+        public List<UpgradeStaticData> Take(RelicId id)
         {
+            var perks = new List<UpgradeStaticData>();
             RelicStaticData relic = Find(id);
-            if (relic == null || !CanBeFound(relic)) return;
+            if (relic == null || !CanBeFound(relic)) return perks;
 
             Relics.Add(new RelicEntry { id = id });
+            if (id == RelicId.HungryIdol)
+                FeedIdol(relic, perks);
             Changed?.Invoke();
+            return perks;
         }
 
-        public List<RelicStaticData> GetOffers(int count)
+        /// <summary>Random perks for a part of the health.</summary>
+        private void FeedIdol(RelicStaticData idol, List<UpgradeStaticData> perks)
+        {
+            State hero = _progressService.Progress.playerState;
+            hero.maxHealth = Mathf.Max(1f, Mathf.Round(hero.maxHealth * (1f - idol.secondValue / 100f)));
+            hero.currentHealth = Mathf.Min(hero.currentHealth, hero.maxHealth);
+
+            for (int i = 0; i < idol.value; i++)
+            {
+                UpgradeStaticData perk = _upgrades.RollPerk();
+                if (perk == null) return;
+
+                _upgrades.ApplyUpgrade(perk);
+                perks.Add(perk);
+            }
+        }
+
+        public void TakeStarter()
+        {
+            foreach (RelicStaticData relic in Pool(relic => relic.rarity == RelicRarity.Starter))
+                Take(relic.id);
+        }
+
+        public List<RelicStaticData> GetShopOffers()
+        {
+            List<RelicStaticData> offers = GetOffers(RandomShopRelics, relic => !relic.notInShop);
+            offers.AddRange(GetOffers(1, RelicRarity.Shop));
+            return offers;
+        }
+
+        public List<RelicStaticData> GetOffers(int count) => GetOffers(count, _ => true);
+
+        private List<RelicStaticData> GetOffers(int count, Predicate<RelicStaticData> fits)
         {
             var offers = new List<RelicStaticData>();
-            List<RelicStaticData> pool = Pool(relic => relic.rarity <= RelicRarity.Rare);
+            List<RelicStaticData> pool = Pool(relic => relic.rarity <= RelicRarity.Rare && fits(relic));
             while (offers.Count < count && pool.Count > 0)
             {
                 RelicRarity rarity = ExistingRarity(pool, RollRarity());

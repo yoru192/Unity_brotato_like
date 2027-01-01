@@ -5,10 +5,12 @@ using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Event;
+using CodeBase.StaticData.Relic;
 using UnityEngine;
 
 namespace CodeBase.Infrastructure.Services.Event
@@ -23,10 +25,12 @@ namespace CodeBase.Infrastructure.Services.Event
         private readonly IBalanceService _balance;
         private readonly IUpgradeService _upgrades;
         private readonly IDealService _deals;
+        private readonly IRelicService _relics;
 
         public EventService(IStaticDataService staticData, IPersistentProgressService persistentProgress,
-            IBalanceService balance, IUpgradeService upgrades, IDealService deals)
+            IBalanceService balance, IUpgradeService upgrades, IDealService deals, IRelicService relics)
         {
+            _relics = relics;
             _staticData = staticData;
             _persistentProgress = persistentProgress;
             _balance = balance;
@@ -88,6 +92,14 @@ namespace CodeBase.Infrastructure.Services.Event
             if (GoldPrice(visit, option) > _balance.CurrentBalance)
                 return "Not enough gold";
 
+            foreach (EventEffect effect in option.effects)
+            {
+                if (effect.kind == EventEffectKind.Relic && _relics.Has(effect.relic))
+                    return "You already have the relic";
+                if (effect.kind == EventEffectKind.RandomRelic && _relics.GetOffers(1).Count == 0)
+                    return "No relics are left";
+            }
+
             float lost = 0f;
             bool onlyHeals = !option.IsGamble;
             foreach (EventEffect effect in option.effects)
@@ -122,6 +134,8 @@ namespace CodeBase.Infrastructure.Services.Event
                 case EventEffectKind.Health: return Signed(HealthChange(effect), "HP");
                 case EventEffectKind.MaxHealth: return Signed(effect.value, "max HP");
                 case EventEffectKind.RandomPerk: return Gain("Random perk");
+                case EventEffectKind.Relic: return Describe(FindRelic(effect.relic));
+                case EventEffectKind.RandomRelic: return Gain("Random relic");
                 case EventEffectKind.Deal:
                     DealStaticData deal = visit.Deal;
                     string price = deal.price > 0 ? "   " + Signed(-deal.price, "gold") : "";
@@ -129,6 +143,10 @@ namespace CodeBase.Infrastructure.Services.Event
                 default: return "";
             }
         }
+
+        private static string Describe(RelicStaticData relic) => $"{Gain(relic.displayName)}: {relic.Description}";
+
+        private RelicStaticData FindRelic(RelicId id) => _staticData.GetAllRelics().Find(relic => relic.id == id);
 
         private float HealthChange(EventEffect effect) => Mathf.Round(Hero.maxHealth * effect.value / 100f);
 
@@ -185,6 +203,15 @@ namespace CodeBase.Infrastructure.Services.Event
                 case EventEffectKind.Deal:
                     ChangeGold(-visit.Deal.price);
                     _deals.Take(visit.Deal.id);
+                    break;
+                case EventEffectKind.Relic:
+                    _relics.Take(effect.relic);
+                    break;
+                case EventEffectKind.RandomRelic:
+                    List<RelicStaticData> offers = _relics.GetOffers(1);
+                    if (offers.Count == 0) return "";
+                    _relics.Take(offers[0].id);
+                    line = Describe(offers[0]);
                     break;
             }
 

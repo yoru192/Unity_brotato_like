@@ -22,8 +22,10 @@ MonoBehaviour:
     effects:
     - kind: 2
       value: -25
+      relic: 0
     - kind: 4
       value: 0
+      relic: 0
     luckyEffects: []
     luckyChance: 0
     result: The altar drinks, and something old answers.
@@ -32,10 +34,24 @@ MonoBehaviour:
     effects:
     - kind: 1
       value: 50
+      relic: 0
     - kind: 3
       value: -6
+      relic: 0
     luckyEffects: []
     luckyChance: 0
     result: The stone goes cold under your hand, and so do your fingers.
+    unluckyResult: 
+  - label: Fill the bowl
+    effects:
+    - kind: 1
+      value: -70
+      relic: 0
+    - kind: 7
+      value: 0
+      relic: 0
+    luckyEffects: []
+    luckyChance: 0
+    result: The coins sink into the stone, and something else rises in their place.
     unluckyResult: 
   leaveLabel: Leave it in peace

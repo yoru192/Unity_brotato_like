@@ -8,6 +8,10 @@ namespace CodeBase.Infrastructure.Map
     /// </summary>
     public class MapNode
     {
+        /// <summary>Id of the Ancient. Not among the numbers of the other nodes: what is rolled from an id stays the same.</summary>
+        public const int AncientId = -2;
+
+        /// <summary>0 = the first row of fights; the Ancient stands below it, in the row -1.</summary>
         public readonly int Row;
         public readonly int Column;
 

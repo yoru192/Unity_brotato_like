@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Assets.FantasyMonsters.Common.Scripts;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.Logic;
@@ -169,7 +170,7 @@ namespace CodeBase.Enemy
             EnterChase(_data != null ? _data.attackInterval : 0f);
 
             if (_data != null && _ai != null)
-                _ai.maxSpeed = _data.moveSpeed;
+                _ai.maxSpeed = _data.moveSpeed * RelicRules.EnemySpeed(AllServices.Container.Single<IRelicService>());
         }
 
         private void Update()

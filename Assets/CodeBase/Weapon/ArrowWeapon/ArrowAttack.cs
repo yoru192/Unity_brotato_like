@@ -8,7 +8,9 @@ using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Perk;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Logic;
+using CodeBase.Player;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
@@ -48,6 +50,8 @@ namespace CodeBase.Weapon.ArrowWeapon
         private IPerkService _perkService;
         private IDealService _deals;
         private IHeroGrowthService _heroGrowth;
+        private IRelicService _relicService;
+        private HeroRelics _relics;
         private IHealth _ownerHealth;
         private IAudioService _audioService;
         private State _state;
@@ -78,6 +82,11 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         /// <summary>Multiplier on the pause between shots (a transformation's trade-off).</summary>
         public float CooldownFactor { get; set; } = 1f;
+
+        /// <summary>True while a shot leaves the bow that cannot miss and always crits (the Hawk Feather relic).</summary>
+        public bool IsSureShot { get; private set; }
+
+        private float Pause => Cooldown * CooldownFactor * RelicRules.AttackCooldown(_relicService);
 
         /// <summary>Replaces the flying arrows. Null = the usual shot.</summary>
         public ArrowShotHandler ShotHandler { get; set; }
@@ -125,6 +134,8 @@ namespace CodeBase.Weapon.ArrowWeapon
             _audioService = AllServices.Container.Single<IAudioService>();
             _perkService = AllServices.Container.Single<IPerkService>();
             _deals = AllServices.Container.Single<IDealService>();
+            _relicService = AllServices.Container.Single<IRelicService>();
+            _relics = GetComponentInParent<HeroRelics>();
             _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             _ownerHealth = GetComponentInParent<IHealth>();
             _launcher = GetComponent<ProjectileLauncher>();
@@ -163,7 +174,8 @@ namespace CodeBase.Weapon.ArrowWeapon
                 return;
             }
 
-            _shootTimer = Cooldown * CooldownFactor;
+            _shootTimer = Pause;
+            IsSureShot = _relics != null && _relics.TakeSureShot();
 
             if (ShotHandler != null)
             {
@@ -178,6 +190,7 @@ namespace CodeBase.Weapon.ArrowWeapon
                     ShootAt(TargetBuffer[i % targetCount].transform);
             }
 
+            IsSureShot = false;
             TargetBuffer.Clear();
             _audioService?.PlaySfx(AudioClipId.ArrowShoot);
             Shot?.Invoke(AimDirection);
@@ -186,7 +199,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         // Лук натягується наприкінці перезарядки, якщо є в кого стріляти. Сам постріл обирає ціль заново.
         private void UpdateDraw()
         {
-            float duration = Mathf.Min(_drawDuration, Cooldown * CooldownFactor * _maxDrawFraction);
+            float duration = Mathf.Min(_drawDuration, Pause * _maxDrawFraction);
             if (_shootTimer >= duration)
             {
                 DrawProgress = 0f;
@@ -250,16 +263,17 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         /// <param name="t">See <see cref="CalculateMissT"/>.</param>
         private float MissChance(float t) =>
-            t * _maxMissChance * (1f - _heroGrowth.GetValue(HeroGrowthStat.Accuracy) / 100f);
+            IsSureShot ? 0f : t * _maxMissChance * (1f - _heroGrowth.GetValue(HeroGrowthStat.Accuracy) / 100f);
 
         /// <summary>Miss chance (0..1) of a shot at this point: what a transformation without misses turns into scatter.</summary>
         public float MissShareAt(Vector2 point) =>
             Mathf.Clamp01(MissChance(CalculateMissT(Vector2.Distance(transform.position, point))) / 100f);
 
         /// <summary>Damage of one hit with perks, a crit roll and DirectDamageFactor.</summary>
-        public float RollDamage(out bool isCritical)
+        /// <param name="isSureShot">The hit belongs to a shot that was <see cref="IsSureShot"/>.</param>
+        public float RollDamage(out bool isCritical, bool isSureShot = false)
         {
-            float damage = ApplyCritDamage();
+            float damage = ApplyCritDamage(isSureShot);
             isCritical = _critDamageService.LastHitWasCritical;
             return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
         }
@@ -275,16 +289,19 @@ namespace CodeBase.Weapon.ArrowWeapon
             return randomValue < missChance;
         }
 
-        private float ApplyCritDamage() =>
+        private float ApplyCritDamage(bool isSureShot) =>
             _critDamageService.GetCritDamage(
-                _deals.RollDamage(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth)), _critChance, _critRate);
+                _deals.RollDamage(WithRelics(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth))),
+                isSureShot ? 100 : _critChance, _critRate);
+
+        private float WithRelics(float damage) => _relics != null ? _relics.ModifyDamage(damage) : damage;
 
         private void SpawnProjectile(Transform target, bool isMiss, float missSeverity)
         {
             // При промаху урон не рахуємо взагалі — Projectile сам покаже "Miss!" через IHealth.Miss()
             // і відхилить точку прильоту (тим сильніше, чим більша missSeverity), замість накладання
             // нульового урону.
-            float damage = isMiss ? 0f : ApplyCritDamage();
+            float damage = isMiss ? 0f : ApplyCritDamage(IsSureShot);
             if (DirectDamageFactor != 1f)
                 damage = EnemyShield.RoundDamage(damage * DirectDamageFactor);
 

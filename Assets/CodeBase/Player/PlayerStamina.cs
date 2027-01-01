@@ -1,7 +1,9 @@
 ﻿using System;
 using Assets.HeroEditor.Common.Scripts.CharacterScripts;
 using CodeBase.Data;
+using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.Player.Movement;
 using CodeBase.StaticData.Hero;
@@ -28,12 +30,14 @@ namespace CodeBase.Player
         private float _staminaUnregenRate = 10f;
         private IUpgradeService _upgradeService;
         private HeroStaticData _heroData;
+        private IRelicService _relics;
 
         public float CurrentStamina => _currentStamina;
         public float MaxStamina => _maxStamina;
 
         /// <summary>
-        /// Sprint drained stamina to 0: sprinting is locked until stamina regenerates to full.
+        /// Sprint drained stamina to 0: sprinting is locked until stamina regenerates to full
+        /// (with the Runner's Heart relic: to a part of it).
         /// Changes only together with the stamina value, so <see cref="OnStaminaChanged"/> covers it.
         /// </summary>
         public bool IsExhausted => _isExhausted;
@@ -48,6 +52,7 @@ namespace CodeBase.Player
 
         private void Awake()
         {
+            _relics = AllServices.Container.Single<IRelicService>();
             _playerMovement = GetComponent<PlayerMovement>();
             _rigidbody = GetComponent<Rigidbody2D>();
             _character = GetComponent<Character>();
@@ -108,7 +113,7 @@ namespace CodeBase.Player
                     _currentStamina = Mathf.Min(_maxStamina, _currentStamina);
                 }
 
-                if (_isExhausted && _currentStamina >= _maxStamina)
+                if (_isExhausted && _currentStamina >= _maxStamina * RelicRules.SprintUnlockShare(_relics))
                     _isExhausted = false;
             }
 

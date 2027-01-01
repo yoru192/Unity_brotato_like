@@ -26,10 +26,12 @@ namespace CodeBase.Player.Movement
         private AudioClipId? _currentMovementClip;
         private readonly SlowEffect _slow = new SlowEffect();
         private GameObject _slowVfx;
+        private HeroRelics _relics;
 
         public void Construct(HeroStaticData heroData)
         {
             _heroData = heroData;
+            _relics = GetComponent<HeroRelics>();
             _audioService = AllServices.Container.Single<IAudioService>();
             _vfx = AllServices.Container.Single<IVfxService>();
         }
@@ -63,6 +65,8 @@ namespace CodeBase.Player.Movement
         /// <summary>The player does not press movement and is not dashing.</summary>
         public bool IsStandingStill => !IsMovementOverridden && _moveInput == Vector2.zero;
 
+        private float RelicSpeedFactor => _relics != null ? _relics.SpeedFactor : 1f;
+
         private float BaseMoveSpeed => _state?.moveSpeed > 0 ? _state.moveSpeed : _heroData?.moveSpeed > 0 ? _heroData.moveSpeed : 1f;
 
 
@@ -94,7 +98,7 @@ namespace CodeBase.Player.Movement
             if (IsMovementOverridden) return;
 
             Vector2 movement = _moveInput.normalized;
-            _rb.linearVelocity = movement * (BaseMoveSpeed * SpeedMultiplier * _slow.Multiplier);
+            _rb.linearVelocity = movement * (BaseMoveSpeed * SpeedMultiplier * _slow.Multiplier * RelicSpeedFactor);
         }
 
         private void Update()

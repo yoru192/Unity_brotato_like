@@ -1,3 +1,5 @@
+using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Logic;
 using CodeBase.StaticData.Enemy;
 using Pathfinding;
@@ -27,6 +29,7 @@ namespace CodeBase.Enemy
         private float _armorReduction;
         private float _furyMultiplier = 1f;
         private float _appliedSpeedMultiplier = 1f;
+        private float _relicSpeedMultiplier = 1f;
 
         /// <summary>Multiplier for attack cooldown ticks (1 without the Fury aura).</summary>
         public float AttackSpeedMultiplier => _furyTime > 0f ? _furyMultiplier : 1f;
@@ -77,7 +80,7 @@ namespace CodeBase.Enemy
         private void Apply()
         {
             _health.DamageTakenMultiplier = _armorTime > 0f ? 1f - _armorReduction : 1f;
-            SetSpeedMultiplier(_hasteTime > 0f ? _hasteMultiplier : 1f);
+            SetSpeedMultiplier((_hasteTime > 0f ? _hasteMultiplier : 1f) * _relicSpeedMultiplier);
         }
 
         // Relative, so it stacks with the Frost slow (also relative) in any order.
@@ -97,12 +100,18 @@ namespace CodeBase.Enemy
             _furyTime = 0f;
             if (_health != null)
                 _health.DamageTakenMultiplier = 1f;
-            SetSpeedMultiplier(1f);
+            SetSpeedMultiplier(_relicSpeedMultiplier);
         }
 
         private void OnDisable() => Clear();
 
-        public void OnSpawn() => Clear();
+        public void OnSpawn()
+        {
+            // A boss sets its own speed (BossBrain).
+            if (GetComponent<BossBrain>() == null)
+                _relicSpeedMultiplier = RelicRules.EnemySpeed(AllServices.Container.Single<IRelicService>());
+            Clear();
+        }
 
         public void OnDespawn() => Clear();
     }

@@ -4,6 +4,7 @@ using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
 using CodeBase.Infrastructure.Services.PersistentProgress;
@@ -31,12 +32,15 @@ namespace CodeBase.Player
         private IPerkService _perkService;
         private IHeroGrowthService _heroGrowth;
         private IDealService _deals;
+        private IRelicService _relicService;
+        private HeroRelics _relics;
 
         private void Awake()
         {
             _perkService = AllServices.Container.Single<IPerkService>();
             _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             _deals = AllServices.Container.Single<IDealService>();
+            _relicService = AllServices.Container.Single<IRelicService>();
         }
 
         public float Current
@@ -62,6 +66,7 @@ namespace CodeBase.Player
         {
             _playerData = playerData;
             _persistentProgressService = persistentProgressService;
+            _relics = GetComponent<HeroRelics>();
         }
 
         public void LoadProgress(PlayerProgress progress)
@@ -98,6 +103,8 @@ namespace CodeBase.Player
         {
             if (Current <= 0)
                 return;
+            if (_relics != null && _relics.TryBlockHit())
+                return;
 
             _persistentProgressService.Progress.runStats.RecordAttacker(attacker);
             HitTaken?.Invoke(attacker, Mathf.Min(Current, Incoming(damage)));
@@ -118,9 +125,10 @@ namespace CodeBase.Player
             HealthChanged?.Invoke();
         }
 
-        /// <summary>What is left of a hit after the map row, the deals and the hero's armour.</summary>
+        /// <summary>What is left of a hit after the map row, the deals, the relics and the hero's armour.</summary>
         private float Incoming(float damage) =>
-            damage * IncomingDamageMultiplier * _deals.IncomingDamageFactor * (1f - _heroGrowth.GetValue(HeroGrowthStat.Armor) / 100f);
+            damage * IncomingDamageMultiplier * _deals.IncomingDamageFactor *
+            RelicRules.IncomingDamage(_relicService, Current / Max) * (1f - _heroGrowth.GetValue(HeroGrowthStat.Armor) / 100f);
 
         /// <summary>
         /// Перк Second Chance: смертельний удар не вбиває, а лишає частину здоров'я. Перк при цьому витрачається.

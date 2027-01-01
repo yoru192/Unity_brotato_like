@@ -1,8 +1,12 @@
 using CodeBase.Data;
 using CodeBase.Infrastructure.Map;
+using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Map;
+using CodeBase.StaticData.Relic;
+using UnityEngine;
 
 namespace CodeBase.Infrastructure.Services.Map
 {
@@ -10,9 +14,14 @@ namespace CodeBase.Infrastructure.Services.Map
     {
         private readonly IStaticDataService _staticData;
         private readonly IPersistentProgressService _persistentProgress;
+        private readonly IRelicService _relics;
+        private readonly IBalanceService _balance;
 
-        public UnknownRoomService(IStaticDataService staticData, IPersistentProgressService persistentProgress)
+        public UnknownRoomService(IStaticDataService staticData, IPersistentProgressService persistentProgress,
+            IRelicService relics, IBalanceService balance)
         {
+            _relics = relics;
+            _balance = balance;
             _staticData = staticData;
             _persistentProgress = persistentProgress;
         }
@@ -31,6 +40,9 @@ namespace CodeBase.Infrastructure.Services.Map
             progress.unknownWithoutFight = type == NodeType.Combat ? 0 : progress.unknownWithoutFight + 1;
             progress.unknownWithoutShop = type == NodeType.Shop ? 0 : progress.unknownWithoutShop + 1;
             progress.unknownWithoutTreasure = type == NodeType.Treasure ? 0 : progress.unknownWithoutTreasure + 1;
+
+            if (_relics.Has(RelicId.TatteredMap))
+                _balance.AddBalance(Mathf.RoundToInt(_relics.GetValue(RelicId.TatteredMap)));
             return type;
         }
 
@@ -42,7 +54,8 @@ namespace CodeBase.Infrastructure.Services.Map
             // Other primes than in MapLevelLibrary and LoadLevelState, so the rolls of one node do not correlate.
             double roll = new System.Random(unchecked(progress.seed * 39916801 ^ node.Id * 86028121)).NextDouble();
 
-            roll -= settings.unknownFightChance * (progress.unknownWithoutFight + 1);
+            if (!_relics.Has(RelicId.PilgrimsCompass))
+                roll -= settings.unknownFightChance * (progress.unknownWithoutFight + 1);
             if (roll < 0) return NodeType.Combat;
 
             roll -= settings.unknownTreasureChance * (progress.unknownWithoutTreasure + 1);

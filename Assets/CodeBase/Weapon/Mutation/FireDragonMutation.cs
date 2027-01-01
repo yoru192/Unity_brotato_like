@@ -45,7 +45,7 @@ namespace CodeBase.Weapon.Mutation
                 ObjectPoolManager.PoolType.Projectile);
             wave.GetComponent<FireWave>()
                 .Launch(origin, direction, _level, damage, isCritical,
-                    _sword.Damage * _deals.DamageFactor * _level.trailDamageFactor);
+                    _sword.RelicDamage * _deals.DamageFactor * _level.trailDamageFactor);
         }
     }
 }

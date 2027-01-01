@@ -77,5 +77,16 @@ namespace CodeBase.StaticData.Weapon
         [Min(0f)] public float rainScatter = 2.5f;
         [Min(1)] public int rainWaves = 1;
         [Min(0.05f)] public float rainWaveInterval = 0.35f;
+
+        /// <param name="cut">Part of the trade-off that goes away: 0.5 = half of it.</param>
+        public WeaponMutationLevel WithSmallerPenalty(float cut)
+        {
+            var copy = (WeaponMutationLevel)MemberwiseClone();
+            if (directDamageFactor < 1f)
+                copy.directDamageFactor = Mathf.Lerp(directDamageFactor, 1f, cut);
+            if (cooldownFactor > 1f)
+                copy.cooldownFactor = Mathf.Lerp(cooldownFactor, 1f, cut);
+            return copy;
+        }
     }
 }

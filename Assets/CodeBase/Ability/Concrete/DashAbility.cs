@@ -19,6 +19,8 @@ namespace CodeBase.Ability.Concrete
         // Спільний буфер для фізичних запитів: без алокацій на кожен кадр.
         private static readonly List<Collider2D> QueryBuffer = new List<Collider2D>(64);
 
+        public event System.Action Finished;
+
         private readonly PlayerMovement playerMovement;
         private readonly DashAbilityData dashData;
 
@@ -264,6 +266,7 @@ namespace CodeBase.Ability.Concrete
 
             // Одразу повертаємо зіткнення з тими, кого вже пролетіли; решту — коли розійдемося.
             RestoreSeparatedColliders();
+            Finished?.Invoke();
         }
     }
 }

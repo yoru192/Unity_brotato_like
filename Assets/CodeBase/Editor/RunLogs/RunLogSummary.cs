@@ -196,14 +196,20 @@ namespace CodeBase.Editor.RunLogs
                 Row(text, item.Key.id, item.Key.price.ToString(), item.Count().ToString(),
                     item.Count(option => option.available).ToString(), item.Count(option => option.taken).ToString());
 
-            text.AppendLine().AppendLine("## Події").AppendLine();
+            WriteOptions(text, "Події", ChoiceKind.Event, runs);
+            WriteOptions(text, "Реліквії на вибір", ChoiceKind.Relic, runs);
+            text.AppendLine();
+        }
+
+        private static void WriteOptions(StringBuilder text, string title, string kind, List<Entry> runs)
+        {
+            text.AppendLine().AppendLine($"## {title}").AppendLine();
             Row(text, "Варіант", "Показали", "Можна було взяти", "Узяли");
             Line(text, 4);
-            foreach (var option in Choices(runs, ChoiceKind.Event).SelectMany(choice => choice.options)
+            foreach (var option in Choices(runs, kind).SelectMany(choice => choice.options)
                          .GroupBy(option => option.id).OrderBy(group => group.Key, StringComparer.Ordinal))
                 Row(text, option.Key, option.Count().ToString(), option.Count(item => item.available).ToString(),
                     option.Count(item => item.taken).ToString());
-            text.AppendLine();
         }
 
         private static List<ChoiceLog> Choices(List<Entry> runs, string kind) =>

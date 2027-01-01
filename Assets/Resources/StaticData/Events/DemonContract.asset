@@ -22,8 +22,25 @@ MonoBehaviour:
     effects:
     - kind: 5
       value: 0
+      relic: 0
     luckyEffects: []
     luckyChance: 0
     result: The ink dries at once. Something in you has changed hands.
+    unluckyResult: 
+  - label: Sign, and take its eye
+    effects:
+    - kind: 2
+      value: -20
+      relic: 0
+    - kind: 5
+      value: 0
+      relic: 0
+    - kind: 6
+      value: 0
+      relic: 20
+    luckyEffects: []
+    luckyChance: 0
+    result: The demon laughs, blinks once and hands it over. It is still warm, and
+      it is watching.
     unluckyResult: 
   leaveLabel: Refuse

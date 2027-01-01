@@ -4,9 +4,11 @@ using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Relic;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -28,6 +30,7 @@ namespace CodeBase.Infrastructure.Services.ShopService
         private readonly IPersistentProgressService _persistentProgress;
 
         private readonly IWeaponMutationService _weaponMutations;
+        private readonly IRelicService _relics;
         private readonly List<ShopItemStaticData> _runtimeItems = new List<ShopItemStaticData>();
 
         private Coroutine _shopTimerCoroutine;
@@ -37,8 +40,10 @@ namespace CodeBase.Infrastructure.Services.ShopService
             ICoroutineRunner coroutineRunner,
             IBuffService buffService,
             IPersistentProgressService persistentProgress,
-            IWeaponMutationService weaponMutations)
+            IWeaponMutationService weaponMutations,
+            IRelicService relics)
         {
+            _relics = relics;
             _weaponMutations = weaponMutations;
             _staticData = staticDataService;
             _upgradeService = upgradeService;
@@ -81,7 +86,12 @@ namespace CodeBase.Infrastructure.Services.ShopService
             foreach (WeaponMutationStaticData mutation in PickRandom(_weaponMutations.GetOffers(), MutationSlots))
                 selected.Add(CreateMutationItem(mutation));
 
-            selected.AddRange(_staticData.GetAllShopItems());
+            foreach (ShopItemStaticData item in _staticData.GetAllShopItems())
+                selected.Add(WithShopPrice(item));
+
+            foreach (RelicStaticData relic in _relics.GetShopOffers())
+                selected.Add(CreateRuntimeItem(relic.displayName, relic.Description, relic.icon, relic.price,
+                    new ShopItemEffect { category = ShopItemCategory.Relic, relicId = relic.id }));
             return selected;
         }
 
@@ -90,6 +100,19 @@ namespace CodeBase.Infrastructure.Services.ShopService
             while (source.Count > count)
                 source.RemoveAt(Random.Range(0, source.Count));
             return source;
+        }
+
+        /// <summary>A copy when the price changes: the asset itself must stay as it is.</summary>
+        private ShopItemStaticData WithShopPrice(ShopItemStaticData asset)
+        {
+            int price = RelicRules.ShopPrice(asset.itemPrice, _relics);
+            if (price == asset.itemPrice) return asset;
+
+            ShopItemStaticData copy = Object.Instantiate(asset);
+            copy.name = asset.name;
+            copy.itemPrice = price;
+            _runtimeItems.Add(copy);
+            return copy;
         }
 
         /// <summary>The card depends on the step on offer, so it is built at runtime instead of being an asset.</summary>
@@ -109,7 +132,7 @@ namespace CodeBase.Infrastructure.Services.ShopService
             item.itemName = title;
             item.itemDescription = description;
             item.itemIcon = icon;
-            item.itemPrice = price;
+            item.itemPrice = RelicRules.ShopPrice(price, _relics);
             item.effect = effect;
             _runtimeItems.Add(item);
             return item;
@@ -140,6 +163,9 @@ namespace CodeBase.Infrastructure.Services.ShopService
             if (shopItem.effect.category == ShopItemCategory.Mutation)
                 return _weaponMutations.GetOffers().Exists(offer => offer.id == shopItem.effect.mutationId);
 
+            if (shopItem.effect.category == ShopItemCategory.Relic)
+                return !_relics.Has(shopItem.effect.relicId);
+
             return !TryGetHeal(shopItem, out float restored) || restored > 0f;
         }
 
@@ -158,6 +184,9 @@ namespace CodeBase.Infrastructure.Services.ShopService
                     break;
                 case ShopItemCategory.Mutation:
                     _weaponMutations.Take(shopItem.effect.mutationId);
+                    break;
+                case ShopItemCategory.Relic:
+                    _relics.Take(shopItem.effect.relicId);
                     break;
             }
         }

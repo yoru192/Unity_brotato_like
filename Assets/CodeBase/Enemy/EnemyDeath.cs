@@ -12,6 +12,7 @@ using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.StaticData.Vfx;
 using CodeBase.Logic;
+using CodeBase.Player;
 using CodeBase.Loot;
 using CodeBase.StaticData.Enemy;
 using CodeBase.StaticData.Perk;
@@ -52,6 +53,7 @@ namespace CodeBase.Enemy
         private IDealService _deals;
         private IHitFeelService _hitFeel;
         private IVfxService _vfx;
+        private HeroRelics _heroRelics;
 
         public bool IsConstructed { get; set; }
 
@@ -79,6 +81,7 @@ namespace CodeBase.Enemy
             _enemyData = enemyData;
             _xpOrbSet = xpOrbSet;
             _playerTransform = playerTransform;
+            _heroRelics = playerTransform.GetComponent<HeroRelics>();
 
             _monster = GetComponentInChildren<Monster>();
             health.HealthChanged += HealthChanged;
@@ -113,10 +116,14 @@ namespace CodeBase.Enemy
             health.HealthChanged -= HealthChanged;
             // Before OnDying: the last kill can finish the fight.
             RunLog.Current?.EnemyKilled(_enemyData.enemyTypeId, XpReward());
+            // The champion stops being one in OnDying.
+            bool isChampion = health.IsChampion;
             OnDying?.Invoke();
 
             SpawnXpOrbs();
             _balanceService.AddBalance(Mathf.RoundToInt(_enemyData.balanceReward * RewardMultiplier * _deals.GoldFactor));
+            if (_heroRelics != null && !SuppressOnDeathEffects)
+                _heroRelics.OnEnemyKilled(isChampion, health.WasLastHitCritical);
 
             if (TryGetComponent<IAstarAI>(out var ai)) ai.isStopped = true;
             if (TryGetComponent<EnemyAttack>(out var attack)) attack.enabled = false;

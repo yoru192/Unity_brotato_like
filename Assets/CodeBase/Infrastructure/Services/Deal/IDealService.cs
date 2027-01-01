@@ -12,6 +12,9 @@ namespace CodeBase.Infrastructure.Services.Deal
         /// <summary>Ignored if it is not on offer.</summary>
         void Take(DealId id);
 
+        /// <summary>How many deals were taken in this run.</summary>
+        int TakenCount { get; }
+
         /// <summary>Multiplier on the hero's damage, without the random part.</summary>
         float DamageFactor { get; }
 

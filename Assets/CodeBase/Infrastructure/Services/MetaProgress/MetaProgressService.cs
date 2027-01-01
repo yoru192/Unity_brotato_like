@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CodeBase.Data;
+using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.StaticData;
@@ -159,6 +160,10 @@ namespace CodeBase.Infrastructure.Services.MetaProgress
             PlayerProgress progress = _persistentProgress.Progress;
             if (hero == null || progress == null) return;
 
+            // Before the first fight nothing is equipped yet, but the Ancient may already give weapon perks.
+            if (progress.playerState.OwnedWeapons.Count == 0)
+                progress.playerState.OwnedWeapons.AddRange(hero.startWeapons);
+
             // Характеристики тут присвоюються, а не додаються: компоненти (PlayerHealth, PlayerMovement, зброя)
             // підставляють базові значення лише коли в прогресі стоїть 0, тож готові числа вони не чіпають.
             State state = progress.playerState;
@@ -208,7 +213,9 @@ namespace CodeBase.Infrastructure.Services.MetaProgress
             if (progress == null || progress.mapProgress == null || progress.mapProgress.completedNodeIds == null)
                 return 0;
 
-            return progress.mapProgress.completedNodeIds.Count;
+            List<int> completed = progress.mapProgress.completedNodeIds;
+            // The Ancient is a gift, not a level.
+            return completed.Contains(MapNode.AncientId) ? completed.Count - 1 : completed.Count;
         }
 
         private int CalculateReward(int nodesCompleted, bool won)

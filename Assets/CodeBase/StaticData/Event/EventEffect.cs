@@ -1,4 +1,5 @@
 using System;
+using CodeBase.StaticData.Relic;
 
 namespace CodeBase.StaticData.Event
 {
@@ -21,6 +22,12 @@ namespace CodeBase.StaticData.Event
 
         /// <summary>The deal on offer for its own price; the value is ignored.</summary>
         Deal = 5,
+
+        /// <summary>The relic below; the value is ignored.</summary>
+        Relic = 6,
+
+        /// <summary>A random Common, Uncommon or Rare relic; the value is ignored.</summary>
+        RandomRelic = 7,
     }
 
     [Serializable]
@@ -28,5 +35,8 @@ namespace CodeBase.StaticData.Event
     {
         public EventEffectKind kind;
         public float value;
+
+        /// <summary>Only for <see cref="EventEffectKind.Relic"/>.</summary>
+        public RelicId relic;
     }
 }

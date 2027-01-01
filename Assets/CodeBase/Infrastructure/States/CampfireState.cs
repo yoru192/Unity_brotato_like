@@ -7,6 +7,7 @@ using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
@@ -34,6 +35,7 @@ namespace CodeBase.Infrastructure.States
         private readonly IPersistentProgressService _persistentProgress;
         private readonly IAudioService _audioService;
         private readonly IMetaProgressService _metaProgress;
+        private readonly IRelicService _relics;
 
         private GameObject _campfireUI;
 
@@ -43,8 +45,10 @@ namespace CodeBase.Infrastructure.States
             IUpgradeService upgradeService,
             IPersistentProgressService persistentProgress,
             IAudioService audioService,
-            IMetaProgressService metaProgress)
+            IMetaProgressService metaProgress,
+            IRelicService relics)
         {
+            _relics = relics;
             _metaProgress = metaProgress;
             _stateMachine = stateMachine;
             _gameFactory = gameFactory;
@@ -78,7 +82,8 @@ namespace CodeBase.Infrastructure.States
                 CampfireScreen screen = _campfireUI.GetComponentInChildren<CampfireScreen>();
                 if (screen != null)
                 {
-                    screen.Construct(OnChooseRest, TakeRandomUpgrade, CloseToMap, HealPercent());
+                    screen.Construct(OnChooseRest, TakeRandomUpgrade, CloseToMap,
+                        RelicRules.DescribeRest(_relics, HealPercent()));
                     RunLog.Current?.ChoiceShown(ChoiceKind.Campfire, RunOptions.Campfire);
                 }
                 else
@@ -92,12 +97,11 @@ namespace CodeBase.Infrastructure.States
             }
         }
 
-        // Rest: heal 30% of max HP (plus the meta upgrade bonus), then leave.
+        // Rest: heal 30% of max HP (plus the meta upgrade bonus; relics can change it), then leave.
         private void OnChooseRest()
         {
             RunLog.Current?.ChoiceTaken(ChoiceKind.Campfire, RunOptions.CampfireRest);
-            float healAmount = _persistentProgress.Progress.playerState.maxHealth * HealPercent();
-            _persistentProgress.Progress.playerState.Heal(healAmount);
+            RelicRules.Rest(_relics, _persistentProgress.Progress.playerState, HealPercent());
             CloseToMap();
         }
 

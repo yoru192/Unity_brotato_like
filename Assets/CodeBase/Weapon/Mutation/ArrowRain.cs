@@ -48,6 +48,7 @@ namespace CodeBase.Weapon.Mutation
         private WeaponMutationLevel _level;
         private float _elapsed;
         private int _wavesLanded;
+        private bool _isSureShot;
 
         private float LastWaveTime => WaveTime(_level.rainWaves - 1);
 
@@ -59,6 +60,7 @@ namespace CodeBase.Weapon.Mutation
             _level = level;
             _elapsed = 0f;
             _wavesLanded = 0;
+            _isSureShot = bow.IsSureShot;
 
             float markSize = level.rainRadius * 2f / _mark.sprite.bounds.size.x;
             _mark.transform.localScale = new Vector3(markSize, markSize, 1f);
@@ -130,7 +132,7 @@ namespace CodeBase.Weapon.Mutation
                 EnemyHealth health = QueryBuffer[i].GetComponentInParent<EnemyHealth>();
                 if (health == null || health.Current <= 0f || !_hitThisWave.Add(health)) continue;
 
-                float damage = _bow.RollDamage(out bool isCritical);
+                float damage = _bow.RollDamage(out bool isCritical, _isSureShot);
                 health.TakeDamage(damage, isCritical);
             }
 

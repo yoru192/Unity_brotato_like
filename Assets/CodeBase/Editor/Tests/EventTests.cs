@@ -8,6 +8,7 @@ using CodeBase.Infrastructure.Services.Event;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Deal;
@@ -28,6 +29,7 @@ namespace CodeBase.Editor.Tests
         private DealService _deals;
         private EventService _events;
         private UnknownRoomService _rooms;
+        private RelicService _relics;
 
         private State Hero => _progress.Progress.playerState;
         private MapProgress Map => _progress.Progress.mapProgress;
@@ -44,9 +46,11 @@ namespace CodeBase.Editor.Tests
 
             _perks = new PerkService(_progress);
             _deals = new DealService(_staticData, _progress);
-            _events = new EventService(_staticData, _progress, new BalanceService(_progress),
-                new UpgradeService(_staticData, _progress, _perks), _deals);
-            _rooms = new UnknownRoomService(_staticData, _progress);
+            var upgrades = new UpgradeService(_staticData, _progress, _perks);
+            var balance = new BalanceService(_progress);
+            _relics = new RelicService(_staticData, _progress, upgrades);
+            _events = new EventService(_staticData, _progress, balance, upgrades, _deals, _relics);
+            _rooms = new UnknownRoomService(_staticData, _progress, _relics, balance);
         }
 
         [TearDown]

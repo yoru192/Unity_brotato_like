@@ -11,6 +11,7 @@ using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.Music;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.SaveLoad;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.ShopService;
@@ -68,11 +69,17 @@ namespace CodeBase.Infrastructure.States
                     services.Single<IUpgradeService>(),
                     services.Single<IPersistentProgressService>(),
                     services.Single<IAudioService>(),
-                    services.Single<IMetaProgressService>()),
+                    services.Single<IMetaProgressService>(),
+                    services.Single<IRelicService>()),
                 [typeof(TreasureState)] = new TreasureState(this,
                     services.Single<IGameFactory>(),
                     services.Single<IStaticDataService>(),
                     services.Single<IBalanceService>(),
+                    services.Single<IMapService>(),
+                    services.Single<IRelicService>()),
+                [typeof(AncientState)] = new AncientState(this,
+                    services.Single<IGameFactory>(),
+                    services.Single<IRelicService>(),
                     services.Single<IMapService>()),
                 [typeof(EventState)] = new EventState(this,
                     services.Single<IGameFactory>(),
@@ -87,10 +94,13 @@ namespace CodeBase.Infrastructure.States
                     services.Single<IPersistentProgressService>(),
                     services.Single<IAudioService>(),
                     services.Single<IMusicService>(),
-                    services.Single<IWeaponMutationService>()),
+                    services.Single<IWeaponMutationService>(),
+                    services.Single<IRelicService>(),
+                    services.Single<IBalanceService>()),
                 [typeof(EliteRewardState)] = new EliteRewardState(this,
                     services.Single<IGameFactory>(),
-                    services.Single<IWeaponMutationService>()),
+                    services.Single<IWeaponMutationService>(),
+                    services.Single<IRelicService>()),
                 [typeof(GameOverState)] = new GameOverState(this,
                     services.Single<IGameFactory>(),
                     services.Single<IShopService>(),

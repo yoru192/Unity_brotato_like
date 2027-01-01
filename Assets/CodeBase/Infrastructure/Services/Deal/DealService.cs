@@ -50,6 +50,8 @@ namespace CodeBase.Infrastructure.Services.Deal
             }
         }
 
+        public int TakenCount => RunState?.deals.Count ?? 0;
+
         public float DamageFactor
         {
             get

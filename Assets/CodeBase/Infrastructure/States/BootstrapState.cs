@@ -114,24 +114,29 @@ namespace CodeBase.Infrastructure.States
                 _services.Single<IPersistentProgressService>()));
             _services.RegisterSingle<IRelicService>(new RelicService(
                 _services.Single<IStaticDataService>(),
-                _services.Single<IPersistentProgressService>()));
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IUpgradeService>()));
             _services.RegisterSingle<IShopService>(new ShopService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IUpgradeService>(),
                 _coroutineRunner,
                 _services.Single<IBuffService>(),
                 _services.Single<IPersistentProgressService>(),
-                _services.Single<IWeaponMutationService>()));
+                _services.Single<IWeaponMutationService>(),
+                _services.Single<IRelicService>()));
             _services.RegisterSingle<IEventService>(new EventService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>(),
                 _services.Single<IBalanceService>(),
                 _services.Single<IUpgradeService>(),
-                _services.Single<IDealService>()));
+                _services.Single<IDealService>(),
+                _services.Single<IRelicService>()));
             _services.RegisterSingle<ISelectedLevelService>(new SelectedLevelService());
             _services.RegisterSingle<IUnknownRoomService>(new UnknownRoomService(
                 _services.Single<IStaticDataService>(),
-                _services.Single<IPersistentProgressService>()));
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IRelicService>(),
+                _services.Single<IBalanceService>()));
             _services.RegisterSingle<IMapService>(new MapService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>(),
@@ -155,7 +160,8 @@ namespace CodeBase.Infrastructure.States
                 _services.Single<IAudioService>(),
                 _services.Single<IPerkService>(),
                 _services.Single<IVfxService>(),
-                _services.Single<IWeaponMutationService>()));
+                _services.Single<IWeaponMutationService>(),
+                _services.Single<IRelicService>()));
             RegisterRunLog();
             _services.RegisterSingle<ISaveLoadService>( new SaveLoadService(
                 _services.Single<IPersistentProgressService>(),

@@ -84,7 +84,7 @@ namespace CodeBase.Enemy
 
             float slowChance = _perkService.GetValue(PerkId.Frost);
             if (slowChance > 0f && Random.Range(0f, 100f) < slowChance)
-                StartSlow();
+                StartSlow(slowDuration);
         }
 
         private void StartBurn(float damagePerSecond)
@@ -130,7 +130,14 @@ namespace CodeBase.Enemy
             }
         }
 
-        private void StartSlow()
+        /// <summary>Slows the enemy like the Frost perk does.</summary>
+        public void Slow(float duration)
+        {
+            if (_health.Current > 0f)
+                StartSlow(duration);
+        }
+
+        private void StartSlow(float duration)
         {
             if (!_isSlowed && _ai != null)
             {
@@ -143,7 +150,7 @@ namespace CodeBase.Enemy
             if (_slowTimeLeft <= 0f && _vfx != null)
                 _vfx.Play(VfxId.FrostHit, transform.position);
 
-            _slowTimeLeft = slowDuration;
+            _slowTimeLeft = Mathf.Max(_slowTimeLeft, duration);
             RefreshTint();
         }
 

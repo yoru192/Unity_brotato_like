@@ -126,6 +126,7 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             {
                 RefreshFight();
                 _run.runKills = _progress.runStats.kills;
+                _run.relics = _progress.playerState.relics.ConvertAll(relic => relic.id.ToString());
                 _run.slowFrameShare = _frames > 0 ? (float)_slowFrames / _frames : 0f;
                 _file.Write(_run);
             });

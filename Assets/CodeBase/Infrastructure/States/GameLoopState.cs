@@ -1,10 +1,12 @@
 using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Audio;
+using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.Music;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SelectedLevel;
 using CodeBase.Infrastructure.Services.WeaponMutation;
@@ -27,12 +29,16 @@ namespace CodeBase.Infrastructure.States
         private readonly IAudioService _audioService;
         private readonly IMusicService _music;
         private readonly IWeaponMutationService _weaponMutations;
+        private readonly IRelicService _relics;
+        private readonly IBalanceService _balance;
 
         public GameLoopState(IGameStateMachine stateMachine, IProgressService progressService,
             IGameFactory gameFactory, IMapService mapService, ISelectedLevelService selectedLevel,
             IPersistentProgressService persistentProgress, IAudioService audioService, IMusicService musicService,
-            IWeaponMutationService weaponMutations)
+            IWeaponMutationService weaponMutations, IRelicService relics, IBalanceService balance)
         {
+            _relics = relics;
+            _balance = balance;
             _weaponMutations = weaponMutations;
             _stateMachine = stateMachine;
             _progressService = progressService;
@@ -106,6 +112,7 @@ namespace CodeBase.Infrastructure.States
             bool wasElite = _selectedLevel.SelectedNode.Type == NodeType.Elite;
             
             _persistentProgress.Progress.playerState.Heal(HealAfterRun);
+            RelicRules.AfterFight(_relics, _balance, _persistentProgress.Progress.playerState, wasElite);
 
             _mapService.CompleteSelectedNode();
 
@@ -115,9 +122,8 @@ namespace CodeBase.Infrastructure.States
                 return;
             }
 
-            WeaponMutationStaticData reward = wasElite ? _weaponMutations.RollEliteReward() : null;
-            if (reward != null)
-                _stateMachine.Enter<EliteRewardState, WeaponMutationStaticData>(reward);
+            if (wasElite)
+                _stateMachine.Enter<EliteRewardState, WeaponMutationStaticData>(_weaponMutations.RollEliteReward());
             else
                 _stateMachine.Enter<LevelMapState>();
         }

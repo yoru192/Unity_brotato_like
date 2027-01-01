@@ -37,7 +37,8 @@ namespace CodeBase.Editor.Tests
 
             _mutations = new WeaponMutationService(_staticData, progress);
             _deals = new DealService(_staticData, progress);
-            _shop = new ShopService(_staticData, null, null, null, progress, _mutations);
+            _shop = new ShopService(_staticData, null, null, null, progress, _mutations,
+                new CodeBase.Infrastructure.Services.Relic.RelicService(_staticData, progress, null));
         }
 
         [TearDown]
@@ -147,7 +148,8 @@ namespace CodeBase.Editor.Tests
         private List<ShopItemStaticData> Generate()
         {
             var progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") { playerState = _state } };
-            _shop = new ShopService(_staticData, null, null, null, progress, _mutations);
+            _shop = new ShopService(_staticData, null, null, null, progress, _mutations,
+                new CodeBase.Infrastructure.Services.Relic.RelicService(_staticData, progress, null));
             List<ShopItemStaticData> shelf = _shop.GenerateShopItemOptions();
             _created.AddRange(shelf);
             return shelf;

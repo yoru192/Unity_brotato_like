@@ -134,7 +134,7 @@ namespace CodeBase.UI.Map
             Canvas.ForceUpdateCanvases();
             float viewportHeight = viewport.rect.height;
             float maxScroll = Mathf.Max(0f, content.sizeDelta.y - viewportHeight);
-            float rowY = CurrentRow(map) * rowSpacing + verticalPadding;
+            float rowY = HeightOf(CurrentRow(map), map);
             float target = -Mathf.Clamp(rowY - viewportHeight * focusViewportFraction, 0f, maxScroll);
 
             if (_scrollRoutine != null)
@@ -226,10 +226,16 @@ namespace CodeBase.UI.Map
             RunLog.Current?.ChoiceTaken(ChoiceKind.Map, RunOptions.IndexOf(_mapService.AvailableNodes, node));
             RunLog.Current?.ChoiceClosed(ChoiceKind.Map);
 
-            // Shops, campfires, treasure and events are resolved right here; all other nodes launch a combat run.
+            // The Ancient, shops, campfires, treasure and events are resolved right here; all other nodes launch a combat run.
             if (node.RoomType == NodeType.Shop)
             {
                 _stateMachine.Enter<ShopState>();
+                return;
+            }
+
+            if (node.RoomType == NodeType.Ancient)
+            {
+                _stateMachine.Enter<AncientState>();
                 return;
             }
 
@@ -257,7 +263,10 @@ namespace CodeBase.UI.Map
 
         private Vector2 PositionOf(MapNode node, GeneratedMap map) => new Vector2(
             (node.Column - (map.Columns - 1) / 2f) * columnSpacing,
-            node.Row * rowSpacing + verticalPadding);
+            HeightOf(node.Row, map));
+
+        // The Ancient stands below row 0.
+        private float HeightOf(int row, GeneratedMap map) => (row - map.Ancient.Row) * rowSpacing + verticalPadding;
 
         // Force the content rect into a fixed-size, bottom-center-anchored frame so node/edge
         // anchoredPositions are absolute and predictable regardless of how the scene was wired.
@@ -272,7 +281,7 @@ namespace CodeBase.UI.Map
             content.anchoredPosition = Vector2.zero;
             content.sizeDelta = new Vector2(
                 map.Columns * columnSpacing,
-                map.Rows * rowSpacing + verticalPadding * 2f);
+                (map.Rows - map.Ancient.Row) * rowSpacing + verticalPadding * 2f);
         }
 
         // Pin every node/edge to the content's bottom-center so PositionOf maps straight to pixels.

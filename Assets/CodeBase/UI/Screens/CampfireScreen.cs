@@ -21,7 +21,7 @@ namespace CodeBase.UI.Screens
         [SerializeField] private GameObject choiceRoot;
         [SerializeField] private Button restButton;
         [SerializeField] private Button takeUpgradeButton;
-        [Tooltip("Rest card label; filled with the actual heal percent (meta upgrades raise it).")]
+        [Tooltip("Rest card label; filled with what a rest does now.")]
         [SerializeField] private TextMeshProUGUI restLabel;
 
         [Header("Reward Screen")]
@@ -68,14 +68,14 @@ namespace CodeBase.UI.Screens
         }
 
         public void Construct(Action onChooseRest, Func<UpgradeStaticData> onTakeUpgrade, Action onContinue,
-            float healPercent)
+            string restDescription)
         {
             _onChooseRest = onChooseRest;
             _onTakeUpgrade = onTakeUpgrade;
             _onContinue = onContinue;
 
             if (restLabel != null)
-                restLabel.text = $"Heal {Mathf.RoundToInt(healPercent * 100f)}% of Max Health";
+                restLabel.text = restDescription;
 
             if (choiceRoot != null)
                 choiceRoot.SetActive(true);

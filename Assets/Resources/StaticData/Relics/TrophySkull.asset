@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77f8ff3e3854f37498ebd338d3249519, type: 3}
+  m_Name: TrophySkull
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Relic.RelicStaticData
+  id: 16
+  displayName: Trophy Skull
+  description: +{value} damage for every elite you beat from now on.
+  icon: {fileID: 21300000, guid: 96dfab196730f421ca071a8689beef2d, type: 3}
+  rarity: 1
+  hero: 0
+  value: 1
+  secondValue: 0
+  price: 90
+  notInShop: 0

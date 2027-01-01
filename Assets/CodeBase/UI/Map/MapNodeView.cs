@@ -30,6 +30,7 @@ namespace CodeBase.UI.Map
         [SerializeField] private Sprite campfireSprite;
         [SerializeField] private Sprite treasureSprite;
         [SerializeField] private Sprite unknownSprite;
+        [SerializeField] private Sprite ancientSprite;
 
         [Header("State Colors")]
         [SerializeField] private Color lockedColor = new Color(1f, 1f, 1f, 0.35f);
@@ -50,6 +51,8 @@ namespace CodeBase.UI.Map
         [SerializeField] private Color campfireColor = new Color(1f, 0.62f, 0.28f, 1f);
         [SerializeField] private Color treasureColor = new Color(0.9f, 0.74f, 0.25f, 1f);
         [SerializeField] private Color unknownColor = new Color(0.62f, 0.5f, 0.86f, 1f);
+
+        [SerializeField] private Color ancientColor = new Color(0.55f, 0.72f, 0.95f, 1f);
 
         private MapNode _node;
         private Action<MapNode> _onClicked;
@@ -174,6 +177,7 @@ namespace CodeBase.UI.Map
                 case NodeType.Campfire: return campfireColor;
                 case NodeType.Treasure: return treasureColor;
                 case NodeType.Unknown: return unknownColor;
+                case NodeType.Ancient: return ancientColor;
                 default: return combatColor;
             }
         }
@@ -188,6 +192,7 @@ namespace CodeBase.UI.Map
                 case NodeType.Campfire: return "REST";
                 case NodeType.Treasure: return "LOOT";
                 case NodeType.Unknown: return "UNKNOWN";
+                case NodeType.Ancient: return "ANCIENT";
                 default: return "FIGHT";
             }
         }
@@ -203,6 +208,7 @@ namespace CodeBase.UI.Map
                 case NodeType.Treasure: return treasureSprite;
                 case NodeType.Unknown:
                 case NodeType.Event: return unknownSprite;
+                case NodeType.Ancient: return ancientSprite;
                 default: return combatSprite;
             }
         }

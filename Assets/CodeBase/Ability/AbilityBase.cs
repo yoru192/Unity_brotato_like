@@ -36,6 +36,9 @@ namespace CodeBase.Ability
             RemainingCooldown = Cooldown;
         }
 
+        public void ReduceCooldown(float seconds) =>
+            RemainingCooldown = Mathf.Max(0f, RemainingCooldown - seconds);
+
         public void Tick(float deltaTime)
         {
             if (RemainingCooldown > 0f)

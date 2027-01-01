@@ -1,6 +1,7 @@
 ﻿using System;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.CritDamage;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Settings;
 using CodeBase.Logic;
 using CodeBase.UI.Elements;
@@ -23,6 +24,8 @@ namespace CodeBase.Enemy
         private ICritDamageService _critDamageService;
         private ISettingsService _settings;
         private EnemyShield _shield;
+        private IRelicService _relics;
+        private bool _isBoss;
 
         public event Action HealthChanged;
 
@@ -41,12 +44,19 @@ namespace CodeBase.Enemy
         /// </summary>
         public float DamageTakenMultiplier { get; set; } = 1f;
 
+        /// <summary>The last damage was a critical hit: known when the enemy dies of it.</summary>
+        public bool WasLastHitCritical { get; private set; }
+
         private void Awake()
         {
             _critDamageService = AllServices.Container.Single<ICritDamageService>();
             _settings = AllServices.Container.Single<ISettingsService>();
             _shield = GetComponent<EnemyShield>();
+            _relics = AllServices.Container.Single<IRelicService>();
+            _isBoss = GetComponent<BossBrain>() != null;
         }
+
+        public bool IsChampion => TryGetComponent(out ChampionAura aura) && aura.IsActive;
 
         /// <summary>
         /// Урон без явної ознаки криту: беремо результат останнього кидка із сервісу.
@@ -68,7 +78,10 @@ namespace CodeBase.Enemy
 
             Vector3 spawnPos = GetSpawnPosition();
 
+            WasLastHitCritical = isCritical;
             Current -= damage;
+            if (RelicRules.Executes(_relics, Current, Max) && !_isBoss && !IsChampion)
+                Current = 0f;
 
             DamageNumberKind kind = blocked ? DamageNumberKind.Blocked
                 : isCritical ? DamageNumberKind.Critical
@@ -90,6 +103,7 @@ namespace CodeBase.Enemy
 
             Vector3 spawnPos = GetSpawnPosition();
 
+            WasLastHitCritical = false;
             Current -= damage;
 
             SpawnDamageNumber(damage, spawnPos, KindFor(element));

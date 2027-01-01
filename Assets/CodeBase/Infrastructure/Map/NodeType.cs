@@ -12,5 +12,7 @@ namespace CodeBase.Infrastructure.Map
         Unknown = 6,
         /// <summary>Only what a "?" node can turn into, never on the map itself.</summary>
         Event = 7,
+        /// <summary>The start of the map, below the first row.</summary>
+        Ancient = 8,
     }
 }

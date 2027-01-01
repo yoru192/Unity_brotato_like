@@ -36,6 +36,9 @@ namespace CodeBase.Data
         /// <summary>Bought levels of the meta tree: "Toughness 2".</summary>
         public List<string> metaUpgrades = new();
 
+        /// <summary>RelicId of every relic in the order they were taken, the starter one first.</summary>
+        public List<string> relics = new();
+
         /// <summary>One of <see cref="RunOutcome"/>.</summary>
         public string outcome = RunOutcome.Unfinished;
 
@@ -228,5 +231,6 @@ namespace CodeBase.Data
         public const string Campfire = "campfire";
         public const string Chest = "chest";
         public const string Event = "event";
+        public const string Relic = "relic";
     }
 }

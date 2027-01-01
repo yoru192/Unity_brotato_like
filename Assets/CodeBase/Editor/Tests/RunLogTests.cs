@@ -15,8 +15,10 @@ using CodeBase.Infrastructure.Services.MetaProgress;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.ProgressService;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.SelectedLevel;
+using CodeBase.Infrastructure.Services.Vfx;
 using CodeBase.Player;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Deal;
@@ -386,7 +388,7 @@ namespace CodeBase.Editor.Tests
             });
             var progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
             progress.Progress.playerState.currentBalance = gold;
-            var events = new EventService(new FakeStaticDataService(), progress, new BalanceService(progress), null, null);
+            var events = new EventService(new FakeStaticDataService(), progress, new BalanceService(progress), null, null, null);
 
             OptionLog option = RunOptions.Event(new EventVisit(data, deal), events)[0];
 
@@ -541,6 +543,9 @@ namespace CodeBase.Editor.Tests
             services.RegisterSingle<IPerkService>(_perks);
             services.RegisterSingle<IHeroGrowthService>(new HeroGrowthService(_progress, _staticData));
             services.RegisterSingle<IDealService>(new DealService(_staticData, _progress));
+            // Left alive after a Play Mode session, they would act in the test.
+            services.RegisterSingle<IRelicService>(null);
+            services.RegisterSingle<IVfxService>(null);
 
             var hero = new GameObject("Hero");
             _created.Add(hero);
