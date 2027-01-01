@@ -11,20 +11,29 @@ namespace CodeBase.StaticData.Map
     public class MapStaticData : ScriptableObject
     {
         [Header("Grid")]
-        [Min(2)] public int rows = 12;
+        [Tooltip("With the boss row.")]
+        [Min(2)] public int rows = 16;
         [Min(2)] public int columns = 7;
 
         [Header("Paths")]
-        [Min(1)] public int pathCount = 6;
+        [Min(1)] public int pathCount = 7;
 
-        [Header("Node Type Chances")]
-        [Range(0f, 1f)] public float eliteChance = 0.16f;
-        [Range(0f, 1f)] public float shopChance = 0.12f;
-        [Range(0f, 1f)] public float campfireChance = 0.10f;
-        [Min(0)] public int minEliteRow = 3;
+        [Header("Nodes on the whole map (the rest are fights)")]
+        [Min(0)] public int eliteCount = 5;
+        [Min(0)] public int shopCount = 3;
+        [Tooltip("Campfires besides the guaranteed row before the boss.")]
+        [Min(0)] public int minCampfires = 6;
+        [Min(0)] public int maxCampfires = 7;
+        [Tooltip("\"?\" nodes; the middle of the range is the most likely.")]
+        [Min(0)] public int minUnknown = 10;
+        [Min(0)] public int maxUnknown = 14;
 
         [Header("Row Rules")]
-        [Min(0)] public int guaranteedCombatRows = 2;
+        [Min(0)] public int guaranteedCombatRows = 1;
+        [Tooltip("First row (0 = the bottom one) where elites and campfires may appear.")]
+        [Min(0)] public int firstEliteAndCampfireRow = 5;
+        [Tooltip("A full row of treasure, counted from the last row before the boss (1 = that row); 0 = none.")]
+        [Min(0)] public int treasureRowFromEnd = 7;
         public bool forceCampfireBeforeBoss = true;
 
         [Header("Difficulty by row (boss nodes are tuned by hand and not scaled)")]
@@ -34,6 +43,10 @@ namespace CodeBase.StaticData.Map
         [Min(0f)] public float enemyDamagePerRow = 0.05f;
         [Tooltip("Wave objective (kills needed) grows by this share per map row.")]
         [Min(0f)] public float waveBudgetPerRow = 0.05f;
+
+        [Header("Treasure")]
+        [Tooltip("Gold in a treasure node.")]
+        [Min(0)] public int treasureGold = 50;
 
         [Header("Elite reward")]
         [Tooltip("Chance that a beaten elite gives a weapon transformation, or awakens the one the hero has.")]
@@ -50,11 +63,15 @@ namespace CodeBase.StaticData.Map
             Rows = rows,
             Columns = columns,
             PathCount = pathCount,
-            EliteChance = eliteChance,
-            ShopChance = shopChance,
-            CampfireChance = campfireChance,
-            MinEliteRow = minEliteRow,
+            EliteCount = eliteCount,
+            ShopCount = shopCount,
+            MinCampfires = minCampfires,
+            MaxCampfires = maxCampfires,
+            MinUnknown = minUnknown,
+            MaxUnknown = maxUnknown,
             GuaranteedCombatRows = guaranteedCombatRows,
+            FirstEliteAndCampfireRow = firstEliteAndCampfireRow,
+            TreasureRowFromEnd = treasureRowFromEnd,
             ForceCampfireBeforeBoss = forceCampfireBeforeBoss,
         };
     }

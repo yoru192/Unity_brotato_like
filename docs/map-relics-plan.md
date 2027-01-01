@@ -1,6 +1,6 @@
 # Plan: Slay the Spire 2 sized map and relics
 
-Written 2027-01-01. Status: **plan only, nothing is built.** The user's request: a map as big as in Slay the Spire 2 (StS2) with the same node odds, and relics that come from the same sources as in StS2.
+Written 2027-01-01. Status: **step 1 (map size and node counts) is built, the rest is a plan.** The user's request: a map as big as in Slay the Spire 2 (StS2) with the same node odds, and relics that come from the same sources as in StS2.
 
 ## State of the project on 2027-01-01
 
@@ -96,18 +96,19 @@ Simulation, 5000 maps, random route, our path algorithm (StS2 quotas on 7 paths;
 
 Each step leaves the game playable. Map first: treasure and `?` are relic sources.
 
-### 1. Map size and quotas
-- [ ] `MapGenerationConfig` / `MapStaticData`: 15 rooms + boss, 7 columns, 7 paths; quotas (elite, shop, rest min/max, unknown min/max/average) instead of `eliteChance`, `shopChance`, `campfireChance`; `treasureRowFromEnd`; first row for elites and rest sites. One act, so no act layer in the data.
-- [ ] `MapGenerator`: fixed rows first, then the quotas over free nodes with the placement rules, the rest are fights. If a quota does not fit, place what fits and never loop forever. Same seed, same map.
-- [ ] `NodeType`: `Treasure`, `Unknown` at the END. `MapService.CurrentMapVersion` 2 → 3.
-- [ ] `MapGeneratorTests` (there are none now): quotas, fixed rows, placement rules, every node reachable and leading to the boss, determinism, 1000+ seeds.
-- [ ] `MapView`: 16-17 rows are 1.6 times taller. Check scrolling, edges, readability and the background. Two new node icons and a legend.
-- [ ] Row-based numbers to review: `MapDifficulty`, `minMapRow` / `maxMapRow` of the waves, essence per node.
+### 1. Map size and quotas (built 2027-01-01)
+- 15 rooms and the boss. `MapGenerator` sets the fixed rows, then places a set number of elites, campfires, shops and `?` on random free nodes; the rest are fights. All numbers are in `MapStaticData`; the campfire count does not include the row before the boss.
+- Measured on 2000 maps: 5.0 elites, 3.0 shops, 12.0 `?`, 10.9 campfires with the last row, 66 nodes. A random route has 6.9 fights, 1.1 elites, 2.9 `?`, 2.5 campfires, 1 treasure; 40% of routes have no shop node.
+- **Temporary until step 2:** treasure gives `treasureGold` (50) without a screen (`TreasureState`), and every `?` is a regular fight (the `Unknown` pool in `MapLevelLibrary`; remove it in step 2).
+- `IconMapTreasure.png` and `IconMapUnknown.png` in `DuskwardArt/UI` were drawn by code to match the set; Astra can redraw them.
+- Played in Play Mode by a script from the first row to the win (the hero could not die, so difficulty was not tested).
+- [ ] **Balance (user):** `MapDifficulty` still grows by row, so the last fights have +130% HP, +65% damage and +65% kills (it was +70% / +35% / +35%). The hard waves start at row 4 as before. Essence is still 5 per node, so a full run pays 130 instead of 100.
+- [ ] Optional: a legend of node types on the map (names are shown only on nodes that can be picked).
 
 ### 2. Treasure and `?`
 - [ ] `TreasureState` + screen: gold now, a relic after step 3. Opened over the map like the shop, without an arena.
 - [ ] `IUnknownRoomService`: the odds table above in static data; current odds and the result of every opened `?` in `MapProgress`. Roll on entry, from the map seed.
-- [ ] The node keeps its `Unknown` type and gets a resolved type. `MapService.SelectNode`, `MapView.OnNodeClicked` and the wave config must use the resolved one.
+- [ ] Remove the temporary `Unknown` wave pool. The node keeps its `Unknown` type and gets a resolved type. `MapService.SelectNode`, `MapView.OnNodeClicked` and the wave config must use the resolved one.
 - [ ] `EventState` + screen: text, 2-3 options with visible cost and result, always a way to walk away. Data: `EventStaticData`. Start with 5-6 events; ideas are in "World map and sound" in `gameplay-backlog.md` (wandering trader, demon contract, wounded knight, wager, abandoned shrine).
 - [ ] Deals move here: a "demon contract" event offers one deal from `IDealService.GetOffers()` with its benefit and drawback, or walking away. It must not come up when no deals are left. In the same step remove `DealSlots` and the deal card from `ShopService` (not earlier, or deals disappear from the game), and update `ShopTests` and the run log options.
 

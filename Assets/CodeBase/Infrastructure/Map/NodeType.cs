@@ -7,5 +7,8 @@ namespace CodeBase.Infrastructure.Map
         Shop = 2,
         Boss = 3,
         Campfire = 4,
+        Treasure = 5,
+        /// <summary>The "?" node.</summary>
+        Unknown = 6,
     }
 }

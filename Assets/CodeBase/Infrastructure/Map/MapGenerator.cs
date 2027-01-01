@@ -157,54 +157,88 @@ namespace CodeBase.Infrastructure.Map
                 node.Id = id++;
         }
 
+        /// <summary>
+        /// Fixed rows first, then a set number of each special type on random free nodes; the rest are fights. When the
+        /// rules leave no room for a node, the map gets one less of that type.
+        /// </summary>
         private void AssignTypes(List<List<MapNode>> nodesByRow, Random random)
         {
+            List<MapNode> free = new List<MapNode>();
             for (int row = 0; row < nodesByRow.Count; row++)
             {
+                bool isFixed = TryGetRowType(row, out NodeType type);
                 foreach (MapNode node in nodesByRow[row])
                 {
-                    if (row == BossRow)
-                        node.Type = NodeType.Boss;
-                    else if (_config.ForceCampfireBeforeBoss && row == PreBossRow)
-                        node.Type = NodeType.Campfire;
-                    else if (row < _config.GuaranteedCombatRows)
-                        node.Type = NodeType.Combat;
-                    else
-                        node.Type = RollMiddleType(node, row, random);
+                    node.Type = isFixed ? type : NodeType.Combat;
+                    if (!isFixed)
+                        free.Add(node);
                 }
+            }
+
+            Shuffle(free, random);
+
+            // The types with the strictest rules go first, while there is the most room.
+            Place(NodeType.Elite, _config.EliteCount, free);
+            Place(NodeType.Campfire, Roll(_config.MinCampfires, _config.MaxCampfires, 1, random), free);
+            Place(NodeType.Shop, _config.ShopCount, free);
+            Place(NodeType.Unknown, Roll(_config.MinUnknown, _config.MaxUnknown, 2, random), free);
+        }
+
+        private bool TryGetRowType(int row, out NodeType type)
+        {
+            type = NodeType.Combat;
+            if (row == BossRow)
+                type = NodeType.Boss;
+            else if (_config.ForceCampfireBeforeBoss && row == PreBossRow)
+                type = NodeType.Campfire;
+            else if (row < _config.GuaranteedCombatRows)
+                type = NodeType.Combat;
+            else if (_config.TreasureRowFromEnd > 0 && row == BossRow - _config.TreasureRowFromEnd)
+                type = NodeType.Treasure;
+            else
+                return false;
+
+            return true;
+        }
+
+        private void Place(NodeType type, int count, List<MapNode> free)
+        {
+            for (int i = free.Count - 1; i >= 0 && count > 0; i--)
+            {
+                if (!CanPlace(type, free[i]))
+                    continue;
+
+                free[i].Type = type;
+                free.RemoveAt(i);
+                count--;
             }
         }
 
-        private NodeType RollMiddleType(MapNode node, int row, Random random)
+        private bool CanPlace(NodeType type, MapNode node)
         {
-            bool parentIsShop = node.Incoming.Any(parent => parent.Type == NodeType.Shop);
-            bool parentIsCampfire = node.Incoming.Any(parent => parent.Type == NodeType.Campfire);
+            if (type == NodeType.Unknown)
+                return true;
 
-            double roll = random.NextDouble();
-            double threshold = 0f;
+            if ((type == NodeType.Elite || type == NodeType.Campfire) && node.Row < _config.FirstEliteAndCampfireRow)
+                return false;
 
-            if (!parentIsShop)
+            // Never two of them one after another on a route.
+            return node.Incoming.All(other => other.Type != type) && node.Outgoing.All(other => other.Type != type);
+        }
+
+        /// <summary>A number from min to max as the sum of several dice: the more dice, the likelier the middle.</summary>
+        private static int Roll(int min, int max, int dice, Random random)
+        {
+            int left = Math.Max(0, max - min);
+            int result = min;
+            for (; dice > 0; dice--)
             {
-                threshold += _config.ShopChance;
-                if (roll < threshold)
-                    return NodeType.Shop;
+                int share = left / dice;
+                result += random.Next(share + 1);
+                left -= share;
             }
 
-            if (row >= _config.MinEliteRow)
-            {
-                threshold += _config.EliteChance;
-                if (roll < threshold)
-                    return NodeType.Elite;
-            }
-
-            if (!parentIsCampfire)
-            {
-                threshold += _config.CampfireChance;
-                if (roll < threshold)
-                    return NodeType.Campfire;
-            }
-
-            return NodeType.Combat;
+            return result;
         }
 
         private static void MarkEntrancesAvailable(List<List<MapNode>> nodesByRow)

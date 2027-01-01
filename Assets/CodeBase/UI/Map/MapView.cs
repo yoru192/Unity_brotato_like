@@ -226,7 +226,7 @@ namespace CodeBase.UI.Map
             RunLog.Current?.ChoiceTaken(ChoiceKind.Map, RunOptions.IndexOf(_mapService.AvailableNodes, node));
             RunLog.Current?.ChoiceClosed(ChoiceKind.Map);
 
-            // Shop and Campfire nodes open an overlay right here; all other nodes launch a combat run.
+            // Shop, Campfire and Treasure nodes are resolved right here; all other nodes launch a combat run.
             if (node.Type == NodeType.Shop)
             {
                 _stateMachine.Enter<ShopState>();
@@ -236,6 +236,12 @@ namespace CodeBase.UI.Map
             if (node.Type == NodeType.Campfire)
             {
                 _stateMachine.Enter<CampfireState>();
+                return;
+            }
+
+            if (node.Type == NodeType.Treasure)
+            {
+                _stateMachine.Enter<TreasureState>();
                 return;
             }
 

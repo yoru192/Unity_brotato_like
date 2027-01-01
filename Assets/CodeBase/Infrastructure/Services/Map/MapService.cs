@@ -13,7 +13,7 @@ namespace CodeBase.Infrastructure.Services.Map
 {
     public class MapService : IMapService
     {
-        private const int CurrentMapVersion = 2;
+        private const int CurrentMapVersion = 3;
 
         private readonly IStaticDataService _staticData;
         private readonly IPersistentProgressService _persistentProgress;
@@ -77,9 +77,9 @@ namespace CodeBase.Infrastructure.Services.Map
             if (node == null || node.State != NodeState.Available)
                 return false;
 
-            // Shop and Campfire nodes open an overlay and never launch a combat run, so no wave config.
+            // These nodes are resolved on the map and never launch a combat run, so no wave config.
             WaveControllerStaticData waveConfig = null;
-            if (node.Type != NodeType.Shop && node.Type != NodeType.Campfire)
+            if (node.Type != NodeType.Shop && node.Type != NodeType.Campfire && node.Type != NodeType.Treasure)
             {
                 waveConfig = WaveConfigFor(node);
                 if (waveConfig == null)

@@ -28,6 +28,8 @@ namespace CodeBase.UI.Map
         [SerializeField] private Sprite shopSprite;
         [SerializeField] private Sprite bossSprite;
         [SerializeField] private Sprite campfireSprite;
+        [SerializeField] private Sprite treasureSprite;
+        [SerializeField] private Sprite unknownSprite;
 
         [Header("State Colors")]
         [SerializeField] private Color lockedColor = new Color(1f, 1f, 1f, 0.35f);
@@ -46,6 +48,8 @@ namespace CodeBase.UI.Map
         [SerializeField] private Color shopColor = new Color(0.32f, 0.78f, 0.58f, 1f);
         [SerializeField] private Color bossColor = new Color(0.9f, 0.28f, 0.76f, 1f);
         [SerializeField] private Color campfireColor = new Color(1f, 0.62f, 0.28f, 1f);
+        [SerializeField] private Color treasureColor = new Color(0.9f, 0.74f, 0.25f, 1f);
+        [SerializeField] private Color unknownColor = new Color(0.62f, 0.5f, 0.86f, 1f);
 
         private MapNode _node;
         private Action<MapNode> _onClicked;
@@ -167,6 +171,8 @@ namespace CodeBase.UI.Map
                 case NodeType.Shop: return shopColor;
                 case NodeType.Boss: return bossColor;
                 case NodeType.Campfire: return campfireColor;
+                case NodeType.Treasure: return treasureColor;
+                case NodeType.Unknown: return unknownColor;
                 default: return combatColor;
             }
         }
@@ -179,6 +185,8 @@ namespace CodeBase.UI.Map
                 case NodeType.Shop: return "SHOP";
                 case NodeType.Boss: return "BOSS";
                 case NodeType.Campfire: return "REST";
+                case NodeType.Treasure: return "LOOT";
+                case NodeType.Unknown: return "UNKNOWN";
                 default: return "FIGHT";
             }
         }
@@ -191,6 +199,8 @@ namespace CodeBase.UI.Map
                 case NodeType.Shop: return shopSprite;
                 case NodeType.Boss: return bossSprite;
                 case NodeType.Campfire: return campfireSprite;
+                case NodeType.Treasure: return treasureSprite;
+                case NodeType.Unknown: return unknownSprite;
                 default: return combatSprite;
             }
         }
