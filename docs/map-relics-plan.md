@@ -133,6 +133,7 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 - [ ] Boss: none.
 
 ### 5. First set of relics
+- Draft of 32 relics: [relics-draft.md](relics-draft.md), not approved yet.
 - [ ] About 30: 2 starter, 8 common, 7 uncommon, 5 rare, 3 shop, 2 event, 3+ Ancient. Discuss the list with the user before coding. Effects must suit an arena: kills, dash, waves, crits, gold, campfires; StS2 card effects do not carry over.
 - [ ] Icons in the Duskward style, one sheet: relics, Treasure, `?`, Ancient.
 
