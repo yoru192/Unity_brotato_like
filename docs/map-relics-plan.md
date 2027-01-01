@@ -8,7 +8,7 @@ What changed after the session handoff of 2026-12-24 (`gameplay-backlog.md`):
 
 - **Run log** (2026-12-27, `db4a0f9d`..`398e1b26`): every run is written to a JSON file, a "Run logs" button in the menu, comparison in `Tools > Duskward > Compare run logs`. Described in `game-context.md`.
 - **It was written without opening Unity.** Still to check in the Editor and in a build: compilation, the recording itself, closing the window in the middle of a run, the menu button, `RunLogTests`.
-- **Branches:** `feat/easy-scenario` and `feat/run-log` point to the same commit `398e1b26`; there is no easy-scenario work in it yet. `main` does not have the run log. `main` has one local commit that is neither pushed nor in these branches: `4850cb89` (docs, the newest handoff). Merge before starting the map.
+- **Branches:** work goes on in `feat/easy-scenario`: it has the run log and, since 2027-01-01, everything from `main` (`bb0174ec`). `main` and `feat/run-log` do not have the plan; `main` does not have the run log either. There is no easy-scenario work yet.
 - The open items of the 2026-12-24 handoff stay open (full run by hand, elite reward after a real win, own icons, sounds, other biomes).
 
 ## What StS2 does
