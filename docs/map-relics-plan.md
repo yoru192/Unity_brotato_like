@@ -89,8 +89,7 @@ Simulation, 5000 maps, random route, our path algorithm (StS2 quotas on 7 paths;
 2. **An elite gives a choice of 1 of 3 relics**, every time. This differs from StS2 on purpose (there it is one random relic). It replaces the old "elite chest" idea.
 3. **Hero growth stays** (Accuracy, Armor), and each hero also gets a starter relic with a different kind of effect.
 4. **Deals leave the shop and move to the `?` node** (Glass King, Gambler, Greed): an event offers a deal, the player takes it or walks away. Ancients get their own relics, not the deals.
-
-Still open: whether an elite also keeps its 50% chance of a transformation step next to the relic. Until the user decides, leave it as it is now. Without it, shops would be the only source of transformations, and 36% of random routes have no shop.
+5. **An elite keeps its 50% chance of a transformation step** (`MapStaticData.eliteMutationChance`), on top of the relic. Otherwise shops would be the only source of transformations, and 36% of random routes have no shop.
 
 ## Steps
 
@@ -121,7 +120,7 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 
 ### 4. Relic sources, as in StS2
 - [ ] Starter relic per hero (`HeroStaticData`, given when the hero is confirmed).
-- [ ] Elite: a choice of 1 of 3 different relics, always (`GameLoopState` → `EliteRewardState`). Each of the three rolls its rarity; the two not taken stay in the pool. Fewer than 3 left in the pool: show what is left.
+- [ ] Elite: a choice of 1 of 3 different relics, always (`GameLoopState` → `EliteRewardState`). Each of the three rolls its rarity; the two not taken stay in the pool. Fewer than 3 left in the pool: show what is left. The 50% transformation roll stays and is shown as a second reward after the relic.
 - [ ] Treasure: one relic with a Skip button.
 - [ ] Shop: 3 relics, the third is always `Shop` rarity (`ShopService`).
 - [ ] Ancient: a node below row 1, 1 of 3 at the start of the run (`AncientState`).
