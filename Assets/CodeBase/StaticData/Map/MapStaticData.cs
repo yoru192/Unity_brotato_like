@@ -44,6 +44,12 @@ namespace CodeBase.StaticData.Map
         [Tooltip("Wave objective (kills needed) grows by this share per map row.")]
         [Min(0f)] public float waveBudgetPerRow = 0.05f;
 
+        [Header("What a \"?\" node turns into (the rest are events)")]
+        [Tooltip("Chance of the first \"?\". It grows by itself with every \"?\" that is something else (0.1, 0.2, 0.3...).")]
+        [Range(0f, 1f)] public float unknownFightChance = 0.1f;
+        [Range(0f, 1f)] public float unknownShopChance = 0.03f;
+        [Range(0f, 1f)] public float unknownTreasureChance = 0.02f;
+
         [Header("Treasure")]
         [Tooltip("Gold in a treasure node.")]
         [Min(0)] public int treasureGold = 50;

@@ -14,6 +14,12 @@ namespace CodeBase.Infrastructure.Map
         public NodeType Type;
         public NodeState State = NodeState.Locked;
 
+        /// <summary>What a "?" node turned out to be; null until it is opened and on all other nodes.</summary>
+        public NodeType? Resolved;
+
+        /// <summary>What happens on the node: <see cref="Type"/>, or the real room behind an opened "?".</summary>
+        public NodeType RoomType => Resolved ?? Type;
+
         /// <summary>Stable id within the map, used for save/restore of the chosen path.</summary>
         public int Id;
 

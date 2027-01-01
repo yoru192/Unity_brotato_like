@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b535d08f5f46042b4d53f3a2fe6a47, type: 3}
+  m_Name: Wager
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Event.EventStaticData
+  id: 4
+  title: The Wager
+  text: Three shells, one coin, and a stranger who never blinks. "Care to play?"
+  icon: {fileID: 1802435825, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+  options:
+  - label: Bet gold
+    effects:
+    - kind: 1
+      value: -40
+    luckyEffects:
+    - kind: 1
+      value: 90
+    luckyChance: 0.5
+    result: The shell lifts, and the coin is there. The stranger pays without a word.
+    unluckyResult: An empty shell. The stranger shrugs and sweeps up your gold.
+  - label: Bet blood
+    effects:
+    - kind: 2
+      value: -15
+    luckyEffects:
+    - kind: 4
+      value: 0
+    luckyChance: 0.5
+    result: The stranger laughs, and hands over a secret worth the cut.
+    unluckyResult: An empty shell. The knife was quick, at least.
+  leaveLabel: Don't play

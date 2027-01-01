@@ -401,6 +401,11 @@ namespace CodeBase.Infrastructure.Factory
             return await InstantiateRegistered(AssetsAddress.MutationRewardScreenPath);
         }
 
+        public async Task<GameObject> CreateEventScreen()
+        {
+            return await InstantiateRegistered(AssetsAddress.EventScreenPath);
+        }
+
         public async Task<GameObject> CreateCampfireScreen()
         {
             return await InstantiateRegistered(AssetsAddress.CampfireScreenPath);

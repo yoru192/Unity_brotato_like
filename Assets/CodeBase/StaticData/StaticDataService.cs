@@ -14,6 +14,7 @@ namespace CodeBase.StaticData
         private Dictionary<WeaponTypeId, WeaponStaticData> _weapons;
         private List<WeaponMutationStaticData> _weaponMutations;
         private List<Deal.DealStaticData> _deals;
+        private List<Event.EventStaticData> _events;
         private Dictionary<EnemyTypeId, EnemyStaticData> _enemies;
         private Dictionary<EnemyTypeId, BossStaticData> _bosses;
         private Dictionary<AbilityTypeId, AbilityStaticData> _abilities;
@@ -39,6 +40,8 @@ namespace CodeBase.StaticData
             _weaponMutations = Resources.LoadAll<WeaponMutationStaticData>("StaticData/WeaponMutations")
                 .ToList();
             _deals = Resources.LoadAll<Deal.DealStaticData>("StaticData/Deals")
+                .ToList();
+            _events = Resources.LoadAll<Event.EventStaticData>("StaticData/Events")
                 .ToList();
             _enemies = Resources.LoadAll<EnemyStaticData>("StaticData/Enemy")
                 .ToDictionary(x => x.enemyTypeId,  x => x);
@@ -84,6 +87,7 @@ namespace CodeBase.StaticData
                 : null;
         public List<WeaponMutationStaticData> GetAllWeaponMutations() => _weaponMutations;
         public List<Deal.DealStaticData> GetAllDeals() => _deals;
+        public List<Event.EventStaticData> GetAllEvents() => _events;
         public EnemyStaticData ForEnemy(EnemyTypeId enemyId) =>
             _enemies.TryGetValue(enemyId, out EnemyStaticData staticData)
                 ? staticData

@@ -122,7 +122,8 @@ namespace CodeBase.Editor.RunLogs
                 "Втрачено HP у бою після «так»", "Після «ні»", "Виграли бій після «так»", "Після «ні»");
             Line(text, 10);
             RiskRow(text, "Еліта", ChoiceKind.Map, runs);
-            RiskRow(text, "Угода в магазині", ChoiceKind.Shop, runs);
+            RiskRow(text, "Угода в магазині (до v0.3)", ChoiceKind.Shop, runs);
+            RiskRow(text, "Ризик у події", ChoiceKind.Event, runs);
             RiskRow(text, "Поліпшення біля багаття", ChoiceKind.Campfire, runs);
             text.AppendLine();
         }
@@ -194,6 +195,14 @@ namespace CodeBase.Editor.RunLogs
                          .ThenByDescending(group => group.Count()))
                 Row(text, item.Key.id, item.Key.price.ToString(), item.Count().ToString(),
                     item.Count(option => option.available).ToString(), item.Count(option => option.taken).ToString());
+
+            text.AppendLine().AppendLine("## Події").AppendLine();
+            Row(text, "Варіант", "Показали", "Можна було взяти", "Узяли");
+            Line(text, 4);
+            foreach (var option in Choices(runs, ChoiceKind.Event).SelectMany(choice => choice.options)
+                         .GroupBy(option => option.id).OrderBy(group => group.Key, StringComparer.Ordinal))
+                Row(text, option.Key, option.Count().ToString(), option.Count(item => item.available).ToString(),
+                    option.Count(item => item.taken).ToString());
             text.AppendLine();
         }
 

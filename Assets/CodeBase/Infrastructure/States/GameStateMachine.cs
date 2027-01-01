@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services;
+using CodeBase.Infrastructure.Services.Event;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Map;
@@ -69,9 +70,15 @@ namespace CodeBase.Infrastructure.States
                     services.Single<IAudioService>(),
                     services.Single<IMetaProgressService>()),
                 [typeof(TreasureState)] = new TreasureState(this,
+                    services.Single<IGameFactory>(),
                     services.Single<IStaticDataService>(),
                     services.Single<IBalanceService>(),
                     services.Single<IMapService>()),
+                [typeof(EventState)] = new EventState(this,
+                    services.Single<IGameFactory>(),
+                    services.Single<IMapService>(),
+                    services.Single<ISelectedLevelService>(),
+                    services.Single<IEventService>()),
                 [typeof(GameLoopState)] = new GameLoopState(this,
                     services.Single<IProgressService>(),
                     services.Single<IGameFactory>(),

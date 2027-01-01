@@ -3,12 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.Buff;
-using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.StaticData;
-using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -20,9 +18,6 @@ namespace CodeBase.Infrastructure.Services.ShopService
     {
         private const float ShopIntervalMinutes = .634f;
         private const int MutationSlots = 2;
-        private const int DealSlots = 1;
-        private const string BenefitColor = "#8FD694";
-        private const string DrawbackColor = "#F26B61";
 
         public event Action OnShopTimerTick;
 
@@ -33,7 +28,6 @@ namespace CodeBase.Infrastructure.Services.ShopService
         private readonly IPersistentProgressService _persistentProgress;
 
         private readonly IWeaponMutationService _weaponMutations;
-        private readonly IDealService _deals;
         private readonly List<ShopItemStaticData> _runtimeItems = new List<ShopItemStaticData>();
 
         private Coroutine _shopTimerCoroutine;
@@ -43,10 +37,8 @@ namespace CodeBase.Infrastructure.Services.ShopService
             ICoroutineRunner coroutineRunner,
             IBuffService buffService,
             IPersistentProgressService persistentProgress,
-            IWeaponMutationService weaponMutations,
-            IDealService deals)
+            IWeaponMutationService weaponMutations)
         {
-            _deals = deals;
             _weaponMutations = weaponMutations;
             _staticData = staticDataService;
             _upgradeService = upgradeService;
@@ -89,9 +81,6 @@ namespace CodeBase.Infrastructure.Services.ShopService
             foreach (WeaponMutationStaticData mutation in PickRandom(_weaponMutations.GetOffers(), MutationSlots))
                 selected.Add(CreateMutationItem(mutation));
 
-            foreach (DealStaticData deal in PickRandom(_deals.GetOffers(), DealSlots))
-                selected.Add(CreateDealItem(deal));
-
             selected.AddRange(_staticData.GetAllShopItems());
             return selected;
         }
@@ -112,12 +101,6 @@ namespace CodeBase.Infrastructure.Services.ShopService
             return CreateRuntimeItem(mutation.TitleFor(level), numbers.description, mutation.icon, numbers.price,
                 new ShopItemEffect { category = ShopItemCategory.Mutation, mutationId = mutation.id });
         }
-
-        private ShopItemStaticData CreateDealItem(DealStaticData deal) =>
-            CreateRuntimeItem(deal.displayName,
-                $"<color={BenefitColor}>{deal.benefit}</color>\n<color={DrawbackColor}>{deal.drawback}</color>",
-                deal.icon, deal.price,
-                new ShopItemEffect { category = ShopItemCategory.Deal, dealId = deal.id });
 
         private ShopItemStaticData CreateRuntimeItem(string title, string description, Sprite icon, int price,
             ShopItemEffect effect)
@@ -175,9 +158,6 @@ namespace CodeBase.Infrastructure.Services.ShopService
                     break;
                 case ShopItemCategory.Mutation:
                     _weaponMutations.Take(shopItem.effect.mutationId);
-                    break;
-                case ShopItemCategory.Deal:
-                    _deals.Take(shopItem.effect.dealId);
                     break;
             }
         }

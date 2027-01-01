@@ -3,6 +3,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using CodeBase.Data;
+using CodeBase.StaticData.Event;
+using CodeBase.Infrastructure.Services.Event;
+using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Editor.RunLogs;
 using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services;
@@ -371,13 +374,24 @@ namespace CodeBase.Editor.Tests
         [TestCase(40, false)]
         public void DealIsARiskOnlyWhenItCanBePaid(int gold, bool risky)
         {
-            var item = Create<ShopItemStaticData>();
-            item.itemPrice = 50;
-            item.effect = new ShopItemEffect { category = ShopItemCategory.Deal, dealId = DealId.Greed };
+            var deal = Create<DealStaticData>();
+            deal.id = DealId.Greed;
+            deal.price = 50;
+            var data = Create<EventStaticData>();
+            data.id = EventId.DemonContract;
+            data.options.Add(new EventOption
+            {
+                label = "Sign",
+                effects = { new EventEffect { kind = EventEffectKind.Deal } },
+            });
+            var progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
+            progress.Progress.playerState.currentBalance = gold;
+            var events = new EventService(new FakeStaticDataService(), progress, new BalanceService(progress), null, null);
 
-            OptionLog option = RunOptions.Shop(new List<ShopItemStaticData> { item }, gold, _ => true)[0];
+            OptionLog option = RunOptions.Event(new EventVisit(data, deal), events)[0];
 
-            Assert.AreEqual("Greed", option.id);
+            Assert.AreEqual("DemonContract: Sign (Greed)", option.id);
+            Assert.AreEqual(50, option.price);
             Assert.AreEqual(risky, option.risky);
             Assert.AreEqual(risky, option.available);
         }

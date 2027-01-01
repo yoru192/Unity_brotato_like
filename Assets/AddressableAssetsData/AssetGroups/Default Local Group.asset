@@ -410,6 +410,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce922f44f95c5994a85032bbaa7fe8d4
+    m_Address: EventScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d0148b9b9faa9dd4eb2ec3b79b5875b9
     m_Address: Arena_Swamp_Tree
     m_ReadOnly: 0

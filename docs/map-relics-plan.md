@@ -99,18 +99,20 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 ### 1. Map size and quotas (built 2027-01-01)
 - 15 rooms and the boss. `MapGenerator` sets the fixed rows, then places a set number of elites, campfires, shops and `?` on random free nodes; the rest are fights. All numbers are in `MapStaticData`; the campfire count does not include the row before the boss.
 - Measured on 2000 maps: 5.0 elites, 3.0 shops, 12.0 `?`, 10.9 campfires with the last row, 66 nodes. A random route has 6.9 fights, 1.1 elites, 2.9 `?`, 2.5 campfires, 1 treasure; 40% of routes have no shop node.
-- **Temporary until step 2:** treasure gives `treasureGold` (50) without a screen (`TreasureState`), and every `?` is a regular fight (the `Unknown` pool in `MapLevelLibrary`; remove it in step 2).
 - `IconMapTreasure.png` and `IconMapUnknown.png` in `DuskwardArt/UI` were drawn by code to match the set; Astra can redraw them.
 - Played in Play Mode by a script from the first row to the win (the hero could not die, so difficulty was not tested).
 - [ ] **Balance (user):** `MapDifficulty` still grows by row, so the last fights have +130% HP, +65% damage and +65% kills (it was +70% / +35% / +35%). The hard waves start at row 4 as before. Essence is still 5 per node, so a full run pays 130 instead of 100.
 - [ ] Optional: a legend of node types on the map (names are shown only on nodes that can be picked).
 
-### 2. Treasure and `?`
-- [ ] `TreasureState` + screen: gold now, a relic after step 3. Opened over the map like the shop, without an arena.
-- [ ] `IUnknownRoomService`: the odds table above in static data; current odds and the result of every opened `?` in `MapProgress`. Roll on entry, from the map seed.
-- [ ] Remove the temporary `Unknown` wave pool. The node keeps its `Unknown` type and gets a resolved type. `MapService.SelectNode`, `MapView.OnNodeClicked` and the wave config must use the resolved one.
-- [ ] `EventState` + screen: text, 2-3 options with visible cost and result, always a way to walk away. Data: `EventStaticData`. Start with 5-6 events; ideas are in "World map and sound" in `gameplay-backlog.md` (wandering trader, demon contract, wounded knight, wager, abandoned shrine).
-- [ ] Deals move here: a "demon contract" event offers one deal from `IDealService.GetOffers()` with its benefit and drawback, or walking away. It must not come up when no deals are left. In the same step remove `DealSlots` and the deal card from `ShopService` (not earlier, or deals disappear from the game), and update `ShopTests` and the run log options.
+### 2. Treasure and `?` (built 2027-01-01)
+- `UnknownRoomService`: rolls a `?` when it is opened, by the table above (first chances in `MapStaticData`, each miss adds the same amount). `MapProgress` keeps the misses and every opened room. `MapNode.Type` stays `Unknown`, `MapNode.RoomType` is the real room; a visited `?` shows its real icon.
+- `EventState` + `EventScreen`: story, answers with their price and gains, a result page, always a way to walk away. `EventService` writes the numbers from the effects, blocks answers the hero cannot pay for (an event never kills) and does not repeat events until all were seen.
+- Six events in `Resources/StaticData/Events`: Wandering Trader, Demon Contract, Wounded Knight, The Wager, Abandoned Shrine, Moonlit Spring. A new event made of existing effects needs only an `EventId` value and an asset; a new effect goes to `EventEffectKind` and `EventService`.
+- Deals left the shop: the Demon Contract offers one and does not come up when none are left. The run log has a new choice kind `event`.
+- `TreasureState` shows its gold on the same screen; the relic comes in step 3.
+- Checked in Play Mode by a script: all six events, treasure, shop and a fight behind `?`.
+- [ ] **Balance (user):** all event numbers are first guesses. With deals gone, the shop sells only transformations and one healing potion until relics arrive.
+- [ ] Art (Astra): a coloured chest and pictures for the events; they use upgrade icons for now.
 
 ### 3. Relic core
 - [ ] `RelicId` (new values at the END), `RelicStaticData` in `Resources/StaticData/Relics`: name, description, icon, rarity (`Starter`, `Common`, `Uncommon`, `Rare`, `Shop`, `Event`, `Ancient`), hero limit, value, price.

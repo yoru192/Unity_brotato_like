@@ -37,7 +37,7 @@ namespace CodeBase.Editor.Tests
 
             _mutations = new WeaponMutationService(_staticData, progress);
             _deals = new DealService(_staticData, progress);
-            _shop = new ShopService(_staticData, null, null, null, progress, _mutations, _deals);
+            _shop = new ShopService(_staticData, null, null, null, progress, _mutations);
         }
 
         [TearDown]
@@ -49,18 +49,16 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
-        public void ShelfHasTwoTransformationsOneDealAndTheAssets()
+        public void ShelfHasTwoTransformationsAndTheAssets()
         {
             AddDeal(DealId.GlassKing);
-            AddDeal(DealId.Greed);
             _staticData.ShopItems.Add(Create<ShopItemStaticData>());
             _staticData.ShopItems[0].effect = new ShopItemEffect { category = ShopItemCategory.Upgrade };
 
             List<ShopItemStaticData> shelf = Generate();
 
             Assert.AreEqual(2, Count(shelf, ShopItemCategory.Mutation));
-            Assert.AreEqual(1, Count(shelf, ShopItemCategory.Deal));
-            Assert.AreEqual(4, shelf.Count);
+            Assert.AreEqual(3, shelf.Count, "deals are offered by an event, not by the shop");
         }
 
         [Test]
@@ -149,7 +147,7 @@ namespace CodeBase.Editor.Tests
         private List<ShopItemStaticData> Generate()
         {
             var progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") { playerState = _state } };
-            _shop = new ShopService(_staticData, null, null, null, progress, _mutations, _deals);
+            _shop = new ShopService(_staticData, null, null, null, progress, _mutations);
             List<ShopItemStaticData> shelf = _shop.GenerateShopItemOptions();
             _created.AddRange(shelf);
             return shelf;

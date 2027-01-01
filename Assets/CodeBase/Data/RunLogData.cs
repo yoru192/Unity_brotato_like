@@ -227,5 +227,6 @@ namespace CodeBase.Data
         public const string Shop = "shop";
         public const string Campfire = "campfire";
         public const string Chest = "chest";
+        public const string Event = "event";
     }
 }

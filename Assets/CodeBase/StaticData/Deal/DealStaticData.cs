@@ -3,7 +3,7 @@ using UnityEngine;
 namespace CodeBase.StaticData.Deal
 {
     /// <summary>
-    /// A shop deal (Resources/StaticData/Deals): a strong effect with a drawback for the rest of the run. Every number
+    /// A deal from the Demon Contract event (Resources/StaticData/Deals): a strong effect with a drawback for the rest of the run. Every number
     /// works in any deal, so a new one that only combines them needs just an id and an asset.
     /// </summary>
     [CreateAssetMenu(fileName = "Deal", menuName = "StaticData/Deal")]

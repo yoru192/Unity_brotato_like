@@ -3,7 +3,7 @@ using CodeBase.StaticData.Deal;
 
 namespace CodeBase.Infrastructure.Services.Deal
 {
-    /// <summary>Shop deals of the current run: each can be taken once and lasts until the run ends.</summary>
+    /// <summary>Deals of the current run: each can be taken once and lasts until the run ends.</summary>
     public interface IDealService : IService
     {
         /// <summary>Deals that were not taken yet.</summary>

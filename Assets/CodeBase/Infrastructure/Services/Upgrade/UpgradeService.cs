@@ -63,6 +63,18 @@ namespace CodeBase.Infrastructure.Services.Upgrade
             return selected;
         }
         
+        public UpgradeStaticData RollPerk()
+        {
+            List<UpgradeStaticData> perks = new List<UpgradeStaticData>();
+            foreach (UpgradeStaticData candidate in _staticData.GetAllUpgrades())
+            {
+                if (IsAvailable(candidate) && candidate.IsPerk)
+                    perks.Add(candidate);
+            }
+
+            return perks.Count > 0 ? GetWeightedRandom(perks) : null;
+        }
+
         private bool IsAvailable(UpgradeStaticData upgrade)
         {
             if (upgrade == null) return false;

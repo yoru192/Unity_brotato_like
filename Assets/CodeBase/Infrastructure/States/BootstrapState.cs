@@ -9,6 +9,7 @@ using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Deal;
+using CodeBase.Infrastructure.Services.Event;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Inputs;
 using CodeBase.Infrastructure.Services.Map;
@@ -116,13 +117,22 @@ namespace CodeBase.Infrastructure.States
                 _coroutineRunner,
                 _services.Single<IBuffService>(),
                 _services.Single<IPersistentProgressService>(),
-                _services.Single<IWeaponMutationService>(),
+                _services.Single<IWeaponMutationService>()));
+            _services.RegisterSingle<IEventService>(new EventService(
+                _services.Single<IStaticDataService>(),
+                _services.Single<IPersistentProgressService>(),
+                _services.Single<IBalanceService>(),
+                _services.Single<IUpgradeService>(),
                 _services.Single<IDealService>()));
             _services.RegisterSingle<ISelectedLevelService>(new SelectedLevelService());
+            _services.RegisterSingle<IUnknownRoomService>(new UnknownRoomService(
+                _services.Single<IStaticDataService>(),
+                _services.Single<IPersistentProgressService>()));
             _services.RegisterSingle<IMapService>(new MapService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>(),
-                _services.Single<ISelectedLevelService>()));
+                _services.Single<ISelectedLevelService>(),
+                _services.Single<IUnknownRoomService>()));
             _services.RegisterSingle<ICritDamageService>(new CritDamageService());
             _services.RegisterSingle<IHitFeelService>(new HitFeelService(_coroutineRunner));
             _services.RegisterSingle<IVfxService>(new VfxService(_services.Single<IStaticDataService>()));

@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Map;
+using CodeBase.Infrastructure.Services.Event;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Event;
 
 namespace CodeBase.Infrastructure.Services.RunLogging
 {
@@ -32,8 +34,7 @@ namespace CodeBase.Infrastructure.Services.RunLogging
         {
             var options = new List<OptionLog>();
             foreach (ShopItemStaticData item in items)
-                options.Add(Option(ShopId(item), item.itemPrice, gold >= item.itemPrice && isUseful(item),
-                    RunRisk.IsRisky(item, gold)));
+                options.Add(Option(ShopId(item), item.itemPrice, gold >= item.itemPrice && isUseful(item), false));
             return options;
         }
 
@@ -44,6 +45,22 @@ namespace CodeBase.Infrastructure.Services.RunLogging
         };
 
         public static List<OptionLog> Chest(string reward) => new List<OptionLog> { Option(reward, 0, true, false) };
+
+        /// <summary>The options of the event, then leaving.</summary>
+        public static List<OptionLog> Event(EventVisit visit, IEventService events)
+        {
+            var options = new List<OptionLog>();
+            foreach (EventOption option in visit.Event.options)
+            {
+                bool available = events.WhyBlocked(visit, option) == null;
+                string deal = visit.Deal != null && visit.Event.OffersDeal ? $" ({visit.Deal.id})" : "";
+                options.Add(Option($"{visit.Event.id}: {option.label}{deal}", events.GoldPrice(visit, option), available,
+                    RunRisk.IsRisky(option, available)));
+            }
+
+            options.Add(Option($"{visit.Event.id}: {visit.Event.leaveLabel}", 0, true, false));
+            return options;
+        }
 
         public static int IndexOf(IReadOnlyList<MapNode> nodes, MapNode node)
         {
@@ -56,13 +73,9 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             return -1;
         }
 
-        // Transformations and deals are built at runtime and have no asset name.
-        private static string ShopId(ShopItemStaticData item)
-        {
-            if (item.effect != null && item.effect.category == ShopItemCategory.Deal)
-                return item.effect.dealId.ToString();
-            return string.IsNullOrEmpty(item.name) ? item.itemName : item.name;
-        }
+        // Transformations are built at runtime and have no asset name.
+        private static string ShopId(ShopItemStaticData item) =>
+            string.IsNullOrEmpty(item.name) ? item.itemName : item.name;
 
         private static OptionLog Option(string id, int price, bool available, bool risky) =>
             new OptionLog { id = id, price = price, available = available, risky = risky };

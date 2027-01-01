@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b535d08f5f46042b4d53f3a2fe6a47, type: 3}
+  m_Name: MoonlitSpring
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Event.EventStaticData
+  id: 6
+  title: Moonlit Spring
+  text: Silver water wells up between the roots. It is quiet here, for once.
+  icon: {fileID: -651141488, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+  options:
+  - label: Drink
+    effects:
+    - kind: 2
+      value: 35
+    luckyEffects: []
+    luckyChance: 0
+    result: Cold and clean. Your wounds close.
+    unluckyResult: 
+  - label: Bathe in the moonlight
+    effects:
+    - kind: 3
+      value: 6
+    luckyEffects: []
+    luckyChance: 0
+    result: The light sinks into your skin and stays.
+    unluckyResult: 
+  leaveLabel: Move on

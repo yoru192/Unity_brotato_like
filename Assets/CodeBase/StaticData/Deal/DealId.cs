@@ -1,6 +1,6 @@
 namespace CodeBase.StaticData.Deal
 {
-    /// <summary>Shop deals. Serialized as int: add new values at the END only.</summary>
+    /// <summary>Deals of the Demon Contract event. Serialized as int: add new values at the END only.</summary>
     public enum DealId
     {
         None = 0,

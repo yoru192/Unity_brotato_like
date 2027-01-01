@@ -6,6 +6,6 @@ namespace CodeBase.StaticData
     /// </summary>
     public static class BalanceVersion
     {
-        public const string Label = "v0.2 карта на 15 кімнат, старі числа ворогів";
+        public const string Label = "v0.3 події, угоди лише в «?», карта на 15 кімнат";
     }
 }

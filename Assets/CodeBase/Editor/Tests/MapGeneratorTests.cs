@@ -128,7 +128,11 @@ namespace CodeBase.Editor.Tests
 
             foreach (MapNode node in map.AllNodes)
             {
-                if (node.Type != NodeType.Shop && node.Type != NodeType.Campfire && node.Type != NodeType.Treasure)
+                // Any "?" can turn out to be a fight.
+                if (node.Type == NodeType.Unknown)
+                    node.Resolved = NodeType.Combat;
+
+                if (node.RoomType != NodeType.Shop && node.RoomType != NodeType.Campfire && node.RoomType != NodeType.Treasure)
                     Assert.IsNotNull(library.WaveConfigFor(node, map.Seed), node.Type.ToString());
             }
         }

@@ -18,6 +18,7 @@ namespace CodeBase.Infrastructure.Services.Map
         private readonly IStaticDataService _staticData;
         private readonly IPersistentProgressService _persistentProgress;
         private readonly ISelectedLevelService _selectedLevel;
+        private readonly IUnknownRoomService _unknownRooms;
 
         private GeneratedMap _currentMap;
 
@@ -25,11 +26,13 @@ namespace CodeBase.Infrastructure.Services.Map
 
         public MapService(IStaticDataService staticData,
             IPersistentProgressService persistentProgress,
-            ISelectedLevelService selectedLevel)
+            ISelectedLevelService selectedLevel,
+            IUnknownRoomService unknownRooms)
         {
             _staticData = staticData;
             _persistentProgress = persistentProgress;
             _selectedLevel = selectedLevel;
+            _unknownRooms = unknownRooms;
         }
 
         public GeneratedMap CurrentMap => _currentMap;
@@ -53,11 +56,7 @@ namespace CodeBase.Infrastructure.Services.Map
         public void RegenerateMap()
         {
             int seed = Environment.TickCount;
-            Progress.hasMap = true;
-            Progress.version = CurrentMapVersion;
-            Progress.seed = seed;
-            Progress.completedNodeIds.Clear();
-            Progress.currentNodeId = -1;
+            Progress.Reset(CurrentMapVersion, seed);
 
             BuildFromSeed(seed);
             Changed?.Invoke();
@@ -77,9 +76,12 @@ namespace CodeBase.Infrastructure.Services.Map
             if (node == null || node.State != NodeState.Available)
                 return false;
 
+            if (node.Type == NodeType.Unknown)
+                node.Resolved = _unknownRooms.Open(node);
+
             // These nodes are resolved on the map and never launch a combat run, so no wave config.
             WaveControllerStaticData waveConfig = null;
-            if (node.Type != NodeType.Shop && node.Type != NodeType.Campfire && node.Type != NodeType.Treasure)
+            if (HasFight(node.RoomType))
             {
                 waveConfig = WaveConfigFor(node);
                 if (waveConfig == null)
@@ -109,6 +111,9 @@ namespace CodeBase.Infrastructure.Services.Map
             ApplyProgressToNodeStates();
             Changed?.Invoke();
         }
+
+        private static bool HasFight(NodeType type) =>
+            type == NodeType.Combat || type == NodeType.Elite || type == NodeType.Boss;
 
         private WaveControllerStaticData WaveConfigFor(MapNode node)
         {
@@ -140,6 +145,13 @@ namespace CodeBase.Infrastructure.Services.Map
         {
             foreach (MapNode node in _currentMap.AllNodes)
                 node.State = NodeState.Locked;
+
+            foreach (OpenedRoom room in Progress.openedRooms)
+            {
+                MapNode node = _currentMap.NodeById(room.nodeId);
+                if (node != null)
+                    node.Resolved = room.type;
+            }
 
             List<int> completed = Progress.completedNodeIds;
             foreach (int id in completed)

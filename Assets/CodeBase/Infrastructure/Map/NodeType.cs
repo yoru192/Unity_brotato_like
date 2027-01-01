@@ -10,5 +10,7 @@ namespace CodeBase.Infrastructure.Map
         Treasure = 5,
         /// <summary>The "?" node.</summary>
         Unknown = 6,
+        /// <summary>Only what a "?" node can turn into, never on the map itself.</summary>
+        Event = 7,
     }
 }

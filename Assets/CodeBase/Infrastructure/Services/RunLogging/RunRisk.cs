@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using CodeBase.Infrastructure.Map;
-using CodeBase.StaticData;
+using CodeBase.StaticData.Event;
 
 namespace CodeBase.Infrastructure.Services.RunLogging
 {
@@ -24,9 +24,10 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             return false;
         }
 
-        /// <summary>A deal the player can pay for.</summary>
-        public static bool IsRisky(ShopItemStaticData item, int gold) =>
-            item.effect != null && item.effect.category == ShopItemCategory.Deal && gold >= item.itemPrice;
+        /// <summary>In an event: a deal, a gamble or paying with health, when the hero can pay.</summary>
+        public static bool IsRisky(EventOption option, bool available) =>
+            available && (option.IsGamble || option.effects.Exists(effect =>
+                effect.kind == EventEffectKind.Deal || effect.kind == EventEffectKind.Health && effect.value < 0f));
 
         /// <summary>At the campfire: an upgrade instead of the heal.</summary>
         public const bool CampfireUpgrade = true;

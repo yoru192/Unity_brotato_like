@@ -28,6 +28,9 @@ MonoBehaviour:
   enemyHealthPerRow: 0.1
   enemyDamagePerRow: 0.05
   waveBudgetPerRow: 0.05
+  unknownFightChance: 0.1
+  unknownShopChance: 0.03
+  unknownTreasureChance: 0.02
   treasureGold: 50
   eliteMutationChance: 0.5
   essencePerCompletedNode: 5

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b535d08f5f46042b4d53f3a2fe6a47, type: 3}
+  m_Name: WanderingTrader
+  m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.Event.EventStaticData
+  id: 1
+  title: Wandering Trader
+  text: A lantern sways between the trees. A trader sets down a heavy pack and smiles
+    as if you were expected.
+  icon: {fileID: -1807788362, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
+  options:
+  - label: Buy the healing draught
+    effects:
+    - kind: 1
+      value: -25
+    - kind: 2
+      value: 40
+    luckyEffects: []
+    luckyChance: 0
+    result: It tastes of iron and honey. The pain fades.
+    unluckyResult: 
+  - label: Buy the sealed scroll
+    effects:
+    - kind: 1
+      value: -60
+    - kind: 4
+      value: 0
+    luckyEffects: []
+    luckyChance: 0
+    result: The seal breaks by itself, and the words settle behind your eyes.
+    unluckyResult: 
+  leaveLabel: Walk on

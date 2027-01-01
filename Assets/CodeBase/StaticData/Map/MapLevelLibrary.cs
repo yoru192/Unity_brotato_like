@@ -25,10 +25,10 @@ namespace CodeBase.StaticData.Map
 
         public WaveControllerStaticData WaveConfigFor(MapNode node, int mapSeed)
         {
-            List<WaveControllerStaticData> pool = PoolFor(node.Type);
+            List<WaveControllerStaticData> pool = PoolFor(node.RoomType);
             if (pool == null || pool.Count == 0)
             {
-                Debug.LogError($"MapLevelLibrary has no wave configs for node type {node.Type}");
+                Debug.LogError($"MapLevelLibrary has no wave configs for node type {node.RoomType}");
                 return null;
             }
 

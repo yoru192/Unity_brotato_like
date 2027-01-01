@@ -67,7 +67,8 @@ namespace CodeBase.UI.Map
 
             if (icon != null)
             {
-                icon.sprite = SpriteFor(node.Type);
+                // A visited "?" shows what was behind it.
+                icon.sprite = SpriteFor(node.State == NodeState.Completed ? node.RoomType : node.Type);
                 icon.preserveAspect = true;
             }
 
@@ -200,7 +201,8 @@ namespace CodeBase.UI.Map
                 case NodeType.Boss: return bossSprite;
                 case NodeType.Campfire: return campfireSprite;
                 case NodeType.Treasure: return treasureSprite;
-                case NodeType.Unknown: return unknownSprite;
+                case NodeType.Unknown:
+                case NodeType.Event: return unknownSprite;
                 default: return combatSprite;
             }
         }

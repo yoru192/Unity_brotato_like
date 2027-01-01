@@ -226,22 +226,28 @@ namespace CodeBase.UI.Map
             RunLog.Current?.ChoiceTaken(ChoiceKind.Map, RunOptions.IndexOf(_mapService.AvailableNodes, node));
             RunLog.Current?.ChoiceClosed(ChoiceKind.Map);
 
-            // Shop, Campfire and Treasure nodes are resolved right here; all other nodes launch a combat run.
-            if (node.Type == NodeType.Shop)
+            // Shops, campfires, treasure and events are resolved right here; all other nodes launch a combat run.
+            if (node.RoomType == NodeType.Shop)
             {
                 _stateMachine.Enter<ShopState>();
                 return;
             }
 
-            if (node.Type == NodeType.Campfire)
+            if (node.RoomType == NodeType.Campfire)
             {
                 _stateMachine.Enter<CampfireState>();
                 return;
             }
 
-            if (node.Type == NodeType.Treasure)
+            if (node.RoomType == NodeType.Treasure)
             {
                 _stateMachine.Enter<TreasureState>();
+                return;
+            }
+
+            if (node.RoomType == NodeType.Event)
+            {
+                _stateMachine.Enter<EventState>();
                 return;
             }
 
