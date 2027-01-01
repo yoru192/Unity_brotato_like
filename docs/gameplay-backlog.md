@@ -133,6 +133,7 @@ Two forms per weapon are in the game: Fire Dragon and Whirlwind (sword), Ricoche
   - **New one:** value at the END of `DealId` and an asset. Code is needed only for a new kind of effect.
   - Icons are borrowed from the upgrades and the coin; own icons are art work.
 - The pause screen lists transformations, deals and perks under "Build". The damage shown there is without deals.
+- **Planned (2027-01-01, user):** deals leave the shop and move to the `?` node, see [map-relics-plan.md](map-relics-plan.md).
 - **Next ideas (agreed as later):** swap a perk for one of three others, paid reroll of the shelf.
 
 ## Weapon transformations, shop rework, elite chest (idea, 2026-12-14)

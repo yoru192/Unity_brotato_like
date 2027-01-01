@@ -60,7 +60,7 @@ A result that comes up returns to its first chance. Everything resets with a new
 
 - Rarity roll: **Common 50%, Uncommon 33%, Rare 17%**. An empty rarity falls through to the next one up.
 - A relic comes up once per run; one skipped in a treasure room stays in the pool.
-- Relics that only pay off over time are not given in the last act's treasure.
+- Relics that only pay off over time are not given in the last act's treasure (not needed with one act).
 - Exact shop prices in StS2 were not found. StS1, for orientation: 143-158 / 238-263 / 285-315 gold.
 - StS2 has about 300 relics. We take the structure, not the content: own names, texts, effects and art.
 
@@ -83,19 +83,21 @@ Simulation, 5000 maps, random route, our path algorithm (StS2 quotas on 7 paths;
 - Relics per random route in one act: starter + Ancient + 1.2 from elites + 1.1 from treasure = about 4, plus shops and events.
 - `MapDifficulty` grows by row: the last rows would reach +130% enemy HP instead of +70%. Hero levels stop at 10 (`State.maxLevel`). Essence is 5 per completed node, so a longer map pays more. **Numbers are the user's balance work;** the plan only marks them.
 
-## Questions for the user
+## Decisions (user, 2027-01-01)
 
-1. **One act or three?** Suggestion: build one act of StS2 size first, with the act as data, so more acts are only content later. Two more acts need two more bosses and biomes in the Duskward style.
-2. **Elite reward.** StS2 always gives a relic. Now an elite gives a transformation step with a 50% chance. Suggestion: always a relic, and the transformation chance stays as an extra. The old "elite chest" idea is then replaced by relics.
-3. **Starter relic and hero growth.** Talon and Abrams already have an own growing stat (Accuracy, Armor). Suggestion: keep it and add a starter relic with a different kind of effect.
-4. **Deals and Ancients.** Glass King, Gambler and Greed are already "strong, with a drawback". Suggestion: keep them in the shop, make new relics for the Ancients.
+1. **One act** of StS2 act 1 size: 15 rooms and the boss.
+2. **An elite gives a choice of 1 of 3 relics**, every time. This differs from StS2 on purpose (there it is one random relic). It replaces the old "elite chest" idea.
+3. **Hero growth stays** (Accuracy, Armor), and each hero also gets a starter relic with a different kind of effect.
+4. **Deals leave the shop and move to the `?` node** (Glass King, Gambler, Greed): an event offers a deal, the player takes it or walks away. Ancients get their own relics, not the deals.
+
+Still open: whether an elite also keeps its 50% chance of a transformation step next to the relic. Until the user decides, leave it as it is now. Without it, shops would be the only source of transformations, and 36% of random routes have no shop.
 
 ## Steps
 
 Each step leaves the game playable. Map first: treasure and `?` are relic sources.
 
 ### 1. Map size and quotas
-- [ ] `MapGenerationConfig` / `MapStaticData`: 15 rooms + boss, 7 columns, 7 paths; quotas (elite, shop, rest min/max, unknown min/max/average) instead of `eliteChance`, `shopChance`, `campfireChance`; `treasureRowFromEnd`; first row for elites and rest sites. All per act.
+- [ ] `MapGenerationConfig` / `MapStaticData`: 15 rooms + boss, 7 columns, 7 paths; quotas (elite, shop, rest min/max, unknown min/max/average) instead of `eliteChance`, `shopChance`, `campfireChance`; `treasureRowFromEnd`; first row for elites and rest sites. One act, so no act layer in the data.
 - [ ] `MapGenerator`: fixed rows first, then the quotas over free nodes with the placement rules, the rest are fights. If a quota does not fit, place what fits and never loop forever. Same seed, same map.
 - [ ] `NodeType`: `Treasure`, `Unknown` at the END. `MapService.CurrentMapVersion` 2 → 3.
 - [ ] `MapGeneratorTests` (there are none now): quotas, fixed rows, placement rules, every node reachable and leading to the boss, determinism, 1000+ seeds.
@@ -107,9 +109,10 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 - [ ] `IUnknownRoomService`: the odds table above in static data; current odds and the result of every opened `?` in `MapProgress`. Roll on entry, from the map seed.
 - [ ] The node keeps its `Unknown` type and gets a resolved type. `MapService.SelectNode`, `MapView.OnNodeClicked` and the wave config must use the resolved one.
 - [ ] `EventState` + screen: text, 2-3 options with visible cost and result, always a way to walk away. Data: `EventStaticData`. Start with 5-6 events; ideas are in "World map and sound" in `gameplay-backlog.md` (wandering trader, demon contract, wounded knight, wager, abandoned shrine).
+- [ ] Deals move here: a "demon contract" event offers one deal from `IDealService.GetOffers()` with its benefit and drawback, or walking away. It must not come up when no deals are left. In the same step remove `DealSlots` and the deal card from `ShopService` (not earlier, or deals disappear from the game), and update `ShopTests` and the run log options.
 
 ### 3. Relic core
-- [ ] `RelicId` (new values at the END), `RelicStaticData` in `Resources/StaticData/Relics`: name, description, icon, rarity (`Starter`, `Common`, `Uncommon`, `Rare`, `Shop`, `Event`, `Ancient`), hero limit, value, price, "not in the last act's treasure".
+- [ ] `RelicId` (new values at the END), `RelicStaticData` in `Resources/StaticData/Relics`: name, description, icon, rarity (`Starter`, `Common`, `Uncommon`, `Rare`, `Shop`, `Event`, `Ancient`), hero limit, value, price.
 - [ ] `State.relics`, only through `IRelicService`: `Has`, `GetValue`, `Take`, `RollRandom`, `GetOffers`. Counters (every Nth kill and so on) live in the run state.
 - [ ] Effects: read by id at the point of use, like perks. Separate class only for a relic with new behaviour, like transformations.
 - [ ] Rarity odds and the fall-through in static data. Nothing repeats within a run.
@@ -118,10 +121,10 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 
 ### 4. Relic sources, as in StS2
 - [ ] Starter relic per hero (`HeroStaticData`, given when the hero is confirmed).
-- [ ] Elite: one relic, always (`GameLoopState` → `EliteRewardState`).
+- [ ] Elite: a choice of 1 of 3 different relics, always (`GameLoopState` → `EliteRewardState`). Each of the three rolls its rarity; the two not taken stay in the pool. Fewer than 3 left in the pool: show what is left.
 - [ ] Treasure: one relic with a Skip button.
 - [ ] Shop: 3 relics, the third is always `Shop` rarity (`ShopService`).
-- [ ] Ancient: a node below row 1, 1 of 3 on the start of an act (`AncientState`).
+- [ ] Ancient: a node below row 1, 1 of 3 at the start of the run (`AncientState`).
 - [ ] Events: `Event` relics and random ones.
 - [ ] Campfire: the Dig option, only with our version of the Shovel.
 - [ ] Boss: none.
