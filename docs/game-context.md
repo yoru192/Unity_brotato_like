@@ -120,4 +120,4 @@ GameFactory підключає [ForestEnemyRig](../Assets/CodeBase/Logic/ForestE
 - **Порівняння.** Файли тестерів класти в `Playtests/` у корені проєкту (тека в .gitignore). Tools → Duskward → Compare run logs створює там `summary.md`, `fights.csv` і `choices.csv`.
 - **Що вважати ризиком**, записано лише в [RunRisk](../Assets/CodeBase/Infrastructure/Services/RunLogging/RunRisk.cs).
 
-Код написано без запуску в Unity. Перевірити в редакторі й білді: сам запис, вихід через закриття вікна, кнопку в меню, EditMode-тести RunLogTests.
+Перевірено в редакторі 1 січня 2027: запис повного забігу, вихід із паузи, кнопку в меню, EditMode-тести. Лишилося перевірити в білді, зокрема закриття вікна посеред забігу.

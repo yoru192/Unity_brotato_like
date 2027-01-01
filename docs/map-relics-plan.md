@@ -7,7 +7,8 @@ Written 2027-01-01. Status: **plan only, nothing is built.** The user's request:
 What changed after the session handoff of 2026-12-24 (`gameplay-backlog.md`):
 
 - **Run log** (2026-12-27, `db4a0f9d`..`398e1b26`): every run is written to a JSON file, a "Run logs" button in the menu, comparison in `Tools > Duskward > Compare run logs`. Described in `game-context.md`.
-- **It was written without opening Unity.** Still to check in the Editor and in a build: compilation, the recording itself, closing the window in the middle of a run, the menu button, `RunLogTests`.
+- **Checked in the Editor on 2027-01-01:** all tests, a whole run in Play Mode (fights, elite, shops, campfire, boss, win), Give up, the menu button. Still to check: a build, closing the window in the middle of a run there, `Compare run logs` on real files.
+- **Fixed:** an enemy that left without dying (an exploded Kamikadze) had its next death counted twice, on the result screen and in the wave objective (`EnemySpawner`). Waves with Kamikadze now last a little longer, so the balance label is `v0.1`; older run logs are not comparable.
 - **Branches:** work goes on in `feat/easy-scenario`: it has the run log and, since 2027-01-01, everything from `main` (`bb0174ec`). `main` and `feat/run-log` do not have the plan; `main` does not have the run log either. There is no easy-scenario work yet.
 - The open items of the 2026-12-24 handoff stay open (full run by hand, elite reward after a real win, own icons, sounds, other biomes).
 
