@@ -37,6 +37,10 @@ namespace CodeBase.Logic
         private IGameFactory _gameFactory;
         private List<GameObject> _spawnedEnemies = new List<GameObject>();
         private List<Vector2> _spawnPositions;
+        // Kept to unsubscribe from enemies that leave without dying (an exploded Kamikadze): they are pooled, and
+        // a leftover handler would count their next death twice.
+        private readonly Dictionary<GameObject, (EnemyDeath death, System.Action onDying)> _deathHandlers =
+            new Dictionary<GameObject, (EnemyDeath death, System.Action onDying)>();
 
         /// <summary>Enemies of the fight that are alive now. The boss is not among them.</summary>
         public IReadOnlyList<GameObject> Alive => _spawnedEnemies;
@@ -167,11 +171,18 @@ namespace CodeBase.Logic
                 void HandleDying()
                 {
                     _spawnedEnemies.Remove(enemy);
-                    death.OnDying -= HandleDying;
+                    StopListening(enemy);
                     EnemyKilled?.Invoke();
                 }
                 death.OnDying += HandleDying;
+                _deathHandlers[enemy] = (death, HandleDying);
             }
+        }
+
+        private void StopListening(GameObject enemy)
+        {
+            if (_deathHandlers.Remove(enemy, out (EnemyDeath death, System.Action onDying) handler))
+                handler.death.OnDying -= handler.onDying;
         }
 
         /// <summary>
@@ -315,13 +326,21 @@ namespace CodeBase.Logic
         
         public void CleanupDeadEnemies()
         {
-            _spawnedEnemies.RemoveAll(enemy => enemy == null || !enemy.activeInHierarchy);
+            for (int i = _spawnedEnemies.Count - 1; i >= 0; i--)
+            {
+                GameObject enemy = _spawnedEnemies[i];
+                if (enemy != null && enemy.activeInHierarchy) continue;
+
+                _spawnedEnemies.RemoveAt(i);
+                StopListening(enemy);
+            }
         }
         
         public void ReturnAllEnemies()
         {
             foreach (var enemy in _spawnedEnemies)
             {
+                StopListening(enemy);
                 if (enemy != null && enemy.activeInHierarchy)
                     ObjectPoolManager.ReturnObjectToPool(enemy, ObjectPoolManager.PoolType.Enemy);
             }
