@@ -1,0 +1,144 @@
+# Plan: Slay the Spire 2 sized map and relics
+
+Written 2027-01-01. Status: **plan only, nothing is built.** The user's request: a map as big as in Slay the Spire 2 (StS2) with the same node odds, and relics that come from the same sources as in StS2.
+
+## State of the project on 2027-01-01
+
+What changed after the session handoff of 2026-12-24 (`gameplay-backlog.md`):
+
+- **Run log** (2026-12-27, `db4a0f9d`..`398e1b26`): every run is written to a JSON file, a "Run logs" button in the menu, comparison in `Tools > Duskward > Compare run logs`. Described in `game-context.md`.
+- **It was written without opening Unity.** Still to check in the Editor and in a build: compilation, the recording itself, closing the window in the middle of a run, the menu button, `RunLogTests`.
+- **Branches:** `feat/easy-scenario` and `feat/run-log` point to the same commit `398e1b26`; there is no easy-scenario work in it yet. `main` does not have the run log. `main` has one local commit that is neither pushed nor in these branches: `4850cb89` (docs, the newest handoff). Merge before starting the map.
+- The open items of the 2026-12-24 handoff stay open (full run by hand, elite reward after a real win, own icons, sounds, other biomes).
+
+## What StS2 does
+
+Community data, not the game's code; game version about 0.111. Numbers can change with patches.
+
+### Map (one act)
+
+| | Act 1 | Act 2 | Act 3 | Our map now |
+|---|---|---|---|---|
+| Rooms on a route, without the boss | 15 | 14 | 13 | 9 |
+| Floors with the Ancient and the boss | 17 | 16 | 15 | 10 |
+| Elites on the map | 5 | 5 | 5 | about 3.7 |
+| Shops on the map | 3 | 3 | 3 | about 3.0 |
+| Rest sites on the map | 6-7 | 6-7 | 5-6 | about 7.1 |
+| Unknown `?` on the map | 10-14, average 12 | 9-13, average 11 | 9-13, average 11 | none |
+| Treasure | one full row | one full row | one full row | none |
+| Fights | the rest | the rest | the rest | about 28 |
+
+- 7 columns. About 7 paths (one source only).
+- **The types are quotas for the whole map, not a chance per node.** Our generator rolls every node, so it has to change; new percentages are not enough.
+- Row 1: fights only. Rows 1-5: no elites and no rest sites. The 7th row from the end: treasure. The last row before the boss: rest sites.
+- Higher difficulty (Ascension 1+): 8 elites instead of 5.
+- **Not confirmed for StS2:** whether the quota of rest sites includes the last row, and the neighbour rules. Use the StS1 rule: no two elites, shops or rest sites in a row on one path.
+
+### What a `?` turns into
+
+| Result | First `?` of an act | Each time it does not come up |
+|---|---|---|
+| Fight | 10% | +10% |
+| Shop | 3% | +3% |
+| Treasure | 2% | +2% |
+| Event | the rest, 85% | |
+
+A result that comes up returns to its first chance. Everything resets with a new act. Never an elite.
+
+### Relics
+
+| Source | What it gives |
+|---|---|
+| Start of the run | the hero's own starter relic |
+| Ancient, start of every act | a choice of 1 of 3 strong relics, many with a drawback; they replaced the boss relics of StS1 |
+| Elite | 1 random relic, always |
+| Treasure | 1 random relic and gold (42-52); the relic can be skipped |
+| Shop | 3 relics: 2 random and 1 sold only in shops |
+| Events | relics that only events give, sometimes a random one |
+| Rest site | the Dig option gives a random relic, only with the Shovel relic |
+| Boss | **no relic** |
+
+- Rarity roll: **Common 50%, Uncommon 33%, Rare 17%**. An empty rarity falls through to the next one up.
+- A relic comes up once per run; one skipped in a treasure room stays in the pool.
+- Relics that only pay off over time are not given in the last act's treasure.
+- Exact shop prices in StS2 were not found. StS1, for orientation: 143-158 / 238-263 / 285-315 gold.
+- StS2 has about 300 relics. We take the structure, not the content: own names, texts, effects and art.
+
+## What it means for us
+
+Simulation, 5000 maps, random route, our path algorithm (StS2 quotas on 7 paths; the last rest row is counted on top of the quota):
+
+| On a random route | Now | StS2 act 1 |
+|---|---|---|
+| Nodes on the map, without the boss | 42 | 65 |
+| Arena fights, with the boss | 7.8 | 9.6 |
+| Elites | 0.8 | 1.2 |
+| Shops, with those from `?` | 0.6 | 0.9 |
+| Routes without a shop | 48% | 36% |
+| Rest sites | 1.5 | 2.5 |
+| Events | 0 | 2.0 |
+
+- **One act** makes a run about a quarter longer. **Three acts** give about 26 arena fights, more than three times the current run.
+- The number of shops on the map does not grow, which fits the earlier decision "no more shops on the map".
+- Relics per random route in one act: starter + Ancient + 1.2 from elites + 1.1 from treasure = about 4, plus shops and events.
+- `MapDifficulty` grows by row: the last rows would reach +130% enemy HP instead of +70%. Hero levels stop at 10 (`State.maxLevel`). Essence is 5 per completed node, so a longer map pays more. **Numbers are the user's balance work;** the plan only marks them.
+
+## Questions for the user
+
+1. **One act or three?** Suggestion: build one act of StS2 size first, with the act as data, so more acts are only content later. Two more acts need two more bosses and biomes in the Duskward style.
+2. **Elite reward.** StS2 always gives a relic. Now an elite gives a transformation step with a 50% chance. Suggestion: always a relic, and the transformation chance stays as an extra. The old "elite chest" idea is then replaced by relics.
+3. **Starter relic and hero growth.** Talon and Abrams already have an own growing stat (Accuracy, Armor). Suggestion: keep it and add a starter relic with a different kind of effect.
+4. **Deals and Ancients.** Glass King, Gambler and Greed are already "strong, with a drawback". Suggestion: keep them in the shop, make new relics for the Ancients.
+
+## Steps
+
+Each step leaves the game playable. Map first: treasure and `?` are relic sources.
+
+### 1. Map size and quotas
+- [ ] `MapGenerationConfig` / `MapStaticData`: 15 rooms + boss, 7 columns, 7 paths; quotas (elite, shop, rest min/max, unknown min/max/average) instead of `eliteChance`, `shopChance`, `campfireChance`; `treasureRowFromEnd`; first row for elites and rest sites. All per act.
+- [ ] `MapGenerator`: fixed rows first, then the quotas over free nodes with the placement rules, the rest are fights. If a quota does not fit, place what fits and never loop forever. Same seed, same map.
+- [ ] `NodeType`: `Treasure`, `Unknown` at the END. `MapService.CurrentMapVersion` 2 → 3.
+- [ ] `MapGeneratorTests` (there are none now): quotas, fixed rows, placement rules, every node reachable and leading to the boss, determinism, 1000+ seeds.
+- [ ] `MapView`: 16-17 rows are 1.6 times taller. Check scrolling, edges, readability and the background. Two new node icons and a legend.
+- [ ] Row-based numbers to review: `MapDifficulty`, `minMapRow` / `maxMapRow` of the waves, essence per node.
+
+### 2. Treasure and `?`
+- [ ] `TreasureState` + screen: gold now, a relic after step 3. Opened over the map like the shop, without an arena.
+- [ ] `IUnknownRoomService`: the odds table above in static data; current odds and the result of every opened `?` in `MapProgress`. Roll on entry, from the map seed.
+- [ ] The node keeps its `Unknown` type and gets a resolved type. `MapService.SelectNode`, `MapView.OnNodeClicked` and the wave config must use the resolved one.
+- [ ] `EventState` + screen: text, 2-3 options with visible cost and result, always a way to walk away. Data: `EventStaticData`. Start with 5-6 events; ideas are in "World map and sound" in `gameplay-backlog.md` (wandering trader, demon contract, wounded knight, wager, abandoned shrine).
+
+### 3. Relic core
+- [ ] `RelicId` (new values at the END), `RelicStaticData` in `Resources/StaticData/Relics`: name, description, icon, rarity (`Starter`, `Common`, `Uncommon`, `Rare`, `Shop`, `Event`, `Ancient`), hero limit, value, price, "not in the last act's treasure".
+- [ ] `State.relics`, only through `IRelicService`: `Has`, `GetValue`, `Take`, `RollRandom`, `GetOffers`. Counters (every Nth kill and so on) live in the run state.
+- [ ] Effects: read by id at the point of use, like perks. Separate class only for a relic with new behaviour, like transformations.
+- [ ] Rarity odds and the fall-through in static data. Nothing repeats within a run.
+- [ ] UI: a relic row with tooltips on the map, in the HUD and on the pause screen (`BuildEntry`); one reward screen for all sources (rework `MutationRewardScreen`).
+- [ ] Tests: odds, no repeats, empty rarity, hero limits, every asset filled in.
+
+### 4. Relic sources, as in StS2
+- [ ] Starter relic per hero (`HeroStaticData`, given when the hero is confirmed).
+- [ ] Elite: one relic, always (`GameLoopState` → `EliteRewardState`).
+- [ ] Treasure: one relic with a Skip button.
+- [ ] Shop: 3 relics, the third is always `Shop` rarity (`ShopService`).
+- [ ] Ancient: a node below row 1, 1 of 3 on the start of an act (`AncientState`).
+- [ ] Events: `Event` relics and random ones.
+- [ ] Campfire: the Dig option, only with our version of the Shovel.
+- [ ] Boss: none.
+
+### 5. First set of relics
+- [ ] About 30: 2 starter, 8 common, 7 uncommon, 5 rare, 3 shop, 2 event, 3+ Ancient. Discuss the list with the user before coding. Effects must suit an arena: kills, dash, waves, crits, gold, campfires; StS2 card effects do not carry over.
+- [ ] Icons in the Duskward style, one sheet: relics, Treasure, `?`, Ancient.
+
+### Every step
+- [ ] Run log: new node types, relics and events as choices (`RunOptions`), field names only added, never renamed.
+- [ ] Change `BalanceVersion.Label` whenever numbers or balance logic change.
+- [ ] Update `CLAUDE.md` and `game-context.md` with what was built.
+
+## Sources
+
+- Map: https://spire-codex.com/mechanics/map-generation, https://thereplaylab.com/slay-the-spire-2/guides/map-and-pathing, https://spiregenius.com/map/ (7 paths)
+- `?` rooms: https://spire-codex.com/mechanics/unknown-rooms
+- Relics: https://spire-codex.com/mechanics/relic-distribution, https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Relics, https://senseos.gg/guides/slay-the-spire-2/relics-and-potions/
+- Ancients: https://mobalytics.gg/slay-the-spire-2/guides/ancients
+- StS1 rules and prices: https://steamcommunity.com/sharedfiles/filedetails/?id=2830078257, https://slaythespire.wiki.gg/wiki/The_Merchant

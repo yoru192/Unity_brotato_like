@@ -350,6 +350,8 @@ Extend the 2026-12-14 proposal above. Keep its shop, tier and perk rules. Protot
 
 ### World map and sound
 
+**Planned (2027-01-01):** a Slay the Spire 2 sized map, `?` and treasure nodes, relics. See [map-relics-plan.md](map-relics-plan.md).
+
 - [ ] Question-mark nodes can reveal a wandering trader, a demon contract, a wounded knight, a wager or an abandoned shrine. Show cost, potential outcome and whether the player can walk away.
 - [ ] Adaptive score with aligned stems. Wave 1 starts atmospheric, wave 2 adds drums, wave 3 adds heavy guitars. Layer an aggressive elite motif and give the boss an independent score with phase transitions. Respect music volume, pause and scene exits. Audio was not assessed in this test.
 
