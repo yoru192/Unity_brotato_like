@@ -58,6 +58,12 @@ namespace CodeBase.StaticData.Map
         [Tooltip("Chance that a beaten elite gives a weapon transformation, or awakens the one the hero has.")]
         [Range(0f, 1f)] public float eliteMutationChance = 0.5f;
 
+        [Header("Random relics (weights)")]
+        [Tooltip("When a rarity has run out, the next one up is given.")]
+        [Min(0f)] public float commonRelicWeight = 50f;
+        [Min(0f)] public float uncommonRelicWeight = 33f;
+        [Min(0f)] public float rareRelicWeight = 17f;
+
         [Header("Meta Rewards (есенція між забігами)")]
         [Tooltip("Скільки есенції дається за кожен пройдений вузол карти наприкінці забігу.")]
         [Min(0)] public int essencePerCompletedNode = 5;

@@ -16,6 +16,7 @@ namespace CodeBase.StaticData
         List<WeaponMutationStaticData> GetAllWeaponMutations();
         List<Deal.DealStaticData> GetAllDeals();
         List<Event.EventStaticData> GetAllEvents();
+        List<Relic.RelicStaticData> GetAllRelics();
         EnemyStaticData ForEnemy(EnemyTypeId enemyId);
 
         /// <summary>Атаки боса (Resources/StaticData/Bosses). null, якщо цей ворог не бос.</summary>

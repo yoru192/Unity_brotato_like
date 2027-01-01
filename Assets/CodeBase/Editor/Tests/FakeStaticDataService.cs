@@ -7,6 +7,7 @@ using CodeBase.StaticData.Event;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Map;
 using CodeBase.StaticData.MetaUpgrade;
+using CodeBase.StaticData.Relic;
 using CodeBase.StaticData.Vfx;
 using CodeBase.StaticData.Weapon;
 
@@ -22,6 +23,7 @@ namespace CodeBase.Editor.Tests
         public readonly List<WeaponMutationStaticData> WeaponMutations = new List<WeaponMutationStaticData>();
         public readonly List<DealStaticData> Deals = new List<DealStaticData>();
         public readonly List<EventStaticData> Events = new List<EventStaticData>();
+        public readonly List<RelicStaticData> Relics = new List<RelicStaticData>();
         public readonly List<ShopItemStaticData> ShopItems = new List<ShopItemStaticData>();
         public readonly Dictionary<HeroTypeId, HeroStaticData> Heroes = new Dictionary<HeroTypeId, HeroStaticData>();
         public readonly Dictionary<EnemyTypeId, EnemyStaticData> Enemies = new Dictionary<EnemyTypeId, EnemyStaticData>();
@@ -53,6 +55,7 @@ namespace CodeBase.Editor.Tests
         public List<WeaponMutationStaticData> GetAllWeaponMutations() => WeaponMutations;
         public List<DealStaticData> GetAllDeals() => Deals;
         public List<EventStaticData> GetAllEvents() => Events;
+        public List<RelicStaticData> GetAllRelics() => Relics;
 
         public EnemyStaticData ForEnemy(EnemyTypeId enemyId) =>
             Enemies.TryGetValue(enemyId, out EnemyStaticData data) ? data : null;

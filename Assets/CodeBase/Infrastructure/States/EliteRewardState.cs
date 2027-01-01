@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.StaticData.Weapon;
+using CodeBase.UI.Elements;
 using CodeBase.UI.Screens;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -54,8 +56,9 @@ namespace CodeBase.Infrastructure.States
         {
             try
             {
-                _screen = await _gameFactory.CreateMutationRewardScreen();
-                _screen.GetComponent<MutationRewardScreen>().Construct(mutation, level, ReturnToMap);
+                _screen = await _gameFactory.CreateRewardScreen();
+                var rewards = new List<Reward> { Reward.Of(mutation, level) };
+                _screen.GetComponent<RewardScreen>().Construct("Elite Reward", rewards, _ => ReturnToMap());
             }
             catch (Exception e)
             {

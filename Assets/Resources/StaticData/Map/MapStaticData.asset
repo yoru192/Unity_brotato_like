@@ -33,5 +33,8 @@ MonoBehaviour:
   unknownTreasureChance: 0.02
   treasureGold: 50
   eliteMutationChance: 0.5
+  commonRelicWeight: 50
+  uncommonRelicWeight: 33
+  rareRelicWeight: 17
   essencePerCompletedNode: 5
   essenceForWin: 50

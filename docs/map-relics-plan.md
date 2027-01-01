@@ -114,13 +114,13 @@ Each step leaves the game playable. Map first: treasure and `?` are relic source
 - [ ] **Balance (user):** all event numbers are first guesses. With deals gone, the shop sells only transformations and one healing potion until relics arrive.
 - [ ] Art (Astra): a coloured chest and pictures for the events; they use upgrade icons for now.
 
-### 3. Relic core
-- [ ] `RelicId` (new values at the END), `RelicStaticData` in `Resources/StaticData/Relics`: name, description, icon, rarity (`Starter`, `Common`, `Uncommon`, `Rare`, `Shop`, `Event`, `Ancient`), hero limit, value, price.
-- [ ] `State.relics`, only through `IRelicService`: `Has`, `GetValue`, `Take`, `RollRandom`, `GetOffers`. Counters (every Nth kill and so on) live in the run state.
-- [ ] Effects: read by id at the point of use, like perks. Separate class only for a relic with new behaviour, like transformations.
-- [ ] Rarity odds and the fall-through in static data. Nothing repeats within a run.
-- [ ] UI: a relic row with tooltips on the map, in the HUD and on the pause screen (`BuildEntry`); one reward screen for all sources (rework `MutationRewardScreen`).
-- [ ] Tests: odds, no repeats, empty rarity, hero limits, every asset filled in.
+### 3. Relic core (built 2027-01-01, no relics in the game yet)
+- `RelicStaticData` in `Resources/StaticData/Relics` (the folder is still empty): name, description (`{value}` is replaced with the number), icon, rarity, hero limit, value, price. `RelicId` has only `None`: the list of relics is step 5.
+- `IRelicService`: `Has`, `GetValue`, `Take`, `GetOffers(count)` (each rolls Common / Uncommon / Rare), `GetOffers(count, rarity)` for a source with its own rarity, `GetCounter` / `SetCounter` for relics that count something. Relics are in `State.relics`; nothing repeats within a run.
+- Rarity weights 50 / 33 / 17 in `MapStaticData`. An empty rarity gives the next one up, and the best one left when there is nothing above.
+- `RelicRow` (prefab) with tooltips and counters: on the map, in the HUD and on the pause screen. It is not in the Build list (`BuildEntry`): that panel is already tall.
+- `RewardScreen` replaced `MutationRewardScreen`: one to three cards, each with its Take button, and an optional Skip. The elite transformation uses it now.
+- Checked in Play Mode with 16 temporary relics that existed only in memory.
 
 ### 4. Relic sources, as in StS2
 - [ ] Starter relic per hero (`HeroStaticData`, given when the hero is confirmed).

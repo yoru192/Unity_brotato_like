@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Perk;
+using CodeBase.StaticData.Relic;
 using CodeBase.StaticData.Weapon;
 using UnityEngine;
 
@@ -22,6 +23,9 @@ namespace CodeBase.Data
 
         /// <summary>Deals of this run. Work with them through IDealService.</summary>
         public List<DealId> deals = new List<DealId>();
+
+        /// <summary>Relics of this run in the order they were found. Work with them through IRelicService.</summary>
+        public List<RelicEntry> relics = new List<RelicEntry>();
         public float currentStamina;
         public float maxStamina;
         public float regenRateStamina;
@@ -63,6 +67,15 @@ namespace CodeBase.Data
 
         /// <summary>Скільки разів перк було взято.</summary>
         public int picks;
+    }
+
+    [Serializable]
+    public struct RelicEntry
+    {
+        public RelicId id;
+
+        /// <summary>Progress of a relic that counts something (every Nth kill); 0 for the others.</summary>
+        public int counter;
     }
 
     [Serializable]

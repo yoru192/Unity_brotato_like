@@ -50,7 +50,7 @@ namespace CodeBase.Infrastructure.Factory
         Task<GameObject> CreatePauseScreen();
         Task<GameObject> CreateUpgradeScreen();
         Task<GameObject> CreateShopScreen();
-        Task<GameObject> CreateMutationRewardScreen();
+        Task<GameObject> CreateRewardScreen();
         Task<GameObject> CreateEventScreen();
         Task<GameObject> CreateCampfireScreen();
         Task EquipWeapon(WeaponTypeId weaponId);

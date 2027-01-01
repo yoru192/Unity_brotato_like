@@ -396,9 +396,9 @@ namespace CodeBase.Infrastructure.Factory
             return await InstantiateRegistered(AssetsAddress.ShopScreenPath);
         }
 
-        public async Task<GameObject> CreateMutationRewardScreen()
+        public async Task<GameObject> CreateRewardScreen()
         {
-            return await InstantiateRegistered(AssetsAddress.MutationRewardScreenPath);
+            return await InstantiateRegistered(AssetsAddress.RewardScreenPath);
         }
 
         public async Task<GameObject> CreateEventScreen()

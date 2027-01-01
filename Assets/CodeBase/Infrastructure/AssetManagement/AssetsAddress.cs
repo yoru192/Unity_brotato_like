@@ -14,7 +14,7 @@
         public const string XpOrbSmallPath = "XpOrbSmall";
         public const string UpgradeScreenPath = "UpgradeScreen";
         public const string ShopScreenPath = "ShopScreen";
-        public const string MutationRewardScreenPath = "MutationRewardScreen";
+        public const string RewardScreenPath = "RewardScreen";
         public const string EventScreenPath = "EventScreen";
         public const string CampfireScreenPath = "CampfireScreen";
         public const string DefaultArenaPath = "Arena_Default";

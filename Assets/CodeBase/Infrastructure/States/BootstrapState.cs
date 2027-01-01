@@ -10,6 +10,7 @@ using CodeBase.Infrastructure.Services.Buff;
 using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Event;
+using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.HitFeel;
 using CodeBase.Infrastructure.Services.Inputs;
 using CodeBase.Infrastructure.Services.Map;
@@ -109,6 +110,9 @@ namespace CodeBase.Infrastructure.States
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>()));
             _services.RegisterSingle<IDealService>(new DealService(
+                _services.Single<IStaticDataService>(),
+                _services.Single<IPersistentProgressService>()));
+            _services.RegisterSingle<IRelicService>(new RelicService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>()));
             _services.RegisterSingle<IShopService>(new ShopService(

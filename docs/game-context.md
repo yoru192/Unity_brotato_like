@@ -54,6 +54,7 @@
 - **Золото** спільне для магазину і заміни карт. Витрата зараз впливає на можливість купити щось у магазині далі.
 - **Трансформації зброї** зберігаються у State.weaponMutations: одна форма на зброю за забіг, два ступені (форма, потім Awakening). Меч: Fire Dragon або Whirlwind, лук: Ricochet або Arrow Rain. Їх продає магазин, а еліта дає ступінь із шансом.
 - **Угоди** зберігаються у State.deals: сильний ефект із недоліком до кінця забігу, їх пропонує подія Demon Contract за «?» (Glass King, Gambler, Greed).
+- **Реліквії** зберігаються у State.relics до кінця забігу й не повторюються (RelicService). Основа й показ готові, самих реліквій у грі ще немає.
 - **Перки забігу** зберігаються у State.perks. Для зброї є Multishot, Wide Swing і Vampirism. Інші ефекти — Deadly Dash, Magnet, Ignite, Frost, Death Explosion, Thorns, Berserk і Second Chance. Поведінку шукай у місці застосування через IPerkService.
 - **Есенція** нараховується в CompleteRun за формулою 5 за завершений вузол плюс 50 за перемогу, потім застосовується Essence Greed. Поразка до закриття першого вузла дає 0. Дерево постійних бонусів має гілки Survival, Combat і Cunning.
 - **Між запусками** PlayerPrefs зберігає MetaProgress і Settings. PlayerProgress живе в пам’яті. Наявність SaveLoadService та ISavedProgressReader не означає, що можна продовжити забіг після закриття гри.
