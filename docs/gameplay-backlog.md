@@ -2,7 +2,27 @@
 
 Boss work and battlefield ideas, collected on 2026-11-23. Tick items off or delete them as they are done.
 
-## Session handoff (2026-12-24) — start here
+## Session handoff (2027-01-01) — start here
+
+Branch `feat/easy-scenario`, committed locally and not pushed. It holds everything after `a5d2cf35`: the run log, the Slay the Spire 2 sized map, `?` events, treasure, and 25 relics with all their sources. Details, decisions and per-step notes: [map-relics-plan.md](map-relics-plan.md); the relic list: [relics-draft.md](relics-draft.md).
+
+**Next steps**
+1. The 7 relics that need new mechanics: Storm Bell, Twin Moon, Blood Chalice, Shadow Cloak, Grave Lantern, Gravedigger's Spade (campfire Dig), Knight's Signet (third answer of the Wounded Knight event).
+2. Art by Astra: relic icons, a coloured chest, event pictures (list in `ui-design-backlog.md`).
+3. Older next steps are in the 2026-12-24 handoff below.
+
+**Not checked yet** (everything was played by scripts only)
+- A full run by hand with the new map, events and relics, for both heroes.
+- The elite reward after a real elite win: the script opened the screen itself.
+- Relics in a real horde: Frozen Tear's slow radius (4), Executioner's Coin with the awakened weapon forms, Moon Crest's block being noticeable.
+- Forge Token with each of the four transformations; only Whirlwind was measured.
+- Run log: a build, closing the window in the middle of a run, `Compare run logs` on real files.
+
+**Balance (the user's own work):** relic numbers and prices, event prices, difficulty of the last map rows, essence of a longer run. All are first guesses; the label is `v0.4 реліквії`.
+
+Left uncommitted on purpose: `art-drafts/`, two JMO Cartoon FX prefabs, the ProBuilder `Settings.json`.
+
+## Session handoff (2026-12-24)
 
 All work up to Whirlwind and Arrow Rain (`a5d2cf35`) is on GitHub, branch `main` (pushed 2026-12-24). Later pushes only when the user asks.
 
@@ -140,13 +160,13 @@ Two forms per weapon are in the game: Fire Dragon and Whirlwind (sword), Ricoche
 
 ## Shop: built (2026-12-24)
 
-- The shelf (`ShopService.GenerateShopItemOptions`): transformations, one **deal**, then every asset from `StaticData/ShopItems` (only the heal now). Plain +damage and +max HP are no longer sold: level-up cards give them.
+- The shelf (`ShopService.GenerateShopItemOptions`): transformations, one **deal**, then every asset from `StaticData/ShopItems` (only the heal now). Since 2027-01-01 there are no deals on the shelf, and three relics come after the heal. Plain +damage and +max HP are no longer sold: level-up cards give them.
 - **Deals** (`DealStaticData` in `Resources/StaticData/Deals`): a strong effect with a drawback until the end of the run, each once. Glass King, Gambler, Greed. First-guess numbers, not balanced.
   - Run state: `State.deals`, only through `IDealService`. Read at the point of use: both weapons (`RollDamage`), the Fire Dragon's trail (`DamageFactor`), `PlayerHealth`, `EnemyDeath` (gold). Max HP changes once, when the deal is taken.
   - **New one:** value at the END of `DealId` and an asset. Code is needed only for a new kind of effect.
   - Icons are borrowed from the upgrades and the coin; own icons are art work.
 - The pause screen lists transformations, deals and perks under "Build". The damage shown there is without deals.
-- **Planned (2027-01-01, user):** deals leave the shop and move to the `?` node, see [map-relics-plan.md](map-relics-plan.md).
+- (done 2027-01-01) Deals left the shop: the Demon Contract event offers them.
 - **Next ideas (agreed as later):** swap a perk for one of three others, paid reroll of the shelf.
 
 ## Weapon transformations, shop rework, elite chest (idea, 2026-12-14)
@@ -321,6 +341,7 @@ Combat runs play in **`Scenes/Arena`** (`LoadProgressState.CombatScene`). The ol
   6. Log the phase changes from an `EditorApplication.update` callback.
   7. Take screenshots with `ScreenCapture.CaptureScreenshot("Temp/Captures/x.png")` from that callback, so they land at exact moments and include overlay UI. MCP `manage_camera screenshot` renders through the camera (an overlay canvas comes out white) and only saves inside the project. Delete `Temp/Captures` afterwards.
   8. Slow motion for screenshots: `Time.timeScale` 0.15–0.2.
+- EditMode tests right after Play Mode: the services of that session stay registered until the next script reload, and a test that builds real components can pick them up. Register `null` for them in the test (see `RunLogTests`).
 - Bringing the Editor forward: `WScript.Shell.AppActivate` stops working once the user is active in another window; `SetForegroundWindow(hwnd)` after a synthetic Alt key press (`keybd_event(0x12, ...)`) still works. Focus is lost again when the user clicks elsewhere — check `InternalEditorUtility.isApplicationActive` / `Time.frameCount` before trusting a screenshot.
 
 ## First minute and run variety (2026-12-19, proposals)
@@ -364,9 +385,9 @@ Extend the 2026-12-14 proposal above. Keep its shop, tier and perk rules. Protot
 
 ### World map and sound
 
-**Planned (2027-01-01):** a Slay the Spire 2 sized map, `?` and treasure nodes, relics. See [map-relics-plan.md](map-relics-plan.md).
+**Built 2027-01-01:** a Slay the Spire 2 sized map, `?` and treasure nodes, relics. See [map-relics-plan.md](map-relics-plan.md).
 
-- [ ] Question-mark nodes can reveal a wandering trader, a demon contract, a wounded knight, a wager or an abandoned shrine. Show cost, potential outcome and whether the player can walk away.
+- [x] (built 2027-01-01) Question-mark nodes can reveal a wandering trader, a demon contract, a wounded knight, a wager or an abandoned shrine. Show cost, potential outcome and whether the player can walk away.
 - [ ] Adaptive score with aligned stems. Wave 1 starts atmospheric, wave 2 adds drums, wave 3 adds heavy guitars. Layer an aggressive elite motif and give the boss an independent score with phase transitions. Respect music volume, pause and scene exits. Audio was not assessed in this test.
 
 ## Forest mini-locations inside a combat arena (2026-12-22)

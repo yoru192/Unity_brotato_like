@@ -92,7 +92,13 @@ Full list with context: "Playtest feedback (2026-11-29)" in `docs/gameplay-backl
 
 - [ ] **Own icons** (2026-12-24), same style and cell size as `IconsUpgrades.png` / `IconsWeapons.png`. Borrowed for now:
   - transformations: Whirlwind (uses Wide Swing), Arrow Rain (uses Multishot);
-  - deals: Glass King, Gambler, Greed (use upgrade icons and the coin).
+  - deals: Glass King, Gambler, Greed (use upgrade icons and the coin);
+  - all 25 relics (2027-01-01): icons of the Layer Lab kit, set in `Resources/StaticData/Relics`. Seven more relics are planned, see `relics-draft.md`: one sheet for all 32;
+  - events: the six events use upgrade icons, and the treasure screen needs a coloured chest;
+  - map nodes: `IconMapTreasure`, `IconMapUnknown` and `IconMapAncient` were drawn by code to match the set, a redraw is optional.
+- [ ] **Shop with six cards** (2027-01-01): the row is scaled to 0.84 in `ShopScreenCanvas.prefab` to fit 1920 px, so long transformation texts are small. Check how they read, and 4:3 screens.
+- [ ] **Demon Contract, second answer** (2027-01-01): its price and gains take two lines and the relic's name breaks away from its text. Could be one line per effect.
+- [ ] Optional: a legend of node types on the map (names are shown only on nodes that can be picked).
 
 ## Other notes
 
