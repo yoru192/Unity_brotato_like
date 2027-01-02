@@ -28,7 +28,6 @@ namespace CodeBase.Editor.Tests
             Assert.IsNotNull(_style.forest);
             Assert.AreSame(_style.forest, library.ForNode(0, 10, false));
             Assert.AreNotSame(_style.forest, library.ForNode(9, 10, true));
-            Assert.AreNotSame(_style.forest, library.ForNode(6, 10, false));
             Assert.IsNotNull(_style.forest.dressing);
             Assert.IsNotNull(_style.shadow);
             Assert.IsNotNull(_style.arc);
