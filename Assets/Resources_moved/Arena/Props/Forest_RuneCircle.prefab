@@ -100,8 +100,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2160820052391258935}
-  - component: {fileID: 8605524808893285851}
   - component: {fileID: 4634576863972787188}
+  - component: {fileID: 4530676520690787383}
   m_Layer: 9
   m_Name: Forest_RuneCircle
   m_TagString: Untagged
@@ -127,8 +127,23 @@ Transform:
   - {fileID: 5320243674374146197}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &8605524808893285851
-CircleCollider2D:
+--- !u!114 &4634576863972787188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5825177546736194023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
+  _view: {fileID: 4137879950353288433}
+  _lights:
+  - {fileID: 2360164229866060867}
+--- !u!68 &4530676520690787383
+EdgeCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,22 +177,22 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 7.5
---- !u!114 &4634576863972787188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5825177546736194023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
-  _view: {fileID: 4137879950353288433}
-  _lights:
-  - {fileID: 2360164229866060867}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -1.9784971, y: -2.2177465}
+  - {x: 2.1495876, y: -2.2167466}
+  - {x: 8.275318, y: -2.464431}
+  - {x: 7.8699827, y: 1.336791}
+  - {x: 2.309908, y: 4.829222}
+  - {x: -2.0365446, y: 4.818071}
+  - {x: -7.6298003, y: -0.21894121}
+  - {x: -7.886046, y: -1.6346488}
+  - {x: -5.123432, y: -1.971868}
+  - {x: -1.9977967, y: -2.2206347}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &6706537495645398453
 GameObject:
   m_ObjectHideFlags: 0

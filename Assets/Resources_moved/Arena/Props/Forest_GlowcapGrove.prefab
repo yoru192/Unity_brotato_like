@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6552725161127077506}
-  - component: {fileID: 3077248257113808835}
   - component: {fileID: 5123247245551176238}
+  - component: {fileID: 1543687114580941022}
   m_Layer: 9
   m_Name: Forest_GlowcapGrove
   m_TagString: Untagged
@@ -36,8 +36,23 @@ Transform:
   - {fileID: 1553326492952233603}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &3077248257113808835
-CircleCollider2D:
+--- !u!114 &5123247245551176238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984756934612924334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
+  _view: {fileID: 7542030677140357933}
+  _lights:
+  - {fileID: 4588575228463672110}
+--- !u!70 &1543687114580941022
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -70,23 +85,9 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 7.5
---- !u!114 &5123247245551176238
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984756934612924334}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
-  _view: {fileID: 7542030677140357933}
-  _lights:
-  - {fileID: 4588575228463672110}
+  m_Offset: {x: 0.14459622, y: 0.90891254}
+  m_Size: {x: 18.517414, y: 6.2057166}
+  m_Direction: 1
 --- !u!1 &4608600828225188948
 GameObject:
   m_ObjectHideFlags: 0

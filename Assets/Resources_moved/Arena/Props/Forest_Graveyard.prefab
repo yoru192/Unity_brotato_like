@@ -282,8 +282,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6299111012940041241}
-  - component: {fileID: 3484319759410614332}
   - component: {fileID: 5179696551530499187}
+  - component: {fileID: 6064079972222047480}
   m_Layer: 9
   m_Name: Forest_Graveyard
   m_TagString: Untagged
@@ -309,8 +309,23 @@ Transform:
   - {fileID: 7016557689827475818}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &3484319759410614332
-CircleCollider2D:
+--- !u!114 &5179696551530499187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7901947933370655425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
+  _view: {fileID: 2495806940017737240}
+  _lights:
+  - {fileID: 2304682220372527752}
+--- !u!68 &6064079972222047480
+EdgeCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -344,19 +359,15 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 7.5
---- !u!114 &5179696551530499187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7901947933370655425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
-  _view: {fileID: 2495806940017737240}
-  _lights:
-  - {fileID: 2304682220372527752}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: 0.27338022, y: 4.0075154}
+  - {x: -8.782592, y: 0.08577371}
+  - {x: -2.0576286, y: -1.6608905}
+  - {x: 4.897168, y: -1.6617615}
+  - {x: 8.711916, y: 0.715703}
+  - {x: 0.29823303, y: 4.023459}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0

@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2010101207529155555}
-  - component: {fileID: 8903161160753511788}
   - component: {fileID: 3284092701590262347}
+  - component: {fileID: 1014959523840790137}
   m_Layer: 9
   m_Name: Border_Bramble
   m_TagString: Untagged
@@ -34,8 +34,21 @@ Transform:
   - {fileID: 470154816010761729}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &8903161160753511788
-CircleCollider2D:
+--- !u!210 &3284092701590262347
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585695963241225796}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!70 &1014959523840790137
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -68,21 +81,9 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 2.2
---- !u!210 &3284092701590262347
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585695963241225796}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 100
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
+  m_Offset: {x: 0.026644599, y: -0.9378005}
+  m_Size: {x: 5.198822, y: 1.2984287}
+  m_Direction: 1
 --- !u!1 &1095599574810392981
 GameObject:
   m_ObjectHideFlags: 0

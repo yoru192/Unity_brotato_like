@@ -100,8 +100,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6826657721461833515}
-  - component: {fileID: 261278689887200237}
   - component: {fileID: 4456829394987874191}
+  - component: {fileID: 8825049732363864067}
   m_Layer: 9
   m_Name: Forest_Thicket
   m_TagString: Untagged
@@ -126,8 +126,22 @@ Transform:
   - {fileID: 259601006362676846}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &261278689887200237
-CircleCollider2D:
+--- !u!114 &4456829394987874191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7567191601333087922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
+  _view: {fileID: 7354868145800119629}
+  _lights: []
+--- !u!70 &8825049732363864067
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -160,22 +174,9 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.7
---- !u!114 &4456829394987874191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7567191601333087922}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
-  _view: {fileID: 7354868145800119629}
-  _lights: []
+  m_Offset: {x: -0.057921875, y: 0.13812602}
+  m_Size: {x: 3.575397, y: 0.7237719}
+  m_Direction: 1
 --- !u!1 &7940506536832201837
 GameObject:
   m_ObjectHideFlags: 0

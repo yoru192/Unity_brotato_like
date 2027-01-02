@@ -191,8 +191,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5494039079599020073}
-  - component: {fileID: 5219507154379885215}
   - component: {fileID: 8507372101593551713}
+  - component: {fileID: 8735058835853113317}
   m_Layer: 9
   m_Name: Forest_LanternOak
   m_TagString: Untagged
@@ -220,8 +220,25 @@ Transform:
   - {fileID: 5073938335912721089}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &5219507154379885215
-CircleCollider2D:
+--- !u!114 &8507372101593551713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5166971157360477605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
+  _view: {fileID: 774555396469994991}
+  _lights:
+  - {fileID: 2844642084133438532}
+  - {fileID: 4979729792408646214}
+  - {fileID: 1451913024286174949}
+--- !u!70 &8735058835853113317
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -254,25 +271,9 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 6
---- !u!114 &8507372101593551713
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5166971157360477605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a855c38885bae347932b828e041f30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
-  _view: {fileID: 774555396469994991}
-  _lights:
-  - {fileID: 2844642084133438532}
-  - {fileID: 4979729792408646214}
-  - {fileID: 1451913024286174949}
+  m_Offset: {x: -0.76992226, y: 0.6122543}
+  m_Size: {x: 19.401861, y: 4.9480653}
+  m_Direction: 1
 --- !u!1 &5365413368426449579
 GameObject:
   m_ObjectHideFlags: 0

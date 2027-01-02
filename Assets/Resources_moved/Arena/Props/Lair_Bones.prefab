@@ -187,8 +187,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 2
+  m_Offset: {x: 0.12017894, y: -0.65037966}
+  m_Radius: 1.8232665
 --- !u!1 &8584661073677126342
 GameObject:
   m_ObjectHideFlags: 0
