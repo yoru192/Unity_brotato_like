@@ -41,12 +41,9 @@ namespace CodeBase.StaticData
         [Tooltip("How far pack members appear from the pack's spawn point.")]
         [Min(0f)] public float packScatter = 2f;
 
-        [Header("Map rows (MapLevelLibrary picks only configs whose range holds the node's row)")]
-        [Min(0)] public int minMapRow;
-        [Tooltip("-1 = no upper limit.")]
-        public int maxMapRow = -1;
-
-        public bool FitsRow(int row) => row >= minMapRow && (maxMapRow < 0 || row <= maxMapRow);
+        [Header("Map")]
+        [Tooltip("Where on the map this fight comes up: MapLevelLibrary sets the chance of each difficulty per row.")]
+        public WaveDifficulty difficulty;
 
         [Header("Boss")]
         [Tooltip("Бій з босом: бос з'являється на старті, а забіг закінчується його смертю (хвилі й мета ігноруються). " +

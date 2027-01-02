@@ -15,8 +15,8 @@ MonoBehaviour:
   maxWaves: 4
   initialSpawnTimer: 3
   objective: 0
-  firstWaveKills: 25
-  killsPerWave: 10
+  firstWaveKills: 30
+  killsPerWave: 12
   spawnInterval: 1.4
   maxAlive: 40
   firstWaveAliveShare: 0.55
@@ -24,8 +24,7 @@ MonoBehaviour:
   packSizeMin: 3
   packSizeMax: 5
   packScatter: 2
-  minMapRow: 4
-  maxMapRow: -1
+  difficulty: 2
   spawnBoss: 0
   bossTypeId: 4
   bossSpawnDelay: 2
@@ -35,21 +34,13 @@ MonoBehaviour:
   championChance: 0.05
   maxChampionsAlive: 1
   enemyConfigs:
-  - enemyTypeId: 0
-    cost: 1
   - enemyTypeId: 1
-    cost: 3
-  - enemyTypeId: 2
-    cost: 4
-  - enemyTypeId: 3
-    cost: 2
-  - enemyTypeId: 6
-    cost: 3
-  - enemyTypeId: 7
-    cost: 3
-  - enemyTypeId: 8
-    cost: 3
-  - enemyTypeId: 10
-    cost: 3
+    cost: 1
   - enemyTypeId: 11
     cost: 3
+  - enemyTypeId: 10
+    cost: 4
+  - enemyTypeId: 7
+    cost: 2
+  - enemyTypeId: 2
+    cost: 1

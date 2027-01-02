@@ -24,8 +24,7 @@ MonoBehaviour:
   packSizeMin: 3
   packSizeMax: 6
   packScatter: 2
-  minMapRow: 0
-  maxMapRow: -1
+  difficulty: 0
   spawnBoss: 0
   bossTypeId: 4
   bossSpawnDelay: 2

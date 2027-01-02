@@ -55,31 +55,49 @@ namespace CodeBase.Editor.Tests
         public void NoNode_IsNotScaled() =>
             Assert.AreEqual(1f, MapDifficulty.For(null, _map).EnemyHealth, 0.001f);
 
-        [Test]
-        public void ForRow_PicksConfigsWhoseRangeHoldsTheRow()
+        [TestCase(0, 0.79, WaveDifficulty.Easy)]
+        [TestCase(2, 0.81, WaveDifficulty.Normal)]
+        [TestCase(3, 0.05, WaveDifficulty.Easy)]
+        [TestCase(3, 0.15, WaveDifficulty.Normal)]
+        [TestCase(9, 0.99, WaveDifficulty.Hard)]
+        public void CandidatesFor_RollsTheDifficultyOfTheRow(int row, double roll, WaveDifficulty expected)
         {
-            WaveControllerStaticData easy = Wave(0, 3);
-            WaveControllerStaticData hard = Wave(4, -1);
-            var pool = new List<WaveControllerStaticData> { easy, hard };
+            MapLevelLibrary.TypedLevelPool pool = Pool(WaveDifficulty.Hard, WaveDifficulty.Easy, WaveDifficulty.Normal);
 
-            CollectionAssert.AreEqual(new[] { easy }, MapLevelLibrary.ForRow(pool, 2));
-            CollectionAssert.AreEqual(new[] { hard }, MapLevelLibrary.ForRow(pool, 4));
-            CollectionAssert.AreEqual(new[] { hard }, MapLevelLibrary.ForRow(pool, 9));
+            List<WaveControllerStaticData> candidates = MapLevelLibrary.CandidatesFor(pool, row, roll);
+
+            Assert.AreEqual(1, candidates.Count);
+            Assert.AreEqual(expected, candidates[0].difficulty);
         }
 
         [Test]
-        public void ForRow_NoneFits_FallsBackToTheWholePool()
+        public void CandidatesFor_SkipsDifficultiesWithoutConfigs()
         {
-            var pool = new List<WaveControllerStaticData> { Wave(5, 6) };
-            Assert.AreEqual(1, MapLevelLibrary.ForRow(pool, 0).Count);
+            MapLevelLibrary.TypedLevelPool pool = Pool(WaveDifficulty.Normal);
+            Assert.AreEqual(WaveDifficulty.Normal, MapLevelLibrary.CandidatesFor(pool, 0, 0.0)[0].difficulty);
         }
 
-        private WaveControllerStaticData Wave(int minRow, int maxRow)
+        [Test]
+        public void CandidatesFor_NoChances_IsTheWholePool()
         {
-            WaveControllerStaticData wave = Create<WaveControllerStaticData>();
-            wave.minMapRow = minRow;
-            wave.maxMapRow = maxRow;
-            return wave;
+            MapLevelLibrary.TypedLevelPool pool = Pool(WaveDifficulty.Easy, WaveDifficulty.Hard);
+            pool.difficultyByRow.Clear();
+            Assert.AreEqual(2, MapLevelLibrary.CandidatesFor(pool, 0, 0.5).Count);
+        }
+
+        /// <summary>Rows 0-2: easy 80, normal 20. Rows 3+: easy 10, normal 40, hard 50.</summary>
+        private MapLevelLibrary.TypedLevelPool Pool(params WaveDifficulty[] difficulties)
+        {
+            var pool = new MapLevelLibrary.TypedLevelPool();
+            foreach (WaveDifficulty difficulty in difficulties)
+            {
+                WaveControllerStaticData wave = Create<WaveControllerStaticData>();
+                wave.difficulty = difficulty;
+                pool.configs.Add(wave);
+            }
+            pool.difficultyByRow.Add(new MapLevelLibrary.DifficultyChances { fromRow = 0, easy = 80f, normal = 20f });
+            pool.difficultyByRow.Add(new MapLevelLibrary.DifficultyChances { fromRow = 3, easy = 10f, normal = 40f, hard = 50f });
+            return pool;
         }
 
         private T Create<T>() where T : ScriptableObject

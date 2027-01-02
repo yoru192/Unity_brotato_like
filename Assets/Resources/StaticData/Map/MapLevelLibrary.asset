@@ -16,13 +16,42 @@ MonoBehaviour:
   - type: 0
     configs:
     - {fileID: 11400000, guid: ae2e7f158567fcd49af8351c32376d79, type: 2}
+    - {fileID: 11400000, guid: 7362100229c257d4cb5c5fff7c80ecf7, type: 2}
+    - {fileID: 11400000, guid: cdecd41e0191f174898c5a6638e187d2, type: 2}
+    - {fileID: 11400000, guid: 9bc10e77f1d9a864b8782c9c249c3480, type: 2}
+    - {fileID: 11400000, guid: 627b9396c624c674c840d356b16198af, type: 2}
+    - {fileID: 11400000, guid: d52ff7c2a28376e48ab4e559af7df5e7, type: 2}
+    - {fileID: 11400000, guid: 7646f6c73f6511a4ba86449e5e8abdef, type: 2}
+    - {fileID: 11400000, guid: 3ded06df50412334d83c84fb3388d776, type: 2}
     - {fileID: 11400000, guid: 7f3c1a9e2b4d4c8fa1e6d05b9c3f2a17, type: 2}
+    - {fileID: 11400000, guid: 97edea15d7a069e48bf4e586cc3e2ced, type: 2}
+    - {fileID: 11400000, guid: be0a9911a7b3cb2448656a62618e32c8, type: 2}
+    difficultyByRow:
+    - fromRow: 0
+      easy: 80
+      normal: 20
+      hard: 0
+    - fromRow: 3
+      easy: 32
+      normal: 50
+      hard: 18
+    - fromRow: 7
+      easy: 10
+      normal: 40
+      hard: 50
+    - fromRow: 10
+      easy: 1
+      normal: 9
+      hard: 90
   - type: 1
     configs:
     - {fileID: 11400000, guid: 2d8b6f4a1c9e4753b0a7e2d61f8c5b39, type: 2}
+    difficultyByRow: []
   - type: 2
     configs:
     - {fileID: 11400000, guid: 9e1a4c7b2f8d4061a3c5e7b9d1f3a5c8, type: 2}
+    difficultyByRow: []
   - type: 3
     configs:
     - {fileID: 11400000, guid: 4c6e8a0b2d4f6173859b7d9f1a3c5e70, type: 2}
+    difficultyByRow: []
