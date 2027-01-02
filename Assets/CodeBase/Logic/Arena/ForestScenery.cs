@@ -13,6 +13,10 @@ namespace Duskward
         protected float _clock;
         private bool _combat;
         private Transform _follow;
+        private ForestProp[] _siteProps;
+        private ForestProp _treeProp, _thicketProp;
+        // The thicket prefab is authored for this radius and scaled up for bigger obstacles.
+        private const float ThicketRadius=1.7f;
         private const float ScanInterval=.2f, TallProp=6;
         private static readonly Collider2D[] Overlaps=new Collider2D[64];
         private static readonly ContactFilter2D EveryLayer=new ContactFilter2D{useTriggers=true};
@@ -27,6 +31,9 @@ namespace Duskward
             soil = style.soil;
             shade = style.shadow;
             dressing = layout.Dressing;
+            _siteProps = style.forestSites;
+            _treeProp = style.forestTree;
+            _thicketProp = style.forestThicket;
             PrepareArt();
             BuildTerrain(mapSeed);
             Physics2D.SyncTransforms();
@@ -140,14 +147,20 @@ namespace Duskward
                 Vector2 p=i==0 ? new Vector2(_rng.Next(2)==0?-21:21,Roll(3,8)) :
                     slots[i]+new Vector2(Roll(-13,13),Roll(-6,6));
                 _sites[i]=p;
-                Place(i,p,widths[i],i==0?6:7.5f);
+                if(_combat) Spawn(_siteProps[i],p,Measure(_siteProps[i]),1,false);
+                else Place(i,p,widths[i],i==0?6:7.5f);
                 for(int k=0;k<4;k++) Paving(p+new Vector2(Roll(-3,3),-6-2.1f*k));
             }
+            float treeRadius=_combat?Measure(_treeProp):3.1f;
+            float thicketRadius=_combat?Measure(_thicketProp):ThicketRadius;
             foreach(var entry in ArenaDressingGenerator.Generate(dressing,Bounds,Vector2.zero,seed))
             {
                 bool tree=entry.Radius>=2.15f && _rng.NextDouble()<.55;
-                float r=tree?3.1f:Mathf.Max(1.7f,entry.Radius);
-                if(Free(entry.Position,r+6) && (entry.Position-_sites[0]).magnitude>19) Place(tree?7:8,entry.Position,r*(tree?3.7f:2.7f),r);
+                float scale=tree?1:Mathf.Max(1,entry.Radius/ThicketRadius);
+                float r=(tree?treeRadius:thicketRadius)*scale;
+                if(!Free(entry.Position,r+6) || (entry.Position-_sites[0]).magnitude<=19) continue;
+                if(_combat) Spawn(tree?_treeProp:_thicketProp,entry.Position,r,scale,Roll(0,1)>.5f);
+                else Place(tree?7:8,entry.Position,r*(tree?3.7f:2.7f),r);
             }
             for(int k=0;k<104;k++)
             {
@@ -168,20 +181,29 @@ namespace Duskward
             }
         }
 
+        // Spacing follows the colliders, so they can be edited in the prefabs alone.
+        private float Measure(ForestProp prefab)
+        {
+            var probe=Instantiate(prefab,_terrain);
+            Physics2D.SyncTransforms();
+            float radius=probe.FootprintRadius();
+            DestroyImmediate(probe.gameObject);
+            return radius;
+        }
+
+        private void Spawn(ForestProp prefab,Vector2 p,float radius,float scale,bool flip)
+        {
+            var prop=Instantiate(prefab,p,Quaternion.identity,_terrain);
+            prop.transform.localScale=Vector3.Scale(prop.transform.localScale,new Vector3(flip?-scale:scale,scale,1));
+            _props.Add(new Prop{p=p,radius=radius,view=prop.View});
+            _lights.AddRange(prop.Lights);
+        }
+
+        // The study scene draws the props itself; the combat arena uses prefabs (Spawn).
         private void Place(int id,Vector2 p,float w,float radius)
         {
             var sr=Draw(_art[id],Labels[id],_terrain,p,w,Order(p));
             sr.flipX=id>=7 && Roll(0,1)>.5f;
-            if (_combat)
-            {
-                sr.sortingOrder = 100;
-                sr.spriteSortPoint = SpriteSortPoint.Pivot;
-                var obstacle = new GameObject("Footprint");
-                obstacle.transform.SetParent(_terrain,false);
-                obstacle.transform.position = p;
-                obstacle.layer = LayerMask.NameToLayer("Walls");
-                obstacle.AddComponent<CircleCollider2D>().radius = radius;
-            }
             _props.Add(new Prop{p=p,radius=radius,view=sr});
             var shadow=Draw(shade,"Shade",_terrain,p,w*.93f,-5100);
             shadow.transform.localScale=Vector3.Scale(shadow.transform.localScale,new Vector3(1,.24f,1));
@@ -199,7 +221,6 @@ namespace Duskward
         private void LightAt(Vector2 pos,bool cool)
         {
             var s=Draw(_glow,"Radiance",_terrain,pos,cool?16:11,3600);
-            if (_combat) s.sortingOrder = 101;
             s.color=cool?new Color(.28f,1,.87f,.32f):new Color(1,.62f,.14f,.38f);
             _lights.Add(s);
         }

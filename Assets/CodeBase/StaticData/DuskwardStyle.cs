@@ -8,6 +8,12 @@ namespace Duskward
         public ArenaBiomeStaticData forest;
         public Texture2D landmarks, soil;
         public Sprite shadow, arc;
+
+        [Header("Forest arena props")]
+        [Tooltip("The seven landmarks; the first one (Lantern Oak) stands near the hero start.")]
+        public ForestProp[] forestSites;
+        public ForestProp forestTree, forestThicket;
+
         public Animator abrams, talon, mouse;
         public ForestEnemyRig[] enemies;
         public float heroScale = .62f;

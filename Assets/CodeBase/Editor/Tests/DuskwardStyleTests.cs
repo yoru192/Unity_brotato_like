@@ -38,6 +38,25 @@ namespace CodeBase.Editor.Tests
         }
 
         [Test]
+        public void ForestPropsAreSolidPrefabs()
+        {
+            Assert.AreEqual(7, _style.forestSites.Length);
+            var props = new System.Collections.Generic.List<ForestProp>(_style.forestSites) { _style.forestTree, _style.forestThicket };
+            foreach (var prop in props)
+            {
+                Assert.IsTrue(prop);
+                Assert.IsTrue(prop.View, prop.name);
+                Assert.IsTrue(prop.View.sprite, prop.name);
+                foreach (var glow in prop.Lights)
+                    Assert.IsTrue(glow, prop.name);
+                var solids = prop.GetComponentsInChildren<Collider2D>(true);
+                Assert.IsNotEmpty(solids, prop.name);
+                foreach (var solid in solids)
+                    Assert.AreEqual(PhysicsLayers.Walls, solid.gameObject.layer, prop.name);
+            }
+        }
+
+        [Test]
         public void ArenaBoundsAreOnTheWallsLayer()
         {
             // The forest border is only decoration, so enemy wall checks rely on these colliders.

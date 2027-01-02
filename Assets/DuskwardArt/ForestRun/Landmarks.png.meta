@@ -105,7 +105,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -114,7 +114,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -183,441 +183,199 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Landmarks_0
+      name: LanternOak
       rect:
         serializedVersion: 2
-        x: 28
-        y: 841
+        x: 18
+        y: 839
         width: 401
+        height: 366
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13387978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d21794682c9ab4f4eb87fe17ae42c678
+      internalID: 1854688919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Graveyard
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 855
+        width: 379
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0404b2addf88cd249a52dbd462d08a4d
+      internalID: -704462634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonShrine
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 852
+        width: 415
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21474358}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5790bc2cf62d91418661a317f331523
+      internalID: 2087421482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LostCamp
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 458
+        width: 399
+        height: 326
+      alignment: 9
+      pivot: {x: 0.5, y: 0.27300614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd772693de36edd4ba1f6e381ba00f2b
+      internalID: 495949336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GlowcapGrove
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 452
+        width: 392
+        height: 326
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2638037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 655d52e40da6b1e40923401f7b7cdb31
+      internalID: -1646177063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OldRuins
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 452
+        width: 416
+        height: 345
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25507247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84cf1330772014b4094629a5fb6ffab4
+      internalID: -581595304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneCircle
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 56
+        width: 426
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26602563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d3a0ec8868ae340a96a3157f1cd085
+      internalID: -161560999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WildOak
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 54
+        width: 396
         height: 350
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e9164d3fef6d064f0800000000000000
-      internalID: -837433140190092898
+      spriteID: 0d025fd8085b8884790659f785338743
+      internalID: 194561603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Landmarks_1
+      name: Thicket
       rect:
         serializedVersion: 2
-        x: 418
-        y: 1181
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 838
+        y: 60
+        width: 396
+        height: 317
+      alignment: 9
+      pivot: {x: 0.5, y: 0.20504732}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 34fc063b2331fce50800000000000000
-      internalID: 6831700268223090499
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_2
-      rect:
-        serializedVersion: 2
-        x: 424
-        y: 769
-        width: 397
-        height: 447
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cc7d5bd173dc6f8e0800000000000000
-      internalID: -1659913776034097204
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_3
-      rect:
-        serializedVersion: 2
-        x: 774
-        y: 1184
-        width: 7
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1a1070123b805d860800000000000000
-      internalID: 7553953515430150561
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_4
-      rect:
-        serializedVersion: 2
-        x: 802
-        y: 1144
-        width: 47
-        height: 88
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c93d265f52104ddd0800000000000000
-      internalID: -2462341833722506340
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_5
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 859
-        width: 403
-        height: 343
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: efabe887f6042d400800000000000000
-      internalID: 347410968769116926
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_6
-      rect:
-        serializedVersion: 2
-        x: 812
-        y: 1160
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: acdee3efbe1044260800000000000000
-      internalID: 7080786627227741642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_7
-      rect:
-        serializedVersion: 2
-        x: 1141
-        y: 1156
-        width: 28
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 10ad44c3f48fd8ba0800000000000000
-      internalID: -6084934502310422015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_8
-      rect:
-        serializedVersion: 2
-        x: 1141
-        y: 1142
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 34a3e68d5e52c4390800000000000000
-      internalID: -7832843982795294141
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_9
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 785
-        width: 5
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 95ee6134669e9e770800000000000000
-      internalID: 8640693985508519513
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_10
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 355
-        width: 393
-        height: 449
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c69443c4ee40824e0800000000000000
-      internalID: -2006348212466333332
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_11
-      rect:
-        serializedVersion: 2
-        x: 834
-        y: 360
-        width: 413
-        height: 458
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2824677259129ff0800000000000000
-      internalID: -30934405457106901
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_12
-      rect:
-        serializedVersion: 2
-        x: 434
-        y: 411
-        width: 383
-        height: 353
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 620d32cfafb93ae70800000000000000
-      internalID: 9125308772257091622
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_13
-      rect:
-        serializedVersion: 2
-        x: 675
-        y: 761
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 590b584e6ff131b40800000000000000
-      internalID: 5409702722658480277
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_14
-      rect:
-        serializedVersion: 2
-        x: 954
-        y: 401
-        width: 12
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5d5c52264069e8c70800000000000000
-      internalID: 8975276052966655445
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_15
-      rect:
-        serializedVersion: 2
-        x: 17
-        y: 23
-        width: 418
-        height: 333
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d7e911548322fb290800000000000000
-      internalID: -7872535998548042115
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_16
-      rect:
-        serializedVersion: 2
-        x: 301
-        y: 353
-        width: 16
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 733ee521e92a46380800000000000000
-      internalID: -8978872957273185481
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_17
-      rect:
-        serializedVersion: 2
-        x: 431
-        y: 16
-        width: 390
-        height: 377
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4089a2a7bf33af3a0800000000000000
-      internalID: -6630930346170214396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_18
-      rect:
-        serializedVersion: 2
-        x: 846
-        y: 41
-        width: 393
-        height: 327
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a36d0cf48efda4370800000000000000
-      internalID: 8307698651501745722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Landmarks_19
-      rect:
-        serializedVersion: 2
-        x: 1212
-        y: 310
-        width: 27
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b837f825e79a46bb0800000000000000
-      internalID: -4943640130929855605
+      spriteID: bb73022253283b740aafccd2fa61edaa
+      internalID: 1083382229
       vertices: []
       indices: 
       edges: []
@@ -626,7 +384,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7e056929b455f21489fd5331b5f47570
     internalID: 0
     vertices: []
     indices: 
@@ -636,26 +394,15 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Landmarks_0: -837433140190092898
-      Landmarks_1: 6831700268223090499
-      Landmarks_10: -2006348212466333332
-      Landmarks_11: -30934405457106901
-      Landmarks_12: 9125308772257091622
-      Landmarks_13: 5409702722658480277
-      Landmarks_14: 8975276052966655445
-      Landmarks_15: -7872535998548042115
-      Landmarks_16: -8978872957273185481
-      Landmarks_17: -6630930346170214396
-      Landmarks_18: 8307698651501745722
-      Landmarks_19: -4943640130929855605
-      Landmarks_2: -1659913776034097204
-      Landmarks_3: 7553953515430150561
-      Landmarks_4: -2462341833722506340
-      Landmarks_5: 347410968769116926
-      Landmarks_6: 7080786627227741642
-      Landmarks_7: -6084934502310422015
-      Landmarks_8: -7832843982795294141
-      Landmarks_9: 8640693985508519513
+      GlowcapGrove: -1646177063
+      Graveyard: -704462634
+      LanternOak: 1854688919
+      LostCamp: 495949336
+      MoonShrine: 2087421482
+      OldRuins: -581595304
+      RuneCircle: -161560999
+      Thicket: 1083382229
+      WildOak: 194561603
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
