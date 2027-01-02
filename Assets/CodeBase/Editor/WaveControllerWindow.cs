@@ -73,6 +73,10 @@ namespace CodeBase.Editor
 
             _serializedSo.Update();
 
+            if (_soData.stages.Count > 0)
+                EditorGUILayout.HelpBox("Заповнено сценарій (Stages): Max Waves, Spawn Interval, Max Alive, Min Alive, " +
+                                        "розмір зграї та Enemy Configs не діють.", MessageType.Info);
+
             DrawLabeledField("Max Waves",               "maxWaves");
             DrawLabeledField("Initial Spawn Timer (s)", "initialSpawnTimer");
             DrawLabeledField("First Wave Kills",        "firstWaveKills");
@@ -81,8 +85,16 @@ namespace CodeBase.Editor
             DrawLabeledField("Max Alive Enemies",       "maxAlive");
             DrawLabeledField("Min Alive (fast refill)", "minAlive");
 
+            DrawLabeledField("Hero Damage Factor",      "heroDamageFactor");
+
             EditorGUILayout.Space(6);
             DrawEnemyConfigsTable();
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Scenario", EditorStyles.boldLabel);
+            DrawLabeledField("Rest Between Waves (s)",  "restBetweenWaves");
+            DrawLabeledField("Clear Between Waves",     "clearBetweenWaves");
+            DrawLabeledField("Stages",                  "stages");
 
             if (_serializedSo.ApplyModifiedProperties())
             {
@@ -139,7 +151,7 @@ namespace CodeBase.Editor
         {
             EditorGUILayout.PropertyField(
                 _serializedSo.FindProperty(propertyName),
-                new GUIContent(label));
+                new GUIContent(label), true);
         }
 
         private void DrawRuntimeSection()

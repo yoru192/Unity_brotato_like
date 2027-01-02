@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using CodeBase.Enemy;
 using CodeBase.Logic;
+using CodeBase.StaticData.Enemy;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -38,7 +39,7 @@ namespace CodeBase.Editor.Tests
         [Test]
         public void DeathIsCountedOnce()
         {
-            _spawner.Track(_enemy);
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
             Die();
 
             Assert.AreEqual(1, _kills);
@@ -49,14 +50,14 @@ namespace CodeBase.Editor.Tests
         public void EnemyThatLeftWithoutDyingIsCountedOnceAfterItComesBack()
         {
             // A Kamikadze that explodes goes back to the pool without OnDying.
-            _spawner.Track(_enemy);
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
             _enemy.SetActive(false);
             _spawner.CleanupDeadEnemies();
             Assert.AreEqual(0, _kills);
             Assert.AreEqual(0, _spawner.GetAliveEnemiesCount());
 
             _enemy.SetActive(true);
-            _spawner.Track(_enemy);
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
             Die();
 
             Assert.AreEqual(1, _kills);
@@ -65,10 +66,10 @@ namespace CodeBase.Editor.Tests
         [Test]
         public void EnemyReusedBeforeTheCleanUpIsCountedOnce()
         {
-            _spawner.Track(_enemy);
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
             _enemy.SetActive(false);
             _enemy.SetActive(true);
-            _spawner.Track(_enemy);
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
             Die();
 
             Assert.AreEqual(1, _kills);
@@ -77,11 +78,27 @@ namespace CodeBase.Editor.Tests
         [Test]
         public void DestroyedEnemyDoesNotBreakTheCleanUp()
         {
-            _spawner.Track(_enemy);
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
             Object.DestroyImmediate(_enemy);
 
             Assert.DoesNotThrow(() => _spawner.CleanupDeadEnemies());
             Assert.AreEqual(0, _spawner.GetAliveEnemiesCount());
+        }
+
+        [Test]
+        public void CountAlive_FollowsTheTypeOfTheCurrentLife()
+        {
+            _spawner.Track(_enemy, EnemyTypeId.Kamikadze);
+            Assert.AreEqual(1, _spawner.CountAlive(EnemyTypeId.Kamikadze));
+
+            _enemy.SetActive(false);
+            _spawner.CleanupDeadEnemies();
+            Assert.AreEqual(0, _spawner.CountAlive(EnemyTypeId.Kamikadze));
+
+            _enemy.SetActive(true);
+            _spawner.Track(_enemy, EnemyTypeId.Ranger);
+            Assert.AreEqual(0, _spawner.CountAlive(EnemyTypeId.Kamikadze));
+            Assert.AreEqual(1, _spawner.CountAlive(EnemyTypeId.Ranger));
         }
 
         // The real death needs the whole game around it; the spawner only listens to this event.

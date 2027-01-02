@@ -76,6 +76,9 @@ namespace CodeBase.Data
         /// <summary>Active fight time: pauses, cards and the loot time after the last wave do not count.</summary>
         public float seconds;
 
+        /// <summary>Of them before the first wave.</summary>
+        public float secondsBeforeWaves;
+
         /// <summary>Fight seconds before the first level-up cards; -1 = there were none.</summary>
         public float firstCardAt = -1f;
 
@@ -124,6 +127,12 @@ namespace CodeBase.Data
 
         public List<EnemyLog> enemies = new();
 
+        /// <summary>The waves in order. Empty in files recorded before 29 December 2026.</summary>
+        public List<WaveLog> waveLog = new();
+
+        /// <summary>The last wave that has started; null before the first one.</summary>
+        public WaveLog CurrentWave => waveLog.Count > 0 ? waveLog[waveLog.Count - 1] : null;
+
         /// <summary>The entry of this enemy type, added when it is missing.</summary>
         public EnemyLog ForEnemy(string type)
         {
@@ -152,6 +161,35 @@ namespace CodeBase.Data
 
         /// <summary>How many of them died.</summary>
         public int kills;
+    }
+
+    [Serializable]
+    public class WaveLog
+    {
+        /// <summary>1 = the first one.</summary>
+        public int wave;
+
+        /// <summary>Kills needed; 0 in a boss fight.</summary>
+        public int goal;
+        public int kills;
+
+        /// <summary>Times an enemy lost HP to the hero, one for every enemy hit. Burning does not count.</summary>
+        public int hits;
+
+        /// <summary>Active fight time, the rest before the wave included.</summary>
+        public float seconds;
+        public float hpStart;
+        public float hpEnd;
+
+        /// <summary>
+        /// The longest stretch without a hit, in seconds while there were enemies and no rest. The boss does not count as
+        /// an enemy here.
+        /// </summary>
+        public float longestNoHit;
+
+        /// <summary>In that stretch: average distance to the nearest enemy, and enemies alive when it ended.</summary>
+        public float noHitNearest;
+        public int noHitAlive;
     }
 
     [Serializable]

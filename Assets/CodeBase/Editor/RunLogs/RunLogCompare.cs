@@ -11,8 +11,9 @@ using UnityEngine;
 namespace CodeBase.Editor.RunLogs
 {
     /// <summary>
-    /// Reads the run logs from Playtests/ in the project root (subfolders too) and writes there summary.md, fights.csv
-    /// and choices.csv. The folder is in .gitignore: the repository is public, and these are other people's runs.
+    /// Reads the run logs from Playtests/ in the project root (subfolders too) and writes there summary.md,
+    /// fights.csv, waves.csv and choices.csv. The folder is in .gitignore: the repository is public, and these are other
+    /// people's runs.
     /// </summary>
     public static class RunLogCompare
     {
@@ -45,6 +46,7 @@ namespace CodeBase.Editor.RunLogs
             string report = Path.Combine(folder, "summary.md");
             Write(report, summary.ToMarkdown());
             Write(Path.Combine(folder, "fights.csv"), summary.FightsCsv());
+            Write(Path.Combine(folder, "waves.csv"), summary.WavesCsv());
             Write(Path.Combine(folder, "choices.csv"), summary.ChoicesCsv());
             Debug.Log($"Run logs: {files.Length} files, see {report}");
             EditorUtility.RevealInFinder(report);

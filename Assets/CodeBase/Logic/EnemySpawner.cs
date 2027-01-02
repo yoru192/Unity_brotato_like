@@ -36,6 +36,8 @@ namespace CodeBase.Logic
 
         private IGameFactory _gameFactory;
         private List<GameObject> _spawnedEnemies = new List<GameObject>();
+        // Pooled enemies stay here after they are gone; Track writes the type again in their next life.
+        private readonly Dictionary<GameObject, EnemyTypeId> _types = new Dictionary<GameObject, EnemyTypeId>();
         private List<Vector2> _spawnPositions;
         // Kept to unsubscribe from enemies that leave without dying (an exploded Kamikadze): they are pooled, and
         // a leftover handler would count their next death twice.
@@ -146,7 +148,7 @@ namespace CodeBase.Logic
             GameObject enemy = await _gameFactory.CreateEnemy(enemyTypeId, spawnPosition);
 
             if (enemy != null)
-                Track(enemy);
+                Track(enemy, enemyTypeId);
 
             return enemy;
         }
@@ -159,9 +161,12 @@ namespace CodeBase.Logic
         /// Counts an enemy spawned elsewhere (Splitter children) as part of the current wave: the wave waits
         /// for it and <see cref="KillAll"/> reaches it. Ignores <c>maxAlive</c>.
         /// </summary>
-        public void Track(GameObject enemy)
+        public void Track(GameObject enemy, EnemyTypeId enemyTypeId)
         {
-            if (enemy == null || _spawnedEnemies.Contains(enemy)) return;
+            if (enemy == null) return;
+
+            _types[enemy] = enemyTypeId;
+            if (_spawnedEnemies.Contains(enemy)) return;
 
             _spawnedEnemies.Add(enemy);
 
@@ -350,6 +355,19 @@ namespace CodeBase.Logic
         public int GetAliveEnemiesCount()
         {
             return _spawnedEnemies.Count;
+        }
+
+        /// <summary>How many of the living enemies are of this type.</summary>
+        public int CountAlive(EnemyTypeId enemyTypeId)
+        {
+            // Counted afresh: a Spore Bomb that blows itself up sends no death event, a running total would drift.
+            int count = 0;
+            foreach (GameObject enemy in _spawnedEnemies)
+            {
+                if (enemy != null && _types.TryGetValue(enemy, out EnemyTypeId type) && type == enemyTypeId)
+                    count++;
+            }
+            return count;
         }
     }
 }

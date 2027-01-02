@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CodeBase.Ability;
 using CodeBase.Data;
+using CodeBase.Enemy;
 using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Logic;
@@ -39,6 +40,11 @@ namespace CodeBase.Player
         private int _checks;
         private int _nearSum;
 
+        // The stretch without a hit that goes on now, within one wave.
+        private WaveLog _wave;
+        private float _noHitSeconds;
+        private float _noHitDistance;
+
         /// <summary>Call when the hero already has the weapons and abilities.</summary>
         public void Construct(IRunLogService log, IGameFactory gameFactory, AbilityController abilities)
         {
@@ -54,6 +60,7 @@ namespace CodeBase.Player
             _bows = GetComponentsInChildren<ArrowAttack>();
 
             _health.HitTaken += OnHitTaken;
+            EnemyHealth.AnyHit += OnEnemyHit;
             foreach (MeleeWeapon sword in _swords)
                 sword.SwingLanded += OnSwingLanded;
             foreach (ArrowAttack bow in _bows)
@@ -70,6 +77,7 @@ namespace CodeBase.Player
             if (_log == null) return;
 
             _log.Detach(this);
+            EnemyHealth.AnyHit -= OnEnemyHit;
             if (_health != null)
                 _health.HitTaken -= OnHitTaken;
             foreach (MeleeWeapon sword in _swords)
@@ -115,6 +123,7 @@ namespace CodeBase.Player
             _log.CountFrame(Time.unscaledDeltaTime);
             fight.seconds += deltaTime;
             fight.hpMin = Mathf.Min(fight.hpMin, Mathf.Max(0f, _health.Current));
+            WatchWave(fight, deltaTime);
 
             bool isDashing = _movement.IsMovementOverridden;
             if (isDashing)
@@ -137,10 +146,30 @@ namespace CodeBase.Player
             _checkTimer = 0f;
         }
 
+        private void WatchWave(FightLog fight, float deltaTime)
+        {
+            if (fight.CurrentWave != _wave)
+            {
+                _wave = fight.CurrentWave;
+                ResetNoHit();
+            }
+
+            if (_wave == null)
+            {
+                fight.secondsBeforeWaves += deltaTime;
+                return;
+            }
+
+            _wave.seconds += deltaTime;
+            _wave.hpEnd = Mathf.Max(0f, _health.Current);
+        }
+
         private void LookAround(FightLog fight, float sinceLastCheck)
         {
             Vector2 hero = transform.position;
             int near = 0;
+            int alive = 0;
+            float nearest = float.MaxValue;
             EnemySpawner spawner = _gameFactory.EnemySpawner;
             IReadOnlyList<GameObject> enemies = spawner != null ? spawner.Alive : null;
             for (int i = 0; enemies != null && i < enemies.Count; i++)
@@ -152,7 +181,12 @@ namespace CodeBase.Player
                 _surround.Add(offset);
                 if (offset.sqrMagnitude <= NearRadius * NearRadius)
                     near++;
+                alive++;
+                nearest = Mathf.Min(nearest, offset.sqrMagnitude);
             }
+
+            if (alive > 0 && !_gameFactory.WaveController.IsResting)
+                AddNoHit(sinceLastCheck, Mathf.Sqrt(nearest), alive);
 
             _checks++;
             _nearSum += near;
@@ -173,6 +207,25 @@ namespace CodeBase.Player
             }
 
             _lastSeconds.AddSample(fight.seconds, Mathf.Clamp01(_health.Current / _health.Max), _movement.IsStandingStill);
+        }
+
+        private void AddNoHit(float seconds, float nearest, int alive)
+        {
+            if (_wave == null) return;
+
+            _noHitSeconds += seconds;
+            _noHitDistance += nearest * seconds;
+            if (_noHitSeconds <= _wave.longestNoHit) return;
+
+            _wave.longestNoHit = _noHitSeconds;
+            _wave.noHitNearest = _noHitDistance / _noHitSeconds;
+            _wave.noHitAlive = alive;
+        }
+
+        private void ResetNoHit()
+        {
+            _noHitSeconds = 0f;
+            _noHitDistance = 0f;
         }
 
         public void FinishFight(FightLog fight, string result)
@@ -216,6 +269,14 @@ namespace CodeBase.Player
             {
                 Break(e);
             }
+        }
+
+        private void OnEnemyHit()
+        {
+            ResetNoHit();
+            WaveLog wave = _log.Fight?.CurrentWave;
+            if (wave != null)
+                wave.hits++;
         }
 
         private void OnShot(Vector2 direction)

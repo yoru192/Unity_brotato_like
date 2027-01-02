@@ -11,7 +11,7 @@ using CodeBase.Infrastructure.Services.RunLogging;
 namespace CodeBase.Editor.RunLogs
 {
     /// <summary>
-    /// Turns run logs into a summary to read and two tables. Runs on different balance (name, hash) or with different
+    /// Turns run logs into a summary to read and three tables. Runs on different balance (name, hash) or with different
     /// heroes are never mixed; runs of one player are averaged before players are compared.
     /// </summary>
     public class RunLogSummary
@@ -58,6 +58,7 @@ namespace CodeBase.Editor.RunLogs
                     .ThenBy(entry => entry.Run.playerRun).ToList();
                 text.AppendLine($"# {group.Key.hero}, баланс «{group.Key.label}» ({group.Key.hash})").AppendLine();
                 WritePlayers(text, runs);
+                WriteWaves(text, runs);
                 WriteRisk(text, runs);
                 WriteChoices(text, runs);
                 WriteEndings(text, runs);
@@ -113,7 +114,38 @@ namespace CodeBase.Editor.RunLogs
             text.AppendLine();
         }
 
-        // ---------- 3. Risk ----------
+        // ---------- 3. Waves ----------
+
+        private static void WriteWaves(StringBuilder text, List<Entry> runs)
+        {
+            var waves = runs.SelectMany(entry => entry.Run.fights)
+                .SelectMany(fight => fight.waveLog.Select(wave => (fight, wave))).ToList();
+            // The first files have no waves.
+            if (waves.Count == 0) return;
+
+            text.AppendLine("## Хвилі").AppendLine();
+            text.AppendLine("Усі числа, крім найдовшої паузи, це медіани. Секунди лише для пройдених хвиль.").AppendLine();
+            Row(text, "Бій", "Хвиля", "Почали", "Пройшли", "Секунд", "HP на початку", "HP наприкінці",
+                "Пауза без влучань, с", "Найдовша пауза, с", "Відстань до ворога в паузі");
+            Line(text, 10);
+            foreach (var group in waves.GroupBy(item => (item.fight.waves, item.wave.wave))
+                         .OrderBy(group => group.Key.waves, StringComparer.Ordinal).ThenBy(group => group.Key.wave))
+            {
+                List<WaveLog> all = group.Select(item => item.wave).ToList();
+                List<WaveLog> done = group.Where(item => IsDone(item.fight, item.wave)).Select(item => item.wave).ToList();
+                Row(text, group.Key.waves, group.Key.wave.ToString(), all.Count.ToString(), done.Count.ToString(),
+                    Number(Median(done.Select(wave => wave.seconds))), Number(Median(all.Select(wave => wave.hpStart))),
+                    Number(Median(all.Select(wave => wave.hpEnd))), Number(Median(all.Select(wave => wave.longestNoHit))),
+                    Number(all.Max(wave => wave.longestNoHit)), Number(Median(all.Select(wave => wave.noHitNearest))));
+            }
+
+            text.AppendLine();
+        }
+
+        private static bool IsDone(FightLog fight, WaveLog wave) =>
+            wave != fight.CurrentWave || fight.result == RunOutcome.Won;
+
+        // ---------- 4. Risk ----------
 
         private static void WriteRisk(StringBuilder text, List<Entry> runs)
         {
@@ -167,7 +199,7 @@ namespace CodeBase.Editor.RunLogs
         private static float? LostShare(FightLog fight) =>
             fight != null ? Share(fight.enemies.Sum(enemy => enemy.hpLost), fight.hpMax) : null;
 
-        // ---------- 4. Choices ----------
+        // ---------- 5. Choices ----------
 
         private static void WriteChoices(StringBuilder text, List<Entry> runs)
         {
@@ -215,7 +247,7 @@ namespace CodeBase.Editor.RunLogs
         private static List<ChoiceLog> Choices(List<Entry> runs, string kind) =>
             runs.SelectMany(entry => entry.Run.choices).Where(choice => choice.kind == kind).ToList();
 
-        // ---------- 5. Endings ----------
+        // ---------- 6. Endings ----------
 
         private void WriteEndings(StringBuilder text, List<Entry> runs)
         {
@@ -245,7 +277,7 @@ namespace CodeBase.Editor.RunLogs
             text.AppendLine();
         }
 
-        // ---------- 6. The bot and people ----------
+        // ---------- 7. The bot and people ----------
 
         private static void WriteBotAndPeople(StringBuilder text, List<Entry> runs, string hero, string label)
         {
@@ -348,6 +380,28 @@ namespace CodeBase.Editor.RunLogs
                 Csv(text, RunColumns(entry).Concat(fields.Select(field => field.GetValue(fight))).Append(string.Join(" ",
                     fight.enemies.Select(enemy => FormattableString.Invariant(
                         $"{enemy.type}:{enemy.kills}/{enemy.hits}/{enemy.hpLost:0.##}")))));
+            return text.ToString();
+        }
+
+        public string WavesCsv()
+        {
+            FieldInfo[] fields = typeof(WaveLog).GetFields(BindingFlags.Public | BindingFlags.Instance);
+            var text = new StringBuilder();
+            Csv(text, new object[]
+            {
+                "file", "player", "playerRun", "hero", "balance", "hash", "source", "outcome", "fight", "row", "waves",
+            }.Concat(fields.Select(field => (object)field.Name)));
+            foreach (Entry entry in _runs)
+            {
+                for (int i = 0; i < entry.Run.fights.Count; i++)
+                {
+                    FightLog fight = entry.Run.fights[i];
+                    foreach (WaveLog wave in fight.waveLog)
+                        Csv(text, RunColumns(entry).Concat(new object[] { i + 1, fight.row, fight.waves })
+                            .Concat(fields.Select(field => field.GetValue(wave))));
+                }
+            }
+
             return text.ToString();
         }
 

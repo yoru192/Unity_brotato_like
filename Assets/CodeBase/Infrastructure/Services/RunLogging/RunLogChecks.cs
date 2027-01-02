@@ -45,6 +45,8 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             if (kills != fight.kills)
                 problems.Add($"{name}: убито {fight.kills}, а за типами {kills}");
 
+            CheckWaves(fight, name, problems);
+
             if (fight.xpCollected > fight.xpDropped)
                 problems.Add($"{name}: зібрано {fight.xpCollected} XP, а випало {fight.xpDropped}");
 
@@ -52,6 +54,20 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             int exits = fight.exitsGap + fight.exitsThrough + fight.exitsCleared + fight.exitsDied;
             if (exits != fight.surrounded && exits != fight.surrounded - 1)
                 problems.Add($"{name}: оточень {fight.surrounded}, а виходів {exits}");
+        }
+
+        private static void CheckWaves(FightLog fight, string name, List<string> problems)
+        {
+            // The first files have no waves.
+            if (fight.waveLog.Count == 0) return;
+
+            float seconds = fight.secondsBeforeWaves + fight.waveLog.Sum(wave => wave.seconds);
+            if (Mathf.Abs(seconds - fight.seconds) > 1f)
+                problems.Add($"{name}: хвилі разом {seconds:0.#} с, а бій {fight.seconds:0.#} с");
+
+            int kills = fight.waveLog.Sum(wave => wave.kills);
+            if (kills != fight.kills)
+                problems.Add($"{name}: убито {fight.kills}, а за хвилями {kills}");
         }
 
         private static void CheckChoice(List<ChoiceLog> choices, int index, List<string> problems)

@@ -565,7 +565,7 @@ namespace CodeBase.Infrastructure.Factory
             MapDifficulty difficulty = CurrentDifficulty();
             WaveController.Construct(waveConfig, difficulty.WaveBudget, _persistentProgress.Progress.runStats);
             if (PlayerGameObject != null && PlayerGameObject.TryGetComponent(out PlayerHealth playerHealth))
-                playerHealth.IncomingDamageMultiplier = difficulty.EnemyDamage;
+                playerHealth.IncomingDamageMultiplier = difficulty.EnemyDamage * waveConfig.heroDamageFactor;
 
             EnemySpawner enemySpawner = spawner.GetComponent<EnemySpawner>();
             EnemySpawner = enemySpawner;

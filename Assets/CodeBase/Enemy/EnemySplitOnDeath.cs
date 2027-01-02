@@ -77,7 +77,7 @@ namespace CodeBase.Enemy
                 // The level may have been unloaded while the child was loading.
                 if (child == null || spawner == null) return;
 
-                spawner.Track(child);
+                spawner.Track(child, _childType);
             }
             catch (Exception e)
             {

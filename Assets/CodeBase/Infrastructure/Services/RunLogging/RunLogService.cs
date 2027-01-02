@@ -197,8 +197,38 @@ namespace CodeBase.Infrastructure.Services.RunLogging
                 _run.fights.Add(Fight);
 
                 _waves = _gameFactory?.WaveController;
-                if (_waves != null)
-                    _waves.OnWaveCompleted += Save;
+                if (_waves == null) return;
+
+                _waves.OnWaveCompleted += OnWaveChanged;
+                // The waves may start while the rest of the level is still loading.
+                if (_waves.currentWave > 0)
+                    StartWave();
+            });
+        }
+
+        // Comes when a wave starts and when the last one ends.
+        private void OnWaveChanged()
+        {
+            if (Fight == null) return;
+
+            Guard(() =>
+            {
+                RefreshFight();
+                if (!_waves.IsFinished)
+                    StartWave();
+            });
+            Save();
+        }
+
+        private void StartWave()
+        {
+            float health = Mathf.Max(0f, _progress.playerState.currentHealth);
+            Fight.waveLog.Add(new WaveLog
+            {
+                wave = _waves.currentWave,
+                goal = _waves.Objective != null ? _waves.Objective.Target : 0,
+                hpStart = health,
+                hpEnd = health,
             });
         }
 
@@ -219,6 +249,8 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             if (_waves != null && _waves.IsFinished) return;
 
             Fight.kills++;
+            if (Fight.CurrentWave != null)
+                Fight.CurrentWave.kills++;
             Fight.ForEnemy(type.ToString()).kills++;
         }
 
@@ -256,7 +288,7 @@ namespace CodeBase.Infrastructure.Services.RunLogging
         private void LeaveFight()
         {
             if (_waves != null)
-                _waves.OnWaveCompleted -= Save;
+                _waves.OnWaveCompleted -= OnWaveChanged;
             _waves = null;
             Fight = null;
         }
@@ -272,6 +304,9 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             Fight.hpMax = state.maxHealth;
             Fight.levelEnd = state.currentLevel;
             Fight.goldEnd = state.currentBalance;
+            // After the last wave the hero can still heal, that is not a part of it.
+            if (Fight.CurrentWave != null && (_waves == null || !_waves.IsFinished))
+                Fight.CurrentWave.hpEnd = Fight.hpEnd;
             if (_waves != null)
                 Fight.wavesCleared = _waves.IsFinished ? _waves.MaxWaves : Mathf.Max(0, _waves.currentWave - 1);
         }
