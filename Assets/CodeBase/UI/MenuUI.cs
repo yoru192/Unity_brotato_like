@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Settings;
@@ -33,6 +34,8 @@ namespace CodeBase.UI
         {
             _stateMachine = AllServices.Container.Single<IGameStateMachine>();
             _settings = AllServices.Container.Single<ISettingsService>();
+            if (_settings == null)
+                LoadOwnSettings();
 
             if (startGameButton != null)
                 startGameButton.onClick.AddListener(OnStartGameClicked);
@@ -59,6 +62,22 @@ namespace CodeBase.UI
 
             if (runLogsButton != null)
                 runLogsButton.onClick.RemoveListener(OnRunLogsClicked);
+        }
+
+        // The game starts in this scene, and the services are registered only in Initial (after "Play"). Until then
+        // the menu uses its own settings; closing the screen saves them, and BootstrapState loads the saved ones.
+        private void LoadOwnSettings()
+        {
+            _settings = new SettingsService();
+            _settings.Load();
+            StartCoroutine(ApplyAudioNextFrame());
+        }
+
+        // AudioMixer.SetFloat is ignored before the first frame.
+        private IEnumerator ApplyAudioNextFrame()
+        {
+            yield return null;
+            _settings.ApplyAudio();
         }
 
         // The run log is for testers: whatever goes wrong here, the menu must stay usable.
