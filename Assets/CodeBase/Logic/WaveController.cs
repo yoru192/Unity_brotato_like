@@ -63,6 +63,9 @@ namespace CodeBase.Logic
         /// <summary>The fight is won: the leftovers are gone, the player collects the loot.</summary>
         public bool IsFinished => _isFinished;
 
+        /// <summary>Seconds left to collect the loot of a won fight; 0 before the end and in boss fights.</summary>
+        public float SecondsToLeave { get; private set; }
+
         /// <summary>The quiet seconds before a wave of a scenario: no new enemies yet.</summary>
         public bool IsResting => _restTimer > 0f;
 
@@ -93,6 +96,7 @@ namespace CodeBase.Logic
             _restTimer = 0f;
             _objective = null;
             _isFinished = false;
+            SecondsToLeave = 0f;
         }
 
         private void Awake()
@@ -211,6 +215,7 @@ namespace CodeBase.Logic
         private void FinishFight()
         {
             _isFinished = true;
+            SecondsToLeave = _runCompletedDelay;
             // Leftovers vanish (no XP, no gold, no splits): the fight is won.
             _spawner.KillAll(withRewards: false);
             OnWaveCompleted?.Invoke();
@@ -440,7 +445,12 @@ namespace CodeBase.Logic
 
         private IEnumerator NotifyRunCompletedDelayed()
         {
-            yield return new WaitForSeconds(_runCompletedDelay);
+            while (SecondsToLeave > 0f)
+            {
+                yield return null;
+                SecondsToLeave = Mathf.Max(0f, SecondsToLeave - Time.deltaTime);
+            }
+
             OnRunCompleted?.Invoke();
         }
     }

@@ -74,6 +74,7 @@ namespace CodeBase.UI
         private Color _hpNormalColor;
         private bool _isHealthLow;
         private float _regenBeatLeft;
+        private int _shownSecondsToLeave;
 
         public void Construct( IBalanceService balanceService, IProgressService progressService, 
             IPersistentProgressService persistentProgressService, 
@@ -121,6 +122,7 @@ namespace CodeBase.UI
         private void Update()
         {
             UpdateAbilityUI();
+            UpdateLeaveTimer();
             if (_isHealthLow)
                 PulseHealth((1f - Mathf.Cos(Time.time * _lowHealthPulseRate * 2f * Mathf.PI)) * 0.5f);
             else if (_regenBeatLeft > 0f)
@@ -261,6 +263,14 @@ namespace CodeBase.UI
             }
         }
 
+        // The text is rebuilt once a second, not every frame.
+        private void UpdateLeaveTimer()
+        {
+            if (_waveController == null || !_waveController.IsFinished) return;
+            if (Mathf.CeilToInt(_waveController.SecondsToLeave) != _shownSecondsToLeave)
+                UpdateWaveText();
+        }
+
         private void UpdateWaveText()
         {
             if (_waveText == null || _waveController == null) return;
@@ -271,12 +281,23 @@ namespace CodeBase.UI
             if (_waveController.IsBossFight)
                 return;
 
+            if (_waveController.IsFinished)
+            {
+                _shownSecondsToLeave = Mathf.CeilToInt(_waveController.SecondsToLeave);
+                _waveText.text = LeaveText(_shownSecondsToLeave, _objectiveColor);
+                return;
+            }
+
             int displayed = Mathf.Max(1, _waveController.currentWave);
             string objective = _waveController.Objective != null
                 ? $"  <size=70%><color=#{ColorUtility.ToHtmlStringRGB(_objectiveColor)}>Kills {_waveController.Objective.ProgressText}</color></size>"
                 : string.Empty;
             _waveText.text = $"Wave {displayed}/{_waveController.MaxWaves}{objective}";
         }
+
+        /// <summary>After the last wave: the fight is won, and how long the loot can still be collected.</summary>
+        public static string LeaveText(int seconds, Color color) =>
+            $"Cleared!  <size=70%><color=#{ColorUtility.ToHtmlStringRGB(color)}>Leaving in {seconds}s</color></size>";
 
         // Bar fills are 9-sliced (rounded ends), which Image.fillAmount ignores — resize via anchors instead.
         private static void SetFill(Image fill, float ratio)
