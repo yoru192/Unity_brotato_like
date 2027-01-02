@@ -17,7 +17,7 @@ namespace CodeBase.Infrastructure.Services.MetaProgress
 {
     public class MetaProgressService : IMetaProgressService
     {
-        private const string PrefsKey = "MetaProgress";
+        public const string PrefsKey = "MetaProgress";
 
         // Запобіжник: апгрейди перезарядки не можуть зробити зброю миттєвою.
         private const float MinWeaponCooldown = 0.1f;
@@ -66,6 +66,8 @@ namespace CodeBase.Infrastructure.Services.MetaProgress
             // Збереження, зроблені до появи дерева апгрейдів, цього списку не містять.
             if (_data.upgrades == null)
                 _data.upgrades = new List<MetaUpgradeEntry>();
+
+            Changed?.Invoke();
         }
 
         public void Save()
