@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: '[Perk] Ignite'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: Ignite
-  description: Critical hits set enemies on fire for 2 damage per second
+  description: 'Critical hits set enemies on fire for {0:0.#} damage per second'
   icon: {fileID: -1071980374, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 0
-  value: 2
+  value: 1.5
+  rareValue: 2.2
+  epicValue: 3
   kind: 1
   perkId: 6
   maxPicks: 3

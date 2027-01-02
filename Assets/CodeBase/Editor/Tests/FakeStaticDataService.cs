@@ -7,6 +7,7 @@ using CodeBase.StaticData.Event;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Map;
 using CodeBase.StaticData.MetaUpgrade;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 using CodeBase.StaticData.Vfx;
 using CodeBase.StaticData.Weapon;
@@ -28,6 +29,7 @@ namespace CodeBase.Editor.Tests
         public readonly Dictionary<HeroTypeId, HeroStaticData> Heroes = new Dictionary<HeroTypeId, HeroStaticData>();
         public readonly Dictionary<EnemyTypeId, EnemyStaticData> Enemies = new Dictionary<EnemyTypeId, EnemyStaticData>();
         public readonly List<UpgradeStaticData> Upgrades = new List<UpgradeStaticData>();
+        public PerkRarityStaticData PerkRarity;
         public MapStaticData MapSettings;
 
         public void Load()
@@ -61,6 +63,7 @@ namespace CodeBase.Editor.Tests
             Enemies.TryGetValue(enemyId, out EnemyStaticData data) ? data : null;
         public BossStaticData ForBoss(EnemyTypeId enemyId) => null;
         public List<UpgradeStaticData> GetAllUpgrades() => Upgrades;
+        public PerkRarityStaticData GetPerkRarity() => PerkRarity;
         public AbilityStaticData ForAbility(AbilityTypeId abilityId) => null;
         public WaveControllerStaticData GetWaveController() => null;
         public List<ShopItemStaticData> GetAllShopItems() => ShopItems;

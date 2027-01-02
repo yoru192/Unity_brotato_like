@@ -46,6 +46,7 @@ namespace CodeBase.Weapon.Mutation
         private MaterialPropertyBlock _markProperties;
         private ArrowAttack _bow;
         private WeaponMutationLevel _level;
+        private float _damageFactor = 1f;
         private float _elapsed;
         private int _wavesLanded;
         private bool _isSureShot;
@@ -54,8 +55,10 @@ namespace CodeBase.Weapon.Mutation
 
         private void Awake() => _markProperties = new MaterialPropertyBlock();
 
-        public void Launch(ArrowAttack bow, WeaponMutationLevel level)
+        /// <param name="damageFactor">Weaker for the rains of Multishot.</param>
+        public void Launch(ArrowAttack bow, WeaponMutationLevel level, float damageFactor)
         {
+            _damageFactor = damageFactor;
             _bow = bow;
             _level = level;
             _elapsed = 0f;
@@ -132,7 +135,7 @@ namespace CodeBase.Weapon.Mutation
                 EnemyHealth health = QueryBuffer[i].GetComponentInParent<EnemyHealth>();
                 if (health == null || health.Current <= 0f || !_hitThisWave.Add(health)) continue;
 
-                float damage = _bow.RollDamage(out bool isCritical, _isSureShot);
+                float damage = _bow.RollDamage(out bool isCritical, _damageFactor, _isSureShot);
                 health.TakeDamage(damage, isCritical);
             }
 

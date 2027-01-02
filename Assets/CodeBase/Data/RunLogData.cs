@@ -88,6 +88,9 @@ namespace CodeBase.Data
         /// <summary>0 in a won fight means that Second Chance saved the hero.</summary>
         public float hpMin;
         public float hpMax;
+
+        /// <summary>HP that the regeneration really restored. 0 in files recorded before it.</summary>
+        public float hpRegenerated;
         public int levelStart;
         public int levelEnd;
         public int goldStart;
@@ -211,6 +214,10 @@ namespace CodeBase.Data
 
         /// <summary>Gold spent here, rerolls included.</summary>
         public int paid;
+
+        /// <summary>Campfire: the perk that came out of "Upgrade" and its rarity.</summary>
+        public string reward = "";
+        public string rewardRarity = "";
         public List<OptionLog> options = new();
     }
 
@@ -219,6 +226,9 @@ namespace CodeBase.Data
     {
         /// <summary>Node type, card asset, deal id...</summary>
         public string id;
+
+        /// <summary>Perk cards: "common", "rare" or "epic"; empty for everything else.</summary>
+        public string rarity = "";
         public int price;
 
         /// <summary>Could be taken when it was shown: enough gold and useful.</summary>
@@ -265,6 +275,9 @@ namespace CodeBase.Data
     {
         public const string Map = "map";
         public const string Card = "card";
+
+        /// <summary>The stat after the card, on the same screen.</summary>
+        public const string Stat = "stat";
         public const string Shop = "shop";
         public const string Campfire = "campfire";
         public const string Chest = "chest";

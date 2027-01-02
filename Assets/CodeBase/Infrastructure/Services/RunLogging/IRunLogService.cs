@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.StaticData.Enemy;
+using CodeBase.StaticData.Perk;
 
 namespace CodeBase.Infrastructure.Services.RunLogging
 {
@@ -33,6 +34,9 @@ namespace CodeBase.Infrastructure.Services.RunLogging
         void ChoiceShown(string kind, Func<List<OptionLog>> options, float revealSeconds = 0f, int row = -1);
 
         void ChoiceTaken(string kind, int option, int paid = 0);
+
+        /// <summary>What came out of the taken option, when that is rolled only afterwards.</summary>
+        void ChoiceRewarded(string kind, PerkOffer reward);
 
         /// <summary>The shown options are replaced by new ones: closes this choice, the new set is a choice of its own.</summary>
         void ChoiceRerolled(string kind, int paid);

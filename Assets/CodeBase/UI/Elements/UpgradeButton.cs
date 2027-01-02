@@ -1,5 +1,5 @@
 ﻿using System;
-using CodeBase.StaticData;
+using CodeBase.StaticData.Perk;
 using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
@@ -9,21 +9,28 @@ namespace CodeBase.UI.Elements
 {
     public class UpgradeButton : MonoBehaviour
     {
+        private static readonly Color TakenColor = new Color(0.88f, 0.85f, 0.92f, 0.7f);
+
         [SerializeField] private Button button;
         [SerializeField] private Image icon;
         [SerializeField] private Image background;
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private TextMeshProUGUI descriptionText;
 
-        [Header("Frame by kind")]
-        [Tooltip("Shown for perks (purple frame, corner decor, PERK tag).")]
+        [Header("Frame by rarity")]
+        [Tooltip("Shown for Epic cards (purple frame, corner decor).")]
         [SerializeField] private GameObject perkFrame;
-        [Tooltip("Shown for stat upgrades (plain grey frame).")]
+        [Tooltip("Shown for Common and, tinted blue, for Rare cards (plain grey frame).")]
         [SerializeField] private GameObject statFrame;
 
-        private UpgradeStaticData _upgradeData;
-        private Action<UpgradeStaticData> _onClick;
+        private PerkOffer _offer;
+        private Action<PerkOffer> _onClick;
         private MMF_Player _flipPlayer;
+
+        /// <summary>The look of a card, for parts of the screen that are built from code.</summary>
+        public Image BackImage => background;
+        public Image FrameImage => statFrame.GetComponent<Image>();
+        public TMP_Text NameText => nameText;
 
         private void Awake()
         {
@@ -74,32 +81,46 @@ namespace CodeBase.UI.Elements
             }
         }
 
-        public void Initialize(UpgradeStaticData upgradeData, Action<UpgradeStaticData> onClick)
+        /// <summary>Call once: the parts that the prefab does not have are built here.</summary>
+        /// <param name="picks">How many cards of this perk are already taken.</param>
+        public void Initialize(PerkOffer offer, int picks, Action<PerkOffer> onClick)
         {
-            _upgradeData = upgradeData;
+            _offer = offer;
             _onClick = onClick;
-            
-            if (background != null && upgradeData.background != null)
-                background.sprite = upgradeData.background;
-            
-            if (icon != null && upgradeData.icon != null)
-                icon.sprite = upgradeData.icon;
-        
-            if (nameText != null)
-                nameText.text = upgradeData.upgradeName;
-        
-            if (descriptionText != null)
-                descriptionText.text = upgradeData.description;
 
-            bool isPerk = upgradeData.kind == UpgradeKind.Perk;
-            if (perkFrame != null)
-                perkFrame.SetActive(isPerk);
-            if (statFrame != null)
-                statFrame.SetActive(!isPerk);
+            if (background != null && offer.Perk.background != null)
+                background.sprite = offer.Perk.background;
+
+            if (icon != null && offer.Perk.icon != null)
+                icon.sprite = offer.Perk.icon;
+
+            nameText.text = offer.Perk.upgradeName;
+            descriptionText.text = offer.Description;
+            RarityLook.Apply(offer.Rarity, statFrame, perkFrame);
+            ShowPicks(offer.Perk.maxPicks, picks);
         }
+
+        // The name gives a line to the description, the description one to "Taken 1/3".
+        private void ShowPicks(int maxPicks, int picks)
+        {
+            Place(nameText.rectTransform, -196f, 44f);
+            Place(descriptionText.rectTransform, -242f, 88f);
+            if (maxPicks <= 0) return;
+
+            RectTransform rect = UiParts.Rect("Taken", nameText.transform.parent, new Vector2(0.5f, 1f),
+                new Vector2(0f, -331f), new Vector2(200f, 24f));
+            UiParts.Text(rect, descriptionText, $"Taken {picks}/{maxPicks}", 18f, TakenColor, TextAlignmentOptions.Center);
+        }
+
+        private static void Place(RectTransform rect, float y, float height)
+        {
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, y);
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
+        }
+
         private void OnClick()
         {
-            _onClick?.Invoke(_upgradeData);
+            _onClick?.Invoke(_offer);
         }
     }
 }

@@ -7,6 +7,7 @@ using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.Infrastructure.Services.CritDamage;
 using CodeBase.Infrastructure.Services.Deal;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.Vfx;
@@ -14,6 +15,7 @@ using CodeBase.StaticData.Vfx;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Logic;
 using CodeBase.Player;
+using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Perk;
 using UnityEngine;
 
@@ -29,7 +31,9 @@ namespace CodeBase.Weapon
         private IDealService _deals;
         private IRelicService _relicService;
         private HeroRelics _relics;
+        private IHeroGrowthService _heroGrowth;
         private IHealth _ownerHealth;
+        private Vengeance _vengeance;
         private MeleeWeaponState _state;
         private Transform _attackOrigin;
         private float _attackAngle = 90f;
@@ -41,6 +45,7 @@ namespace CodeBase.Weapon
         private float _cooldown;
         private float _currentCooldown;
         private bool _isAttacking;
+        private float _swingFactor = 1f;
 
         private PolygonCollider2D _attackCollider;
         private readonly List<Collider2D> _triggeredTargets = new();
@@ -70,6 +75,10 @@ namespace CodeBase.Weapon
         /// <summary>Multiplier on the blade's own hit (a transformation's trade-off).</summary>
         public float DirectDamageFactor { get; set; } = 1f;
 
+        /// <summary>Damage of this run's weapon plus what the hero's level gives. Every hit reads this one.</summary>
+        public int AttackDamage => Damage + Mathf.RoundToInt(_heroGrowth.GetValue(HeroGrowthStat.Damage));
+
+        /// <summary>Without the hero's level: this one is stored in the progress.</summary>
         public int Damage
         {
             get => (int)(_state?.weaponDamage ?? _damage);
@@ -125,9 +134,11 @@ namespace CodeBase.Weapon
             _deals = AllServices.Container.Single<IDealService>();
             _relicService = AllServices.Container.Single<IRelicService>();
             _relics = GetComponentInParent<HeroRelics>();
+            _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             if (_perkService != null)
                 _perkService.Changed += GenerateSectorCollider;
             _ownerHealth = GetComponentInParent<IHealth>();
+            _vengeance = GetComponentInParent<Vengeance>();
             _animator = GetComponentInParent<WeaponAnimator>();
             if (_animator?.AnimationEvents != null)
             {
@@ -169,30 +180,30 @@ namespace CodeBase.Weapon
             _audioService?.PlaySfx(AudioClipId.SwordSwing);
             _animator?.PlayAttack();
             _isAttacking = true;
+            _swingFactor = _vengeance != null ? _vengeance.ConsumeFactor() : 1f;
         }
 
-        /// <summary>Base damage with the relics, without perks, deals and crits.</summary>
-        public float RelicDamage => WithRelics(Damage);
+        /// <summary>Damage with the level and the relics, without perks, deals and crits.</summary>
+        public float RelicDamage => WithRelics(AttackDamage);
 
         private float WithRelics(float damage) => _relics != null ? _relics.ModifyDamage(damage) : damage;
 
         private float ApllyCritDamage() =>
             _critDamageService.GetCritDamage(
-                _deals.RollDamage(WithRelics(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth))), _critChance, _critRate);
+                _deals.RollDamage(WithRelics(PerkDamage.WithBerserk(AttackDamage, _perkService, _ownerHealth))), _critChance, _critRate);
 
-        /// <summary>Damage of one hit with perks and a crit roll, without DirectDamageFactor.</summary>
+        /// <summary>Damage of one hit of the current swing with perks and a crit roll, without DirectDamageFactor.</summary>
         public float RollDamage(out bool isCritical)
         {
-            float damage = ApllyCritDamage();
+            float damage = Scaled(ApllyCritDamage(), _swingFactor);
             isCritical = _critDamageService.LastHitWasCritical;
             return damage;
         }
 
-        private float RollDirectDamage()
-        {
-            float damage = ApllyCritDamage();
-            return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
-        }
+        private float RollDirectDamage() => Scaled(ApllyCritDamage(), DirectDamageFactor * _swingFactor);
+
+        private static float Scaled(float damage, float factor) =>
+            factor == 1f ? damage : EnemyShield.RoundDamage(damage * factor);
 
         // Call while _hitBuffer is filled.
         private void RaiseSwung()
@@ -243,18 +254,17 @@ namespace CodeBase.Weapon
 
             _hitBuffer.Clear();
 
-            if (targetsHit > 0)
-                ApplyVampirism();
+            ApplyVampirism(targetsHit);
 
             SwingLanded?.Invoke(targetsHit);
         }
 
-        /// <summary>Перк Vampirism: замах, що влучив хоча б в одного ворога, лікує власника.</summary>
-        private void ApplyVampirism()
+        /// <summary>Перк Vampirism: замах, що влучив у двох або більше ворогів, лікує власника.</summary>
+        private void ApplyVampirism(int targetsHit)
         {
-            if (_perkService == null || _ownerHealth == null) return;
+            if (_ownerHealth == null) return;
 
-            float heal = _perkService.GetValue(PerkId.Vampirism);
+            float heal = PerkDamage.VampirismHeal(_perkService, targetsHit);
             if (heal <= 0f || _ownerHealth.Current <= 0f || _ownerHealth.Current >= _ownerHealth.Max) return;
 
             _ownerHealth.Current = Mathf.Min(_ownerHealth.Current + heal, _ownerHealth.Max);

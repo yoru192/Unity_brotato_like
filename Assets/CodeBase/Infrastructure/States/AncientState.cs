@@ -5,6 +5,7 @@ using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Map;
 using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 using CodeBase.UI.Screens;
 using UnityEngine;
@@ -49,7 +50,7 @@ namespace CodeBase.Infrastructure.States
                 Object.Destroy(_resultScreen);
         }
 
-        private void OnTaken(RelicStaticData relic, List<UpgradeStaticData> perks)
+        private void OnTaken(RelicStaticData relic, List<PerkOffer> perks)
         {
             if (perks.Count > 0)
                 _ = ShowPerks(relic, perks);
@@ -57,12 +58,12 @@ namespace CodeBase.Infrastructure.States
                 CloseToMap();
         }
 
-        private async Task ShowPerks(RelicStaticData relic, List<UpgradeStaticData> perks)
+        private async Task ShowPerks(RelicStaticData relic, List<PerkOffer> perks)
         {
             try
             {
                 _resultScreen = await _gameFactory.CreateEventScreen();
-                string details = string.Join("\n", perks.ConvertAll(perk => $"{perk.upgradeName}: {perk.description}"));
+                string details = string.Join("\n", perks.ConvertAll(perk => $"{perk.Perk.upgradeName}: {perk.Description}"));
                 _resultScreen.GetComponent<EventScreen>()
                     .ShowResult(relic.displayName, relic.Description, relic.icon, details, CloseToMap);
             }

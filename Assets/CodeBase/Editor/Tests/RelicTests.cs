@@ -3,6 +3,7 @@ using System.Linq;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Relic;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData.Hero;
@@ -29,7 +30,7 @@ namespace CodeBase.Editor.Tests
             _progress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
             _progress.Progress.worldData.selectedHero = HeroTypeId.Melee;
             _relics = new RelicService(_staticData, _progress,
-                new UpgradeService(_staticData, _progress, new PerkService(_progress)));
+                new UpgradeService(_staticData, _progress, new PerkService(_progress), new HeroGrowthService(_progress, _staticData)));
         }
 
         [TearDown]

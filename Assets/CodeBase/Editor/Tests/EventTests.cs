@@ -6,6 +6,7 @@ using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Event;
 using CodeBase.Infrastructure.Services.Map;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Relic;
@@ -46,7 +47,7 @@ namespace CodeBase.Editor.Tests
 
             _perks = new PerkService(_progress);
             _deals = new DealService(_staticData, _progress);
-            var upgrades = new UpgradeService(_staticData, _progress, _perks);
+            var upgrades = new UpgradeService(_staticData, _progress, _perks, new HeroGrowthService(_progress, _staticData));
             var balance = new BalanceService(_progress);
             _relics = new RelicService(_staticData, _progress, upgrades);
             _events = new EventService(_staticData, _progress, balance, upgrades, _deals, _relics);
@@ -217,6 +218,7 @@ namespace CodeBase.Editor.Tests
             perk.kind = UpgradeKind.Perk;
             perk.perkId = PerkId.Frost;
             perk.upgradeName = "Frost";
+            perk.description = "{0:0.#}% to slow";
             perk.value = 15f;
             perk.weight = 1;
             _staticData.Upgrades.Add(perk);
@@ -229,6 +231,7 @@ namespace CodeBase.Editor.Tests
 
             Assert.IsTrue(_perks.Has(PerkId.Frost));
             StringAssert.Contains("Frost", outcome.Details);
+            StringAssert.Contains(": 15% to slow", outcome.Details);
         }
 
         [Test]

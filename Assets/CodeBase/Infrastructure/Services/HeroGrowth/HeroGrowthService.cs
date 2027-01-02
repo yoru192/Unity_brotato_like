@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using CodeBase.Data;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.StaticData;
@@ -17,15 +19,15 @@ namespace CodeBase.Infrastructure.Services.HeroGrowth
             _staticData = staticData;
         }
 
-        public StaticData.Hero.HeroGrowth Current
+        public IReadOnlyList<StaticData.Hero.HeroGrowth> Current
         {
             get
             {
                 PlayerProgress progress = _persistentProgress.Progress;
-                if (progress == null) return null;
-
-                HeroStaticData hero = _staticData.ForHero(progress.worldData.selectedHero);
-                return hero != null && hero.growth != null && hero.growth.Exists ? hero.growth : null;
+                HeroStaticData hero = progress != null ? _staticData.ForHero(progress.worldData.selectedHero) : null;
+                if (hero != null && hero.growths != null)
+                    return hero.growths;
+                return Array.Empty<StaticData.Hero.HeroGrowth>();
             }
         }
 
@@ -35,8 +37,15 @@ namespace CodeBase.Infrastructure.Services.HeroGrowth
 
         public float GetValue(HeroGrowthStat stat)
         {
-            StaticData.Hero.HeroGrowth growth = Current;
-            return growth != null && growth.stat == stat ? growth.ValueAt(Level) : 0f;
+            // Asked for on every hit, so a plain loop.
+            IReadOnlyList<StaticData.Hero.HeroGrowth> growths = Current;
+            for (int i = 0; i < growths.Count; i++)
+            {
+                if (growths[i].stat == stat)
+                    return growths[i].ValueAt(Level);
+            }
+
+            return 0f;
         }
     }
 }

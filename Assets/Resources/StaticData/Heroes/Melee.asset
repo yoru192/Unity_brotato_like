@@ -22,12 +22,22 @@ MonoBehaviour:
   maxStamina: 100
   regenRateStamina: 10
   maxHealth: 100
+  hpRegenPerMinute: 6
   moveSpeed: 7
   startWeapons: 00000000
-  growth:
-    stat: 2
+  growths:
+  - stat: 2
     displayName: Armor
     icon: {fileID: -1529140917, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
     perLevel: 4
     max: 40
+    everyLevels: 1
+    isPercent: 1
+  - stat: 3
+    displayName: Damage
+    icon: {fileID: 8245165, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+    perLevel: 1
+    max: 6
+    everyLevels: 2
+    isPercent: 0
   unlockCost: 0

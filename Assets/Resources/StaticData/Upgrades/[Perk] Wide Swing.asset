@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: '[Perk] Wide Swing'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: Wide Swing
-  description: Sword swing is 40 degrees wider
+  description: 'Sword swing is {0:0.#} degrees wider'
   icon: {fileID: -137686375, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 0
-  value: 40
+  value: 30
+  rareValue: 45
+  epicValue: 60
   kind: 1
   perkId: 2
-  maxPicks: 5
+  maxPicks: 4
   weight: 1

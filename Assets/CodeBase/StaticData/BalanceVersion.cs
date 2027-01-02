@@ -6,6 +6,6 @@ namespace CodeBase.StaticData
     /// </summary>
     public static class BalanceVersion
     {
-        public const string Label = "v0.5 шанси хвиль";
+        public const string Label = "v0.6 ріст, перки, рідкість";
     }
 }

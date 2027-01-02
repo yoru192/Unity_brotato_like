@@ -10,6 +10,7 @@ using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Event;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 using UnityEngine;
 
@@ -195,10 +196,11 @@ namespace CodeBase.Infrastructure.Services.Event
                     Hero.Heal(Mathf.Max(0f, effect.value));
                     break;
                 case EventEffectKind.RandomPerk:
-                    UpgradeStaticData perk = _upgrades.RollPerk();
-                    if (perk == null) return "";
-                    _upgrades.ApplyUpgrade(perk);
-                    line = $"{Gain(perk.upgradeName)}: {perk.description}";
+                    List<PerkOffer> rolled = _upgrades.GenerateUpgradeOptions(1, PerkSource.LevelUp);
+                    if (rolled.Count == 0) return "";
+                    PerkOffer perk = rolled[0];
+                    _upgrades.ApplyPerk(perk);
+                    line = $"{Gain(perk.Perk.upgradeName)}: {perk.Description}";
                     break;
                 case EventEffectKind.Deal:
                     ChangeGold(-visit.Deal.price);

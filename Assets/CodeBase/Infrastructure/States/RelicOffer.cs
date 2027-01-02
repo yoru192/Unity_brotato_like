@@ -6,6 +6,7 @@ using CodeBase.Infrastructure.Factory;
 using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 using CodeBase.UI.Elements;
 using CodeBase.UI.Screens;
@@ -32,10 +33,10 @@ namespace CodeBase.Infrastructure.States
         /// Gets the relic taken (null = skipped, or nothing was left to offer) and the perks that came with it.
         /// </param>
         public void Show(string title, List<RelicStaticData> offers, bool canSkip,
-            Action<RelicStaticData, List<UpgradeStaticData>> onDone)
+            Action<RelicStaticData, List<PerkOffer>> onDone)
         {
             if (offers.Count == 0)
-                onDone(null, new List<UpgradeStaticData>());
+                onDone(null, new List<PerkOffer>());
             else
                 _ = ShowScreen(title, offers, canSkip, onDone);
         }
@@ -48,7 +49,7 @@ namespace CodeBase.Infrastructure.States
         }
 
         private async Task ShowScreen(string title, List<RelicStaticData> offers, bool canSkip,
-            Action<RelicStaticData, List<UpgradeStaticData>> onDone)
+            Action<RelicStaticData, List<PerkOffer>> onDone)
         {
             try
             {
@@ -63,16 +64,16 @@ namespace CodeBase.Infrastructure.States
                 // Nothing was taken yet: a broken screen must not stop the run.
                 Debug.LogException(e);
                 Close();
-                onDone(null, new List<UpgradeStaticData>());
+                onDone(null, new List<PerkOffer>());
             }
         }
 
         private void Finish(List<RelicStaticData> offers, int index,
-            Action<RelicStaticData, List<UpgradeStaticData>> onDone)
+            Action<RelicStaticData, List<PerkOffer>> onDone)
         {
             RunLog.Current?.ChoiceTaken(ChoiceKind.Relic, index);
             RelicStaticData taken = index < offers.Count ? offers[index] : null;
-            List<UpgradeStaticData> perks = taken != null ? _relics.Take(taken.id) : new List<UpgradeStaticData>();
+            List<PerkOffer> perks = taken != null ? _relics.Take(taken.id) : new List<PerkOffer>();
             RunLog.Current?.ChoiceClosed(ChoiceKind.Relic);
             Close();
             onDone(taken, perks);

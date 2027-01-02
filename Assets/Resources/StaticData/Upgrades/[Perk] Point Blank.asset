@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58427bc6f71a47e09b1593b961834d72, type: 3}
-  m_Name: +10 max health
+  m_Name: '[Perk] Point Blank'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
-  upgradeName: +10 max HP
-  description: +10 max health; also heals 10
-  icon: {fileID: -1336782344, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
+  upgradeName: Point Blank
+  description: '+{0:0.#}% damage to enemies close to you, -30% to distant ones'
+  icon: {fileID: 888140650, guid: 1c9e1ecbf73a3c243932829734b8cd55, type: 3}
   background: {fileID: 0}
   modifierType: 0
-  value: 10
-  kind: 0
-  perkId: 0
-  maxPicks: 0
+  value: 60
+  rareValue: 90
+  epicValue: 120
+  kind: 1
+  perkId: 13
+  maxPicks: 1
   weight: 1

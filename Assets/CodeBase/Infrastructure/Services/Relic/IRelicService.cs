@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 
 namespace CodeBase.Infrastructure.Services.Relic
@@ -29,7 +30,7 @@ namespace CodeBase.Infrastructure.Services.Relic
 
         /// <summary>Ignored when it was taken already or belongs to another hero.</summary>
         /// <returns>The perks that came with the relic; empty for most of them.</returns>
-        List<UpgradeStaticData> Take(RelicId id);
+        List<PerkOffer> Take(RelicId id);
 
         /// <summary>Gives the selected hero the relic the run starts with.</summary>
         void TakeStarter();

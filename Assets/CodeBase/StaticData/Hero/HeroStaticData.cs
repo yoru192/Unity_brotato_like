@@ -20,12 +20,14 @@ namespace CodeBase.StaticData.Hero
         public float maxStamina;
         public float regenRateStamina;
         public float maxHealth;
+        [Tooltip("HP the hero restores per minute of a fight, all the time.")]
+        [Min(0f)] public float hpRegenPerMinute;
         public float moveSpeed;
         public List<WeaponTypeId> startWeapons = new() { WeaponTypeId.Melee };
 
         [Header("Level growth")]
-        [Tooltip("The hero's own stat that improves with every level. Every playable hero needs one.")]
-        public HeroGrowth growth = new HeroGrowth();
+        [Tooltip("The hero's own stats that improve with the level by themselves. Every playable hero needs two.")]
+        public List<HeroGrowth> growths = new List<HeroGrowth>();
 
         [Header("Meta")]
         [Tooltip("Ціна відкриття героя в есенції. 0 — герой доступний із самого початку.")]

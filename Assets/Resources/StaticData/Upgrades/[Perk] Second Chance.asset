@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: '[Perk] Second Chance'
   m_EditorClassIdentifier: Assembly-CSharp::CodeBase.StaticData.UpgradeStaticData
   upgradeName: Second Chance
-  description: A lethal hit leaves you at 30% health instead (consumed on use)
+  description: 'A lethal hit leaves you at {0:0.#}% health instead (consumed on use)'
   icon: {fileID: 1537635188, guid: b0a35c8b6477aa2408383acafd1c43ef, type: 3}
   background: {fileID: 0}
   modifierType: 0
-  value: 30
+  value: 20
+  rareValue: 30
+  epicValue: 45
   kind: 1
   perkId: 11
   maxPicks: 1

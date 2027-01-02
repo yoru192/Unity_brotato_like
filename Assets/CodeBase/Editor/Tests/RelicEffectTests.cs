@@ -6,6 +6,7 @@ using CodeBase.Infrastructure.Services.Balance;
 using CodeBase.Infrastructure.Services.Deal;
 using CodeBase.Infrastructure.Services.Event;
 using CodeBase.Infrastructure.Services.Map;
+using CodeBase.Infrastructure.Services.HeroGrowth;
 using CodeBase.Infrastructure.Services.Perk;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.Relic;
@@ -54,7 +55,7 @@ namespace CodeBase.Editor.Tests
             _balance = new BalanceService(_progress);
             _perks = new PerkService(_progress);
             _deals = new DealService(_staticData, _progress);
-            var upgrades = new UpgradeService(_staticData, _progress, _perks);
+            var upgrades = new UpgradeService(_staticData, _progress, _perks, new HeroGrowthService(_progress, _staticData));
             _relics = new RelicService(_staticData, _progress, upgrades);
             _shop = new ShopService(_staticData, null, null, null, _progress,
                 new WeaponMutationService(_staticData, _progress), _relics);
@@ -212,7 +213,7 @@ namespace CodeBase.Editor.Tests
             Hero.currentHealth = 100f;
             Add(RelicId.HungryIdol, RelicRarity.Ancient, 3f, 25f);
 
-            List<UpgradeStaticData> perks = _relics.Take(RelicId.HungryIdol);
+            List<PerkOffer> perks = _relics.Take(RelicId.HungryIdol);
 
             Assert.AreEqual(3, perks.Count);
             Assert.AreEqual(3, Hero.perks.Sum(perk => perk.picks));

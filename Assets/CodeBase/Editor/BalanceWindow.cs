@@ -86,6 +86,7 @@ namespace CodeBase.Editor
             hero.maxStamina = EditorGUILayout.FloatField("Max Stamina", hero.maxStamina);
             hero.regenRateStamina = EditorGUILayout.FloatField("Stamina Regen", hero.regenRateStamina);
             hero.maxHealth = EditorGUILayout.FloatField("Max HP", hero.maxHealth);
+            hero.hpRegenPerMinute = EditorGUILayout.FloatField("HP Regen per minute", hero.hpRegenPerMinute);
             hero.moveSpeed = EditorGUILayout.FloatField("Move Speed", hero.moveSpeed);
             GUILayout.Space(5);
             GUILayout.Label("Start Weapons", EditorStyles.boldLabel);
@@ -233,6 +234,12 @@ namespace CodeBase.Editor
             upgrade.icon = EditorGUILayout.ObjectField("Icon", upgrade.icon, typeof(Sprite), false) as Sprite;
             upgrade.background = EditorGUILayout.ObjectField("Background", upgrade.background, typeof(Sprite), false) as Sprite;
             upgrade.value = EditorGUILayout.FloatField("Value", upgrade.value);
+            if (upgrade.kind == UpgradeKind.Perk)
+            {
+                upgrade.rareValue = EditorGUILayout.FloatField("Rare Value", upgrade.rareValue);
+                upgrade.epicValue = EditorGUILayout.FloatField("Epic Value", upgrade.epicValue);
+            }
+            upgrade.maxPicks = EditorGUILayout.IntField("Max Picks", upgrade.maxPicks);
             upgrade.weight = EditorGUILayout.IntField("Weight", upgrade.weight);
 
             if (EditorGUI.EndChangeCheck())

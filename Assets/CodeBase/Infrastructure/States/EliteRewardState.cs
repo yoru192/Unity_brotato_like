@@ -7,6 +7,7 @@ using CodeBase.Infrastructure.Services.Relic;
 using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.WeaponMutation;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 using CodeBase.StaticData.Weapon;
 using CodeBase.UI.Elements;
@@ -71,7 +72,7 @@ namespace CodeBase.Infrastructure.States
             _offer.Show(title, _offers, canSkip: false, OnRelicTaken);
         }
 
-        private void OnRelicTaken(RelicStaticData relic, List<UpgradeStaticData> perks)
+        private void OnRelicTaken(RelicStaticData relic, List<PerkOffer> perks)
         {
             _offers.Remove(relic);
             _picksLeft--;

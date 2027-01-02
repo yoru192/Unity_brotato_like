@@ -22,6 +22,9 @@ namespace CodeBase.StaticData
         /// <summary>Атаки боса (Resources/StaticData/Bosses). null, якщо цей ворог не бос.</summary>
         BossStaticData ForBoss(EnemyTypeId enemyId);
         List<UpgradeStaticData> GetAllUpgrades();
+
+        /// <summary>Chances of the perk rarities (Resources/StaticData/Perks). null if the asset is missing.</summary>
+        Perk.PerkRarityStaticData GetPerkRarity();
         AbilityStaticData ForAbility(AbilityTypeId abilityId);
         WaveControllerStaticData GetWaveController();
         List<ShopItemStaticData> GetAllShopItems();

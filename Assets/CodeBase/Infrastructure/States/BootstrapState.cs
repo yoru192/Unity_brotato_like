@@ -102,7 +102,8 @@ namespace CodeBase.Infrastructure.States
             _services.RegisterSingle<IUpgradeService>(new UpgradeService(
                 _services.Single<IStaticDataService>(),
                 _services.Single<IPersistentProgressService>(),
-                _services.Single<IPerkService>()));
+                _services.Single<IPerkService>(),
+                _services.Single<IHeroGrowthService>()));
             _services.RegisterSingle<IBuffService>(new BuffService(
                 _coroutineRunner,
                 _services.Single<IPersistentProgressService>()));

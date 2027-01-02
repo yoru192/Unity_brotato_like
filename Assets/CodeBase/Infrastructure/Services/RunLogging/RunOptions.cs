@@ -5,6 +5,7 @@ using CodeBase.Infrastructure.Map;
 using CodeBase.Infrastructure.Services.Event;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Event;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 
 namespace CodeBase.Infrastructure.Services.RunLogging
@@ -23,13 +24,29 @@ namespace CodeBase.Infrastructure.Services.RunLogging
             return options;
         }
 
-        public static List<OptionLog> Cards(List<UpgradeStaticData> upgrades)
+        public static List<OptionLog> Cards(List<PerkOffer> offers)
         {
             var options = new List<OptionLog>();
-            foreach (UpgradeStaticData upgrade in upgrades)
-                options.Add(Option(upgrade.name, 0, true, false));
+            foreach (PerkOffer offer in offers)
+            {
+                OptionLog option = Option(offer.Perk.name, 0, true, false);
+                option.rarity = RarityId(offer.Rarity);
+                options.Add(option);
+            }
+
             return options;
         }
+
+        /// <summary>The stats after a perk card.</summary>
+        public static List<OptionLog> Stats(List<UpgradeStaticData> stats)
+        {
+            var options = new List<OptionLog>();
+            foreach (UpgradeStaticData stat in stats)
+                options.Add(Option(stat.name, 0, true, false));
+            return options;
+        }
+
+        public static string RarityId(PerkRarity rarity) => rarity.ToString().ToLowerInvariant();
 
         public static List<OptionLog> Shop(List<ShopItemStaticData> items, int gold, Func<ShopItemStaticData, bool> isUseful)
         {

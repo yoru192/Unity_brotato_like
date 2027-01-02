@@ -2,6 +2,8 @@ using System;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.Audio;
 using CodeBase.StaticData;
+using CodeBase.StaticData.Perk;
+using CodeBase.UI.Elements;
 using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
@@ -11,7 +13,7 @@ namespace CodeBase.UI.Screens
 {
     /// <summary>
     /// The campfire overlay (reached from a Campfire node on the map). Two choices: rest to heal, or
-    /// take a random upgrade. The upgrade is hidden until taken — picking it rolls, applies it and
+    /// take a random perk. The perk is hidden until taken — picking it rolls, applies it and
     /// presents it on a dimmed reward screen (title + upgrade card), after which the continue button
     /// returns to the map. Resting closes immediately.
     /// </summary>
@@ -28,15 +30,15 @@ namespace CodeBase.UI.Screens
         [SerializeField] private GameObject rewardScreen;
         [SerializeField] private Image upgradeIcon;
         [SerializeField] private TextMeshProUGUI upgradeName;
-        [Tooltip("Purple frame with corner decor and a PERK tag, shown when the rolled upgrade is a perk.")]
+        [Tooltip("Purple frame with corner decor, shown for an Epic perk.")]
         [SerializeField] private GameObject upgradePerkFrame;
-        [Tooltip("Plain grey frame, shown for stat upgrades.")]
+        [Tooltip("Plain grey frame, shown for a Common and, tinted blue, for a Rare perk.")]
         [SerializeField] private GameObject upgradeStatFrame;
         [SerializeField] private Button continueButton;
         [SerializeField] private MMF_Player rewardRevealFeedback;
 
         private Action _onChooseRest;
-        private Func<UpgradeStaticData> _onTakeUpgrade;
+        private Func<PerkOffer> _onTakeUpgrade;
         private Action _onContinue;
         private IAudioService _audioService;
 
@@ -67,7 +69,7 @@ namespace CodeBase.UI.Screens
                 continueButton.onClick.RemoveListener(OnContinueClicked);
         }
 
-        public void Construct(Action onChooseRest, Func<UpgradeStaticData> onTakeUpgrade, Action onContinue,
+        public void Construct(Action onChooseRest, Func<PerkOffer> onTakeUpgrade, Action onContinue,
             string restDescription)
         {
             _onChooseRest = onChooseRest;
@@ -91,7 +93,7 @@ namespace CodeBase.UI.Screens
 
         private void OnTakeUpgradeClicked()
         {
-            UpgradeStaticData rolled = _onTakeUpgrade?.Invoke();
+            PerkOffer rolled = _onTakeUpgrade?.Invoke();
             ShowRewardScreen(rolled);
         }
 
@@ -100,30 +102,40 @@ namespace CodeBase.UI.Screens
             _onContinue?.Invoke();
         }
         
-        private void ShowRewardScreen(UpgradeStaticData upgrade)
+        private void ShowRewardScreen(PerkOffer perk)
         {
             if (choiceRoot != null)
                 choiceRoot.SetActive(false);
 
-            if (upgrade != null)
-            {
-                if (upgradeIcon != null && upgrade.icon != null)
-                    upgradeIcon.sprite = upgrade.icon;
-                if (upgradeName != null)
-                    upgradeName.text = upgrade.upgradeName;
-
-                bool isPerk = upgrade.kind == UpgradeKind.Perk;
-                if (upgradePerkFrame != null)
-                    upgradePerkFrame.SetActive(isPerk);
-                if (upgradeStatFrame != null)
-                    upgradeStatFrame.SetActive(!isPerk);
-            }
+            if (perk != null)
+                ShowPerk(perk);
+            else
+                upgradeName.text = "You have every perk already";
 
             if (rewardScreen != null)
                 rewardScreen.SetActive(true);
             
             if (rewardRevealFeedback != null)
                 rewardRevealFeedback.PlayFeedbacks();
+        }
+
+        private void ShowPerk(PerkOffer perk)
+        {
+            if (perk.Perk.icon != null)
+                upgradeIcon.sprite = perk.Perk.icon;
+            upgradeName.text = perk.Perk.upgradeName;
+            RarityLook.Apply(perk.Rarity, upgradeStatFrame, upgradePerkFrame);
+
+            // The prefab has only the name: it gives its lower half to the description.
+            RectTransform nameRect = upgradeName.rectTransform;
+            nameRect.sizeDelta = new Vector2(nameRect.sizeDelta.x, 42f);
+            TextMeshProUGUI description = UiParts.Text(
+                UiParts.Rect("Description", nameRect.parent, new Vector2(0.5f, 1f), new Vector2(0f, -258f), new Vector2(276f, 70f)),
+                upgradeName, perk.Description, 21f, UiParts.Pale, TextAlignmentOptions.Center);
+            description.textWrappingMode = TextWrappingModes.Normal;
+            description.enableAutoSizing = true;
+            description.fontSizeMin = 14f;
+            description.fontSizeMax = 21f;
         }
 
         public void OnClickAudio()

@@ -6,6 +6,7 @@ using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.Hero;
 using CodeBase.StaticData.Map;
+using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -67,9 +68,9 @@ namespace CodeBase.Infrastructure.Services.Relic
             CounterChanged?.Invoke(id);
         }
 
-        public List<UpgradeStaticData> Take(RelicId id)
+        public List<PerkOffer> Take(RelicId id)
         {
-            var perks = new List<UpgradeStaticData>();
+            var perks = new List<PerkOffer>();
             RelicStaticData relic = Find(id);
             if (relic == null || !CanBeFound(relic)) return perks;
 
@@ -81,7 +82,7 @@ namespace CodeBase.Infrastructure.Services.Relic
         }
 
         /// <summary>Random perks for a part of the health.</summary>
-        private void FeedIdol(RelicStaticData idol, List<UpgradeStaticData> perks)
+        private void FeedIdol(RelicStaticData idol, List<PerkOffer> perks)
         {
             State hero = _progressService.Progress.playerState;
             hero.maxHealth = Mathf.Max(1f, Mathf.Round(hero.maxHealth * (1f - idol.secondValue / 100f)));
@@ -89,11 +90,11 @@ namespace CodeBase.Infrastructure.Services.Relic
 
             for (int i = 0; i < idol.value; i++)
             {
-                UpgradeStaticData perk = _upgrades.RollPerk();
-                if (perk == null) return;
+                List<PerkOffer> rolled = _upgrades.GenerateUpgradeOptions(1, PerkSource.LevelUp);
+                if (rolled.Count == 0) return;
 
-                _upgrades.ApplyUpgrade(perk);
-                perks.Add(perk);
+                _upgrades.ApplyPerk(rolled[0]);
+                perks.Add(rolled[0]);
             }
         }
 

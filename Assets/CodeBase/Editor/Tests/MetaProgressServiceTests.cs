@@ -77,6 +77,8 @@ namespace CodeBase.Editor.Tests
             _hero = Create<HeroStaticData>();
             _hero.maxHealth = 100f;
             _hero.moveSpeed = 7f;
+            _hero.regenRateStamina = 10f;
+            _hero.hpRegenPerMinute = 6f;
 
             _persistentProgress = new PersistentProgressService { Progress = new PlayerProgress("Arena") };
             _perkService = new PerkService(_persistentProgress);
@@ -244,6 +246,8 @@ namespace CodeBase.Editor.Tests
             Assert.AreEqual(100f, state.maxHealth, 0.001f);
             Assert.AreEqual(100f, state.currentHealth, 0.001f);
             Assert.AreEqual(7f, state.moveSpeed, 0.001f);
+            Assert.AreEqual(10f, state.regenRateStamina, 0.001f);
+            Assert.AreEqual(6f, state.hpRegenPerMinute, 0.001f);
             Assert.AreEqual(3f, state.MeleeWeaponState.weaponDamage, 0.001f);
             Assert.AreEqual(0.8f, state.MeleeWeaponState.weaponCooldown, 0.001f);
             Assert.AreEqual(2f, state.ArrowWeaponState.weaponDamage, 0.001f);

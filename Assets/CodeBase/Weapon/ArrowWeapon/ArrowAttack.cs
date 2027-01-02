@@ -53,6 +53,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         private IRelicService _relicService;
         private HeroRelics _relics;
         private IHealth _ownerHealth;
+        private Vengeance _vengeance;
         private IAudioService _audioService;
         private State _state;
         private float _detectionRadius;
@@ -63,6 +64,7 @@ namespace CodeBase.Weapon.ArrowWeapon
         private ProjectileLauncher _launcher;
         private Transform _aimOrigin;
         private float _shootTimer;
+        private float _shotFactor = 1f;
         private Transform _aimTarget;
         private float _aimSearchTimer;
         private int _hittableLayer;
@@ -97,6 +99,10 @@ namespace CodeBase.Weapon.ArrowWeapon
         /// <summary>What the arrows do after a hit. Null = nothing special.</summary>
         public ProjectileHitHandler HitHandler { get; set; }
 
+        /// <summary>Damage of this run's weapon plus what the hero's level gives. Every hit reads this one.</summary>
+        public int AttackDamage => Damage + Mathf.RoundToInt(_heroGrowth.GetValue(HeroGrowthStat.Damage));
+
+        /// <summary>Without the hero's level: this one is stored in the progress.</summary>
         public int Damage
         {
             get => (int)(_state?.ArrowWeaponState.weaponDamage ?? _damage);
@@ -138,6 +144,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             _relics = GetComponentInParent<HeroRelics>();
             _heroGrowth = AllServices.Container.Single<IHeroGrowthService>();
             _ownerHealth = GetComponentInParent<IHealth>();
+            _vengeance = GetComponentInParent<Vengeance>();
             _launcher = GetComponent<ProjectileLauncher>();
             _hittableLayer = PhysicsLayers.HittableMask;
             _targetFilter = new ContactFilter2D
@@ -176,6 +183,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
             _shootTimer = Pause;
             IsSureShot = _relics != null && _relics.TakeSureShot();
+            _shotFactor = _vengeance != null ? _vengeance.ConsumeFactor() : 1f;
 
             if (ShotHandler != null)
             {
@@ -187,7 +195,7 @@ namespace CodeBase.Weapon.ArrowWeapon
 
                 // Якщо ворогів менше, ніж стріл, зайві стріли йдуть по колу в тих самих ворогів.
                 for (int i = 0; i < arrows; i++)
-                    ShootAt(TargetBuffer[i % targetCount].transform);
+                    ShootAt(TargetBuffer[i % targetCount].transform, i);
             }
 
             IsSureShot = false;
@@ -236,10 +244,26 @@ namespace CodeBase.Weapon.ArrowWeapon
         private int ExtraArrows()
         {
             if (_perkService == null) return 0;
-            return Mathf.Clamp(Mathf.RoundToInt(_perkService.GetValue(PerkId.MultiShot)), 0, MaxExtraArrows);
+            return Mathf.Clamp(_perkService.GetPicks(PerkId.MultiShot), 0, MaxExtraArrows);
         }
 
-        private void ShootAt(Transform target)
+        /// <summary>
+        /// Damage factor of an arrow of the current shot at this target.
+        /// Ask during the shot: a rain lands when the bow may already be on the next one.
+        /// </summary>
+        /// <param name="index">0 is the usual arrow, the others come from Multishot.</param>
+        public float ArrowFactor(int index, Vector2 target)
+        {
+            float factor = _shotFactor;
+            if (index > 0)
+                factor *= PerkDamage.ExtraArrowFactor(_perkService);
+            if (_perkService != null)
+                factor *= PointBlank.Factor(Vector2.Distance(transform.position, target),
+                    _perkService.GetValue(PerkId.PointBlank));
+            return factor;
+        }
+
+        private void ShootAt(Transform target, int index)
         {
             float distance = Vector2.Distance(transform.position, target.position);
 
@@ -249,7 +273,7 @@ namespace CodeBase.Weapon.ArrowWeapon
             float t = CalculateMissT(distance);
             bool isMiss = RollMiss(t);
 
-            SpawnProjectile(target, isMiss, t);
+            SpawnProjectile(target, isMiss, t, ArrowFactor(index, target.position));
             ArrowFired?.Invoke(isMiss);
         }
 
@@ -270,12 +294,14 @@ namespace CodeBase.Weapon.ArrowWeapon
             Mathf.Clamp01(MissChance(CalculateMissT(Vector2.Distance(transform.position, point))) / 100f);
 
         /// <summary>Damage of one hit with perks, a crit roll and DirectDamageFactor.</summary>
+        /// <param name="factor">What the shot itself adds (see <see cref="ArrowFactor"/>).</param>
         /// <param name="isSureShot">The hit belongs to a shot that was <see cref="IsSureShot"/>.</param>
-        public float RollDamage(out bool isCritical, bool isSureShot = false)
+        public float RollDamage(out bool isCritical, float factor = 1f, bool isSureShot = false)
         {
             float damage = ApplyCritDamage(isSureShot);
             isCritical = _critDamageService.LastHitWasCritical;
-            return DirectDamageFactor == 1f ? damage : EnemyShield.RoundDamage(damage * DirectDamageFactor);
+            factor *= DirectDamageFactor;
+            return factor == 1f ? damage : EnemyShield.RoundDamage(damage * factor);
         }
 
         private bool RollMiss(float t)
@@ -291,22 +317,19 @@ namespace CodeBase.Weapon.ArrowWeapon
 
         private float ApplyCritDamage(bool isSureShot) =>
             _critDamageService.GetCritDamage(
-                _deals.RollDamage(WithRelics(PerkDamage.WithBerserk(Damage, _perkService, _ownerHealth))),
+                _deals.RollDamage(WithRelics(PerkDamage.WithBerserk(AttackDamage, _perkService, _ownerHealth))),
                 isSureShot ? 100 : _critChance, _critRate);
 
         private float WithRelics(float damage) => _relics != null ? _relics.ModifyDamage(damage) : damage;
 
-        private void SpawnProjectile(Transform target, bool isMiss, float missSeverity)
+        private void SpawnProjectile(Transform target, bool isMiss, float missSeverity, float damageFactor)
         {
             // При промаху урон не рахуємо взагалі — Projectile сам покаже "Miss!" через IHealth.Miss()
             // і відхилить точку прильоту (тим сильніше, чим більша missSeverity), замість накладання
             // нульового урону.
-            float damage = isMiss ? 0f : ApplyCritDamage(IsSureShot);
-            if (DirectDamageFactor != 1f)
-                damage = EnemyShield.RoundDamage(damage * DirectDamageFactor);
-
             // Крит кидається тут, а влучання станеться пізніше — тому ознаку криту везе сама стріла.
-            bool isCritical = !isMiss && _critDamageService.LastHitWasCritical;
+            bool isCritical = false;
+            float damage = isMiss ? 0f : RollDamage(out isCritical, damageFactor, IsSureShot);
 
             _launcher.Launch(target, _projectileMaxMoveSpeed, damage, isMiss, missSeverity, isCritical, HitHandler);
         }

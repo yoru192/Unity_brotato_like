@@ -47,7 +47,7 @@ namespace CodeBase.Weapon.Mutation
                     : _taken[0] + Random.insideUnitCircle * _level.rainRadius;
                 Vector2 lead = index >= 0 ? LeadOf(_candidateColliders[index]) : Vector2.zero;
                 _taken.Add(point);
-                DropRain(point + lead);
+                DropRain(point + lead, _bow.ArrowFactor(i, point));
             }
 
             _candidateColliders.Clear();
@@ -78,13 +78,13 @@ namespace CodeBase.Weapon.Mutation
             return agent != null ? (Vector2)agent.velocity * _level.rainDelay : Vector2.zero;
         }
 
-        private void DropRain(Vector2 point)
+        private void DropRain(Vector2 point, float damageFactor)
         {
             point += Random.insideUnitCircle * (_bow.MissShareAt(point) * _level.rainScatter);
 
             GameObject rain = ObjectPoolManager.SpawnObject(_rainPrefab, point, Quaternion.identity,
                 ObjectPoolManager.PoolType.Projectile);
-            rain.GetComponent<ArrowRain>().Launch(_bow, _level);
+            rain.GetComponent<ArrowRain>().Launch(_bow, _level, damageFactor);
         }
 
         /// <summary>

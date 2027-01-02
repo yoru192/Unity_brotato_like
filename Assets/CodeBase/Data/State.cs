@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CodeBase.StaticData;
 using CodeBase.StaticData.Deal;
 using CodeBase.StaticData.Perk;
 using CodeBase.StaticData.Relic;
@@ -18,6 +19,9 @@ namespace CodeBase.Data
         /// <summary>Перки, отримані в цьому забігу. Працювати з ними через IPerkService.</summary>
         public List<PerkEntry> perks = new List<PerkEntry>();
 
+        /// <summary>How many times each stat was chosen on level-up. Work with it through IUpgradeService.</summary>
+        public List<StatPickEntry> statPicks = new List<StatPickEntry>();
+
         /// <summary>Weapon transformations of this run. Work with them through IWeaponMutationService.</summary>
         public List<WeaponMutationEntry> weaponMutations = new List<WeaponMutationEntry>();
 
@@ -35,6 +39,9 @@ namespace CodeBase.Data
         public float currentHealth;
         public float maxHealth;
         public float moveSpeed;
+
+        /// <summary>HP restored per minute of a fight. 0 = not seeded yet: HealthRegen takes the hero's own number.</summary>
+        public float hpRegenPerMinute;
         public int currentBalance = 0;
         
         public void ResetHealth() =>
@@ -76,6 +83,13 @@ namespace CodeBase.Data
 
         /// <summary>Progress of a relic that counts something (every Nth kill); 0 for the others.</summary>
         public int counter;
+    }
+
+    [Serializable]
+    public struct StatPickEntry
+    {
+        public StatModifierType stat;
+        public int picks;
     }
 
     [Serializable]

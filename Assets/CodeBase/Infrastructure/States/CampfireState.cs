@@ -12,6 +12,7 @@ using CodeBase.Infrastructure.Services.RunLogging;
 using CodeBase.Infrastructure.Services.Upgrade;
 using CodeBase.StaticData;
 using CodeBase.StaticData.MetaUpgrade;
+using CodeBase.StaticData.Perk;
 using CodeBase.UI;
 using CodeBase.UI.Screens;
 using UnityEngine;
@@ -22,7 +23,7 @@ namespace CodeBase.Infrastructure.States
     /// <summary>
     /// Campfire node, reached only from the level map. Opens as an overlay in the map scene with two
     /// choices: rest to heal 30% of max HP (more with the Campfire Warmth meta upgrade), or take a random
-    /// upgrade (rolled and revealed on demand).
+    /// perk (rolled and revealed on demand), more often a Rare or an Epic one than on a level-up.
     /// </summary>
     public class CampfireState : IState
     {
@@ -109,16 +110,17 @@ namespace CodeBase.Infrastructure.States
             HealPercentOfMax + _metaProgress.GetUpgradeValue(MetaUpgradeId.CampfireWarmth) / 100f;
 
 
-        private UpgradeStaticData TakeRandomUpgrade()
+        private PerkOffer TakeRandomUpgrade()
         {
             RunLog.Current?.ChoiceTaken(ChoiceKind.Campfire, RunOptions.CampfireUpgrade);
-            List<UpgradeStaticData> options = _upgradeService.GenerateUpgradeOptions(1);
-            UpgradeStaticData upgrade = options.Count > 0 ? options[0] : null;
+            List<PerkOffer> options = _upgradeService.GenerateUpgradeOptions(1, PerkSource.Campfire);
+            PerkOffer perk = options.Count > 0 ? options[0] : null;
 
-            if (upgrade != null)
-                _upgradeService.ApplyUpgrade(upgrade);
+            if (perk != null)
+                _upgradeService.ApplyPerk(perk);
 
-            return upgrade;
+            RunLog.Current?.ChoiceRewarded(ChoiceKind.Campfire, perk);
+            return perk;
         }
 
         private void CloseToMap()
