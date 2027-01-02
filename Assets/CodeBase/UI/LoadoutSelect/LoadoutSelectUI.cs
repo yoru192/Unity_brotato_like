@@ -15,6 +15,8 @@ namespace CodeBase.UI.LoadoutSelect
     public class LoadoutSelectUI : MonoBehaviour
     {
         [SerializeField] private Button startGameButton;
+        [Tooltip("Back to the main menu without starting a run.")]
+        [SerializeField] private Button menuButton;
         [SerializeField] private RoleButton[] roleButtons;
         [SerializeField] private CharacterPanel characterPanel;
 
@@ -51,6 +53,9 @@ namespace CodeBase.UI.LoadoutSelect
             {
                 Debug.LogError("Start Game Button is not assigned in LoadoutSelectUI!");
             }
+
+            if (menuButton != null)
+                menuButton.onClick.AddListener(OnMenuClicked);
         }
 
         private void OnEnable()
@@ -96,6 +101,13 @@ namespace CodeBase.UI.LoadoutSelect
             _selectedHero = clicked.GetData();
             characterPanel.Show(_selectedHero);
             RefreshMeta();
+        }
+
+        private void OnMenuClicked()
+        {
+            // The scene loads in the background: a second click must not start it again.
+            menuButton.interactable = false;
+            _stateMachine.Enter<MenuState>();
         }
 
         private void OnStartGameClicked()
