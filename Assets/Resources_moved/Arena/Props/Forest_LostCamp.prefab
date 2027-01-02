@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2235024179657656143}
   - component: {fileID: 2936365248345794506}
-  - component: {fileID: 1184022688205152276}
+  - component: {fileID: 6208060397585212010}
   m_Layer: 9
   m_Name: Forest_LostCamp
   m_TagString: Untagged
@@ -49,8 +49,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Duskward.ForestProp
   _view: {fileID: 1011181393903874124}
   _lights: []
---- !u!68 &1184022688205152276
-EdgeCollider2D:
+--- !u!60 &6208060397585212010
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -84,29 +84,34 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Points:
-  - {x: 8.260623, y: -1.6408386}
-  - {x: 8.722715, y: 1.2544188}
-  - {x: 5.588297, y: 3.9198341}
-  - {x: 3.2916367, y: 3.0896652}
-  - {x: -0.3515687, y: 3.1924586}
-  - {x: -4.070298, y: 3.4982271}
-  - {x: -6.0291395, y: 3.1353924}
-  - {x: -8.035936, y: -0.7157811}
-  - {x: -7.309518, y: -1.9965678}
-  - {x: -5.3349266, y: -2.0767899}
-  - {x: -3.6533175, y: -2.6150336}
-  - {x: -3.183974, y: -2.5976036}
-  - {x: -2.268952, y: -1.8743944}
-  - {x: 0.13845205, y: -3.3211148}
-  - {x: 3.6188922, y: -3.267746}
-  - {x: 5.007822, y: -1.6728438}
-  - {x: 8.251365, y: -1.6374388}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
+    m_Paths:
+    - - {x: 8.260623, y: -1.6408386}
+      - {x: 8.722715, y: 1.2544188}
+      - {x: 5.588297, y: 3.9198341}
+      - {x: 3.2916367, y: 3.0896652}
+      - {x: -0.3515687, y: 3.1924586}
+      - {x: -4.070298, y: 3.4982271}
+      - {x: -6.0291395, y: 3.1353924}
+      - {x: -8.035936, y: -0.7157811}
+      - {x: -7.309518, y: -1.9965678}
+      - {x: -5.3349266, y: -2.0767899}
+      - {x: -3.6533175, y: -2.6150336}
+      - {x: -3.183974, y: -2.5976036}
+      - {x: -2.268952, y: -1.8743944}
+      - {x: 0.13845205, y: -3.3211148}
+      - {x: 3.6188922, y: -3.267746}
+      - {x: 5.007822, y: -1.6728438}
+  m_UseDelaunayMesh: 1
 --- !u!1 &5525080006736841600
 GameObject:
   m_ObjectHideFlags: 0

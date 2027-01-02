@@ -283,7 +283,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6299111012940041241}
   - component: {fileID: 5179696551530499187}
-  - component: {fileID: 6064079972222047480}
+  - component: {fileID: 2286947416151725742}
   m_Layer: 9
   m_Name: Forest_Graveyard
   m_TagString: Untagged
@@ -324,8 +324,8 @@ MonoBehaviour:
   _view: {fileID: 2495806940017737240}
   _lights:
   - {fileID: 2304682220372527752}
---- !u!68 &6064079972222047480
-EdgeCollider2D:
+--- !u!60 &2286947416151725742
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -359,15 +359,20 @@ EdgeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_EdgeRadius: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Points:
-  - {x: 0.27338022, y: 4.0075154}
-  - {x: -8.782592, y: 0.08577371}
-  - {x: -2.0576286, y: -1.6608905}
-  - {x: 4.897168, y: -1.6617615}
-  - {x: 8.711916, y: 0.715703}
-  - {x: 0.29823303, y: 4.023459}
-  m_AdjacentStartPoint: {x: 0, y: 0}
-  m_AdjacentEndPoint: {x: 0, y: 0}
-  m_UseAdjacentStartPoint: 0
-  m_UseAdjacentEndPoint: 0
+    m_Paths:
+    - - {x: 0.27338022, y: 4.0075154}
+      - {x: -8.782592, y: 0.08577371}
+      - {x: -2.0576286, y: -1.6608905}
+      - {x: 4.897168, y: -1.6617615}
+      - {x: 8.711916, y: 0.715703}
+  m_UseDelaunayMesh: 1
